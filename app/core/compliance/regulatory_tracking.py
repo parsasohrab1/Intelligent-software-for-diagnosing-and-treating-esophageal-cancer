@@ -1,6 +1,6 @@
 """
 Regulatory Compliance Tracking System
-برای ردیابی انطباق با استانداردهای FDA, CE Mark, و وزارت بهداشت
+For tracking compliance with FDA, CE Mark, and Ministry of Health standards
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,7 +12,7 @@ from app.core.database import Base
 
 
 class RegulatoryStandard(str, Enum):
-    """استانداردهای نظارتی"""
+    """Regulatory standards"""
     FDA_510K = "fda_510k"  # FDA 510(k) clearance
     FDA_PMA = "fda_pma"  # FDA Premarket Approval
     FDA_DE_NOVO = "fda_de_novo"  # FDA De Novo
@@ -20,14 +20,14 @@ class RegulatoryStandard(str, Enum):
     CE_MARK_CLASS_IIA = "ce_mark_class_iia"
     CE_MARK_CLASS_IIB = "ce_mark_class_iib"
     CE_MARK_CLASS_III = "ce_mark_class_iii"
-    MOH_IRAN = "moh_iran"  # وزارت بهداشت ایران
+    MOH_IRAN = "moh_iran"  # Iran Ministry of Health
     ISO_13485 = "iso_13485"  # Quality Management System
     IEC_62304 = "iec_62304"  # Software Lifecycle
     ISO_14971 = "iso_14971"  # Risk Management
 
 
 class ComplianceStatus(str, Enum):
-    """وضعیت انطباق"""
+    """Compliance status"""
     NOT_STARTED = "not_started"
     IN_PROGRESS = "in_progress"
     UNDER_REVIEW = "under_review"
@@ -38,7 +38,7 @@ class ComplianceStatus(str, Enum):
 
 
 class RegulatorySubmission(Base):
-    """ثبت ارسال‌های نظارتی"""
+    """Record regulatory submissions"""
     __tablename__ = "regulatory_submissions"
 
     submission_id = Column(String(50), primary_key=True)
@@ -48,8 +48,8 @@ class RegulatorySubmission(Base):
     review_date = Column(Date, nullable=True)
     approval_date = Column(Date, nullable=True)
     expiration_date = Column(Date, nullable=True)
-    submission_number = Column(String(100), nullable=True)  # شماره ثبت/تایید
-    regulatory_body = Column(String(100), nullable=True)  # سازمان نظارتی
+    submission_number = Column(String(100), nullable=True)  # registration/approval number
+    regulatory_body = Column(String(100), nullable=True)  # regulatory body
     contact_person = Column(String(100), nullable=True)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -61,12 +61,12 @@ class RegulatorySubmission(Base):
 
 
 class RegulatoryRequirement(Base):
-    """الزامات نظارتی"""
+    """Regulatory requirements"""
     __tablename__ = "regulatory_requirements"
 
     requirement_id = Column(String(50), primary_key=True)
     submission_id = Column(String(50), ForeignKey("regulatory_submissions.submission_id"), nullable=False)
-    requirement_code = Column(String(50), nullable=False)  # کد الزام
+    requirement_code = Column(String(50), nullable=False)  # requirement code
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
     category = Column(String(50), nullable=True)  # documentation, testing, validation, etc.
@@ -85,7 +85,7 @@ class RegulatoryRequirement(Base):
 
 
 class RegulatoryDocument(Base):
-    """مستندات نظارتی"""
+    """Regulatory documents"""
     __tablename__ = "regulatory_documents"
 
     document_id = Column(String(50), primary_key=True)
@@ -94,7 +94,7 @@ class RegulatoryDocument(Base):
     document_type = Column(String(50), nullable=False)  # SOP, Test Report, Validation Report, etc.
     title = Column(String(200), nullable=False)
     version = Column(String(20), nullable=False, default="1.0")
-    file_path = Column(String(500), nullable=True)  # مسیر فایل
+    file_path = Column(String(500), nullable=True)  # file path
     file_hash = Column(String(64), nullable=True)  # SHA-256 hash
     author = Column(String(100), nullable=True)
     reviewer = Column(String(100), nullable=True)
@@ -111,7 +111,7 @@ class RegulatoryDocument(Base):
 
 
 class RegulatoryTracker:
-    """سیستم ردیابی انطباق نظارتی"""
+    """Regulatory compliance tracking system"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -122,7 +122,7 @@ class RegulatoryTracker:
         submission_number: Optional[str] = None,
         regulatory_body: Optional[str] = None
     ) -> RegulatorySubmission:
-        """ایجاد ارسال نظارتی جدید"""
+        """Create a new regulatory submission"""
         submission_id = f"{standard.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         submission = RegulatorySubmission(
@@ -147,7 +147,7 @@ class RegulatoryTracker:
         description: Optional[str] = None,
         category: Optional[str] = None
     ) -> RegulatoryRequirement:
-        """افزودن الزام نظارتی"""
+        """Add a regulatory requirement"""
         requirement_id = f"{submission_id}_{requirement_code}"
         
         requirement = RegulatoryRequirement(
@@ -170,7 +170,7 @@ class RegulatoryTracker:
         requirement_id: str,
         verified_by: Optional[str] = None
     ) -> bool:
-        """علامت‌گذاری الزام به عنوان تکمیل شده"""
+        """Mark a requirement as completed"""
         requirement = self.db.query(RegulatoryRequirement).filter(
             RegulatoryRequirement.requirement_id == requirement_id
         ).first()
@@ -196,7 +196,7 @@ class RegulatoryTracker:
         file_path: Optional[str] = None,
         author: Optional[str] = None
     ) -> RegulatoryDocument:
-        """افزودن مستند نظارتی"""
+        """Add a regulatory document"""
         document_id = f"DOC_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         document = RegulatoryDocument(
@@ -217,7 +217,7 @@ class RegulatoryTracker:
         return document
 
     def get_submission_status(self, submission_id: str) -> Dict:
-        """دریافت وضعیت ارسال نظارتی"""
+        """Get the status of a regulatory submission"""
         submission = self.db.query(RegulatorySubmission).filter(
             RegulatorySubmission.submission_id == submission_id
         ).first()
@@ -258,7 +258,7 @@ class RegulatoryTracker:
         }
 
     def get_compliance_summary(self) -> Dict:
-        """خلاصه وضعیت انطباق"""
+        """Compliance status summary"""
         submissions = self.db.query(RegulatorySubmission).all()
         
         summary = {

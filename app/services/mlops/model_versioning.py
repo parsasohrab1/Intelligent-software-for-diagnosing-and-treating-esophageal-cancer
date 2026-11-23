@@ -1,6 +1,6 @@
 """
 Model Versioning and Rollback
-مدیریت نسخه‌های مدل و قابلیت Rollback
+Model version management and Rollback capability
 """
 import logging
 from typing import Dict, Optional, List
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 class ModelStatus(str, Enum):
-    """وضعیت مدل"""
+    """Model status"""
     DEVELOPMENT = "development"
     STAGING = "staging"
     PRODUCTION = "production"
@@ -24,7 +24,7 @@ class ModelStatus(str, Enum):
 
 @dataclass
 class ModelVersion:
-    """نسخه مدل"""
+    """Model version"""
     version_id: str
     model_id: str
     version_number: str  # Semantic versioning: major.minor.patch
@@ -38,7 +38,7 @@ class ModelVersion:
 
 
 class ModelVersioning:
-    """مدیریت نسخه‌های مدل"""
+    """Model version management"""
 
     def __init__(self):
         self.registry = ModelRegistry()
@@ -54,15 +54,15 @@ class ModelVersioning:
         changelog: Optional[str] = None
     ) -> ModelVersion:
         """
-        ایجاد نسخه جدید از مدل
+        Create a new version of a model
         
         Args:
-            model_id: شناسه مدل
-            model_path: مسیر فایل مدل
-            metrics: معیارهای مدل
-            version_number: شماره نسخه (اگر None، به صورت خودکار تولید می‌شود)
-            parent_version: نسخه والد
-            changelog: تغییرات
+            model_id: model ID
+            model_path: model file path
+            metrics: model metrics
+            version_number: version number (if None, generated automatically)
+            parent_version: parent version
+            changelog: changes
             
         Returns:
             ModelVersion object
@@ -108,11 +108,11 @@ class ModelVersioning:
         return version
 
     def get_versions(self, model_id: str) -> List[ModelVersion]:
-        """دریافت تمام نسخه‌های یک مدل"""
+        """Get all versions of a model"""
         return self.versions.get(model_id, [])
 
     def get_current_production_version(self, model_id: str) -> Optional[ModelVersion]:
-        """دریافت نسخه تولید فعلی"""
+        """Get the current production version"""
         versions = self.get_versions(model_id)
         for version in reversed(versions):  # Check from newest
             if version.status == ModelStatus.PRODUCTION:
@@ -120,7 +120,7 @@ class ModelVersioning:
         return None
 
     def promote_to_staging(self, version_id: str) -> bool:
-        """ارتقا به staging"""
+        """Promote to staging"""
         version = self._find_version(version_id)
         if not version:
             return False
@@ -130,7 +130,7 @@ class ModelVersioning:
         return True
 
     def promote_to_production(self, version_id: str) -> bool:
-        """ارتقا به production"""
+        """Promote to production"""
         version = self._find_version(version_id)
         if not version:
             return False
@@ -152,10 +152,10 @@ class ModelVersioning:
 
     def rollback_to_version(self, version_id: str) -> bool:
         """
-        Rollback به نسخه قبلی
+        Rollback to the previous version
         
         Args:
-            version_id: شناسه نسخه برای rollback
+            version_id: version ID to roll back to
             
         Returns:
             True if successful
@@ -182,7 +182,7 @@ class ModelVersioning:
 
     def rollback_to_previous(self, model_id: str) -> Optional[ModelVersion]:
         """
-        Rollback به نسخه قبلی (last production version)
+        Rollback to the previous version (last production version)
         
         Returns:
             Version that was rolled back to, or None
@@ -219,7 +219,7 @@ class ModelVersioning:
         return previous_prod
 
     def _find_version(self, version_id: str) -> Optional[ModelVersion]:
-        """یافتن نسخه بر اساس version_id"""
+        """Find a version by version_id"""
         for versions_list in self.versions.values():
             for version in versions_list:
                 if version.version_id == version_id:
@@ -227,7 +227,7 @@ class ModelVersioning:
         return None
 
     def get_version_history(self, model_id: str) -> List[Dict]:
-        """دریافت تاریخچه نسخه‌ها"""
+        """Get the version history"""
         versions = self.get_versions(model_id)
         
         return [

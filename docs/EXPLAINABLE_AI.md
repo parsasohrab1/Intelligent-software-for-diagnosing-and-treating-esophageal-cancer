@@ -1,59 +1,59 @@
-# Explainable AI - Saliency Maps و Heatmaps
+# Explainable AI - Saliency Maps and Heatmaps
 
-این سند راهنمای سیستم توضیح‌پذیری برای مدل‌های ML است که مناطقی از تصویر که مدل بر اساس آن‌ها تصمیم گرفته را برجسته می‌کند.
+This document is a guide to the explainability system for ML models, which highlights the regions of the image on which the model based its decision.
 
-## نیازمندی
+## Requirement
 
-سیستم باید نه تنها تشخیص (مثلاً "سرطان مثبت") را ارائه دهد، بلکه باید مناطقی از تصویر (آندوسکوپی یا رادیولوژی) که مدل بر اساس آن‌ها تصمیم گرفته است را با استفاده از نقشه‌های برجستگی (Heatmaps یا Saliency Maps) برجسته کند.
+The system must not only provide the diagnosis (for example "cancer positive"), but must also highlight the regions of the image (endoscopy or radiology) on which the model based its decision, using saliency maps (Heatmaps or Saliency Maps).
 
-## روش‌های پشتیبانی شده
+## Supported methods
 
 ### 1. Grad-CAM ✅
 **Gradient-weighted Class Activation Mapping**
 
-- استفاده از gradients برای شناسایی مناطق مهم
-- مناسب برای مدل‌های CNN
-- پشتیبانی از TensorFlow/Keras و PyTorch
+- Uses gradients to identify important regions
+- Suitable for CNN models
+- Supports TensorFlow/Keras and PyTorch
 
 ### 2. Grad-CAM++ ✅
 **Improved Grad-CAM**
 
-- نسخه بهبود یافته Grad-CAM
-- دقت بهتر در localization
+- Improved version of Grad-CAM
+- Better localization accuracy
 
 ### 3. LIME ✅
 **Local Interpretable Model-agnostic Explanations**
 
-- توضیح‌پذیری برای هر پیش‌بینی
-- مستقل از نوع مدل
-- نیاز به نصب: `pip install lime`
+- Explainability for each prediction
+- Independent of the model type
+- Requires installation: `pip install lime`
 
 ### 4. SHAP ✅
 **SHapley Additive exPlanations**
 
-- بر اساس نظریه بازی
-- اهمیت ویژگی‌ها
-- نیاز به نصب: `pip install shap`
+- Based on game theory
+- Feature importance
+- Requires installation: `pip install shap`
 
 ### 5. Integrated Gradients
-**در حال توسعه**
+**Under development**
 
 ### 6. Occlusion Sensitivity
-**در حال توسعه**
+**Under development**
 
 ## API Endpoints
 
-### توضیح یک تصویر
+### Explaining a single image
 ```
 POST /api/v1/xai/explain-image
 ```
 
 **Parameters:**
-- `file`: تصویر (multipart/form-data)
-- `model_id`: شناسه مدل
-- `method`: روش توضیح‌پذیری (grad_cam, lime, shap, etc.)
-- `target_class`: کلاس هدف (اختیاری)
-- `layer_name`: نام لایه برای Grad-CAM (اختیاری)
+- `file`: image (multipart/form-data)
+- `model_id`: model ID
+- `method`: explainability method (grad_cam, lime, shap, etc.)
+- `target_class`: target class (optional)
+- `layer_name`: layer name for Grad-CAM (optional)
 
 **Response:**
 ```json
@@ -92,29 +92,29 @@ POST /api/v1/xai/explain-image
 }
 ```
 
-### توضیح چند تصویر
+### Explaining multiple images
 ```
 POST /api/v1/xai/explain-batch
 ```
 
-### مقایسه روش‌ها
+### Comparing methods
 ```
 POST /api/v1/xai/compare-methods
 ```
 
 **Parameters:**
-- `file`: تصویر
-- `model_id`: شناسه مدل
-- `methods`: لیست روش‌ها (comma-separated): `grad_cam,lime,shap`
+- `file`: image
+- `model_id`: model ID
+- `methods`: list of methods (comma-separated): `grad_cam,lime,shap`
 
-### دریافت روش‌های موجود
+### Getting the available methods
 ```
 GET /api/v1/xai/methods
 ```
 
-## استفاده
+## Usage
 
-### مثال: تولید Saliency Map
+### Example: Generating a Saliency Map
 ```python
 from app.services.xai.explainable_ai import ExplainableAIService
 from app.services.xai.saliency_maps import SaliencyMethod
@@ -139,7 +139,7 @@ overlay = result["saliency_map"]["overlay"]
 cv2.imwrite("explanation.jpg", overlay)
 ```
 
-### مثال: مقایسه روش‌ها
+### Example: Comparing methods
 ```python
 result = xai_service.compare_explanations(
     model_id="model_123",
@@ -156,7 +156,7 @@ similarity = result["comparison"]["similarity"]
 print(f"Grad-CAM vs LIME: {similarity['grad_cam_vs_lime']}")
 ```
 
-### مثال: استفاده در Real-Time Processing
+### Example: Use in Real-Time Processing
 ```python
 from app.services.realtime.video_processor import VideoFrameProcessor
 
@@ -175,9 +175,9 @@ if "saliency_map" in result.prediction:
     overlay = result.prediction["saliency_map"]
 ```
 
-## یکپارچه‌سازی با سیستم‌های کلینیک
+## Integration with clinic systems
 
-### ارسال Heatmap به سیستم آندوسکوپی
+### Sending a Heatmap to the endoscopy system
 ```python
 from app.services.integration.endoscopy_integration import EndoscopyIntegration
 
@@ -201,7 +201,7 @@ endoscopy.send_analysis_result(
 )
 ```
 
-### ذخیره در PACS با Annotations
+### Saving in PACS with Annotations
 ```python
 from app.services.integration.pacs_integration import PACSIntegration
 
@@ -214,11 +214,11 @@ pacs = PACSIntegration(...)
 pacs.store_image("annotated_image.dcm")
 ```
 
-## نمایش در UI
+## Display in the UI
 
 ### Overlay Heatmap
 ```javascript
-// دریافت overlay از API
+// Get the overlay from the API
 const response = await fetch('/api/v1/xai/explain-image', {
   method: 'POST',
   body: formData
@@ -227,7 +227,7 @@ const response = await fetch('/api/v1/xai/explain-image', {
 const result = await response.json();
 const overlay = result.saliency_map.overlay;
 
-// نمایش در canvas
+// Display on the canvas
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const img = new Image();
@@ -237,16 +237,16 @@ img.onload = () => {
 };
 ```
 
-### نمایش Regions of Interest
+### Displaying Regions of Interest
 ```javascript
-// نمایش bounding boxes
+// Display bounding boxes
 result.explanation.regions_of_interest.forEach(region => {
   const [x, y, w, h] = region.bbox;
   ctx.strokeStyle = 'red';
   ctx.lineWidth = 2;
   ctx.strokeRect(x, y, w, h);
   
-  // نمایش confidence
+  // Display confidence
   ctx.fillStyle = 'white';
   ctx.fillText(
     `Confidence: ${region.confidence}`,
@@ -255,28 +255,28 @@ result.explanation.regions_of_interest.forEach(region => {
 });
 ```
 
-## بهترین روش‌ها
+## Best practices
 
-1. **انتخاب روش**: 
-   - Grad-CAM برای CNN models
-   - LIME برای model-agnostic explanations
-   - SHAP برای feature importance
+1. **Method selection**:
+   - Grad-CAM for CNN models
+   - LIME for model-agnostic explanations
+   - SHAP for feature importance
 
 2. **Performance**: 
-   - Grad-CAM سریع‌تر است
-   - LIME و SHAP کندتر اما دقیق‌تر
+   - Grad-CAM is faster
+   - LIME and SHAP are slower but more accurate
 
 3. **Real-Time**: 
-   - در real-time processing، فقط از Grad-CAM استفاده کنید
-   - LIME و SHAP برای post-processing
+   - In real-time processing, use only Grad-CAM
+   - LIME and SHAP for post-processing
 
 4. **Validation**: 
-   - همیشه heatmap را با پزشک بررسی کنید
-   - مقایسه با ground truth annotations
+   - Always review the heatmap with a physician
+   - Compare with ground truth annotations
 
-## تنظیمات
+## Settings
 
-### در config.py
+### In config.py
 ```python
 # Explainable AI
 XAI_ENABLED: bool = True
@@ -285,9 +285,9 @@ XAI_REALTIME_METHOD: str = "grad_cam"  # Fast method for real-time
 XAI_SALIENCY_THRESHOLD: float = 0.5  # Threshold for high-confidence regions
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های Explainable AI با موفقیت پیاده‌سازی شدند و آماده استفاده برای توضیح تصمیم‌گیری مدل‌ها هستند.
+All Explainable AI systems have been implemented successfully and are ready for use in explaining model decision-making.
 
 **Grad-CAM**: ✅  
 **LIME**: ✅  
@@ -295,6 +295,6 @@ XAI_SALIENCY_THRESHOLD: float = 0.5  # Threshold for high-confidence regions
 **Real-Time Integration**: ✅  
 **Clinical System Integration**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

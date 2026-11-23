@@ -1,6 +1,6 @@
 """
 Software Lifecycle Management
-مدیریت چرخه حیات نرم‌افزار برای انطباق با IEC 62304
+Software lifecycle management for compliance with IEC 62304
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,28 +12,28 @@ from app.core.database import Base
 
 
 class SoftwareSafetyClass(str, Enum):
-    """کلاس ایمنی نرم‌افزار (IEC 62304)"""
-    CLASS_A = "class_a"  # بدون خطر برای سلامت
-    CLASS_B = "class_b"  # خطر غیرجدی
-    CLASS_C = "class_c"  # خطر جدی یا مرگ‌بار
+    """Software safety class (IEC 62304)"""
+    CLASS_A = "class_a"  # no risk to health
+    CLASS_B = "class_b"  # non-serious risk
+    CLASS_C = "class_c"  # serious or fatal risk
 
 
 class LifecyclePhase(str, Enum):
-    """فازهای چرخه حیات"""
-    PLANNING = "planning"  # برنامه‌ریزی
-    REQUIREMENTS = "requirements"  # الزامات
-    DESIGN = "design"  # طراحی
-    IMPLEMENTATION = "implementation"  # پیاده‌سازی
-    TESTING = "testing"  # تست
-    INTEGRATION = "integration"  # یکپارچه‌سازی
-    SYSTEM_TESTING = "system_testing"  # تست سیستم
-    RELEASE = "release"  # انتشار
-    MAINTENANCE = "maintenance"  # نگهداری
-    RETIREMENT = "retirement"  # بازنشستگی
+    """Lifecycle phases"""
+    PLANNING = "planning"  # planning
+    REQUIREMENTS = "requirements"  # requirements
+    DESIGN = "design"  # design
+    IMPLEMENTATION = "implementation"  # implementation
+    TESTING = "testing"  # testing
+    INTEGRATION = "integration"  # integration
+    SYSTEM_TESTING = "system_testing"  # system testing
+    RELEASE = "release"  # release
+    MAINTENANCE = "maintenance"  # maintenance
+    RETIREMENT = "retirement"  # retirement
 
 
 class SoftwareItem(Base):
-    """آیتم نرم‌افزاری"""
+    """Software item"""
     __tablename__ = "software_items"
 
     item_id = Column(String(50), primary_key=True)
@@ -41,7 +41,7 @@ class SoftwareItem(Base):
     item_version = Column(String(20), nullable=False)
     safety_class = Column(SQLEnum(SoftwareSafetyClass), nullable=False)
     description = Column(Text, nullable=True)
-    purpose = Column(Text, nullable=True)  # هدف
+    purpose = Column(Text, nullable=True)  # purpose
     current_phase = Column(SQLEnum(LifecyclePhase), nullable=False, default=LifecyclePhase.PLANNING)
     development_start_date = Column(Date, nullable=True)
     release_date = Column(Date, nullable=True)
@@ -57,7 +57,7 @@ class SoftwareItem(Base):
 
 
 class SoftwareRequirement(Base):
-    """الزامات نرم‌افزاری"""
+    """Software requirements"""
     __tablename__ = "software_requirements"
 
     requirement_id = Column(String(50), primary_key=True)
@@ -67,9 +67,9 @@ class SoftwareRequirement(Base):
     description = Column(Text, nullable=True)
     requirement_type = Column(String(50), nullable=True)  # functional, non-functional, safety
     priority = Column(String(20), nullable=True)  # High, Medium, Low
-    source = Column(String(100), nullable=True)  # منبع الزام
+    source = Column(String(100), nullable=True)  # requirement source
     is_verified = Column(Boolean, default=False)
-    verification_method = Column(String(100), nullable=True)  # روش تایید
+    verification_method = Column(String(100), nullable=True)  # verification method
     verification_date = Column(Date, nullable=True)
     verified_by = Column(String(100), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -80,7 +80,7 @@ class SoftwareRequirement(Base):
 
 
 class SoftwareDesignDoc(Base):
-    """مستندات طراحی"""
+    """Design documents"""
     __tablename__ = "software_design_docs"
 
     design_doc_id = Column(String(50), primary_key=True)
@@ -101,7 +101,7 @@ class SoftwareDesignDoc(Base):
 
 
 class SoftwareTestDoc(Base):
-    """مستندات تست"""
+    """Test documents"""
     __tablename__ = "software_test_docs"
 
     test_doc_id = Column(String(50), primary_key=True)
@@ -111,7 +111,7 @@ class SoftwareTestDoc(Base):
     version = Column(String(20), nullable=False, default="1.0")
     test_plan_path = Column(String(500), nullable=True)
     test_results_path = Column(String(500), nullable=True)
-    test_coverage = Column(String(20), nullable=True)  # درصد پوشش
+    test_coverage = Column(String(20), nullable=True)  # coverage percentage
     test_status = Column(String(20), nullable=True)  # pass, fail, in_progress
     executed_by = Column(String(100), nullable=True)
     execution_date = Column(Date, nullable=True)
@@ -125,7 +125,7 @@ class SoftwareTestDoc(Base):
 
 
 class SoftwareLifecycle:
-    """مدیریت چرخه حیات نرم‌افزار"""
+    """Software lifecycle management"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -137,7 +137,7 @@ class SoftwareLifecycle:
         safety_class: SoftwareSafetyClass,
         description: Optional[str] = None
     ) -> SoftwareItem:
-        """ایجاد آیتم نرم‌افزاری"""
+        """Create a software item"""
         item_id = f"SW_{item_name.replace(' ', '_')}_{item_version}"
         
         item = SoftwareItem(
@@ -163,7 +163,7 @@ class SoftwareLifecycle:
         description: Optional[str] = None,
         requirement_type: Optional[str] = None
     ) -> SoftwareRequirement:
-        """افزودن الزام نرم‌افزاری"""
+        """Add a software requirement"""
         requirement_id = f"{item_id}_REQ_{requirement_number}"
         
         requirement = SoftwareRequirement(
@@ -189,7 +189,7 @@ class SoftwareLifecycle:
         version: str = "1.0",
         author: Optional[str] = None
     ) -> SoftwareDesignDoc:
-        """افزودن مستند طراحی"""
+        """Add a design document"""
         design_doc_id = f"{item_id}_DES_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         doc = SoftwareDesignDoc(
@@ -214,7 +214,7 @@ class SoftwareLifecycle:
         title: str,
         version: str = "1.0"
     ) -> SoftwareTestDoc:
-        """افزودن مستند تست"""
+        """Add a test document"""
         test_doc_id = f"{item_id}_TST_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         doc = SoftwareTestDoc(
@@ -236,7 +236,7 @@ class SoftwareLifecycle:
         item_id: str,
         new_phase: LifecyclePhase
     ) -> SoftwareItem:
-        """پیشرفت به فاز بعدی"""
+        """Advance to the next phase"""
         item = self.db.query(SoftwareItem).filter(
             SoftwareItem.item_id == item_id
         ).first()
@@ -255,7 +255,7 @@ class SoftwareLifecycle:
         return item
 
     def get_lifecycle_summary(self, item_id: str) -> Dict:
-        """خلاصه چرخه حیات"""
+        """Lifecycle summary"""
         item = self.db.query(SoftwareItem).filter(
             SoftwareItem.item_id == item_id
         ).first()

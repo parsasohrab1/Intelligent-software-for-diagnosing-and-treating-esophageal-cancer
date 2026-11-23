@@ -1,6 +1,6 @@
 """
 Regulatory Compliance Module
-ماژول انطباق نظارتی برای FDA, CE Mark, و وزارت بهداشت
+Regulatory compliance module for FDA, CE Mark, and the Ministry of Health
 """
 from app.core.compliance.regulatory_tracking import (
     RegulatoryTracker,

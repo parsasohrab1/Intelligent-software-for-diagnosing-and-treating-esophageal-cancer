@@ -1,112 +1,112 @@
-# Coverage Dashboard - راهنمای رفع مشکل
+# Coverage Dashboard - Troubleshooting Guide
 
-## ✅ وضعیت فعلی
+## ✅ Current status
 
-- **Coverage Report:** تولید شده ✅
+- **Coverage Report:** Generated ✅
 - **Total Coverage:** 46%
-- **Files:** 86 فایل HTML
-- **Data Files:** همه موجود هستند
+- **Files:** 86 HTML files
+- **Data Files:** All present
 
-## 📊 فایل‌های موجود
+## 📊 Existing files
 
-1. **htmlcov/index.html** - صفحه اصلی dashboard
-2. **htmlcov/status.json** - داده‌های coverage
-3. **htmlcov/coverage_html_cb_497bf287.js** - JavaScript برای نمایش
-4. **htmlcov/style_cb_dca529e9.css** - استایل‌ها
+1. **htmlcov/index.html** - Main dashboard page
+2. **htmlcov/status.json** - Coverage data
+3. **htmlcov/coverage_html_cb_497bf287.js** - JavaScript for display
+4. **htmlcov/style_cb_dca529e9.css** - Styles
 
-## 🔧 راه‌حل‌های رفع مشکل
+## 🔧 Troubleshooting solutions
 
-### اگر داده‌ها نمایش داده نمی‌شوند:
+### If the data is not displayed:
 
-1. **Hard Refresh مرورگر:**
+1. **Hard Refresh the browser:**
    - Windows: `Ctrl + F5`
    - Mac: `Cmd + Shift + R`
 
-2. **بررسی Console مرورگر:**
-   - باز کردن Developer Tools (F12)
-   - بررسی Console برای خطاها
-   - بررسی Network tab برای فایل‌های missing
+2. **Check the browser Console:**
+   - Open Developer Tools (F12)
+   - Check the Console for errors
+   - Check the Network tab for missing files
 
-3. **باز کردن مستقیم فایل:**
+3. **Open the file directly:**
    ```bash
    # Windows
    start htmlcov/index.html
    
-   # یا از File Explorer
+   # Or from File Explorer
    # Navigate to htmlcov folder
    # Double-click index.html
    ```
 
-4. **استفاده از HTTP Server:**
+4. **Use an HTTP Server:**
    ```bash
-   # Server در حال اجرا است
+   # The server is running
    http://localhost:8000
    
-   # یا اجرای مجدد:
+   # Or run again:
    python scripts/view_coverage.py
    ```
 
-5. **تولید مجدد Report:**
+5. **Regenerate the Report:**
    ```bash
-   # پاک کردن report قدیمی
+   # Delete the old report
    Remove-Item -Recurse -Force htmlcov
    
-   # تولید مجدد
+   # Regenerate
    pytest --cov=app --cov-report=html:htmlcov --cov-report=json:coverage.json
    
-   # باز کردن
+   # Open
    start htmlcov/index.html
    ```
 
-## 📈 بررسی داده‌ها
+## 📈 Checking the data
 
-### بررسی status.json:
+### Check status.json:
 ```python
 import json
 with open('htmlcov/status.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
     print(f"Files: {len(data['files'])}")
-    # داده‌ها باید موجود باشند
+    # The data should be present
 ```
 
-### بررسی Coverage:
-- Coverage کلی: 46%
-- فایل‌های با coverage بالا: `synthetic_data_generator.py` (90%)
-- فایل‌های با coverage پایین: `cds/` services (11-24%)
+### Check Coverage:
+- Overall coverage: 46%
+- Files with high coverage: `synthetic_data_generator.py` (90%)
+- Files with low coverage: `cds/` services (11-24%)
 
-## 🚀 دستورات سریع
+## 🚀 Quick commands
 
 ```bash
-# تولید و باز کردن dashboard
+# Generate and open the dashboard
 python scripts/view_coverage.py
 
-# یا دستی:
+# Or manually:
 pytest --cov=app --cov-report=html:htmlcov
 start htmlcov/index.html
 ```
 
-## ✅ چک‌لیست
+## ✅ Checklist
 
-- [x] Coverage report تولید شده
-- [x] فایل‌های HTML موجود هستند
-- [x] status.json حاوی داده است
-- [x] JavaScript و CSS موجود هستند
-- [x] HTTP server در حال اجرا است
+- [x] Coverage report generated
+- [x] HTML files exist
+- [x] status.json contains data
+- [x] JavaScript and CSS exist
+- [x] The HTTP server is running
 
-## 💡 نکات
+## 💡 Notes
 
-1. **CORS Issues:** اگر از file:// استفاده می‌کنید، ممکن است JavaScript کار نکند. از HTTP server استفاده کنید.
+1. **CORS Issues:** If you use file://, the JavaScript may not work. Use an HTTP server.
 
-2. **Browser Cache:** مرورگر ممکن است فایل‌های قدیمی را cache کرده باشد. Hard refresh کنید.
+2. **Browser Cache:** The browser may have cached old files. Do a hard refresh.
 
-3. **File Paths:** اطمینان حاصل کنید که همه فایل‌ها در همان directory هستند.
+3. **File Paths:** Make sure all files are in the same directory.
 
-4. **JavaScript Errors:** اگر JavaScript خطا می‌دهد، ممکن است فایل‌ها corrupt شده باشند. دوباره generate کنید.
+4. **JavaScript Errors:** If the JavaScript gives errors, the files may be corrupted. Generate them again.
 
-## 📞 اگر مشکل حل نشد
+## 📞 If the problem is not solved
 
-1. بررسی کنید که همه فایل‌ها در `htmlcov/` موجود هستند
-2. بررسی کنید که JavaScript در Console خطا نمی‌دهد
-3. سعی کنید از مرورگر دیگری استفاده کنید
-4. دوباره coverage report را generate کنید
+1. Check that all files in `htmlcov/` exist
+2. Check that the JavaScript gives no errors in the Console
+3. Try using a different browser
+4. Regenerate the coverage report
 

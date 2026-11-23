@@ -1,6 +1,6 @@
 """
 Automated Model Retraining
-سیستم آموزش مجدد خودکار مدل‌ها
+Automated model retraining system
 """
 import logging
 from typing import Dict, Optional, List
@@ -23,16 +23,16 @@ logger = logging.getLogger(__name__)
 
 
 class RetrainTrigger(str, Enum):
-    """محرک‌های retraining"""
-    SCHEDULED = "scheduled"  # زمان‌بندی شده
-    DRIFT_DETECTED = "drift_detected"  # تشخیص drift
-    DECAY_DETECTED = "decay_detected"  # تشخیص decay
-    MANUAL = "manual"  # دستی
-    DATA_ACCUMULATION = "data_accumulation"  # تجمع داده
+    """Retraining triggers"""
+    SCHEDULED = "scheduled"  # scheduled
+    DRIFT_DETECTED = "drift_detected"  # drift detected
+    DECAY_DETECTED = "decay_detected"  # decay detected
+    MANUAL = "manual"  # manual
+    DATA_ACCUMULATION = "data_accumulation"  # data accumulation
 
 
 class AutomatedRetraining:
-    """سیستم آموزش مجدد خودکار"""
+    """Automated retraining system"""
 
     def __init__(self):
         self.cicd_pipeline = MLModelCICDPipeline()
@@ -43,7 +43,7 @@ class AutomatedRetraining:
         self.retraining_history: List[Dict] = []
 
     def start_automated_retraining(self):
-        """شروع سیستم retraining خودکار"""
+        """Start the automated retraining system"""
         if schedule is None:
             logger.warning("schedule module not available, automated retraining disabled")
             return
@@ -72,14 +72,14 @@ class AutomatedRetraining:
         logger.info("Automated retraining system started")
 
     def stop_automated_retraining(self):
-        """توقف سیستم retraining خودکار"""
+        """Stop the automated retraining system"""
         self.is_running = False
         if schedule is not None:
             schedule.clear()
         logger.info("Automated retraining system stopped")
 
     def _scheduler_loop(self):
-        """حلقه scheduler"""
+        """Scheduler loop"""
         if schedule is None:
             return
         while self.is_running:
@@ -87,7 +87,7 @@ class AutomatedRetraining:
             time.sleep(60)  # Check every minute
 
     def _check_and_retrain_all_models(self):
-        """بررسی و retraining تمام مدل‌ها"""
+        """Check and retrain all models"""
         try:
             production_models = self.registry.get_production_models()
             
@@ -118,7 +118,7 @@ class AutomatedRetraining:
             logger.error(f"Error in automated retraining check: {str(e)}")
 
     def _daily_retraining_check(self):
-        """بررسی روزانه برای retraining"""
+        """Daily check for retraining"""
         logger.info("Running daily retraining check")
         self._check_and_retrain_all_models()
 
@@ -129,15 +129,15 @@ class AutomatedRetraining:
         force: bool = False
     ) -> Dict:
         """
-        راه‌اندازی retraining
+        Trigger retraining
         
         Args:
-            model_type: نوع مدل
-            trigger: محرک retraining
-            force: اگر True، حتی اگر شرایط برقرار نباشد retrain می‌کند
+            model_type: model type
+            trigger: retraining trigger
+            force: if True, retrains even if the conditions are not met
             
         Returns:
-            نتیجه retraining
+            Retraining result
         """
         try:
             logger.info(f"Triggering retraining for {model_type}, trigger: {trigger.value}")
@@ -180,7 +180,7 @@ class AutomatedRetraining:
             }
 
     def get_retraining_history(self, model_type: Optional[str] = None, limit: int = 10) -> List[Dict]:
-        """دریافت تاریخچه retraining"""
+        """Get the retraining history"""
         history = self.retraining_history
         
         if model_type:
@@ -189,7 +189,7 @@ class AutomatedRetraining:
         return history[-limit:]
 
     def get_retraining_stats(self) -> Dict:
-        """دریافت آمار retraining"""
+        """Get retraining statistics"""
         total = len(self.retraining_history)
         
         if total == 0:

@@ -1,200 +1,200 @@
-# راهنمای انتخاب اولویت‌های توسعه
+# Development Priority Selection Guide
 
-## 🎯 معیارهای انتخاب اولویت
+## 🎯 Priority selection criteria
 
-### 1. Impact (تأثیر)
-- **High Impact:** بهبود قابل توجه در کیفیت، امنیت، یا عملکرد
-- **Medium Impact:** بهبود متوسط
-- **Low Impact:** بهبود جزئی
+### 1. Impact
+- **High Impact:** A significant improvement in quality, security, or performance
+- **Medium Impact:** A moderate improvement
+- **Low Impact:** A minor improvement
 
-### 2. Effort (زمان/تلاش)
-- **Low Effort:** < 1 روز
-- **Medium Effort:** 1-3 روز
-- **High Effort:** > 3 روز
+### 2. Effort
+- **Low Effort:** < 1 day
+- **Medium Effort:** 1-3 days
+- **High Effort:** > 3 days
 
-### 3. Urgency (فوریت)
-- **Critical:** باید فوراً انجام شود
-- **High:** باید به زودی انجام شود
-- **Medium:** می‌تواند صبر کند
-- **Low:** می‌تواند بعداً انجام شود
+### 3. Urgency
+- **Critical:** Must be done immediately
+- **High:** Must be done soon
+- **Medium:** Can wait
+- **Low:** Can be done later
 
-### 4. Dependencies (وابستگی‌ها)
-- **Blocking:** سایر کارها به آن وابسته هستند
-- **Independent:** مستقل است
-- **Dependent:** به کار دیگری وابسته است
+### 4. Dependencies
+- **Blocking:** Other work depends on it
+- **Independent:** Independent
+- **Dependent:** Depends on other work
 
-## 📊 ماتریس اولویت‌بندی
+## 📊 Prioritization matrix
 
 ### High Impact + Low Effort = **Quick Wins** ⭐
-اولویت اول - انجام فوری
+First priority - do immediately
 
 ### High Impact + High Effort = **Major Projects** 🚀
-اولویت دوم - برنامه‌ریزی و اجرا
+Second priority - plan and execute
 
 ### Low Impact + Low Effort = **Fill-ins** 📝
-اولویت سوم - در زمان آزاد
+Third priority - when there is free time
 
 ### Low Impact + High Effort = **Avoid** ❌
-اولویت آخر - فقط در صورت نیاز
+Last priority - only if needed
 
-## 🎯 پیشنهاد اولویت‌بندی
+## 🎯 Suggested prioritization
 
-### Tier 1: Critical (این هفته) 🔴
+### Tier 1: Critical (this week) 🔴
 
-#### 1. اضافه کردن Rate Limiting
+#### 1. Add Rate Limiting
 - **Impact:** High (Security)
-- **Effort:** Low (1 ساعت)
+- **Effort:** Low (1 hour)
 - **Urgency:** Critical
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐⭐⭐
 
-**چرا:** جلوگیری از abuse و DDoS attacks
+**Why:** Prevent abuse and DDoS attacks
 
-#### 2. افزایش Test Coverage
+#### 2. Increase Test Coverage
 - **Impact:** High (Quality)
-- **Effort:** Medium (2-3 روز)
+- **Effort:** Medium (2-3 days)
 - **Urgency:** High
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐⭐
 
-**چرا:** بهبود کیفیت کد و کاهش bugs
+**Why:** Improve code quality and reduce bugs
 
-#### 3. بهبود Error Handling
+#### 3. Improve Error Handling
 - **Impact:** High (UX, Debugging)
-- **Effort:** Medium (2 ساعت)
+- **Effort:** Medium (2 hours)
 - **Urgency:** High
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐⭐
 
-**چرا:** بهبود تجربه کاربری و debugging
+**Why:** Improve user experience and debugging
 
-### Tier 2: High Priority (این ماه) 🟠
+### Tier 2: High Priority (this month) 🟠
 
-#### 4. بهبود Performance (Caching)
+#### 4. Improve Performance (Caching)
 - **Impact:** High (Performance)
-- **Effort:** Medium (3-5 روز)
+- **Effort:** Medium (3-5 days)
 - **Urgency:** Medium
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐⭐
 
-**چرا:** بهبود سرعت و تجربه کاربری
+**Why:** Improve speed and user experience
 
-#### 5. اضافه کردن Health Checks
+#### 5. Add Health Checks
 - **Impact:** Medium (Monitoring)
-- **Effort:** Low (1 ساعت)
+- **Effort:** Low (1 hour)
 - **Urgency:** Medium
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐
 
-**چرا:** بهبود monitoring و observability
+**Why:** Improve monitoring and observability
 
-#### 6. بهبود Security Headers
+#### 6. Improve Security Headers
 - **Impact:** Medium (Security)
-- **Effort:** Low (2 ساعت)
+- **Effort:** Low (2 hours)
 - **Urgency:** Medium
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐
 
-**چرا:** بهبود امنیت
+**Why:** Improve security
 
-### Tier 3: Medium Priority (1-2 ماه) 🟡
+### Tier 3: Medium Priority (1-2 months) 🟡
 
-#### 7. بهبود Frontend (Charts)
+#### 7. Improve the Frontend (Charts)
 - **Impact:** Medium (UX)
-- **Effort:** Medium (1-2 هفته)
+- **Effort:** Medium (1-2 weeks)
 - **Urgency:** Low
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐
 
-#### 8. بهبود Monitoring
+#### 8. Improve Monitoring
 - **Impact:** Medium (Operations)
-- **Effort:** Medium (1-2 هفته)
+- **Effort:** Medium (1-2 weeks)
 - **Urgency:** Low
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐
 
 #### 9. Real-time Features
 - **Impact:** High (Features)
-- **Effort:** High (2-3 هفته)
+- **Effort:** High (2-3 weeks)
 - **Urgency:** Low
 - **Dependencies:** None
 - **ROI:** ⭐⭐⭐
 
-### Tier 4: Low Priority (3-6 ماه) 🟢
+### Tier 4: Low Priority (3-6 months) 🟢
 
 #### 10. Advanced ML Features
 - **Impact:** High (Features)
-- **Effort:** High (3-4 هفته)
+- **Effort:** High (3-4 weeks)
 - **Urgency:** Low
 - **Dependencies:** None
 - **ROI:** ⭐⭐
 
 #### 11. Mobile App
 - **Impact:** High (Features)
-- **Effort:** Very High (2-3 ماه)
+- **Effort:** Very High (2-3 months)
 - **Urgency:** Low
 - **Dependencies:** None
 - **ROI:** ⭐⭐
 
-## 🎯 پیشنهاد انتخاب اولویت
+## 🎯 Suggested priority choices
 
-### Option 1: Security First (توصیه می‌شود)
-**Focus:** امنیت و کیفیت
+### Option 1: Security First (recommended)
+**Focus:** Security and quality
 
-1. Rate Limiting (1 ساعت)
-2. Test Coverage (2-3 روز)
-3. Error Handling (2 ساعت)
-4. Security Headers (2 ساعت)
-5. Performance (3-5 روز)
+1. Rate Limiting (1 hour)
+2. Test Coverage (2-3 days)
+3. Error Handling (2 hours)
+4. Security Headers (2 hours)
+5. Performance (3-5 days)
 
-**Total:** ~1.5 هفته
+**Total:** ~1.5 weeks
 
 ### Option 2: Quality First
-**Focus:** کیفیت و تست
+**Focus:** Quality and testing
 
-1. Test Coverage (2-3 روز)
-2. Error Handling (2 ساعت)
-3. Rate Limiting (1 ساعت)
-4. Performance (3-5 روز)
-5. Monitoring (1-2 هفته)
+1. Test Coverage (2-3 days)
+2. Error Handling (2 hours)
+3. Rate Limiting (1 hour)
+4. Performance (3-5 days)
+5. Monitoring (1-2 weeks)
 
-**Total:** ~2-3 هفته
+**Total:** ~2-3 weeks
 
 ### Option 3: Features First
-**Focus:** ویژگی‌های جدید
+**Focus:** New features
 
-1. Rate Limiting (1 ساعت)
-2. Frontend Charts (1-2 هفته)
-3. Real-time Features (2-3 هفته)
-4. Advanced Analytics (2-3 هفته)
+1. Rate Limiting (1 hour)
+2. Frontend Charts (1-2 weeks)
+3. Real-time Features (2-3 weeks)
+4. Advanced Analytics (2-3 weeks)
 
-**Total:** ~6-8 هفته
+**Total:** ~6-8 weeks
 
 ## 📋 Task Selection Checklist
 
-برای انتخاب اولویت‌ها، این سوالات را بپرسید:
+To select priorities, ask these questions:
 
-- [ ] آیا این کار امنیت را بهبود می‌دهد؟
-- [ ] آیا این کار کیفیت کد را بهبود می‌دهد؟
-- [ ] آیا این کار performance را بهبود می‌دهد؟
-- [ ] آیا این کار تجربه کاربری را بهبود می‌دهد؟
-- [ ] آیا این کار blocking است؟
-- [ ] آیا زمان کافی برای این کار داریم؟
-- [ ] آیا منابع لازم موجود است؟
+- [ ] Does this work improve security?
+- [ ] Does this work improve code quality?
+- [ ] Does this work improve performance?
+- [ ] Does this work improve user experience?
+- [ ] Is this work blocking?
+- [ ] Do we have enough time for this work?
+- [ ] Are the necessary resources available?
 
-## 🎯 توصیه نهایی
+## 🎯 Final recommendation
 
-**برای شروع، این 3 اولویت را انتخاب کنید:**
+**To get started, choose these 3 priorities:**
 
-1. ✅ **Rate Limiting** (1 ساعت) - Quick Win
-2. ✅ **Test Coverage** (2-3 روز) - Quality
-3. ✅ **Error Handling** (2 ساعت) - UX
+1. ✅ **Rate Limiting** (1 hour) - Quick Win
+2. ✅ **Test Coverage** (2-3 days) - Quality
+3. ✅ **Error Handling** (2 hours) - UX
 
-**Total Time:** ~1 هفته  
+**Total Time:** ~1 week
 **Impact:** High  
 **ROI:** ⭐⭐⭐⭐⭐
 
 ---
 
-**برای انتخاب:** فایل `SELECTED_PRIORITIES.md` را بررسی کنید
+**To choose:** Review the `SELECTED_PRIORITIES.md` file
 

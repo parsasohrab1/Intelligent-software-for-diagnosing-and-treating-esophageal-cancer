@@ -1,6 +1,6 @@
 """
 Script to create initial database migration
-ایجاد migration اولیه برای تمام جداول
+Create the initial migration for all tables
 """
 import os
 import sys

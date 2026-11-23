@@ -1,24 +1,24 @@
-# راهنمای راه‌اندازی سرورها
+# Server Startup Guide
 
-## مشکل: ERR_CONNECTION_REFUSED یا ERR_FAILED
+## Problem: ERR_CONNECTION_REFUSED or ERR_FAILED
 
-این خطا زمانی رخ می‌دهد که Backend در حال اجرا نیست یا به درستی پاسخ نمی‌دهد.
+This error occurs when the Backend is not running or is not responding properly.
 
-## راه‌حل: راه‌اندازی دستی
+## Solution: Manual startup
 
-### مرحله 1: راه‌اندازی Backend
+### Step 1: Starting the Backend
 
-در یک ترمینال PowerShell جدید:
+In a new PowerShell terminal:
 
 ```powershell
-# اطمینان حاصل کنید که در دایرکتوری پروژه هستید
+# Make sure you are in the project directory
 cd "C:\Users\asus\Documents\companies\ithub\AI\products\clones\cancer diagnosing\Intelligent-software-for-diagnosing-and-treating-esophageal-cancer"
 
-# راه‌اندازی Backend
+# Start the Backend
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
-**نکته:** باید پیام زیر را ببینید:
+**Note:** You should see the following message:
 ```
 INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
 INFO:     Started reloader process
@@ -26,69 +26,69 @@ INFO:     Started server process
 INFO:     Application startup complete.
 ```
 
-### مرحله 2: راه‌اندازی Frontend
+### Step 2: Starting the Frontend
 
-در یک ترمینال PowerShell دیگر:
+In another PowerShell terminal:
 
 ```powershell
-# رفتن به دایرکتوری frontend
+# Go to the frontend directory
 cd frontend
 
-# راه‌اندازی Frontend
+# Start the Frontend
 npm run dev
 ```
 
-**نکته:** باید پیام زیر را ببینید:
+**Note:** You should see the following message:
 ```
   VITE v5.x.x  ready in xxx ms
 
   ➜  Local:   http://localhost:3000/
 ```
 
-### مرحله 3: بررسی
+### Step 3: Checking
 
-1. Backend را بررسی کنید: http://localhost:8001/health
-   - باید `{"status":"healthy",...}` را ببینید
+1. Check the Backend: http://localhost:8001/health
+   - You should see `{"status":"healthy",...}`
 
-2. Frontend را بررسی کنید: http://localhost:3000
-   - Dashboard باید باز شود
+2. Check the Frontend: http://localhost:3000
+   - The Dashboard should open
 
-3. Console مرورگر را بررسی کنید (F12):
-   - اگر خطای ERR_FAILED می‌بینید، Backend در حال اجرا نیست
-   - اگر خطای 500 می‌بینید، PostgreSQL در حال اجرا نیست
+3. Check the browser console (F12):
+   - If you see an ERR_FAILED error, the Backend is not running
+   - If you see a 500 error, PostgreSQL is not running
 
-## مشکلات رایج
+## Common Problems
 
-### Backend راه‌اندازی نمی‌شود
-- بررسی کنید که Python نصب است: `python --version`
-- بررسی کنید که dependencies نصب شده‌اند: `pip install -r requirements.txt`
-- بررسی کنید که پورت 8001 آزاد است
+### The Backend does not start
+- Check that Python is installed: `python --version`
+- Check that the dependencies are installed: `pip install -r requirements.txt`
+- Check that port 8001 is free
 
-### Frontend به Backend متصل نمی‌شود
-- بررسی کنید که Backend روی پورت 8001 در حال اجرا است
-- بررسی کنید که Frontend از `/api/v1` استفاده می‌کند (نه `http://localhost:8001/api/v1`)
-- Frontend را restart کنید
+### The Frontend does not connect to the Backend
+- Check that the Backend is running on port 8001
+- Check that the Frontend uses `/api/v1` (not `http://localhost:8001/api/v1`)
+- Restart the Frontend
 
-### خطای 500 از API
-- PostgreSQL باید در حال اجرا باشد:
+### 500 error from the API
+- PostgreSQL must be running:
   ```powershell
   docker-compose up -d postgres
   ```
-- 30 ثانیه صبر کنید تا PostgreSQL آماده شود
-- Backend را restart کنید
+- Wait 30 seconds for PostgreSQL to be ready
+- Restart the Backend
 
-## دستورات سریع
+## Quick commands
 
 ```powershell
-# راه‌اندازی همه چیز
-# ترمینال 1:
+# Start everything
+# Terminal 1:
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 
-# ترمینال 2:
+# Terminal 2:
 cd frontend
 npm run dev
 
-# ترمینال 3 (اگر PostgreSQL نیاز است):
+# Terminal 3 (if PostgreSQL is needed):
 docker-compose up -d postgres
 ```
 

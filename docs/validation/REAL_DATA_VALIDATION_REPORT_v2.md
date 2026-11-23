@@ -1,10 +1,10 @@
-# گزارش اعتبارسنجی v2 — مدل Cox داده‌محور (Leave-One-Cohort-Out)
+# v2 validation report — data-driven Cox model (Leave-One-Cohort-Out)
 
-> تولید خودکار: `2026-10-07T19:35:02+00:00` — پروتکل: [`VALIDATION_PROTOCOL_v2.md`](VALIDATION_PROTOCOL_v2.md) (commit `7ec9a6b`). اعداد زیر مستقیماً از اجرای اسکریپت اعتبارسنجی (`scripts/run_real_data_validation*.py`) آمده‌اند.
+> Auto-generated: `2026-10-07T19:35:02+00:00` — protocol: [`VALIDATION_PROTOCOL_v2.md`](VALIDATION_PROTOCOL_v2.md) (commit `7ec9a6b`). The numbers below come directly from running the validation script (`scripts/run_real_data_validation*.py`).
 
-## نتیجهٔ کلی: ✅ PASS — همهٔ معیارهای از پیش‌تعیین‌شده برقرار است
+## Overall result: ✅ PASS — all pre-specified criteria are met
 
-| معیار | شرح | مقدار | نتیجه |
+| Criterion | Description | Value | Result |
 |---|---|---|---|
 | A1 | pooled C-index >= 0.6 | 0.616 | ✅ |
 | A2 | CI95 lower bound > 0.5 | 0.572 | ✅ |
@@ -15,129 +15,129 @@
 | A7 | model C-index >= age-only baseline C-index | model=0.616, age_only=0.548 | ✅ |
 | A8 | model C-index >= AJCC-stage-only baseline - 0.01 | model=0.616, stage_only=0.599 | ✅ |
 
-## داده‌ها و منشأ (Provenance)
+## Data and Provenance
 
-| کوهورت | منبع | نسخه/انتشار | SHA-256 (خام) |
+| Cohort | Source | Version/Release | SHA-256 (raw) |
 |---|---|---|---|
 | TCGA-ESCA | NCI GDC (TCGA-ESCA) | Data Release 46.0 - August 10, 2026 | `f24eeaa1b965f559…` |
 | GSE53624 | NCBI GEO GSE53624 | n/a | `76d7c22f6109e092…` |
 | ICGC-ESCC | cBioPortal escc_icgc (ICGC, Nature 2014) | n/a | `1f9fc02014ab7e27…` |
 
-### جریان شرکت‌کنندگان (CONSORT-style)
+### Participant flow (CONSORT-style)
 
-| کوهورت | در منبع | حذف: زمان نامعتبر | حذف: وضعیت حیات ناموجود | واجد شرایط | مرگ |
+| Cohort | In source | Excluded: invalid time | Excluded: vital status missing | Eligible | Deaths |
 |---|---|---|---|---|---|
 | TCGA-ESCA | 185 | 1 | 0 | 184 | 76 |
 | GSE53624 | 119 | 0 | 0 | 119 | 73 |
 | ICGC-ESCC | 88 | 0 | 0 | 88 | 41 |
 
-## تحلیل اصلی: کوهورت تجمیعی (stratified)
+## Main analysis: pooled cohort (stratified)
 
-n = **391**، مرگ = **190**، median follow-up (reverse KM) = **40.6 ماه**
+n = **391**, deaths = **190**, median follow-up (reverse KM) = **40.6 months**
 
-| شاخص | مدل محصول | فقط مرحلهٔ AJCC | فقط سن |
+| Metric | Product model | AJCC stage only | Age only |
 |---|---|---|---|
 | C-index | **0.616** [0.572, 0.659] | 0.599 | 0.548 |
 
-AUC(1y) = 0.644 (cases=77, controls=284) · AUC(3y) = 0.659 (cases=171, controls=104) · log-rank p = 0.0000 · تعداد مقادیر متمایز امتیاز = 325
+AUC(1y) = 0.644 (cases=77, controls=284) · AUC(3y) = 0.659 (cases=171, controls=104) · log-rank p = 0.0000 · number of distinct score values = 325
  · permutation p (C-index) = 0.0010
 
 
-کالیبراسیون: بقای ۱ ساله KM = 0.793 در برابر میانگین پیش‌بینی مدل = 0.811 (|خطا| = 0.018) · ۳ ساله (اطلاعاتی): KM = 0.467، مدل = 0.483 · ۵ ساله (صرفاً اطلاعاتی): KM = 0.364، مدل = 0.345
+Calibration: 1-year KM survival = 0.793 vs. mean model prediction = 0.811 (|error| = 0.018) · 3-year (informational): KM = 0.467, model = 0.483 · 5-year (informational only): KM = 0.364, model = 0.345
 
-| گروه ریسک مدل | n | مرگ | بقای ۱ ساله KM | بقای ۳ ساله KM |
+| Model risk group | n | Deaths | KM 1-year survival | KM 3-year survival |
 |---|---|---|---|---|
 | Low | 136 | 45 | 0.877 | 0.648 |
 | Intermediate | 146 | 77 | 0.783 | 0.445 |
 | High | 109 | 68 | 0.699 | 0.262 |
 
-## کوهورت: TCGA-ESCA
+## Cohort: TCGA-ESCA
 
-n = **184**، مرگ = **76**، median follow-up (reverse KM) = **18.2 ماه**
+n = **184**, deaths = **76**, median follow-up (reverse KM) = **18.2 months**
 
-| شاخص | مدل محصول | فقط مرحلهٔ AJCC | فقط سن |
+| Metric | Product model | AJCC stage only | Age only |
 |---|---|---|---|
 | C-index | **0.633** [0.564, 0.699] | 0.603 | 0.543 |
 
-AUC(1y) = 0.675 (cases=38, controls=117) · AUC(3y) = 0.685 (cases=68, controls=18) · log-rank p = 0.0015 · تعداد مقادیر متمایز امتیاز = 147
+AUC(1y) = 0.675 (cases=38, controls=117) · AUC(3y) = 0.685 (cases=68, controls=18) · log-rank p = 0.0015 · number of distinct score values = 147
  · permutation p (C-index) = 0.0010
 
 
-کالیبراسیون: بقای ۱ ساله KM = 0.772 در برابر میانگین پیش‌بینی مدل = 0.812 (|خطا| = 0.040) · ۳ ساله (اطلاعاتی): KM = 0.424، مدل = 0.489 · ۵ ساله (صرفاً اطلاعاتی): KM = 0.197، مدل = 0.412
+Calibration: 1-year KM survival = 0.772 vs. mean model prediction = 0.812 (|error| = 0.040) · 3-year (informational): KM = 0.424, model = 0.489 · 5-year (informational only): KM = 0.197, model = 0.412
 
-| گروه ریسک مدل | n | مرگ | بقای ۱ ساله KM | بقای ۳ ساله KM |
+| Model risk group | n | Deaths | KM 1-year survival | KM 3-year survival |
 |---|---|---|---|---|
 | Low | 54 | 12 | 0.898 | 0.681 |
 | Intermediate | 71 | 35 | 0.749 | 0.374 |
 | High | 59 | 29 | 0.686 | 0.261 |
 
-## کوهورت: GSE53624
+## Cohort: GSE53624
 
-n = **119**، مرگ = **73**، median follow-up (reverse KM) = **62.9 ماه**
+n = **119**, deaths = **73**, median follow-up (reverse KM) = **62.9 months**
 
-| شاخص | مدل محصول | فقط مرحلهٔ AJCC | فقط سن |
+| Metric | Product model | AJCC stage only | Age only |
 |---|---|---|---|
 | C-index | **0.588** [0.513, 0.656] | 0.587 | 0.570 |
 
-AUC(1y) = 0.584 (cases=26, controls=93) · AUC(3y) = 0.635 (cases=64, controls=55) · log-rank p = 0.0644 · تعداد مقادیر متمایز امتیاز = 105
+AUC(1y) = 0.584 (cases=26, controls=93) · AUC(3y) = 0.635 (cases=64, controls=55) · log-rank p = 0.0644 · number of distinct score values = 105
  · permutation p (C-index) = 0.0050
 
 
-کالیبراسیون: بقای ۱ ساله KM = 0.782 در برابر میانگین پیش‌بینی مدل = 0.804 (|خطا| = 0.023) · ۳ ساله (اطلاعاتی): KM = 0.462، مدل = 0.462 · ۵ ساله (صرفاً اطلاعاتی): KM = 0.395، مدل = 0.199
+Calibration: 1-year KM survival = 0.782 vs. mean model prediction = 0.804 (|error| = 0.023) · 3-year (informational): KM = 0.462, model = 0.462 · 5-year (informational only): KM = 0.395, model = 0.199
 
-| گروه ریسک مدل | n | مرگ | بقای ۱ ساله KM | بقای ۳ ساله KM |
+| Model risk group | n | Deaths | KM 1-year survival | KM 3-year survival |
 |---|---|---|---|---|
 | Low | 37 | 19 | 0.811 | 0.595 |
 | Intermediate | 45 | 26 | 0.800 | 0.467 |
 | High | 37 | 28 | 0.730 | 0.324 |
 
-## کوهورت: ICGC-ESCC
+## Cohort: ICGC-ESCC
 
-n = **88**، مرگ = **41**، median follow-up (reverse KM) = **39.1 ماه**
+n = **88**, deaths = **41**, median follow-up (reverse KM) = **39.1 months**
 
-| شاخص | مدل محصول | فقط مرحلهٔ AJCC | فقط سن |
+| Metric | Product model | AJCC stage only | Age only |
 |---|---|---|---|
 | C-index | **0.633** [0.547, 0.725] | 0.615 | 0.509 |
 
-AUC(1y) = 0.651 (cases=13, controls=74) · AUC(3y) = 0.699 (cases=39, controls=31) · log-rank p = 0.0006 · تعداد مقادیر متمایز امتیاز = 73
+AUC(1y) = 0.651 (cases=13, controls=74) · AUC(3y) = 0.699 (cases=39, controls=31) · log-rank p = 0.0006 · number of distinct score values = 73
  · permutation p (C-index) = 0.0040
 
 
-کالیبراسیون: بقای ۱ ساله KM = 0.851 در برابر میانگین پیش‌بینی مدل = 0.817 (|خطا| = 0.034) · ۳ ساله (اطلاعاتی): KM = 0.536، مدل = 0.501 · ۵ ساله (صرفاً اطلاعاتی): KM = —، مدل = 0.400
+Calibration: 1-year KM survival = 0.851 vs. mean model prediction = 0.817 (|error| = 0.034) · 3-year (informational): KM = 0.536, model = 0.501 · 5-year (informational only): KM = —, model = 0.400
 
-| گروه ریسک مدل | n | مرگ | بقای ۱ ساله KM | بقای ۳ ساله KM |
+| Model risk group | n | Deaths | KM 1-year survival | KM 3-year survival |
 |---|---|---|---|---|
 | Low | 45 | 14 | 0.910 | 0.676 |
 | Intermediate | 30 | 16 | 0.833 | 0.509 |
 | High | 13 | 11 | 0.692 | — |
 
-## تحلیل‌های حساسیت
+## Sensitivity analyses
 
-* C-index «naive» (مقایسهٔ آزاد بین کوهورت‌ها): **0.559**
-* زیرمجموعهٔ TNM کامل (n=351): C-index = **0.616** [0.566, 0.664]
-* هیستولوژی EAC (n=89): C-index = **0.565**، فقط-مرحله = 0.602، فقط-سن = 0.478
-* هیستولوژی ESCC (n=302): C-index = **0.617**، فقط-مرحله = 0.598، فقط-سن = 0.558
+* 'naive' C-index (unstratified comparison across cohorts): **0.559**
+* Complete-TNM subset (n=351): C-index = **0.616** [0.566, 0.664]
+* EAC histology (n=89): C-index = **0.565**, stage-only = 0.602, age-only = 0.478
+* ESCC histology (n=302): C-index = **0.617**, stage-only = 0.598, age-only = 0.558
 
-## محدودیت‌ها
+## Limitations
 
-* retrospective و روی داده‌های عمومی؛ جایگزین مطالعهٔ prospective یا تأیید رگولاتوری نیست.
-* مرحله‌بندی TCGA ترکیبی از ویرایش‌های مختلف AJCC است؛ GSE53624 و ICGC-ESCC فقط ESCC‌اند؛ برای GSE53624 فرض شده M0 (فقط مراحل I–III گزارش شده).
-* AUC وابسته به زمان بدون وزن‌دهی IPCW است. امتیاز مدل گسسته است (تعداد مقادیر متمایز آن کم است) و tie‌ها C-index را به ۰٫۵ نزدیک می‌کنند.
-* `RiskPredictor` (ریسک ابتلا) با داده‌های case-only قابل اعتبارسنجی نیست و در این گزارش ادعایی دربارهٔ آن نمی‌شود.
+* Retrospective and on public data; not a substitute for a prospective study or regulatory approval.
+* TCGA staging is a mix of different AJCC editions; GSE53624 and ICGC-ESCC are ESCC only; for GSE53624 M0 was assumed (only stages I–III reported).
+* Time-dependent AUC is computed without IPCW weighting. The model score is discrete (it has few distinct values) and ties push the C-index toward 0.5.
+* `RiskPredictor` (disease risk) cannot be validated with case-only data, and this report makes no claim about it.
 
-## جزئیات LOCO
+## LOCO details
 
-| کوهورت نگه‌داشته‌شده | آموزش روی | n آموزش | λ انتخابی |
+| Held-out cohort | Trained on | n train | Selected λ |
 |---|---|---|---|
 | TCGA-ESCA | GSE53624 + ICGC-ESCC | 207 | 100.0 |
 | GSE53624 | ICGC-ESCC + TCGA-ESCA | 272 | 1.0 |
 | ICGC-ESCC | GSE53624 + TCGA-ESCA | 303 | 0.1 |
 
-## مدل نهایی (برازش روی هر سه کوهورت) — Hazard Ratio با bootstrap 95٪
+## Final model (fit on all three cohorts) — Hazard Ratio with bootstrap 95%
 
-| ویژگی | HR | CI 95٪ |
+| Feature | HR | 95% CI |
 |---|---|---|
-| `age` (به‌ازای ۱ سال) | 1.008 | [0.991, 1.021] |
+| `age` (per 1 year) | 1.008 | [0.991, 1.021] |
 | `male` | 1.091 | [0.727, 1.594] |
 | `t_ord` | 1.155 | [0.971, 1.446] |
 | `n_ord` | 1.480 | [1.244, 1.740] |

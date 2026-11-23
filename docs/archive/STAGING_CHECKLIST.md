@@ -2,62 +2,62 @@
 
 ## Pre-Deployment
 
-- [ ] `.env.staging` فایل ایجاد شده
-- [ ] تمام passwords تغییر کرده‌اند
-- [ ] `STAGING_SECRET_KEY` تنظیم شده
-- [ ] `STAGING_ENCRYPTION_KEY` تنظیم شده
-- [ ] Docker Desktop در حال اجرا است
-- [ ] Ports آزاد هستند (8001, 9091, 3002, 9002, 9003)
+- [ ] `.env.staging` file created
+- [ ] All passwords have been changed
+- [ ] `STAGING_SECRET_KEY` is set
+- [ ] `STAGING_ENCRYPTION_KEY` is set
+- [ ] Docker Desktop is running
+- [ ] Ports are free (8001, 9091, 3002, 9002, 9003)
 
 ## Deployment
 
-- [ ] Docker images build شده‌اند
-- [ ] Services start شده‌اند
-- [ ] Database initialized شده
-- [ ] Migrations اجرا شده‌اند
-- [ ] Admin user ایجاد شده
+- [ ] Docker images have been built
+- [ ] Services have started
+- [ ] Database initialized
+- [ ] Migrations have run
+- [ ] Admin user created
 
 ## Post-Deployment
 
-- [ ] Health check پاس شده
-- [ ] API accessible است (http://localhost:8001)
-- [ ] API docs accessible است (http://localhost:8001/docs)
-- [ ] Grafana accessible است (http://localhost:3002)
-- [ ] Prometheus accessible است (http://localhost:9091)
+- [ ] Health check passed
+- [ ] API is accessible (http://localhost:8001)
+- [ ] API docs are accessible (http://localhost:8001/docs)
+- [ ] Grafana is accessible (http://localhost:3002)
+- [ ] Prometheus is accessible (http://localhost:9091)
 - [ ] Database connections OK
-- [ ] Logs در حال نوشتن هستند
+- [ ] Logs are being written
 
 ## Testing
 
-- [ ] Unit tests پاس شده
-- [ ] Integration tests پاس شده
-- [ ] API endpoints کار می‌کنند
-- [ ] Authentication کار می‌کند
-- [ ] Database operations کار می‌کنند
+- [ ] Unit tests passed
+- [ ] Integration tests passed
+- [ ] API endpoints work
+- [ ] Authentication works
+- [ ] Database operations work
 
 ## Security
 
-- [ ] Passwords قوی هستند
-- [ ] Secret keys تغییر کرده‌اند
-- [ ] CORS settings صحیح هستند
-- [ ] Firewall rules تنظیم شده‌اند
-- [ ] SSL/TLS برای production آماده است
+- [ ] Passwords are strong
+- [ ] Secret keys have been changed
+- [ ] CORS settings are correct
+- [ ] Firewall rules are set
+- [ ] SSL/TLS is ready for production
 
 ## Monitoring
 
-- [ ] Prometheus metrics جمع‌آوری می‌شوند
-- [ ] Grafana dashboards کار می‌کنند
-- [ ] Alerts تنظیم شده‌اند
-- [ ] Logs قابل دسترسی هستند
+- [ ] Prometheus metrics are being collected
+- [ ] Grafana dashboards work
+- [ ] Alerts are configured
+- [ ] Logs are accessible
 
 ## Documentation
 
-- [ ] Deployment guide به‌روز است
-- [ ] API documentation به‌روز است
-- [ ] Runbooks آماده هستند
+- [ ] The deployment guide is up to date
+- [ ] The API documentation is up to date
+- [ ] Runbooks are ready
 
 ---
 
-**تاریخ:** ___________  
-**تایید شده توسط:** ___________
+**Date:** ___________
+**Approved by:** ___________
 

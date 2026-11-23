@@ -1,6 +1,6 @@
 """
 Multi-Modal Fusion Module
-ماژول ادغام چندوجهی با Attention Mechanism
+Multimodal fusion module with an Attention Mechanism
 """
 from app.services.multimodal_fusion.attention_fusion import (
     MultiModalAttentionFusion,

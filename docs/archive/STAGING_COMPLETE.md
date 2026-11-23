@@ -1,53 +1,53 @@
 # ✅ Staging Environment Setup Complete
 
-## 🎉 خلاصه
+## 🎉 Summary
 
-محیط Staging برای INEsCape با موفقیت راه‌اندازی شد.
+The Staging environment for INEsCape was set up successfully.
 
-## 📁 فایل‌های ایجاد شده
+## 📁 Files created
 
 ### Configuration Files
-- ✅ `docker-compose.staging.yml` - Docker Compose configuration برای staging
-- ✅ `.env.staging` - Environment variables برای staging
-- ✅ `monitoring/prometheus.staging.yml` - Prometheus config برای staging
+- ✅ `docker-compose.staging.yml` - Docker Compose configuration for staging
+- ✅ `.env.staging` - Environment variables for staging
+- ✅ `monitoring/prometheus.staging.yml` - Prometheus config for staging
 
 ### Deployment Scripts
-- ✅ `scripts/deploy_staging.sh` - Deployment script برای Linux/Mac
-- ✅ `scripts/deploy_staging.ps1` - Deployment script برای Windows
+- ✅ `scripts/deploy_staging.sh` - Deployment script for Linux/Mac
+- ✅ `scripts/deploy_staging.ps1` - Deployment script for Windows
 
 ### Documentation
-- ✅ `STAGING_SETUP.md` - راهنمای کامل staging
-- ✅ `STAGING_QUICK_START.md` - راهنمای سریع
-- ✅ `STAGING_CHECKLIST.md` - Checklist برای deployment
-- ✅ `STAGING_COMPLETE.md` - این فایل
+- ✅ `STAGING_SETUP.md` - Complete staging guide
+- ✅ `STAGING_QUICK_START.md` - Quick guide
+- ✅ `STAGING_CHECKLIST.md` - Checklist for deployment
+- ✅ `STAGING_COMPLETE.md` - This file
 
-## 🚀 ویژگی‌های Staging Environment
+## 🚀 Staging Environment features
 
 ### Services
-- **API:** Port 8001 (متفاوت از development)
-- **PostgreSQL:** Database جداگانه (`inescape_staging`)
-- **MongoDB:** Database جداگانه (`inescape_staging_metadata`)
-- **Redis:** Instance جداگانه
+- **API:** Port 8001 (different from development)
+- **PostgreSQL:** Separate database (`inescape_staging`)
+- **MongoDB:** Separate database (`inescape_staging_metadata`)
+- **Redis:** Separate instance
 - **MinIO:** Ports 9002/9003
 - **Prometheus:** Port 9091
 - **Grafana:** Port 3002
 
 ### Isolation
-- ✅ Database جداگانه از development و production
-- ✅ Ports متفاوت برای جلوگیری از conflict
-- ✅ Volumes جداگانه برای data و logs
-- ✅ Network جداگانه
+- ✅ Database separate from development and production
+- ✅ Different ports to prevent conflicts
+- ✅ Separate volumes for data and logs
+- ✅ Separate network
 
-## 📋 مراحل Deployment
+## 📋 Deployment steps
 
-### 1. تنظیم Environment Variables
+### 1. Configure Environment Variables
 
 ```powershell
-# ویرایش .env.staging و تغییر passwords
+# Edit .env.staging and change the passwords
 notepad .env.staging
 ```
 
-**مهم:** این مقادیر را تغییر دهید:
+**Important:** Change these values:
 - `STAGING_SECRET_KEY`
 - `STAGING_ENCRYPTION_KEY`
 - `STAGING_POSTGRES_PASSWORD`
@@ -68,7 +68,7 @@ chmod +x scripts/deploy_staging.sh
 ./scripts/deploy_staging.sh
 ```
 
-### 3. بررسی
+### 3. Checking
 
 ```bash
 # Check services
@@ -78,7 +78,7 @@ docker-compose -f docker-compose.staging.yml ps
 curl http://localhost:8001/api/v1/health
 ```
 
-## 🔗 دسترسی به Services
+## 🔗 Accessing the Services
 
 - **API:** http://localhost:8001
 - **API Docs:** http://localhost:8001/docs
@@ -86,7 +86,7 @@ curl http://localhost:8001/api/v1/health
 - **Prometheus:** http://localhost:9091
 - **MinIO Console:** http://localhost:9003
 
-## 🔧 دستورات مفید
+## 🔧 Useful commands
 
 ### Start/Stop
 
@@ -124,33 +124,33 @@ docker-compose -f docker-compose.staging.yml exec app python scripts/create_admi
 
 ## ✅ Checklist
 
-قبل از استفاده از staging:
+Before using staging:
 
-- [ ] `.env.staging` ویرایش شده و passwords تغییر کرده‌اند
-- [ ] Docker Desktop در حال اجرا است
-- [ ] Ports آزاد هستند (8001, 9091, 3002, 9002, 9003)
-- [ ] Services start شده‌اند
-- [ ] Health check پاس شده
-- [ ] Database initialized شده
-- [ ] Admin user ایجاد شده
+- [ ] `.env.staging` has been edited and the passwords changed
+- [ ] Docker Desktop is running
+- [ ] Ports are free (8001, 9091, 3002, 9002, 9003)
+- [ ] Services have started
+- [ ] Health check passed
+- [ ] Database initialized
+- [ ] Admin user created
 
-## 📚 مستندات
+## 📚 Documentation
 
-- [STAGING_SETUP.md](STAGING_SETUP.md) - راهنمای کامل
-- [STAGING_QUICK_START.md](STAGING_QUICK_START.md) - راهنمای سریع
+- [STAGING_SETUP.md](STAGING_SETUP.md) - Complete guide
+- [STAGING_QUICK_START.md](STAGING_QUICK_START.md) - Quick guide
 - [STAGING_CHECKLIST.md](STAGING_CHECKLIST.md) - Deployment checklist
 
 ## 🎯 Next Steps
 
-1. **ویرایش `.env.staging`** و تغییر passwords
-2. **اجرای deployment script**
-3. **بررسی health check**
-4. **تست API endpoints**
-5. **بررسی monitoring dashboards**
+1. **Edit `.env.staging`** and change the passwords
+2. **Run the deployment script**
+3. **Check the health check**
+4. **Test the API endpoints**
+5. **Check the monitoring dashboards**
 
 ---
 
-**✅ Staging environment آماده است!**
+**✅ The Staging environment is ready!**
 
-برای شروع: `.\scripts\deploy_staging.ps1` (Windows) یا `./scripts/deploy_staging.sh` (Linux/Mac)
+To get started: `.\scripts\deploy_staging.ps1` (Windows) or `./scripts/deploy_staging.sh` (Linux/Mac)
 

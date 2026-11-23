@@ -1,90 +1,90 @@
-# راهنمای جراحی Real-Time
+# Real-Time Surgical Guidance
 
-این سند راهنمای سیستم راهنمای جراحی Real-Time برای آندوسکوپی است.
+This document is a guide to the Real-Time surgical guidance system for endoscopy.
 
-## نیازمندی
+## Requirement
 
-ابزار باید در حین عمل:
-- مرزهای تومور را به صورت Real-Time در تصاویر آندوسکوپی (NBI/WLI) مشخص کند
-- عمق نفوذ احتمالی را تخمین بزند
-- حاشیه امن برداشت را تعیین کند
-- به جراح یا متخصص آندوسکوپی در تعیین حاشیه امن برداشت کمک کند
+During surgery, the tool must:
+- Delineate the tumor boundaries in Real-Time in endoscopy images (NBI/WLI)
+- Estimate the possible depth of invasion
+- Determine the safe resection margin
+- Help the surgeon or endoscopy specialist determine the safe resection margin
 
-## سیستم‌های پیاده‌سازی شده
+## Implemented systems
 
 ### 1. Tumor Segmentation ✅
 
-تشخیص مرزهای تومور به صورت Real-Time
+Real-Time tumor boundary detection
 
-**ویژگی‌ها:**
-- پشتیبانی از NBI (Narrow Band Imaging)
-- پشتیبانی از WLI (White Light Imaging)
-- تشخیص خودکار حالت آندوسکوپی
-- Segmentation با مدل ML یا rule-based
-- استخراج مرزهای تومور (contours)
-- محاسبه مساحت و محیط
+**Features:**
+- NBI (Narrow Band Imaging) support
+- WLI (White Light Imaging) support
+- Automatic endoscopy mode detection
+- Segmentation with an ML model or rule-based
+- Extraction of tumor boundaries (contours)
+- Area and perimeter calculation
 - Bounding boxes
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/tumor_segmentation.py`
 
 ### 2. Depth Estimation ✅
 
-تخمین عمق نفوذ احتمالی تومور
+Estimating the possible depth of tumor invasion
 
-**ویژگی‌ها:**
-- تخمین عمق بر اساس intensity و texture
-- نقشه عمق (depth map)
-- دسته‌بندی سطح نفوذ:
+**Features:**
+- Depth estimation based on intensity and texture
+- Depth map
+- Invasion level categorization:
   - **Superficial**: < 1mm (mucosa)
   - **Moderate**: 1-3mm (submucosa)
   - **Deep**: > 3mm (muscularis propria or beyond)
-- محاسبه اطمینان از تخمین
+- Computing the confidence in the estimate
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/depth_estimation.py`
 
 ### 3. Safe Margin Calculator ✅
 
-محاسبه حاشیه امن برداشت
+Calculating the safe resection margin
 
-**ویژگی‌ها:**
-- محاسبه حاشیه امن بر اساس عمق نفوذ
-- استانداردهای حاشیه:
+**Features:**
+- Calculating the safe margin based on the depth of invasion
+- Margin standards:
   - Superficial: 2mm
   - Moderate: 5mm
   - Deep: 10mm
-- محاسبه مساحت برداشت
-- امتیاز ایمنی (Safety Score)
-- تولید توصیه‌های بالینی
+- Calculating the resection area
+- Safety Score
+- Generating clinical recommendations
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/safe_margin_calculator.py`
 
 ### 4. Surgical Guidance System ✅
 
-سیستم جامع راهنمای جراحی
+Comprehensive surgical guidance system
 
-**ویژگی‌ها:**
-- یکپارچه‌سازی تمام سیستم‌ها
-- پردازش Real-Time (< 200ms)
-- ایجاد overlay جامع
-- حاشیه‌نویسی متنی
+**Features:**
+- Integration of all systems
+- Real-Time processing (< 200ms)
+- Creating a comprehensive overlay
+- Text annotation
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/surgical_guidance_system.py`
 
 ## API Endpoints
 
-### پردازش یک فریم
+### Processing a single frame
 ```
 POST /api/v1/surgical-guidance/process-frame
 ```
 
 **Parameters:**
-- `file`: تصویر آندوسکوپی
-- `endoscopy_mode`: حالت آندوسکوپی (nbi, wli, auto)
-- `custom_margin_mm`: حاشیه سفارشی (میلی‌متر)
+- `file`: endoscopy image
+- `endoscopy_mode`: endoscopy mode (nbi, wli, auto)
+- `custom_margin_mm`: custom margin (millimeters)
 
 **Response:**
 ```json
@@ -133,14 +133,14 @@ WS /api/v1/surgical-guidance/real-time-stream
 - Server returns surgical guidance results in JSON
 - Latency: < 200ms per frame
 
-### دریافت استانداردهای حاشیه
+### Getting the margin standards
 ```
 GET /api/v1/surgical-guidance/margin-standards
 ```
 
-## استفاده
+## Usage
 
-### مثال: پردازش یک فریم
+### Example: Processing a single frame
 ```python
 from app.services.surgical_guidance.surgical_guidance_system import (
     SurgicalGuidanceSystem,
@@ -170,7 +170,7 @@ print(f"Safety score: {result.safe_margin.safety_score:.1%}")
 cv2.imwrite("guidance_overlay.jpg", result.overlay_image)
 ```
 
-### مثال: Real-Time Processing
+### Example: Real-Time Processing
 ```python
 from app.services.realtime.video_processor import VideoFrameProcessor
 
@@ -194,47 +194,47 @@ if result.surgical_guidance:
 
 ## Overlay Visualization
 
-### رنگ‌ها
-- **قرمز**: مرزهای تومور
-- **زرد**: حاشیه امن برداشت
-- **سبز**: کانتور برداشت پیشنهادی
-- **آبی-قرمز**: نقشه عمق (آبی = سطحی، قرمز = عمیق)
+### Colors
+- **Red**: Tumor boundaries
+- **Yellow**: Safe resection margin
+- **Green**: Suggested resection contour
+- **Blue-red**: Depth map (blue = superficial, red = deep)
 
-### حاشیه‌نویسی
-- تعداد تومورها
-- عمق نفوذ
-- حاشیه امن
-- مساحت برداشت
+### Annotation
+- Number of tumors
+- Depth of invasion
+- Safe margin
+- Resection area
 
-## استانداردهای حاشیه امن
+## Safe margin standards
 
 ### Superficial Invasion (< 1mm)
-- **حاشیه**: 2mm
-- **توضیح**: نفوذ سطحی - فقط mucosa
+- **Margin**: 2mm
+- **Description**: Superficial invasion - mucosa only
 
 ### Moderate Invasion (1-3mm)
-- **حاشیه**: 5mm
-- **توضیح**: نفوذ متوسط - submucosa
+- **Margin**: 5mm
+- **Description**: Moderate invasion - submucosa
 
 ### Deep Invasion (> 3mm)
-- **حاشیه**: 10mm
-- **توضیح**: نفوذ عمیق - muscularis propria یا بیشتر
+- **Margin**: 10mm
+- **Description**: Deep invasion - muscularis propria or beyond
 
-## یکپارچه‌سازی با Real-Time Processing
+## Integration with Real-Time Processing
 
-سیستم راهنمای جراحی با سیستم Real-Time processing یکپارچه است و می‌تواند در حین عمل استفاده شود.
+The surgical guidance system is integrated with the Real-Time processing system and can be used during surgery.
 
-## بهترین روش‌ها
+## Best practices
 
-1. **Real-Time**: استفاده از GPU برای پردازش سریع‌تر
-2. **Calibration**: کالیبراسیون pixels_per_mm بر اساس endoscope
-3. **Validation**: همیشه نتایج را با پزشک بررسی کنید
-4. **Safety**: همیشه از حاشیه امن استفاده کنید
-5. **Monitoring**: نظارت بر latency در حین عمل
+1. **Real-Time**: Use a GPU for faster processing
+2. **Calibration**: Calibrate pixels_per_mm based on the endoscope
+3. **Validation**: Always review the results with a physician
+4. **Safety**: Always use a safe margin
+5. **Monitoring**: Monitor latency during surgery
 
-## تنظیمات
+## Settings
 
-### در config.py
+### In config.py
 ```python
 # Surgical Guidance
 SURGICAL_GUIDANCE_ENABLED: bool = True
@@ -244,9 +244,9 @@ SURGICAL_GUIDANCE_MARGIN_MODERATE: float = 5.0  # mm
 SURGICAL_GUIDANCE_MARGIN_DEEP: float = 10.0  # mm
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های راهنمای جراحی با موفقیت پیاده‌سازی شدند و آماده استفاده برای کمک به جراح در حین عمل هستند.
+All surgical guidance systems have been implemented successfully and are ready for use in assisting the surgeon during surgery.
 
 **Tumor Segmentation**: ✅  
 **Depth Estimation**: ✅  
@@ -254,6 +254,6 @@ SURGICAL_GUIDANCE_MARGIN_DEEP: float = 10.0  # mm
 **Real-Time Processing**: ✅  
 **WebSocket Support**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

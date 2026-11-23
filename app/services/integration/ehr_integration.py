@@ -1,6 +1,6 @@
 """
 EHR (Electronic Health Records) Integration
-یکپارچه‌سازی با سیستم‌های EHR با استفاده از HL7 FHIR
+Integration with EHR systems using HL7 FHIR
 """
 import logging
 from typing import Dict, Optional, List, Any
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class EHRSystemType(str, Enum):
-    """انواع سیستم‌های EHR"""
+    """EHR system types"""
     EPIC = "epic"
     CERNER = "cerner"
     ALLSCRIPTS = "allscripts"
@@ -24,7 +24,7 @@ class EHRSystemType(str, Enum):
 
 @dataclass
 class EHRConnection:
-    """اطلاعات اتصال EHR"""
+    """EHR connection information"""
     system_type: EHRSystemType
     fhir_base_url: Optional[str] = None
     api_key: Optional[str] = None
@@ -35,7 +35,7 @@ class EHRConnection:
 
 
 class EHRIntegration:
-    """یکپارچه‌سازی با سیستم EHR"""
+    """Integration with an EHR system"""
 
     def __init__(self, connection: EHRConnection):
         self.connection = connection
@@ -44,7 +44,7 @@ class EHRIntegration:
 
     def authenticate(self) -> bool:
         """
-        احراز هویت با سیستم EHR
+        Authenticate with the EHR system
         
         Returns:
             True if successful
@@ -66,7 +66,7 @@ class EHRIntegration:
             return False
 
     def _get_oauth_token(self) -> Optional[str]:
-        """دریافت OAuth token"""
+        """Get an OAuth token"""
         try:
             import requests
             
@@ -94,13 +94,13 @@ class EHRIntegration:
 
     def get_patient(self, patient_id: str) -> Optional[Dict]:
         """
-        دریافت اطلاعات بیمار از EHR (FHIR Patient)
+        Get patient information from the EHR (FHIR Patient)
         
         Args:
-            patient_id: شناسه بیمار
+            patient_id: patient ID
             
         Returns:
-            اطلاعات بیمار در فرمت FHIR
+            Patient information in FHIR format
         """
         try:
             if not self.authenticate():
@@ -116,7 +116,7 @@ class EHRIntegration:
             return None
 
     def _get_fhir_patient(self, patient_id: str) -> Optional[Dict]:
-        """دریافت بیمار از FHIR API"""
+        """Get a patient from the FHIR API"""
         try:
             import requests
             
@@ -138,7 +138,7 @@ class EHRIntegration:
             return None
 
     def _get_hl7_patient(self, patient_id: str) -> Optional[Dict]:
-        """دریافت بیمار از HL7 v2"""
+        """Get a patient from HL7 v2"""
         # Implementation for HL7 v2
         return None
 
@@ -148,14 +148,14 @@ class EHRIntegration:
         observation_data: Dict
     ) -> Optional[Dict]:
         """
-        ایجاد Observation در EHR (FHIR Observation)
+        Create an Observation in the EHR (FHIR Observation)
         
         Args:
-            patient_id: شناسه بیمار
-            observation_data: داده‌های observation
+            patient_id: patient ID
+            observation_data: observation data
             
         Returns:
-            Observation ایجاد شده
+            The created Observation
         """
         try:
             if not self.authenticate():
@@ -211,14 +211,14 @@ class EHRIntegration:
         report_data: Dict
     ) -> Optional[Dict]:
         """
-        ایجاد Diagnostic Report در EHR (FHIR DiagnosticReport)
+        Create a Diagnostic Report in the EHR (FHIR DiagnosticReport)
         
         Args:
-            patient_id: شناسه بیمار
-            report_data: داده‌های گزارش
+            patient_id: patient ID
+            report_data: report data
             
         Returns:
-            Diagnostic Report ایجاد شده
+            The created Diagnostic Report
         """
         try:
             if not self.authenticate():
@@ -272,15 +272,15 @@ class EHRIntegration:
         identifier: Optional[str] = None
     ) -> List[Dict]:
         """
-        جستجوی بیماران در EHR (FHIR Patient Search)
+        Search for patients in the EHR (FHIR Patient Search)
         
         Args:
-            name: نام بیمار
-            birth_date: تاریخ تولد
-            identifier: شناسه
+            name: patient name
+            birth_date: date of birth
+            identifier: identifier
             
         Returns:
-            لیست بیماران
+            List of patients
         """
         try:
             if not self.authenticate():
@@ -329,14 +329,14 @@ class EHRIntegration:
         observation_type: Optional[str] = None
     ) -> List[Dict]:
         """
-        دریافت Observations یک بیمار
+        Get a patient's Observations
         
         Args:
-            patient_id: شناسه بیمار
-            observation_type: نوع observation (اختیاری)
+            patient_id: patient ID
+            observation_type: observation type (optional)
             
         Returns:
-            لیست observations
+            List of observations
         """
         try:
             if not self.authenticate():

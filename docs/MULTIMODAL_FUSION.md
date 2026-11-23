@@ -1,56 +1,56 @@
-# معماری ادغام چندوجهی با Attention Mechanism
+# Multimodal Fusion Architecture with an Attention Mechanism
 
-این سند راهنمای معماری نوآورانه ادغام چندوجهی برای ترکیب مؤثر داده‌های پزشکی است.
+This document is a guide to the innovative multimodal fusion architecture for effectively combining medical data.
 
-## نیازمندی
+## Requirement
 
-معماری باید به طور مؤثر و بهینه، داده‌های چندگانه را ادغام کند:
-- تصاویر آندوسکوپی
-- داده‌های رادیومیکس از CT/PET scan
-- اطلاعات آزمایشگاهی/ژنتیکی بیمار
+The architecture must effectively and optimally fuse multiple types of data:
+- Endoscopic images
+- Radiomics data from CT/PET scans
+- Patient laboratory/genetic information
 
-با استفاده از **Attention Mechanism** برای وزن‌دهی هوشمند که می‌تواند موضوع ثبت اختراع باشد.
+using an **Attention Mechanism** for intelligent weighting, which could be the subject of a patent application.
 
-## معماری
+## Architecture
 
 ### 1. Modality-Specific Encoders ✅
 
-هر modality یک encoder اختصاصی دارد:
+Each modality has a dedicated encoder:
 
 #### Endoscopy Image Encoder
 - CNN-based encoder (ResNet-like)
-- استخراج ویژگی از تصاویر آندوسکوپی
-- خروجی: embedding با بعد embed_dim
+- Feature extraction from endoscopic images
+- Output: an embedding with dimension embed_dim
 
 #### Radiomics Encoder
-- Dense layers برای داده‌های رادیومیکس
-- استخراج شده از CT/PET scans
-- خروجی: embedding با بعد embed_dim
+- Dense layers for radiomics data
+- Extracted from CT/PET scans
+- Output: an embedding with dimension embed_dim
 
 #### Lab Data Encoder
-- Dense layers برای داده‌های آزمایشگاهی
-- خروجی: embedding با بعد embed_dim/2 (projected to embed_dim)
+- Dense layers for laboratory data
+- Output: an embedding with dimension embed_dim/2 (projected to embed_dim)
 
 #### Genomic Data Encoder
-- Dense layers برای داده‌های ژنتیکی
-- خروجی: embedding با بعد embed_dim/2 (projected to embed_dim)
+- Dense layers for genetic data
+- Output: an embedding with dimension embed_dim/2 (projected to embed_dim)
 
 ### 2. Cross-Modal Attention Layer ✅
 
-**نوآوری اصلی**: لایه توجه متقابل برای وزن‌دهی هوشمند
+**Main innovation**: A cross-attention layer for intelligent weighting
 
-- **Multi-Head Self-Attention**: توجه به روابط بین modalities
-- **Layer Normalization**: پایداری آموزش
-- **Feed-Forward Network**: پردازش غیرخطی
-- **Positional Encoding**: حفظ ترتیب modalities
+- **Multi-Head Self-Attention**: Attending to the relationships between modalities
+- **Layer Normalization**: Training stability
+- **Feed-Forward Network**: Nonlinear processing
+- **Positional Encoding**: Preserving the order of the modalities
 
-این لایه می‌تواند موضوع ثبت اختراع باشد.
+This layer could be the subject of a patent application.
 
 ### 3. Fusion Layer ✅
 
-- **Weighted Fusion**: ادغام بر اساس وزن‌های attention
-- **Global Pooling**: استخراج ویژگی نهایی
-- **Prediction Head**: لایه‌های Dense برای پیش‌بینی
+- **Weighted Fusion**: Fusion based on the attention weights
+- **Global Pooling**: Extracting the final feature
+- **Prediction Head**: Dense layers for prediction
 
 ## Workflow
 
@@ -74,23 +74,23 @@ Output
 
 ## API Endpoints
 
-### پیش‌بینی چندوجهی
+### Multimodal prediction
 ```
 POST /api/v1/multimodal-fusion/predict
 ```
 
 **Request:**
-- `patient_id`: شناسه بیمار
-- `use_endoscopy`: استفاده از تصویر آندوسکوپی
-- `use_radiomics`: استفاده از رادیومیکس
-- `use_lab`: استفاده از داده‌های آزمایشگاهی
-- `use_genomic`: استفاده از داده‌های ژنتیکی
-- `return_attention_weights`: برگرداندن وزن‌های attention
+- `patient_id`: patient ID
+- `use_endoscopy`: use the endoscopy image
+- `use_radiomics`: use radiomics
+- `use_lab`: use laboratory data
+- `use_genomic`: use genetic data
+- `return_attention_weights`: return the attention weights
 
 **Files:**
-- `endoscopy_image`: تصویر آندوسکوپی (اختیاری)
-- `ct_image`: تصویر CT (اختیاری)
-- `pet_image`: تصویر PET (اختیاری)
+- `endoscopy_image`: endoscopy image (optional)
+- `ct_image`: CT image (optional)
+- `pet_image`: PET image (optional)
 
 **Response:**
 ```json
@@ -110,28 +110,28 @@ POST /api/v1/multimodal-fusion/predict
 }
 ```
 
-### ساخت مدل سفارشی
+### Building a custom model
 ```
 POST /api/v1/multimodal-fusion/build-model
 ```
 
 **Parameters:**
-- `endoscopy_shape`: شکل تصویر آندوسکوپی [height, width, channels]
-- `radiomics_dim`: بعد ویژگی‌های رادیومیکس
-- `lab_dim`: بعد داده‌های آزمایشگاهی
-- `genomic_dim`: بعد داده‌های ژنتیکی
-- `embed_dim`: بعد embedding (default: 256)
-- `num_attention_heads`: تعداد heads در attention (default: 8)
-- `num_attention_layers`: تعداد لایه‌های attention (default: 2)
+- `endoscopy_shape`: endoscopy image shape [height, width, channels]
+- `radiomics_dim`: radiomics feature dimension
+- `lab_dim`: laboratory data dimension
+- `genomic_dim`: genetic data dimension
+- `embed_dim`: embedding dimension (default: 256)
+- `num_attention_heads`: number of heads in attention (default: 8)
+- `num_attention_layers`: number of attention layers (default: 2)
 
-### اطلاعات مدل
+### Model information
 ```
 GET /api/v1/multimodal-fusion/model-info
 ```
 
-## استفاده
+## Usage
 
-### مثال: پیش‌بینی چندوجهی
+### Example: Multimodal prediction
 ```python
 from app.services.multimodal_fusion.fusion_service import MultiModalFusionService
 import numpy as np
@@ -166,41 +166,41 @@ print(f"Prediction: {result['prediction']}")
 print(f"Modality contributions: {result['modality_contributions']}")
 ```
 
-## نوآوری و ثبت اختراع
+## Innovation and patent
 
 ### Cross-Modal Attention Mechanism
 
-این معماری شامل یک **Cross-Modal Attention Layer** است که:
+This architecture includes a **Cross-Modal Attention Layer** that:
 
-1. **وزن‌دهی هوشمند**: به طور خودکار اهمیت هر modality را یاد می‌گیرد
-2. **روابط متقابل**: روابط بین modalities را کشف می‌کند
-3. **Explainability**: وزن‌های attention برای تفسیر در دسترس هستند
-4. **Adaptive**: با داده‌های مختلف سازگار می‌شود
+1. **Intelligent weighting**: Automatically learns the importance of each modality
+2. **Cross relationships**: Discovers the relationships between modalities
+3. **Explainability**: The attention weights are available for interpretation
+4. **Adaptive**: Adapts to different data
 
-این می‌تواند موضوع ثبت اختراع باشد.
+This could be the subject of a patent application.
 
-## مزایا
+## Benefits
 
-1. **ادغام مؤثر**: ترکیب بهینه داده‌های چندگانه
-2. **وزن‌دهی هوشمند**: توجه خودکار به modalities مهم
-3. **Explainable**: قابل تفسیر با attention weights
-4. **Flexible**: پشتیبانی از modalities مختلف
-5. **Scalable**: قابل گسترش به modalities جدید
+1. **Effective fusion**: Optimal combination of multiple types of data
+2. **Intelligent weighting**: Automatic attention to the important modalities
+3. **Explainable**: Interpretable with attention weights
+4. **Flexible**: Supports different modalities
+5. **Scalable**: Extensible to new modalities
 
-## تنظیمات
+## Settings
 
 ### Hyperparameters
 ```python
-EMBED_DIM: int = 256  # بعد embedding مشترک
-NUM_ATTENTION_HEADS: int = 8  # تعداد heads
-NUM_ATTENTION_LAYERS: int = 2  # تعداد لایه‌های attention
-DROPOUT: float = 0.1  # نرخ dropout
-LEARNING_RATE: float = 0.001  # نرخ یادگیری
+EMBED_DIM: int = 256  # shared embedding dimension
+NUM_ATTENTION_HEADS: int = 8  # number of heads
+NUM_ATTENTION_LAYERS: int = 2  # number of attention layers
+DROPOUT: float = 0.1  # dropout rate
+LEARNING_RATE: float = 0.001  # learning rate
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های ادغام چندوجهی با موفقیت پیاده‌سازی شدند.
+All multimodal fusion systems have been implemented successfully.
 
 **Modality Encoders**: ✅  
 **Cross-Modal Attention**: ✅  
@@ -209,7 +209,7 @@ LEARNING_RATE: float = 0.001  # نرخ یادگیری
 **API Endpoints**: ✅  
 **Explainability**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده  
-**نوآوری:** ✅ Patent-pending
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
+**Innovation:** ✅ Patent-pending
 

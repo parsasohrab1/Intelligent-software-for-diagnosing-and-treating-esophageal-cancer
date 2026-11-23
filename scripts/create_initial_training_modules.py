@@ -1,6 +1,6 @@
 """
 Script to create initial training modules
-ایجاد ماژول‌های آموزش اولیه
+Create the initial training modules
 """
 import sys
 import os
@@ -17,127 +17,127 @@ logger = logging.getLogger(__name__)
 
 
 def create_initial_modules():
-    """ایجاد ماژول‌های آموزش اولیه"""
+    """Create the initial training modules"""
     db = SessionLocal()
     training_system = TrainingSystem(db)
     
     modules = [
         {
-            "title": "معرفی سیستم",
+            "title": "System Introduction",
             "training_type": TrainingType.SYSTEM_OVERVIEW,
-            "description": "آشنایی با سیستم تشخیص و درمان سرطان مری",
+            "description": "Introduction to the esophageal cancer diagnosis and treatment system",
             "content": """
-# معرفی سیستم
+# System Introduction
 
-این سیستم یک پلتفرم جامع برای تشخیص و درمان سرطان مری است که شامل:
+This system is a comprehensive platform for the diagnosis and treatment of esophageal cancer, which includes:
 
-- مدیریت بیماران
-- تحلیل تصاویر پزشکی
-- پشتیبانی از تصمیم‌گیری بالینی
-- پیش‌بینی پاسخ به درمان
-- راهنمای جراحی Real-Time
+- Patient management
+- Medical image analysis
+- Clinical decision support
+- Treatment response prediction
+- Real-Time surgical guidance
             """,
             "duration_minutes": 30,
             "difficulty_level": "beginner",
             "order": 1
         },
         {
-            "title": "مدیریت بیماران",
+            "title": "Patient Management",
             "training_type": TrainingType.PATIENT_MANAGEMENT,
-            "description": "آموزش استفاده از سیستم مدیریت بیماران",
+            "description": "Training on using the patient management system",
             "content": """
-# مدیریت بیماران
+# Patient Management
 
-این ماژول شامل:
-- افزودن بیمار جدید
-- مشاهده اطلاعات بیمار
-- افزودن داده‌های بالینی
-- مدیریت رضایت‌نامه‌ها
+This module includes:
+- Adding a new patient
+- Viewing patient information
+- Adding clinical data
+- Managing consent forms
             """,
             "duration_minutes": 45,
             "difficulty_level": "beginner",
             "order": 2
         },
         {
-            "title": "تحلیل تصاویر پزشکی",
+            "title": "Medical Image Analysis",
             "training_type": TrainingType.IMAGING_ANALYSIS,
-            "description": "آموزش استفاده از سیستم تحلیل تصاویر",
+            "description": "Training on using the image analysis system",
             "content": """
-# تحلیل تصاویر پزشکی
+# Medical Image Analysis
 
-این ماژول شامل:
-- آپلود تصاویر
-- تحلیل خودکار
-- تفسیر نتایج
-- استفاده از Explainable AI
+This module includes:
+- Uploading images
+- Automatic analysis
+- Interpreting results
+- Using Explainable AI
             """,
             "duration_minutes": 60,
             "difficulty_level": "intermediate",
             "order": 3
         },
         {
-            "title": "پشتیبانی از تصمیم‌گیری بالینی (CDS)",
+            "title": "Clinical Decision Support (CDS)",
             "training_type": TrainingType.CDS_USAGE,
-            "description": "آموزش استفاده از سیستم CDS",
+            "description": "Training on using the CDS system",
             "content": """
-# پشتیبانی از تصمیم‌گیری بالینی
+# Clinical Decision Support
 
-این ماژول شامل:
-- پیش‌بینی ریسک
-- توصیه‌های درمانی
-- امتیاز پیش‌آگهی
-- تطبیق با کارآزمایی‌های بالینی
+This module includes:
+- Risk prediction
+- Treatment recommendations
+- Prognostic score
+- Matching with clinical trials
             """,
             "duration_minutes": 45,
             "difficulty_level": "intermediate",
             "order": 4
         },
         {
-            "title": "راهنمای جراحی Real-Time",
+            "title": "Real-Time Surgical Guidance",
             "training_type": TrainingType.ADVANCED_FEATURES,
-            "description": "آموزش استفاده از سیستم راهنمای جراحی",
+            "description": "Training on using the surgical guidance system",
             "content": """
-# راهنمای جراحی Real-Time
+# Real-Time Surgical Guidance
 
-این ماژول شامل:
-- تشخیص مرزهای تومور
-- تخمین عمق نفوذ
-- محاسبه حاشیه امن
-- استفاده در حین عمل
+This module includes:
+- Tumor boundary detection
+- Estimating the depth of invasion
+- Calculating the safe margin
+- Use during surgery
             """,
             "duration_minutes": 60,
             "difficulty_level": "advanced",
             "order": 5
         },
         {
-            "title": "امنیت و حریم خصوصی",
+            "title": "Security and Privacy",
             "training_type": TrainingType.SECURITY,
-            "description": "آموزش امنیت داده و حریم خصوصی",
+            "description": "Training on data security and privacy",
             "content": """
-# امنیت و حریم خصوصی
+# Security and Privacy
 
-این ماژول شامل:
-- کنترل دسترسی
-- رمزگذاری داده
-- مدیریت رضایت‌نامه
-- انطباق با HIPAA/GDPR
+This module includes:
+- Access control
+- Data encryption
+- Consent management
+- HIPAA/GDPR compliance
             """,
             "duration_minutes": 30,
             "difficulty_level": "beginner",
             "order": 6
         },
         {
-            "title": "استفاده از API",
+            "title": "Using the API",
             "training_type": TrainingType.API_USAGE,
-            "description": "آموزش استفاده از API برای توسعه‌دهندگان",
+            "description": "Training on using the API for developers",
             "content": """
-# استفاده از API
+# Using the API
 
-این ماژول شامل:
-- احراز هویت
-- Endpoints اصلی
-- مثال‌های استفاده
-- یکپارچه‌سازی
+This module includes:
+- Authentication
+- Main Endpoints
+- Usage examples
+- Integration
             """,
             "duration_minutes": 90,
             "difficulty_level": "advanced",

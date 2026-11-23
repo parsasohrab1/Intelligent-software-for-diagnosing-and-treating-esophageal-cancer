@@ -127,12 +127,12 @@ def run_loco_validation(cohort_df: pd.DataFrame, provenance: Dict, protocol_comm
 
 
 def render_extra_markdown(r: Dict) -> str:
-    L = ["\n## جزئیات LOCO\n", "| کوهورت نگه‌داشته‌شده | آموزش روی | n آموزش | λ انتخابی |\n|---|---|---|---|"]
+    L = ["\n## LOCO details\n", "| Held-out cohort | Trained on | n train | Selected λ |\n|---|---|---|---|"]
     for h, f in r["loco_folds"].items():
         L.append(f"| {h} | {' + '.join(f['trained_on'])} | {f['n_train']} | {f['lambda']} |")
-    L.append("\n## مدل نهایی (برازش روی هر سه کوهورت) — Hazard Ratio با bootstrap 95٪\n")
-    L.append("| ویژگی | HR | CI 95٪ |\n|---|---|---|")
+    L.append("\n## Final model (fit on all three cohorts) — Hazard Ratio with bootstrap 95%\n")
+    L.append("| Feature | HR | 95% CI |\n|---|---|---|")
     for name, v in r["final_model"]["hazard_ratios"].items():
-        unit = " (به‌ازای ۱ سال)" if name == "age" else ""
+        unit = " (per 1 year)" if name == "age" else ""
         L.append(f"| `{name}`{unit} | {v['hr']:.3f} | [{v['ci95'][0]:.3f}, {v['ci95'][1]:.3f}] |")
     return "\n".join(L) + "\n"

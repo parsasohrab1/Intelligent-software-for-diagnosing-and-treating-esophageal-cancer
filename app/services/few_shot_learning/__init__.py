@@ -1,6 +1,6 @@
 """
 Few-Shot Learning Module
-ماژول Few-Shot Learning برای تشخیص زیرگونه‌های نادر
+Few-Shot Learning module for detecting rare subtypes
 """
 from app.services.few_shot_learning.prototypical_networks import (
     PrototypicalNetwork,

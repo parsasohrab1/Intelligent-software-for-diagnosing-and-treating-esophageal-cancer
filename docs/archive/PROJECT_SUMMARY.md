@@ -1,51 +1,51 @@
-# خلاصه پروژه INEsCape
+# INEsCape Project Summary
 
-## 📋 اطلاعات کلی
+## 📋 General information
 
-**نام پروژه:** INEsCape - Intelligent Nanosystem for Esophageal Cancer  
-**نوع:** پلتفرم یکپارچه نانوترانوستیک  
-**وضعیت:** ✅ Production Ready  
-**نسخه:** 1.0.0  
-**تاریخ تکمیل:** 2024-12-19
+**Project name:** INEsCape - Intelligent Nanosystem for Esophageal Cancer
+**Type:** Integrated nanotheranostic platform
+**Status:** ✅ Production Ready
+**Version:** 1.0.0
+**Completion date:** 2024-12-19
 
-## 🎯 اهداف پروژه
+## 🎯 Project goals
 
-پلتفرم جامع برای:
-- تشخیص و پیش‌بینی سرطان مری
-- پشتیبانی تصمیم‌گیری بالینی
-- مدیریت داده‌های بالینی و ژنومیک
-- آموزش مدل‌های یادگیری ماشین
-- طراحی نانوسیستم‌های شخصی‌سازی شده
+A comprehensive platform for:
+- Diagnosing and predicting esophageal cancer
+- Clinical decision support
+- Managing clinical and genomic data
+- Training machine learning models
+- Designing personalized nanosystems
 
-## 📊 آمار پروژه
+## 📊 Project statistics
 
-### فازهای تکمیل شده
-- **11 فاز** کامل
-- **37-49 هفته** کار توسعه
-- **100%** تکمیل شده
+### Completed phases
+- **11 phases** complete
+- **37-49 weeks** of development work
+- **100%** completed
 
-### کد
+### Code
 - **Backend:** Python/FastAPI
 - **Frontend:** React/TypeScript
 - **Database:** PostgreSQL, MongoDB, Redis
 - **ML:** TensorFlow, PyTorch, Scikit-learn
 - **Lines of Code:** ~50,000+
 
-### فایل‌ها
+### Files
 - **Models:** 15+ SQLAlchemy models
 - **Services:** 30+ service classes
 - **API Endpoints:** 50+ endpoints
 - **Tests:** 100+ test cases
 - **Documentation:** 10+ documentation files
 
-## 🏗️ معماری
+## 🏗️ Architecture
 
 ### Backend
 - **Framework:** FastAPI
 - **ORM:** SQLAlchemy
 - **Authentication:** JWT
 - **Caching:** Redis
-- **Task Queue:** (قابل اضافه)
+- **Task Queue:** (can be added)
 
 ### Frontend
 - **Framework:** React 18
@@ -59,33 +59,33 @@
 - **Monitoring:** Prometheus, Grafana
 - **Reverse Proxy:** Nginx
 
-## 🔑 ویژگی‌های کلیدی
+## 🔑 Key features
 
-### 1. تولید و مدیریت داده
-- ✅ تولید داده سنتتیک با کیفیت بالا
-- ✅ جمع‌آوری از TCGA, GEO, Kaggle
+### 1. Data generation and management
+- ✅ High-quality synthetic data generation
+- ✅ Collection from TCGA, GEO, Kaggle
 - ✅ De-identification
 - ✅ Quality control
 
-### 2. یادگیری ماشین
-- ✅ 5 نوع مدل مختلف
+### 2. Machine learning
+- ✅ 5 different model types
 - ✅ Training pipeline
 - ✅ Experiment tracking
 - ✅ Explainable AI
 
-### 3. پشتیبانی تصمیم‌گیری بالینی
+### 3. Clinical decision support
 - ✅ Risk prediction
 - ✅ Treatment recommendations
 - ✅ Prognostic scoring
 - ✅ Clinical trial matching
 
-### 4. امنیت
+### 4. Security
 - ✅ JWT authentication
 - ✅ RBAC
 - ✅ Encryption
 - ✅ Audit logging
 
-### 5. رابط کاربری
+### 5. User interface
 - ✅ Dashboard
 - ✅ Data management
 - ✅ CDS interface
@@ -174,17 +174,17 @@ docker-compose -f docker-compose.prod.yml up -d
 ## 👥 User Roles
 
 1. **Data Scientist**
-   - تولید داده
-   - آموزش مدل
-   - آنالیز
+   - Data generation
+   - Model training
+   - Analysis
 
 2. **Clinical Researcher**
-   - جمع‌آوری داده
+   - Data collection
    - Annotation
    - Reports
 
 3. **Medical Oncologist**
-   - استفاده از CDS
+   - Using the CDS
    - Patient management
    - Treatment planning
 
@@ -228,10 +228,10 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ## 🙏 Acknowledgments
 
-پروژه با موفقیت تکمیل شد و آماده استفاده در production است.
+The project was completed successfully and is ready for use in production.
 
 ---
 
-**وضعیت:** ✅ Complete  
-**آماده برای:** Production Deployment  
-**تاریخ:** 2024-12-19
+**Status:** ✅ Complete
+**Ready for:** Production Deployment
+**Date:** 2024-12-19

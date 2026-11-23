@@ -1,215 +1,215 @@
-# راهنمای کاربری سیستم تشخیص و درمان سرطان مری
+# User Guide for the Esophageal Cancer Diagnosis and Treatment System
 
-این راهنمای جامع برای استفاده از سیستم توسط کاربران نهایی (پزشکان، پرستاران، رادیولوژیست‌ها) تهیه شده است.
+This comprehensive guide is prepared for use of the system by end users (physicians, nurses, radiologists).
 
-## فهرست مطالب
+## Table of Contents
 
-1. [شروع کار](#شروع-کار)
-2. [مدیریت بیماران](#مدیریت-بیماران)
-3. [تحلیل تصاویر](#تحلیل-تصاویر)
-4. [پشتیبانی از تصمیم‌گیری بالینی](#پشتیبانی-از-تصمیم‌گیری-بالینی)
-5. [راهنمای جراحی Real-Time](#راهنمای-جراحی-real-time)
-6. [گزارش‌گیری](#گزارش‌گیری)
-7. [امنیت و حریم خصوصی](#امنیت-و-حریم-خصوصی)
-
----
-
-## شروع کار
-
-### ورود به سیستم
-
-1. باز کردن مرورگر و رفتن به آدرس سیستم
-2. وارد کردن نام کاربری و رمز عبور
-3. کلیک روی "ورود"
-
-### داشبورد اصلی
-
-پس از ورود، داشبورد اصلی شامل:
-- **آمار کلی**: تعداد بیماران، تصاویر، تشخیص‌ها
-- **هشدارها**: موارد مهم و نیازمند توجه
-- **دسترسی سریع**: لینک‌های مهم
+1. [Getting started](#getting-started)
+2. [Patient management](#patient-management)
+3. [Image analysis](#image-analysis)
+4. [Clinical decision support](#clinical-decision-support)
+5. [Real-Time surgical guidance](#real-time-surgical-guidance)
+6. [Reporting](#reporting)
+7. [Security and privacy](#security-and-privacy)
 
 ---
 
-## مدیریت بیماران
+## Getting started
 
-### افزودن بیمار جدید
+### Logging in
 
-1. رفتن به منوی "بیماران" → "افزودن بیمار جدید"
-2. پر کردن فرم:
-   - اطلاعات شخصی (نام، سن، جنسیت)
-   - تاریخچه پزشکی
-   - عوامل خطر
-3. کلیک روی "ذخیره"
+1. Open the browser and go to the system address
+2. Enter your username and password
+3. Click "Log in"
 
-### مشاهده اطلاعات بیمار
+### Main dashboard
 
-1. جستجوی بیمار در لیست
-2. کلیک روی نام بیمار
-3. مشاهده:
-   - اطلاعات بالینی
-   - نتایج آزمایش
-   - تصاویر پزشکی
-   - تاریخچه درمان
-
-### افزودن داده‌های بالینی
-
-1. باز کردن صفحه بیمار
-2. رفتن به تب "داده‌های بالینی"
-3. کلیک روی "افزودن داده جدید"
-4. پر کردن فرم و ذخیره
+After logging in, the main dashboard includes:
+- **Overall statistics**: Number of patients, images, diagnoses
+- **Alerts**: Important items requiring attention
+- **Quick access**: Important links
 
 ---
 
-## تحلیل تصاویر
+## Patient management
 
-### آپلود تصویر
+### Adding a new patient
 
-1. رفتن به "تصاویر" → "آپلود تصویر"
-2. انتخاب بیمار
-3. انتخاب نوع تصویر (CT, MRI, Endoscopy)
-4. آپلود فایل
-5. کلیک روی "تحلیل"
+1. Go to the "Patients" → "Add new patient" menu
+2. Fill out the form:
+   - Personal information (name, age, sex)
+   - Medical history
+   - Risk factors
+3. Click "Save"
 
-### مشاهده نتایج
+### Viewing patient information
 
-پس از تحلیل، نتایج شامل:
-- **تشخیص**: احتمال سرطان
-- **Heatmap**: مناطق مهم تصویر
-- **توصیه‌ها**: پیشنهادات بالینی
+1. Search for the patient in the list
+2. Click on the patient's name
+3. View:
+   - Clinical information
+   - Test results
+   - Medical images
+   - Treatment history
 
-### استفاده از Explainable AI
+### Adding clinical data
 
-1. در صفحه نتایج، کلیک روی "توضیحات AI"
-2. مشاهده:
+1. Open the patient page
+2. Go to the "Clinical data" tab
+3. Click "Add new data"
+4. Fill in the form and save
+
+---
+
+## Image analysis
+
+### Uploading an image
+
+1. Go to "Images" → "Upload image"
+2. Select the patient
+3. Select the image type (CT, MRI, Endoscopy)
+4. Upload the file
+5. Click "Analyze"
+
+### Viewing results
+
+After analysis, the results include:
+- **Diagnosis**: Probability of cancer
+- **Heatmap**: Important regions of the image
+- **Recommendations**: Clinical suggestions
+
+### Using Explainable AI
+
+1. On the results page, click "AI explanations"
+2. View:
    - Saliency Maps
-   - مناطق مهم
-   - دلایل تصمیم AI
+   - Important regions
+   - Reasons for the AI's decision
 
 ---
 
-## پشتیبانی از تصمیم‌گیری بالینی
+## Clinical decision support
 
-### پیش‌بینی ریسک
+### Risk prediction
 
-1. باز کردن صفحه بیمار
-2. رفتن به "CDS" → "پیش‌بینی ریسک"
-3. مشاهده:
-   - امتیاز ریسک
-   - عوامل مؤثر
-   - توصیه‌ها
+1. Open the patient page
+2. Go to "CDS" → "Risk prediction"
+3. View:
+   - Risk score
+   - Contributing factors
+   - Recommendations
 
-### توصیه‌های درمانی
+### Treatment recommendations
 
-1. رفتن به "CDS" → "توصیه‌های درمانی"
-2. مشاهده:
-   - گزینه‌های درمان
-   - اولویت‌بندی
-   - رعایت دستورالعمل‌ها
+1. Go to "CDS" → "Treatment recommendations"
+2. View:
+   - Treatment options
+   - Prioritization
+   - Guideline compliance
 
-### پیش‌بینی پاسخ به درمان
+### Treatment response prediction
 
-1. رفتن به "CDS" → "پیش‌بینی پاسخ درمانی"
-2. مشاهده:
-   - احتمال پاسخ موفق
-   - عوامل مؤثر
-   - توصیه‌های بالینی
-
----
-
-## راهنمای جراحی Real-Time
-
-### استفاده در حین عمل
-
-1. اتصال سیستم به endoscope
-2. شروع جریان ویدیو
-3. مشاهده:
-   - مرزهای تومور (قرمز)
-   - حاشیه امن (زرد)
-   - کانتور برداشت (سبز)
-   - نقشه عمق
-
-### تفسیر نتایج
-
-- **قرمز**: مرزهای تومور
-- **زرد**: حاشیه امن برداشت
-- **سبز**: کانتور برداشت پیشنهادی
-- **آبی-قرمز**: نقشه عمق (آبی=سطحی، قرمز=عمیق)
+1. Go to "CDS" → "Treatment response prediction"
+2. View:
+   - Probability of a successful response
+   - Contributing factors
+   - Clinical recommendations
 
 ---
 
-## گزارش‌گیری
+## Real-Time surgical guidance
 
-### گزارش بیمار
+### Use during surgery
 
-1. باز کردن صفحه بیمار
-2. کلیک روی "گزارش"
-3. انتخاب نوع گزارش
-4. دانلود PDF
+1. Connect the system to the endoscope
+2. Start the video stream
+3. View:
+   - Tumor boundaries (red)
+   - Safe margin (yellow)
+   - Resection contour (green)
+   - Depth map
 
-### گزارش‌های آماری
+### Interpreting results
 
-1. رفتن به "گزارش‌ها" → "آمار"
-2. انتخاب بازه زمانی
-3. مشاهده آمار و نمودارها
-
----
-
-## امنیت و حریم خصوصی
-
-### کنترل دسترسی
-
-- هر کاربر فقط به داده‌های مجاز دسترسی دارد
-- دسترسی‌ها بر اساس نقش تعریف می‌شود
-
-### مدیریت رضایت‌نامه
-
-1. رفتن به "رضایت‌نامه‌ها"
-2. مشاهده وضعیت رضایت‌نامه‌های بیمار
-3. ثبت رضایت‌نامه جدید
-
-### انطباق با استانداردها
-
-سیستم با استانداردهای زیر انطباق دارد:
-- HIPAA (ایالات متحده)
-- GDPR (اروپا)
-- استانداردهای محلی
+- **Red**: Tumor boundaries
+- **Yellow**: Safe resection margin
+- **Green**: Suggested resection contour
+- **Blue-red**: Depth map (blue=superficial, red=deep)
 
 ---
 
-## نکات مهم
+## Reporting
 
-### بهترین روش‌ها
+### Patient report
 
-1. **همیشه نتایج AI را بررسی کنید**: AI یک ابزار کمکی است، نه جایگزین قضاوت بالینی
-2. **از Explainable AI استفاده کنید**: برای درک تصمیمات AI
-3. **داده‌ها را به‌روز نگه دارید**: اطلاعات دقیق = نتایج بهتر
-4. **از آموزش‌ها استفاده کنید**: ماژول‌های آموزش در دسترس هستند
+1. Open the patient page
+2. Click "Report"
+3. Select the report type
+4. Download the PDF
 
-### پشتیبانی
+### Statistical reports
 
-- **مستندات**: `/docs` برای API
-- **آموزش**: منوی "آموزش" در سیستم
-- **پشتیبانی فنی**: تماس با تیم IT
-
----
-
-## سوالات متداول
-
-### چگونه می‌توانم تصویر را آپلود کنم؟
-
-به "تصاویر" → "آپلود تصویر" بروید و فایل را انتخاب کنید.
-
-### نتایج تحلیل چقدر دقیق است؟
-
-دقت بستگی به کیفیت تصویر و نوع سرطان دارد. همیشه نتایج را با قضاوت بالینی ترکیب کنید.
-
-### آیا می‌توانم داده‌ها را صادر کنم؟
-
-بله، از منوی "گزارش‌ها" می‌توانید داده‌ها را صادر کنید.
+1. Go to "Reports" → "Statistics"
+2. Select the time range
+3. View the statistics and charts
 
 ---
 
-**نسخه:** 1.0  
-**تاریخ به‌روزرسانی:** 2024-12-19
+## Security and Privacy
+
+### Access control
+
+- Each user can access only the data they are permitted to see
+- Access rights are defined by role
+
+### Consent management
+
+1. Go to "Consent forms"
+2. View the status of the patient's consent forms
+3. Record a new consent form
+
+### Compliance with standards
+
+The system complies with the following standards:
+- HIPAA (United States)
+- GDPR (Europe)
+- Local standards
+
+---
+
+## Important Notes
+
+### Best practices
+
+1. **Always review the AI results**: AI is an aid, not a replacement for clinical judgment
+2. **Use Explainable AI**: To understand the AI's decisions
+3. **Keep the data up to date**: Accurate information = better results
+4. **Use the training**: Training modules are available
+
+### Support
+
+- **Documentation**: `/docs` for the API
+- **Training**: The "Training" menu in the system
+- **Technical support**: Contact the IT team
+
+---
+
+## Frequently asked questions
+
+### How can I upload an image?
+
+Go to "Images" → "Upload image" and select the file.
+
+### How accurate are the analysis results?
+
+Accuracy depends on the image quality and the type of cancer. Always combine the results with clinical judgment.
+
+### Can I export the data?
+
+Yes, you can export the data from the "Reports" menu.
+
+---
+
+**Version:** 1.0
+**Last updated:** 2024-12-19
 

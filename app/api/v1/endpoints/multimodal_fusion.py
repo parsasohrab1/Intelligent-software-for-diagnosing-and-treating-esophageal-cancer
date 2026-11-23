@@ -1,6 +1,6 @@
 """
 Multi-Modal Fusion API Endpoints
-API برای ادغام چندوجهی با Attention Mechanism
+API for multimodal fusion with an Attention Mechanism
 """
 import logging
 from typing import Dict, Optional, List
@@ -45,10 +45,10 @@ async def predict_multimodal(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    پیش‌بینی با ادغام چندوجهی
+    Prediction with multimodal fusion
     
-    ترکیب تصاویر آندوسکوپی، داده‌های رادیومیکس، و اطلاعات آزمایشگاهی/ژنتیکی
-    با استفاده از Attention Mechanism برای وزن‌دهی هوشمند
+    Combining endoscopic images, radiomics data, and laboratory/genetic information
+    using an Attention Mechanism for intelligent weighting
     """
     try:
         # Get patient
@@ -228,9 +228,9 @@ async def build_fusion_model(
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
     """
-    ساخت مدل ادغام چندوجهی با پارامترهای سفارشی
+    Build a multimodal fusion model with custom parameters
     
-    این endpoint برای توسعه‌دهندگان و محققان است
+    This endpoint is for developers and researchers
     """
     try:
         fusion_service = MultiModalFusionService()
@@ -278,7 +278,7 @@ async def build_fusion_model(
 async def get_model_info(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت اطلاعات مدل ادغام چندوجهی"""
+    """Get information about the multimodal fusion model"""
     return {
         "architecture": "Multi-Modal Attention Fusion",
         "description": "Innovative architecture for fusing multi-modal medical data using attention mechanism",

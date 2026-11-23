@@ -1,6 +1,6 @@
 """
 PACS (Picture Archiving and Communication System) Integration
-یکپارچه‌سازی با سیستم‌های PACS برای دریافت و ارسال تصاویر DICOM
+Integration with PACS systems for receiving and sending DICOM images
 """
 import logging
 from typing import Dict, Optional, List, Any
@@ -34,7 +34,7 @@ logger = logging.getLogger(__name__)
 
 
 class DICOMService(str, Enum):
-    """سرویس‌های DICOM"""
+    """DICOM services"""
     C_STORE = "c_store"  # Store images
     C_FIND = "c_find"  # Query/Find
     C_MOVE = "c_move"  # Move images
@@ -43,7 +43,7 @@ class DICOMService(str, Enum):
 
 @dataclass
 class PACSConnection:
-    """اطلاعات اتصال PACS"""
+    """PACS connection information"""
     host: str
     port: int
     ae_title: str  # Application Entity Title
@@ -52,7 +52,7 @@ class PACSConnection:
 
 
 class PACSIntegration:
-    """یکپارچه‌سازی با PACS"""
+    """Integration with PACS"""
 
     def __init__(self, connection: PACSConnection):
         self.connection = connection
@@ -93,10 +93,10 @@ class PACSIntegration:
         Store DICOM image to PACS (C-STORE)
         
         Args:
-            dicom_file_path: مسیر فایل DICOM
+            dicom_file_path: DICOM file path
             
         Returns:
-            نتیجه ذخیره‌سازی
+            Storage result
         """
         try:
             # Read DICOM file
@@ -149,12 +149,12 @@ class PACSIntegration:
         Query PACS for studies (C-FIND)
         
         Args:
-            patient_id: شناسه بیمار
-            study_date: تاریخ مطالعه
-            modality: نوع تصویربرداری
+            patient_id: patient ID
+            study_date: study date
+            modality: imaging type
             
         Returns:
-            لیست مطالعات
+            List of studies
         """
         try:
             # Create query dataset
@@ -216,10 +216,10 @@ class PACSIntegration:
         
         Args:
             study_instance_uid: Study Instance UID
-            destination_ae_title: عنوان AE مقصد (اگر None، به خود سیستم)
+            destination_ae_title: destination AE title (if None, the system itself)
             
         Returns:
-            نتیجه انتقال
+            Transfer result
         """
         try:
             # Create move request
@@ -279,10 +279,10 @@ class PACSIntegration:
         Receive DICOM image from PACS (as Storage SCP)
         
         Args:
-            dicom_file_path: مسیر ذخیره فایل
+            dicom_file_path: file save path
             
         Returns:
-            اطلاعات فایل دریافت شده
+            Information about the received file
         """
         try:
             # This would be implemented as a Storage SCP

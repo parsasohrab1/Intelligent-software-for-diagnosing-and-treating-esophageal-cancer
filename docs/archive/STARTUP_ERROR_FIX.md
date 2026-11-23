@@ -1,187 +1,187 @@
-# راهنمای رفع خطای Startup
+# Startup Error Fix Guide
 
-## خطا: Application startup failed
+## Error: Application startup failed
 
-این خطا معمولاً به دلیل مشکل در اتصال به Database (PostgreSQL) رخ می‌دهد.
+This error usually occurs because of a problem connecting to the Database (PostgreSQL).
 
-## علل احتمالی
+## Possible causes
 
-1. **Docker services در حال اجرا نیستند**
-2. **PostgreSQL container در حال اجرا نیست**
-3. **PostgreSQL هنوز آماده نیست (در حال راه‌اندازی)**
-4. **DATABASE_URL اشتباه است**
-5. **فایل .env موجود نیست یا نادرست است**
+1. **The Docker services are not running**
+2. **The PostgreSQL container is not running**
+3. **PostgreSQL is not ready yet (still starting up)**
+4. **DATABASE_URL is wrong**
+5. **The .env file does not exist or is incorrect**
 
-## راه‌حل گام به گام
+## Step-by-step solution
 
-### Step 1: بررسی Docker
+### Step 1: Check Docker
 
 ```powershell
-# بررسی Docker Desktop
-# باید Docker Desktop در حال اجرا باشد
+# Check Docker Desktop
+# Docker Desktop must be running
 
-# بررسی containers
+# Check the containers
 docker ps
 
-# باید PostgreSQL container را ببینید
+# You should see the PostgreSQL container
 ```
 
-### Step 2: راه‌اندازی Docker Services
+### Step 2: Start the Docker Services
 
 ```powershell
-# راه‌اندازی تمام services
+# Start all services
 docker-compose up -d
 
-# بررسی وضعیت
+# Check the status
 docker-compose ps
 
-# باید همه services "Up" باشند
+# All services should be "Up"
 ```
 
-### Step 3: منتظر بمانید
+### Step 3: Wait
 
-PostgreSQL نیاز به 10-15 ثانیه زمان دارد تا کاملاً راه‌اندازی شود.
+PostgreSQL needs 10-15 seconds to start up completely.
 
 ```powershell
-# بررسی logs
+# Check the logs
 docker-compose logs postgres
 
-# باید ببینید: "database system is ready to accept connections"
+# You should see: "database system is ready to accept connections"
 ```
 
-### Step 4: بررسی Database Connection
+### Step 4: Check the Database Connection
 
 ```powershell
-# تست اتصال
+# Test the connection
 python -c "from app.core.database import engine; conn = engine.connect(); print('OK'); conn.close()"
 ```
 
-### Step 5: بررسی .env File
+### Step 5: Check the .env File
 
 ```powershell
-# بررسی وجود .env
+# Check that .env exists
 Get-Content .env
 
-# باید DATABASE_URL داشته باشد:
+# It should contain DATABASE_URL:
 # DATABASE_URL=postgresql://inescape_user:inescape_password@localhost:5432/inescape
 ```
 
-### Step 6: راه‌اندازی Backend
+### Step 6: Start the Backend
 
 ```powershell
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-## استفاده از Script
+## Using the Script
 
 ```powershell
 .\scripts\fix_startup_error.ps1
 ```
 
-این script به صورت خودکار:
-- Docker services را بررسی می‌کند
-- .env file را بررسی می‌کند
-- Database connection را تست می‌کند
+This script automatically:
+- Checks the Docker services
+- Checks the .env file
+- Tests the Database connection
 
-## مشکلات رایج
+## Common Problems
 
-### مشکل 1: "Connection refused"
+### Problem 1: "Connection refused"
 
-**علت:** PostgreSQL در حال اجرا نیست
+**Cause:** PostgreSQL is not running
 
-**راه‌حل:**
+**Solution:**
 ```powershell
 docker-compose up -d
-# منتظر بمانید 10-15 ثانیه
+# Wait 10-15 seconds
 ```
 
-### مشکل 2: "Connection timeout"
+### Problem 2: "Connection timeout"
 
-**علت:** PostgreSQL هنوز آماده نیست
+**Cause:** PostgreSQL is not ready yet
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# بررسی logs
+# Check the logs
 docker-compose logs postgres
 
-# منتظر بمانید تا ببینید:
+# Wait until you see:
 # "database system is ready to accept connections"
 ```
 
-### مشکل 3: "Authentication failed"
+### Problem 3: "Authentication failed"
 
-**علت:** Username/Password اشتباه است
+**Cause:** The Username/Password is wrong
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# بررسی .env file
+# Check the .env file
 Get-Content .env | Select-String DATABASE_URL
 
-# باید با docker-compose.yml مطابقت داشته باشد
+# It must match docker-compose.yml
 ```
 
-### مشکل 4: "Database does not exist"
+### Problem 4: "Database does not exist"
 
-**علت:** Database ایجاد نشده است
+**Cause:** The Database has not been created
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# Database به صورت خودکار ایجاد می‌شود
-# اما می‌توانید دستی ایجاد کنید:
+# The Database is created automatically
+# But you can create it manually:
 docker-compose exec postgres psql -U inescape_user -c "CREATE DATABASE inescape;"
 ```
 
 ## Checklist
 
-- [ ] Docker Desktop در حال اجرا است
-- [ ] `docker-compose up -d` اجرا شده است
-- [ ] PostgreSQL container در حال اجرا است (`docker ps`)
-- [ ] PostgreSQL آماده است (logs را بررسی کنید)
-- [ ] فایل `.env` موجود است
-- [ ] `DATABASE_URL` در `.env` صحیح است
-- [ ] 10-15 ثانیه صبر کرده‌اید
+- [ ] Docker Desktop is running
+- [ ] `docker-compose up -d` has been run
+- [ ] The PostgreSQL container is running (`docker ps`)
+- [ ] PostgreSQL is ready (check the logs)
+- [ ] The `.env` file exists
+- [ ] `DATABASE_URL` in `.env` is correct
+- [ ] You have waited 10-15 seconds
 
-## دستورات مفید
+## Useful Commands
 
 ```powershell
-# بررسی وضعیت containers
+# Check the containers' status
 docker-compose ps
 
-# بررسی logs
+# Check the logs
 docker-compose logs postgres
 
 # Restart services
 docker-compose restart
 
-# Stop و Start مجدد
+# Stop and Start again
 docker-compose down
 docker-compose up -d
 
-# بررسی connection
+# Check the connection
 python -c "from app.core.database import engine; engine.connect()"
 ```
 
-## اگر هنوز کار نمی‌کند
+## If it still does not work
 
-1. **Docker Desktop را restart کنید**
-2. **تمام containers را stop و start کنید:**
+1. **Restart Docker Desktop**
+2. **Stop and start all the containers:**
    ```powershell
    docker-compose down
    docker-compose up -d
    ```
-3. **Logs را بررسی کنید:**
+3. **Check the logs:**
    ```powershell
    docker-compose logs
    ```
-4. **Port را بررسی کنید:**
+4. **Check the port:**
    ```powershell
    netstat -ano | findstr :5432
    ```
 
-## نکات مهم
+## Important Notes
 
-1. **همیشه ابتدا Docker را راه‌اندازی کنید**
-2. **10-15 ثانیه صبر کنید** تا PostgreSQL آماده شود
-3. **Logs را بررسی کنید** برای اطمینان از آماده بودن
-4. **Backend را بعد از Docker راه‌اندازی کنید**
+1. **Always start Docker first**
+2. **Wait 10-15 seconds** for PostgreSQL to be ready
+3. **Check the logs** to make sure it is ready
+4. **Start the Backend after Docker**
 

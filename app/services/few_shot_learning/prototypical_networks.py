@@ -1,8 +1,8 @@
 """
 Prototypical Networks for Few-Shot Learning
-شبکه‌های Prototypical برای یادگیری با داده‌های کم
+Prototypical networks for learning with little data
 
-این معماری برای تشخیص زیرگونه‌های نادر سرطان مری طراحی شده است.
+This architecture is designed for detecting rare subtypes of esophageal cancer.
 """
 import logging
 import numpy as np
@@ -43,21 +43,21 @@ TensorType = Any
 
 @dataclass
 class FewShotTask:
-    """Task برای Few-Shot Learning"""
-    support_set: np.ndarray  # نمونه‌های support (N-way, K-shot)
+    """Task for Few-Shot Learning"""
+    support_set: np.ndarray  # support samples (N-way, K-shot)
     support_labels: np.ndarray
-    query_set: np.ndarray  # نمونه‌های query
+    query_set: np.ndarray  # query samples
     query_labels: np.ndarray
-    n_way: int  # تعداد کلاس‌ها
-    k_shot: int  # تعداد نمونه در هر کلاس
+    n_way: int  # number of classes
+    k_shot: int  # number of samples per class
 
 
 class PrototypicalNetwork:
     """
-    Prototypical Network برای Few-Shot Learning
+    Prototypical Network for Few-Shot Learning
     
-    این شبکه با یادگیری یک embedding space که در آن نمونه‌های هر کلاس
-    به یک prototype نزدیک می‌شوند، کار می‌کند.
+    This network works by learning an embedding space in which the samples of each class
+    move close to a prototype.
     """
     
     def __init__(
@@ -68,9 +68,9 @@ class PrototypicalNetwork:
     ):
         """
         Args:
-            embedding_dim: بعد embedding
-            use_transfer_learning: استفاده از transfer learning
-            base_model: مدل پایه برای transfer learning
+            embedding_dim: embedding dimension
+            use_transfer_learning: whether to use transfer learning
+            base_model: base model for transfer learning
         """
         self.embedding_dim = embedding_dim
         self.use_transfer_learning = use_transfer_learning
@@ -83,11 +83,11 @@ class PrototypicalNetwork:
         architecture: str = "cnn"
     ) -> Model:
         """
-        ساخت شبکه embedding
+        Build the embedding network
         
         Args:
-            input_shape: شکل ورودی
-            architecture: نوع معماری (cnn, resnet, efficientnet)
+            input_shape: input shape
+            architecture: architecture type (cnn, resnet, efficientnet)
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -123,7 +123,7 @@ class PrototypicalNetwork:
         return self.embedding_model
     
     def _build_cnn_embedding(self, inputs: TensorType) -> TensorType:
-        """ساخت CNN embedding"""
+        """Build a CNN embedding"""
         x = layers.Conv2D(64, (3, 3), padding='same', activation='relu')(inputs)
         x = layers.BatchNormalization()(x)
         x = layers.MaxPooling2D((2, 2))(x)
@@ -139,7 +139,7 @@ class PrototypicalNetwork:
         return x
     
     def _build_resnet_embedding(self, inputs: TensorType) -> TensorType:
-        """ساخت ResNet-like embedding"""
+        """Build a ResNet-like embedding"""
         # Simplified ResNet blocks
         x = layers.Conv2D(64, (7, 7), strides=2, padding='same')(inputs)
         x = layers.BatchNormalization()(x)
@@ -178,11 +178,11 @@ class PrototypicalNetwork:
         support_labels: np.ndarray
     ) -> Dict[int, np.ndarray]:
         """
-        محاسبه prototypes برای هر کلاس
+        Compute the prototypes for each class
         
         Args:
-            support_set: نمونه‌های support
-            support_labels: برچسب‌های support
+            support_set: support samples
+            support_labels: support labels
             
         Returns:
             Dictionary mapping class_id to prototype
@@ -210,11 +210,11 @@ class PrototypicalNetwork:
         prototypes: Dict[int, np.ndarray]
     ) -> Tuple[np.ndarray, np.ndarray]:
         """
-        پیش‌بینی برای query set
+        Predict for the query set
         
         Args:
-            query_set: نمونه‌های query
-            prototypes: prototypes هر کلاس
+            query_set: query samples
+            prototypes: prototypes of each class
             
         Returns:
             (predictions, distances)
@@ -250,12 +250,12 @@ class PrototypicalNetwork:
         learning_rate: float = 0.001
     ) -> Dict[str, Any]:
         """
-        آموزش روی یک episode
+        Train on one episode
         
         Args:
             task: Few-shot task
-            epochs: تعداد epochs
-            learning_rate: نرخ یادگیری
+            epochs: number of epochs
+            learning_rate: learning rate
             
         Returns:
             Training history
@@ -310,7 +310,7 @@ class PrototypicalNetwork:
         return history
     
     def _prototypical_loss(self, y_true, y_pred):
-        """Loss function برای prototypical networks"""
+        """Loss function for prototypical networks"""
         # This is a placeholder - actual implementation would compute
         # distances to prototypes and use cross-entropy
         return keras.losses.sparse_categorical_crossentropy(y_true, y_pred)
@@ -321,7 +321,7 @@ class PrototypicalNetwork:
         query_labels: np.ndarray,
         prototypes: Dict[int, np.ndarray]
     ) -> float:
-        """محاسبه loss برای یک episode"""
+        """Compute the loss for one episode"""
         query_embeddings = self.embedding_model.predict(query_set, verbose=0)
         
         # Compute distances to all prototypes

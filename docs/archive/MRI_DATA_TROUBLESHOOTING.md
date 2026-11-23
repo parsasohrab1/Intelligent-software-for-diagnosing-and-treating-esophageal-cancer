@@ -1,44 +1,44 @@
 # Troubleshooting: Failed to Load MRI Data
 
-## مشکل: "Failed to load MRI data"
+## Problem: "Failed to load MRI data"
 
-این خطا معمولاً به این دلایل رخ می‌دهد:
-1. هیچ MRI data در database نیست
-2. Backend در حال اجرا نیست
-3. API endpoint در دسترس نیست
-4. مشکل در اتصال Frontend به Backend
+This error usually occurs for these reasons:
+1. There is no MRI data in the database
+2. The Backend is not running
+3. The API endpoint is not available
+4. A problem in the Frontend's connection to the Backend
 
-## راه‌حل‌های سریع
+## Quick solutions
 
-### 1. بررسی وجود داده
+### 1. Check that data exists
 
 ```powershell
-# بررسی MRI data در database
+# Check the MRI data in the database
 python scripts/check_mri_data.py
 ```
 
-### 2. تولید داده‌های MRI
+### 2. Generate MRI data
 
-#### Option A: استفاده از Script (مستقیم در Database)
+#### Option A: Using the Script (directly in the Database)
 
 ```powershell
 python scripts/generate_and_display_mri_data.py
 ```
 
-این script:
-- داده‌های synthetic تولید می‌کند
-- شامل MRI images می‌شود
-- مستقیماً در database ذخیره می‌کند
+This script:
+- Generates synthetic data
+- Includes MRI images
+- Saves directly in the database
 
-#### Option B: استفاده از API
+#### Option B: Using the API
 
 ```powershell
-# با curl
+# With curl
 curl -X POST http://127.0.0.1:8001/api/v1/synthetic-data/generate `
   -H "Content-Type: application/json" `
   -d '{"n_patients": 50, "cancer_ratio": 0.4, "save_to_db": true}'
 
-# یا با PowerShell
+# Or with PowerShell
 $body = @{
     n_patients = 50
     cancer_ratio = 0.4
@@ -51,103 +51,103 @@ Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/synthetic-data/generate" `
   -Body $body
 ```
 
-#### Option C: استفاده از Script API-based
+#### Option C: Using the API-based Script
 
 ```powershell
 python scripts/generate_mri_data.py
 ```
 
-### 3. بررسی Backend
+### 3. Check the Backend
 
 ```powershell
-# تست Health endpoint
+# Test the Health endpoint
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 
-# تست MRI endpoint
+# Test the MRI endpoint
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri"
 
-# تست Reports endpoint
+# Test the Reports endpoint
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri/reports"
 ```
 
-### 4. بررسی Frontend
+### 4. Check the Frontend
 
-در Browser DevTools (F12):
-1. **Console tab:** خطاها را بررسی کنید
+In the Browser DevTools (F12):
+1. **Console tab:** Check for errors
 2. **Network tab:** 
-   - Request به `/api/v1/imaging/mri/reports` را بررسی کنید
-   - Status code را بررسی کنید
-   - Response را بررسی کنید
+   - Check the request to `/api/v1/imaging/mri/reports`
+   - Check the status code
+   - Check the response
 
-## مشکلات رایج
+## Common Problems
 
-### مشکل 1: "No MRI data found"
+### Problem 1: "No MRI data found"
 
-**علت:** هیچ MRI data در database نیست
+**Cause:** There is no MRI data in the database
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# تولید داده
+# Generate data
 python scripts/generate_and_display_mri_data.py
 ```
 
-### مشکل 2: "Network Error" یا "Failed to fetch"
+### Problem 2: "Network Error" or "Failed to fetch"
 
-**علت:** Backend در حال اجرا نیست یا Frontend نمی‌تواند به آن متصل شود
+**Cause:** The Backend is not running or the Frontend cannot connect to it
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. بررسی Backend
+# 1. Check the Backend
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 
-# 2. راه‌اندازی Backend
+# 2. Start the Backend
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 
-# 3. بررسی API URL در frontend/.env
-# باید باشد: VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
+# 3. Check the API URL in frontend/.env
+# It should be: VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
 ```
 
-### مشکل 3: "404 Not Found"
+### Problem 3: "404 Not Found"
 
-**علت:** API endpoint اشتباه است یا route ثبت نشده
+**Cause:** The API endpoint is wrong or the route is not registered
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# بررسی routes
+# Check the routes
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/docs"
-# در Swagger UI، endpoint /api/v1/imaging/mri/reports را بررسی کنید
+# In Swagger UI, check the /api/v1/imaging/mri/reports endpoint
 ```
 
-### مشکل 4: "CORS Error"
+### Problem 4: "CORS Error"
 
-**علت:** CORS configuration مشکل دارد
+**Cause:** The CORS configuration has a problem
 
-**راه‌حل:**
-- بررسی `app/main.py` برای CORS settings
-- بررسی `settings.CORS_ORIGINS` در `app/core/config.py`
+**Solution:**
+- Check `app/main.py` for the CORS settings
+- Check `settings.CORS_ORIGINS` in `app/core/config.py`
 
-### مشکل 5: "Database connection error"
+### Problem 5: "Database connection error"
 
-**علت:** Docker services در حال اجرا نیستند
+**Cause:** The Docker services are not running
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# راه‌اندازی Docker services
+# Start the Docker services
 docker-compose up -d
 
-# بررسی services
+# Check the services
 docker ps
 ```
 
-## بررسی کامل
+## Full check
 
-### Step 1: بررسی Database
+### Step 1: Check the Database
 
 ```powershell
 python scripts/check_mri_data.py
 ```
 
-### Step 2: بررسی Backend API
+### Step 2: Check the Backend API
 
 ```powershell
 # Health check
@@ -160,14 +160,14 @@ Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri"
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri/reports"
 ```
 
-### Step 3: بررسی Frontend
+### Step 3: Check the Frontend
 
-1. Browser DevTools را باز کنید (F12)
-2. Console tab را بررسی کنید
-3. Network tab را بررسی کنید
-4. Request به `/api/v1/imaging/mri/reports` را بررسی کنید
+1. Open the Browser DevTools (F12)
+2. Check the Console tab
+3. Check the Network tab
+4. Check the request to `/api/v1/imaging/mri/reports`
 
-### Step 4: تولید داده (اگر لازم باشد)
+### Step 4: Generate data (if needed)
 
 ```powershell
 python scripts/generate_and_display_mri_data.py
@@ -176,45 +176,45 @@ python scripts/generate_and_display_mri_data.py
 ## API Endpoints
 
 ### GET `/api/v1/imaging/mri`
-لیست تمام MRI images
+List of all MRI images
 
 ### GET `/api/v1/imaging/mri/reports`
-لیست تمام MRI reports با patient details
+List of all MRI reports with patient details
 
 ### GET `/api/v1/imaging/mri/{image_id}`
-MRI image خاص
+A specific MRI image
 
 ### GET `/api/v1/imaging/mri/{image_id}/report`
-MRI report خاص با patient details
+A specific MRI report with patient details
 
 ## Frontend Code
 
-Frontend از این endpoint استفاده می‌کند:
+The Frontend uses this endpoint:
 ```typescript
 // frontend/src/pages/MRIDashboard.tsx
 const response = await api.get('/imaging/mri/reports', { params })
 ```
 
-که به این URL تبدیل می‌شود:
+which is converted to this URL:
 ```
 http://127.0.0.1:8001/api/v1/imaging/mri/reports
 ```
 
 ## Checklist
 
-- [ ] Docker services در حال اجرا هستند
-- [ ] Backend در حال اجرا است (پورت 8001)
-- [ ] Frontend در حال اجرا است (پورت 3000)
-- [ ] MRI data در database وجود دارد
-- [ ] API endpoint کار می‌کند
-- [ ] Frontend می‌تواند به Backend متصل شود
-- [ ] CORS settings صحیح است
+- [ ] The Docker services are running
+- [ ] The Backend is running (port 8001)
+- [ ] The Frontend is running (port 3000)
+- [ ] MRI data exists in the database
+- [ ] The API endpoint works
+- [ ] The Frontend can connect to the Backend
+- [ ] The CORS settings are correct
 
-## اگر هنوز کار نمی‌کند
+## If it still does not work
 
-1. تمام logs را بررسی کنید (Backend و Frontend)
-2. Browser DevTools را بررسی کنید
-3. Database را مستقیماً بررسی کنید
-4. API را مستقیماً تست کنید (Postman یا curl)
-5. Frontend code را بررسی کنید
+1. Check all the logs (Backend and Frontend)
+2. Check Browser DevTools
+3. Check the Database directly
+4. Test the API directly (Postman or curl)
+5. Check the Frontend code
 

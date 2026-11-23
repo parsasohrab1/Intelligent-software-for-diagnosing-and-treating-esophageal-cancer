@@ -60,7 +60,7 @@ async def create_regulatory_submission(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """ایجاد ارسال نظارتی جدید"""
+    """Create a new regulatory submission"""
     tracker = RegulatoryTracker(db)
     submission = tracker.create_submission(
         standard=request.standard,
@@ -76,7 +76,7 @@ async def get_submission_status(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت وضعیت ارسال نظارتی"""
+    """Get the status of a regulatory submission"""
     tracker = RegulatoryTracker(db)
     status = tracker.get_submission_status(submission_id)
     return status
@@ -87,7 +87,7 @@ async def get_compliance_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """خلاصه وضعیت انطباق"""
+    """Compliance status summary"""
     tracker = RegulatoryTracker(db)
     summary = tracker.get_compliance_summary()
     return summary
@@ -109,7 +109,7 @@ async def create_validation_protocol(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """ایجاد پروتکل اعتبارسنجی"""
+    """Create a validation protocol"""
     validation = ValidationDocumentation(db)
     protocol = validation.create_protocol(
         validation_type=request.validation_type,
@@ -127,7 +127,7 @@ async def get_protocol_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """خلاصه پروتکل اعتبارسنجی"""
+    """Validation protocol summary"""
     validation = ValidationDocumentation(db)
     summary = validation.get_protocol_summary(protocol_id)
     return summary
@@ -140,7 +140,7 @@ async def get_quality_metrics(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت معیارهای کیفیت"""
+    """Get quality metrics"""
     qa = QualityAssurance(db)
     metrics = qa.get_quality_metrics()
     return metrics
@@ -163,7 +163,7 @@ async def create_risk(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """ایجاد ریسک"""
+    """Create a risk"""
     risk_mgmt = RiskManagement(db)
     risk = risk_mgmt.create_risk(
         risk_number=request.risk_number,
@@ -185,7 +185,7 @@ async def get_risk_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """خلاصه ریسک‌ها"""
+    """Risk summary"""
     risk_mgmt = RiskManagement(db)
     summary = risk_mgmt.get_risk_summary()
     return summary
@@ -207,7 +207,7 @@ async def create_change_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ایجاد درخواست تغییر"""
+    """Create a change request"""
     change_control = ChangeControl(db)
     change = change_control.create_change_request(
         change_number=request.change_number,
@@ -225,7 +225,7 @@ async def get_change_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """خلاصه تغییرات"""
+    """Change summary"""
     change_control = ChangeControl(db)
     summary = change_control.get_change_summary()
     return summary
@@ -246,7 +246,7 @@ async def create_software_item(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """ایجاد آیتم نرم‌افزاری"""
+    """Create a software item"""
     lifecycle = SoftwareLifecycle(db)
     item = lifecycle.create_software_item(
         item_name=request.item_name,
@@ -263,7 +263,7 @@ async def get_lifecycle_summary(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """خلاصه چرخه حیات"""
+    """Lifecycle summary"""
     lifecycle = SoftwareLifecycle(db)
     summary = lifecycle.get_lifecycle_summary(item_id)
     return summary

@@ -1,6 +1,6 @@
 """
 Real-Time Tumor Segmentation for Endoscopy
-تشخیص مرزهای تومور به صورت Real-Time در تصاویر آندوسکوپی
+Real-Time detection of tumor boundaries in endoscopy images
 """
 import logging
 import numpy as np
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 class EndoscopyMode(str, Enum):
-    """حالت‌های آندوسکوپی"""
+    """Endoscopy modes"""
     NBI = "nbi"  # Narrow Band Imaging
     WLI = "wli"  # White Light Imaging
     AUTO = "auto"  # Auto-detect
@@ -22,18 +22,18 @@ class EndoscopyMode(str, Enum):
 
 @dataclass
 class TumorBoundary:
-    """مرزهای تومور"""
+    """Tumor boundaries"""
     contour: np.ndarray  # Contour points
-    area: float  # مساحت تومور
-    perimeter: float  # محیط تومور
-    centroid: Tuple[float, float]  # مرکز جرم
+    area: float  # tumor area
+    perimeter: float  # tumor perimeter
+    centroid: Tuple[float, float]  # center of mass
     bbox: Tuple[int, int, int, int]  # Bounding box (x, y, w, h)
-    confidence: float  # اطمینان از تشخیص
+    confidence: float  # detection confidence
 
 
 @dataclass
 class SegmentationResult:
-    """نتیجه segmentation"""
+    """Segmentation result"""
     frame_id: int
     timestamp: float
     processing_time_ms: float
@@ -45,7 +45,7 @@ class SegmentationResult:
 
 
 class TumorSegmentation:
-    """Segmentation مرزهای تومور در تصاویر آندوسکوپی"""
+    """Segmentation of tumor boundaries in endoscopy images"""
 
     def __init__(self, mode: EndoscopyMode = EndoscopyMode.AUTO):
         self.mode = mode
@@ -58,15 +58,15 @@ class TumorSegmentation:
         model: Optional[Any] = None
     ) -> SegmentationResult:
         """
-        Segmentation مرزهای تومور
+        Segmentation of tumor boundaries
         
         Args:
-            frame: فریم آندوسکوپی (NBI یا WLI)
-            mode: حالت آندوسکوپی
-            model: مدل segmentation (اختیاری)
+            frame: endoscopy frame (NBI or WLI)
+            mode: endoscopy mode
+            model: segmentation model (optional)
             
         Returns:
-            نتیجه segmentation
+            Segmentation result
         """
         start_time = datetime.now().timestamp()
         frame_id = 0  # Will be set by caller
@@ -121,7 +121,7 @@ class TumorSegmentation:
             )
 
     def _detect_endoscopy_mode(self, frame: np.ndarray) -> EndoscopyMode:
-        """تشخیص خودکار حالت آندوسکوپی"""
+        """Automatically detect the endoscopy mode"""
         try:
             # NBI typically has more blue/green tones
             # WLI has more natural colors
@@ -144,7 +144,7 @@ class TumorSegmentation:
             return EndoscopyMode.WLI
 
     def _preprocess_for_mode(self, frame: np.ndarray, mode: EndoscopyMode) -> np.ndarray:
-        """پیش‌پردازش بر اساس حالت"""
+        """Mode-based preprocessing"""
         try:
             if mode == EndoscopyMode.NBI:
                 # NBI preprocessing: enhance contrast
@@ -173,7 +173,7 @@ class TumorSegmentation:
             return frame
 
     def _segment_with_model(self, preprocessed: np.ndarray, model: Any) -> np.ndarray:
-        """Segmentation با مدل ML"""
+        """Segmentation with an ML model"""
         try:
             # Prepare input
             input_shape = (224, 224)  # Standard input size
@@ -219,7 +219,7 @@ class TumorSegmentation:
             return self._segment_rule_based(preprocessed, EndoscopyMode.WLI)
 
     def _segment_rule_based(self, preprocessed: np.ndarray, mode: EndoscopyMode) -> np.ndarray:
-        """Segmentation بر اساس قوانین (fallback)"""
+        """Rule-based segmentation (fallback)"""
         try:
             # Apply Gaussian blur
             blurred = cv2.GaussianBlur(preprocessed, (5, 5), 0)
@@ -259,7 +259,7 @@ class TumorSegmentation:
             return np.zeros_like(preprocessed, dtype=np.uint8)
 
     def _extract_boundaries(self, mask: np.ndarray) -> List[TumorBoundary]:
-        """استخراج مرزهای تومور"""
+        """Extract the tumor boundaries"""
         boundaries = []
         
         try:
@@ -319,7 +319,7 @@ class TumorSegmentation:
         mask: np.ndarray,
         boundaries: List[TumorBoundary]
     ) -> np.ndarray:
-        """ایجاد overlay با مرزهای تومور"""
+        """Create an overlay with the tumor boundaries"""
         try:
             overlay = frame.copy()
             
@@ -366,7 +366,7 @@ class TumorSegmentation:
             return frame
 
     def _calculate_confidence(self, mask: np.ndarray, boundaries: List[TumorBoundary]) -> float:
-        """محاسبه اطمینان کلی"""
+        """Compute the overall confidence"""
         try:
             if len(boundaries) == 0:
                 return 0.0

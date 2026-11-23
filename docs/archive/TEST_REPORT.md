@@ -1,24 +1,24 @@
-# گزارش تست - INEsCape
+# Test Report - INEsCape
 
-**تاریخ:** 2024-12-19  
-**وضعیت:** در حال اجرا
+**Date:** 2024-12-19
+**Status:** Running
 
-## 📊 خلاصه نتایج
+## 📊 Summary of results
 
-### تست‌های اجرا شده
+### Tests run
 
 - ✅ **Unit Tests:** 11 passed
-- ⚠️ **Integration Tests:** برخی نیاز به database
-- ⚠️ **E2E Tests:** نیاز به services در حال اجرا
+- ⚠️ **Integration Tests:** Some need a database
+- ⚠️ **E2E Tests:** Require running services
 - ✅ **Usability Tests:** Passing
 
 ### Coverage
 
 - **Current:** 38%
 - **Target:** 80%
-- **Status:** نیاز به بهبود
+- **Status:** Needs improvement
 
-## ✅ تست‌های موفق
+## ✅ Successful tests
 
 ### Health Endpoint
 - ✅ Root endpoint
@@ -40,15 +40,15 @@
 - ✅ OpenAPI schema available
 - ✅ Error messages clear
 
-## ⚠️ تست‌های نیازمند Services
+## ⚠️ Tests requiring Services
 
-این تست‌ها نیاز به Docker services دارند:
+These tests need the Docker services:
 
-- Integration tests (نیاز به PostgreSQL, MongoDB, Redis)
-- E2E tests (نیاز به تمام services)
-- Performance tests (نیاز به running server)
+- Integration tests (require PostgreSQL, MongoDB, Redis)
+- E2E tests (require all services)
+- Performance tests (require a running server)
 
-## 🔧 راه‌اندازی برای تست کامل
+## 🔧 Setup for a full test
 
 ```bash
 # 1. Start Docker services
@@ -82,25 +82,25 @@ pytest --cov=app --cov-report=html
 - `data_collectors/`: 18-23%
 - `ml_models/`: 28-34%
 
-## 🎯 توصیه‌ها برای بهبود Coverage
+## 🎯 Recommendations for improving Coverage
 
-1. **افزودن تست‌های بیشتر برای:**
+1. **Add more tests for:**
    - CDS services
    - Data collectors
    - ML models
    - API endpoints
 
-2. **Mock کردن dependencies:**
+2. **Mock dependencies:**
    - Database connections
    - External APIs
    - File operations
 
-3. **تست edge cases:**
+3. **Test edge cases:**
    - Error handling
    - Invalid inputs
    - Boundary conditions
 
-## 🧪 دستورات تست
+## 🧪 Test commands
 
 ```bash
 # Run all tests
@@ -121,25 +121,25 @@ pytest -v
 pytest tests/test_health.py -v
 ```
 
-## 📝 نتایج
+## 📝 Results
 
-### بدون Services (Unit Tests)
+### Without Services (Unit Tests)
 - ✅ 11 tests passed
 - ✅ 0 tests failed
 - ⏱️ Execution time: ~3 seconds
 
-### با Services (Full Test Suite)
-- ⚠️ نیاز به Docker services
-- ⚠️ برخی tests نیاز به database
+### With Services (Full Test Suite)
+- ⚠️ Requires the Docker services
+- ⚠️ Some tests need a database
 
 ## 🔄 Next Steps
 
-1. راه‌اندازی Docker services
-2. اجرای integration tests
-3. بهبود coverage
-4. افزودن تست‌های بیشتر
+1. Start the Docker services
+2. Run the integration tests
+3. Improve coverage
+4. Add more tests
 
 ---
 
-**برای اجرای تست کامل:** ابتدا Docker services را راه‌اندازی کنید.
+**To run the full test:** First start the Docker services.
 

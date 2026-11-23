@@ -1,6 +1,6 @@
 """
 Real-Time Surgical Guidance System
-سیستم راهنمای جراحی Real-Time برای آندوسکوپی
+Real-Time surgical guidance system for endoscopy
 """
 import logging
 import numpy as np
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class SurgicalGuidanceResult:
-    """نتیجه راهنمای جراحی"""
+    """Surgical guidance result"""
     frame_id: int
     timestamp: float
     processing_time_ms: float
@@ -40,7 +40,7 @@ class SurgicalGuidanceResult:
 
 
 class SurgicalGuidanceSystem:
-    """سیستم راهنمای جراحی Real-Time"""
+    """Real-Time surgical guidance system"""
 
     def __init__(self, endoscopy_mode: EndoscopyMode = EndoscopyMode.AUTO):
         self.segmentation = TumorSegmentation(mode=endoscopy_mode)
@@ -57,18 +57,18 @@ class SurgicalGuidanceSystem:
         custom_margin_mm: Optional[float] = None
     ) -> SurgicalGuidanceResult:
         """
-        پردازش یک فریم برای راهنمای جراحی
+        Process a frame for surgical guidance
         
         Args:
-            frame: فریم آندوسکوپی
-            frame_id: شناسه فریم
-            endoscopy_mode: حالت آندوسکوپی
-            segmentation_model: مدل segmentation
-            depth_model: مدل تخمین عمق
-            custom_margin_mm: حاشیه سفارشی
+            frame: endoscopy frame
+            frame_id: frame ID
+            endoscopy_mode: endoscopy mode
+            segmentation_model: segmentation model
+            depth_model: depth estimation model
+            custom_margin_mm: custom margin
             
         Returns:
-            نتیجه راهنمای جراحی
+            Surgical guidance result
         """
         start_time = datetime.now().timestamp()
         
@@ -184,7 +184,7 @@ class SurgicalGuidanceSystem:
         depth_estimation: DepthEstimation,
         safe_margin: SafeMargin
     ) -> np.ndarray:
-        """ایجاد overlay جامع"""
+        """Create a comprehensive overlay"""
         try:
             overlay = frame.copy()
             
@@ -229,7 +229,7 @@ class SurgicalGuidanceSystem:
             return frame
 
     def _colorize_depth(self, depth_map: np.ndarray) -> np.ndarray:
-        """رنگ‌آمیزی نقشه عمق"""
+        """Colorize the depth map"""
         try:
             # Normalize depth map
             if depth_map.max() > 0:
@@ -251,7 +251,7 @@ class SurgicalGuidanceSystem:
         depth_estimation: DepthEstimation,
         safe_margin: SafeMargin
     ):
-        """افزودن حاشیه‌نویسی متنی"""
+        """Add text annotation"""
         try:
             y_offset = 30
             line_height = 25

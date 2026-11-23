@@ -1,26 +1,26 @@
 # Troubleshooting: ERR_CONNECTION_REFUSED
 
-## مشکل: ERR_CONNECTION_REFUSED
+## Problem: ERR_CONNECTION_REFUSED
 
-اگر خطای `ERR_CONNECTION_REFUSED` می‌بینید، این به معنی است که:
-- Server در حال اجرا نیست
-- یا پورت در دسترس نیست
+If you see an `ERR_CONNECTION_REFUSED` error, it means that:
+- The server is not running
+- Or the port is not available
 
-## راه‌حل‌های سریع
+## Quick solutions
 
-### 1. بررسی وضعیت Servers
+### 1. Check the Servers status
 
 ```powershell
-# بررسی پورت‌ها
+# Check the ports
 Get-NetTCPConnection -LocalPort 8001  # Backend
 Get-NetTCPConnection -LocalPort 3000  # Frontend
 
-# بررسی processes
+# Check the processes
 Get-Process python | Where-Object { $_.CommandLine -like "*uvicorn*" }
 Get-Process node
 ```
 
-### 2. راه‌اندازی Servers
+### 2. Start the Servers
 
 #### Backend:
 ```powershell
@@ -33,103 +33,103 @@ cd frontend
 npm run dev
 ```
 
-یا از script استفاده کنید:
+Or use the script:
 ```powershell
 .\scripts\start_all.ps1
 ```
 
-### 3. بررسی Docker Services
+### 3. Check the Docker Services
 
-Backend نیاز به Docker services دارد:
+The Backend needs the Docker services:
 
 ```powershell
-# بررسی Docker services
+# Check the Docker services
 docker ps
 
-# راه‌اندازی Docker services
+# Start the Docker services
 docker-compose up -d
 ```
 
-### 4. بررسی Browser
+### 4. Check the Browser
 
 1. **Hard Refresh:** `Ctrl + F5`
 2. **Clear Cache:** `Ctrl + Shift + Delete`
 3. **Incognito Mode:** `Ctrl + Shift + N`
-4. **URL را دوباره تایپ کنید:** `http://localhost:3000`
+4. **Retype the URL:** `http://localhost:3000`
 
-### 5. بررسی Firewall
+### 5. Check the Firewall
 
 ```powershell
-# بررسی firewall rules
+# Check the firewall rules
 Get-NetFirewallRule | Where-Object { $_.DisplayName -like "*Python*" -or $_.DisplayName -like "*Node*" }
 ```
 
-## مشکلات رایج
+## Common Problems
 
-### مشکل 1: Backend شروع نمی‌شود
+### Problem 1: The Backend does not start
 
-**علل احتمالی:**
-- Docker services در حال اجرا نیستند
-- پورت 8001 توسط process دیگری استفاده می‌شود
-- Dependencies نصب نشده‌اند
+**Possible causes:**
+- The Docker services are not running
+- Port 8001 is being used by another process
+- The dependencies are not installed
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. بررسی Docker
+# 1. Check Docker
 docker ps
 
-# 2. راه‌اندازی Docker
+# 2. Start Docker
 docker-compose up -d
 
-# 3. بررسی پورت
+# 3. Check the port
 netstat -ano | findstr :8001
 
-# 4. توقف process (اگر لازم باشد)
+# 4. Stop the process (if necessary)
 taskkill /PID <PID> /F
 ```
 
-### مشکل 2: Frontend شروع نمی‌شود
+### Problem 2: The Frontend does not start
 
-**علل احتمالی:**
-- `node_modules` نصب نشده
-- پورت 3000 در حال استفاده است
-- خطا در `package.json`
+**Possible causes:**
+- `node_modules` is not installed
+- Port 3000 is in use
+- An error in `package.json`
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. نصب dependencies
+# 1. Install the dependencies
 cd frontend
 npm install
 
-# 2. بررسی پورت
+# 2. Check the port
 netstat -ano | findstr :3000
 
-# 3. راه‌اندازی
+# 3. Start
 npm run dev
 ```
 
-### مشکل 3: Backend کار می‌کند اما Frontend نمی‌تواند به آن متصل شود
+### Problem 3: The Backend works but the Frontend cannot connect to it
 
-**علل احتمالی:**
+**Possible causes:**
 - CORS issue
-- API URL اشتباه است
-- Backend روی پورت دیگری است
+- The API URL is wrong
+- The Backend is on another port
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. بررسی API URL در frontend/.env
+# 1. Check the API URL in frontend/.env
 cat frontend/.env
 
-# باید باشد:
+# It should be:
 # VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
 
-# 2. تست Backend
+# 2. Test the Backend
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 ```
 
-## بررسی کامل
+## Full check
 
-### Step 1: بررسی Services
+### Step 1: Check the Services
 
 ```powershell
 # Docker
@@ -142,7 +142,7 @@ Get-Process python | Where-Object { $_.CommandLine -like "*uvicorn*" }
 Get-Process node
 ```
 
-### Step 2: تست اتصال
+### Step 2: Test the connection
 
 ```powershell
 # Backend
@@ -152,28 +152,28 @@ Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 Invoke-WebRequest -Uri "http://localhost:3000"
 ```
 
-### Step 3: بررسی Logs
+### Step 3: Check the Logs
 
 ```powershell
-# Backend logs (در پنجره PowerShell)
-# باید ببینید:
+# Backend logs (in the PowerShell window)
+# You should see:
 # INFO:     Uvicorn running on http://127.0.0.1:8001
 
-# Frontend logs (در پنجره PowerShell)
-# باید ببینید:
+# Frontend logs (in the PowerShell window)
+# You should see:
 # VITE v5.x.x  ready in xxx ms
 # ➜  Local:   http://localhost:3000/
 ```
 
-## راه‌اندازی کامل
+## Complete startup
 
-### Option 1: استفاده از Script
+### Option 1: Using the Script
 
 ```powershell
 .\scripts\start_all.ps1
 ```
 
-### Option 2: راه‌اندازی دستی
+### Option 2: Manual startup
 
 **Terminal 1 (Backend):**
 ```powershell
@@ -192,18 +192,18 @@ npm run dev
 - **Backend API Docs:** http://127.0.0.1:8001/docs
 - **Backend Health:** http://127.0.0.1:8001/api/v1/health
 
-## نکات مهم
+## Important Notes
 
-1. **همیشه از `http://` استفاده کنید** (نه `https://`)
-2. **Backend روی `127.0.0.1` است** (نه `localhost`)
-3. **Frontend روی `localhost` است**
-4. **Docker services باید در حال اجرا باشند** برای Backend
+1. **Always use `http://`** (not `https://`)
+2. **The Backend is on `127.0.0.1`** (not `localhost`)
+3. **The Frontend is on `localhost`**
+4. **The Docker services must be running** for the Backend
 
-## اگر هنوز کار نمی‌کند
+## If it still does not work
 
-1. تمام processes را توقف کنید
-2. Docker services را restart کنید
-3. Dependencies را دوباره نصب کنید
-4. Logs را بررسی کنید
-5. از script استفاده کنید: `.\scripts\start_all.ps1`
+1. Stop all processes
+2. Restart the Docker services
+3. Reinstall the dependencies
+4. Check the logs
+5. Use the script: `.\scripts\start_all.ps1`
 

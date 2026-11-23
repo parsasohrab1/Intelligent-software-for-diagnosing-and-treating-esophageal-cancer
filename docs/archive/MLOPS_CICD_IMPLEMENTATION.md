@@ -1,9 +1,9 @@
-# خلاصه پیاده‌سازی CI/CD/MLOps Pipeline
+# CI/CD/MLOps Pipeline Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. CI/CD Pipeline ✅
-- ✅ خط لوله کامل 8 مرحله‌ای
+- ✅ Complete 8-stage pipeline
 - ✅ Data Collection & Validation
 - ✅ Model Training & Validation
 - ✅ Model Testing
@@ -11,27 +11,27 @@
 - ✅ Model Deployment
 - ✅ Production Monitoring Setup
 
-**فایل‌ها:**
+**Files:**
 - `app/services/mlops/cicd_pipeline.py`
 
 ### 2. Automated Retraining ✅
-- ✅ سیستم retraining خودکار
-- ✅ محرک‌های مختلف (scheduled, drift, decay, manual)
-- ✅ زمان‌بندی خودکار
-- ✅ تاریخچه و آمار
+- ✅ Automated retraining system
+- ✅ Various triggers (scheduled, drift, decay, manual)
+- ✅ Automatic scheduling
+- ✅ History and statistics
 
-**فایل‌ها:**
+**Files:**
 - `app/services/mlops/automated_retraining.py`
 
 ### 3. Production Model Monitoring ✅
-- ✅ نظارت پیشرفته بر مدل‌های production
-- ✅ بررسی Data Drift پیشرفته
-- ✅ بررسی Model Performance
-- ✅ بررسی تغییرات تجهیزات
-- ✅ بررسی تغییرات جمعیت
-- ✅ سیستم هشدار
+- ✅ Advanced monitoring of production models
+- ✅ Advanced Data Drift check
+- ✅ Model Performance check
+- ✅ Equipment change check
+- ✅ Population change check
+- ✅ Alerting system
 
-**فایل‌ها:**
+**Files:**
 - `app/services/mlops/production_monitoring.py`
 
 ### 4. Model Versioning & Rollback ✅
@@ -40,16 +40,16 @@
 - ✅ Rollback capability
 - ✅ Promotion workflow
 
-**فایل‌ها:**
+**Files:**
 - `app/services/mlops/model_versioning.py`
 
 ### 5. Enhanced Model Registry ✅
-- ✅ متدهای get_production_model و set_production_model
-- ✅ مدیریت وضعیت production
-- ✅ Archive کردن مدل‌های قدیمی
+- ✅ get_production_model and set_production_model methods
+- ✅ Production status management
+- ✅ Archiving old models
 
-**فایل‌ها:**
-- `app/services/model_registry.py` (به‌روزرسانی شده)
+**Files:**
+- `app/services/model_registry.py` (updated)
 
 ### 6. API Endpoints ✅
 - ✅ CI/CD Pipeline endpoints
@@ -57,32 +57,32 @@
 - ✅ Production Monitoring endpoints
 - ✅ Model Versioning endpoints
 
-**فایل‌ها:**
-- `app/api/v1/endpoints/mlops.py` (به‌روزرسانی شده)
+**Files:**
+- `app/api/v1/endpoints/mlops.py` (updated)
 
-## 📋 API Endpoints جدید
+## 📋 New API Endpoints
 
 ### CI/CD Pipeline
-- `POST /api/v1/mlops/cicd/run-pipeline` - اجرای خط لوله
-- `GET /api/v1/mlops/cicd/pipeline-history` - تاریخچه
-- `GET /api/v1/mlops/cicd/check-retrain/{model_id}` - بررسی نیاز به retraining
+- `POST /api/v1/mlops/cicd/run-pipeline` - Run the pipeline
+- `GET /api/v1/mlops/cicd/pipeline-history` - History
+- `GET /api/v1/mlops/cicd/check-retrain/{model_id}` - Check the need for retraining
 
 ### Automated Retraining
-- `POST /api/v1/mlops/retraining/start` - شروع retraining خودکار
-- `POST /api/v1/mlops/retraining/stop` - توقف
-- `POST /api/v1/mlops/retraining/trigger` - راه‌اندازی دستی
-- `GET /api/v1/mlops/retraining/history` - تاریخچه
-- `GET /api/v1/mlops/retraining/stats` - آمار
+- `POST /api/v1/mlops/retraining/start` - Start automated retraining
+- `POST /api/v1/mlops/retraining/stop` - Stop
+- `POST /api/v1/mlops/retraining/trigger` - Manual trigger
+- `GET /api/v1/mlops/retraining/history` - History
+- `GET /api/v1/mlops/retraining/stats` - Statistics
 
 ### Production Monitoring
-- `GET /api/v1/mlops/production-monitoring` - نظارت تمام مدل‌ها
-- `GET /api/v1/mlops/production-monitoring/{model_id}` - نظارت یک مدل
-- `GET /api/v1/mlops/production-monitoring/alerts` - دریافت هشدارها
+- `GET /api/v1/mlops/production-monitoring` - Monitor all models
+- `GET /api/v1/mlops/production-monitoring/{model_id}` - Monitor a single model
+- `GET /api/v1/mlops/production-monitoring/alerts` - Get the alerts
 
 ### Model Versioning
-- `POST /api/v1/mlops/versioning/create-version` - ایجاد نسخه
-- `GET /api/v1/mlops/versioning/{model_id}/versions` - دریافت نسخه‌ها
-- `POST /api/v1/mlops/versioning/{version_id}/promote-to-production` - ارتقا
+- `POST /api/v1/mlops/versioning/create-version` - Create a version
+- `GET /api/v1/mlops/versioning/{model_id}/versions` - Get the versions
+- `POST /api/v1/mlops/versioning/{version_id}/promote-to-production` - Promote
 - `POST /api/v1/mlops/versioning/{model_id}/rollback` - Rollback
 
 ## 🔄 Workflow
@@ -108,17 +108,17 @@
 7. Model Deployment → 8. Production Monitoring
 ```
 
-## 📊 معیارهای نظارت
+## 📊 Monitoring metrics
 
 ### Data Drift
 - **Method**: Kolmogorov-Smirnov test
 - **Threshold**: 0.1
-- **Frequency**: هر 100 پیش‌بینی یا هر ساعت
+- **Frequency**: Every 100 predictions or every hour
 
 ### Model Decay
 - **Method**: Accuracy comparison
 - **Threshold**: 5% drop
-- **Frequency**: هر 100 پیش‌بینی با ground truth
+- **Frequency**: Every 100 predictions with ground truth
 
 ### Health Score
 - **Calculation**: Based on drift and decay
@@ -127,31 +127,31 @@
 - **Warning**: 0.6 - 0.8
 - **Critical**: < 0.6
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### Automated Retraining
 ```python
-# در config.py یا environment variables
+# In config.py or environment variables
 MONITORING_CHECK_INTERVAL: int = 3600  # 1 hour
 DATA_DRIFT_THRESHOLD: float = 0.1
 MODEL_DECAY_THRESHOLD: float = 0.05
 RETRAIN_SCHEDULE_DAYS: int = 30  # Retrain every 30 days
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/MLOPS_CICD_PIPELINE.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Full guide**: `docs/MLOPS_CICD_PIPELINE.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های CI/CD/MLOps با موفقیت پیاده‌سازی شدند و آماده استفاده برای:
-- ✅ نظارت مداوم بر مدل‌های production
-- ✅ تشخیص خودکار drift و decay
-- ✅ retraining خودکار
+All CI/CD/MLOps systems have been implemented successfully and are ready for use in:
+- ✅ Continuous monitoring of production models
+- ✅ Automatic detection of drift and decay
+- ✅ Automated retraining
 - ✅ A/B testing
-- ✅ Versioning و rollback
+- ✅ Versioning and rollback
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

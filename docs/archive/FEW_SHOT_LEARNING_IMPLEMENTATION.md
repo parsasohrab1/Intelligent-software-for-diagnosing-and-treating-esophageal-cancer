@@ -1,63 +1,63 @@
-# خلاصه پیاده‌سازی Few-Shot Learning
+# Few-Shot Learning Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Prototypical Networks ✅
-- ✅ معماری Prototypical Network
+- ✅ Prototypical Network architecture
 - ✅ Embedding Network (CNN/ResNet)
-- ✅ محاسبه Prototypes
-- ✅ پیش‌بینی بر اساس فاصله
+- ✅ Computing Prototypes
+- ✅ Distance-based prediction
 - ✅ Episodic Training
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/prototypical_networks.py`
 
 ### 2. Transfer Learning Optimizer ✅
-- ✅ بارگذاری مدل‌های Pre-trained
-- ✅ Adaptive Unfreezing (نوآوری)
-- ✅ Differential Learning Rates (نوآوری)
+- ✅ Loading Pre-trained models
+- ✅ Adaptive Unfreezing (innovation)
+- ✅ Differential Learning Rates (innovation)
 - ✅ Few-Shot Optimized Head
 - ✅ Data Augmentation Pipeline
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/transfer_learning.py`
 
 ### 3. Few-Shot Learning Service ✅
-- ✅ سرویس جامع Few-Shot Learning
-- ✅ پشتیبانی از زیرگونه‌های نادر
-- ✅ یکپارچه‌سازی روش‌ها
-- ✅ پیش‌بینی و ارزیابی
+- ✅ Comprehensive Few-Shot Learning service
+- ✅ Support for rare subtypes
+- ✅ Method integration
+- ✅ Prediction and evaluation
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/few_shot_service.py`
 
 ### 4. API Endpoints ✅
-- ✅ `POST /api/v1/few-shot-learning/train` - آموزش مدل
-- ✅ `POST /api/v1/few-shot-learning/predict` - پیش‌بینی
-- ✅ `GET /api/v1/few-shot-learning/rare-subtypes` - لیست زیرگونه‌ها
-- ✅ `GET /api/v1/few-shot-learning/method-info` - اطلاعات روش
+- ✅ `POST /api/v1/few-shot-learning/train` - Train a model
+- ✅ `POST /api/v1/few-shot-learning/predict` - Prediction
+- ✅ `GET /api/v1/few-shot-learning/rare-subtypes` - List of subtypes
+- ✅ `GET /api/v1/few-shot-learning/method-info` - Method information
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/few_shot_learning.py`
 
-## 📋 ویژگی‌های کلیدی
+## 📋 Key features
 
-### روش‌ها
-- **Prototypical Networks**: یادگیری metric space
-- **Transfer Learning**: استفاده از مدل‌های pre-trained
-- **Adaptive Unfreezing**: نوآوری در unfreezing
-- **Differential Learning Rates**: نوآوری در learning rates
+### Methods
+- **Prototypical Networks**: Learning a metric space
+- **Transfer Learning**: Using pre-trained models
+- **Adaptive Unfreezing**: Innovation in unfreezing
+- **Differential Learning Rates**: Innovation in learning rates
 
-### زیرگونه‌های نادر
+### Rare subtypes
 - Barrett's Adenocarcinoma (1%)
 - Neuroendocrine Carcinoma (2%)
 - GIST (1%)
 - Precancerous Complex (5%)
 
-### نوآوری
-- **Adaptive Unfreezing Strategy**: Unfreezing تطبیقی
-- **Differential Learning Rates**: نرخ یادگیری متفاوت
-- **Patent-pending**: می‌تواند موضوع ثبت اختراع باشد
+### Innovation
+- **Adaptive Unfreezing Strategy**: Adaptive unfreezing
+- **Differential Learning Rates**: Different learning rates
+- **Patent-pending**: Could be the subject of a patent application
 
 ## 🔄 Workflow
 
@@ -79,7 +79,7 @@ Adaptive Unfreezing → Differential LR
 Few-Shot Training → Prediction
 ```
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -93,7 +93,7 @@ Few-Shot Training → Prediction
 }
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### Default Parameters
 ```python
@@ -104,14 +104,14 @@ LEARNING_RATE: float = 0.001
 FINE_TUNE_LAYERS: int = 10
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/FEW_SHOT_LEARNING.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Full guide**: `docs/FEW_SHOT_LEARNING.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های Few-Shot Learning با موفقیت پیاده‌سازی شدند.
+All Few-Shot Learning systems have been implemented successfully.
 
 **Prototypical Networks**: ✅  
 **Transfer Learning**: ✅  
@@ -119,7 +119,7 @@ FINE_TUNE_LAYERS: int = 10
 **Differential Learning Rates**: ✅  
 **API Endpoints**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده  
-**نوآوری:** ✅ Patent-pending Optimization Methods
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
+**Innovation:** ✅ Patent-pending Optimization Methods
 

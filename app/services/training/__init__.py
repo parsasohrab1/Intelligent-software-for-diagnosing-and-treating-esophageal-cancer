@@ -1,6 +1,6 @@
 """
 Training Module
-ماژول آموزش تیم
+Team training module
 """
 from app.services.training.training_system import (
     TrainingSystem,

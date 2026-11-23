@@ -1,85 +1,85 @@
-# خلاصه پیاده‌سازی راهنمای جراحی Real-Time
+# Real-Time Surgical Guidance Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Tumor Segmentation ✅
-- ✅ تشخیص مرزهای تومور به صورت Real-Time
-- ✅ پشتیبانی از NBI و WLI
-- ✅ تشخیص خودکار حالت آندوسکوپی
-- ✅ Segmentation با مدل ML یا rule-based
-- ✅ استخراج contours و bounding boxes
+- ✅ Real-Time tumor boundary detection
+- ✅ Support for NBI and WLI
+- ✅ Automatic endoscopy mode detection
+- ✅ Segmentation with an ML or rule-based model
+- ✅ Extracting contours and bounding boxes
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/tumor_segmentation.py`
 
 ### 2. Depth Estimation ✅
-- ✅ تخمین عمق نفوذ احتمالی
-- ✅ نقشه عمق (depth map)
-- ✅ دسته‌بندی سطح نفوذ (superficial, moderate, deep)
-- ✅ محاسبه اطمینان
+- ✅ Estimating the potential depth of invasion
+- ✅ Depth map
+- ✅ Invasion level classification (superficial, moderate, deep)
+- ✅ Confidence calculation
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/depth_estimation.py`
 
 ### 3. Safe Margin Calculator ✅
-- ✅ محاسبه حاشیه امن برداشت
-- ✅ استانداردهای حاشیه بر اساس عمق نفوذ
-- ✅ محاسبه مساحت برداشت
-- ✅ امتیاز ایمنی
-- ✅ تولید توصیه‌های بالینی
+- ✅ Calculating the safe resection margin
+- ✅ Margin standards based on depth of invasion
+- ✅ Calculating the resection area
+- ✅ Safety score
+- ✅ Generating clinical recommendations
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/safe_margin_calculator.py`
 
 ### 4. Surgical Guidance System ✅
-- ✅ یکپارچه‌سازی تمام سیستم‌ها
-- ✅ پردازش Real-Time (< 200ms)
-- ✅ ایجاد overlay جامع
-- ✅ حاشیه‌نویسی متنی
+- ✅ Integrating all the systems
+- ✅ Real-Time processing (< 200ms)
+- ✅ Creating a comprehensive overlay
+- ✅ Text annotation
 
-**فایل‌ها:**
+**Files:**
 - `app/services/surgical_guidance/surgical_guidance_system.py`
 
 ### 5. API Endpoints ✅
-- ✅ `POST /api/v1/surgical-guidance/process-frame` - پردازش یک فریم
+- ✅ `POST /api/v1/surgical-guidance/process-frame` - Process a single frame
 - ✅ `WS /api/v1/surgical-guidance/real-time-stream` - Real-Time WebSocket
-- ✅ `GET /api/v1/surgical-guidance/margin-standards` - استانداردهای حاشیه
+- ✅ `GET /api/v1/surgical-guidance/margin-standards` - Margin standards
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/surgical_guidance.py`
 
 ### 6. Real-Time Integration ✅
-- ✅ یکپارچه‌سازی با VideoFrameProcessor
-- ✅ پشتیبانی از surgical guidance در real-time processing
+- ✅ Integration with VideoFrameProcessor
+- ✅ Support for surgical guidance in real-time processing
 
-**فایل‌ها:**
-- `app/services/realtime/video_processor.py` (به‌روزرسانی شده)
-- `app/api/v1/endpoints/realtime.py` (به‌روزرسانی شده)
+**Files:**
+- `app/services/realtime/video_processor.py` (updated)
+- `app/api/v1/endpoints/realtime.py` (updated)
 
-## 📋 ویژگی‌های کلیدی
+## 📋 Key features
 
 ### Tumor Segmentation
-- تشخیص خودکار مرزهای تومور
-- پشتیبانی از NBI و WLI
-- استخراج contours و properties
+- Automatic tumor boundary detection
+- Support for NBI and WLI
+- Extracting contours and properties
 - Confidence scoring
 
 ### Depth Estimation
-- تخمین عمق بر اساس intensity و texture
-- نقشه عمق رنگی
-- دسته‌بندی سطح نفوذ
+- Depth estimation based on intensity and texture
+- Colored depth map
+- Invasion level classification
 - Confidence calculation
 
 ### Safe Margin
-- محاسبه حاشیه امن بر اساس استانداردها
-- کانتور برداشت پیشنهادی
-- مساحت برداشت
-- امتیاز ایمنی
-- توصیه‌های بالینی
+- Calculating the safe margin based on standards
+- Suggested resection contour
+- Resection area
+- Safety score
+- Clinical recommendations
 
 ## 🔄 Workflow
 
-### پردازش Real-Time
+### Real-Time processing
 ```
 Endoscopy Frame → Tumor Segmentation → Depth Estimation
     ↓
@@ -101,7 +101,7 @@ Original Frame
 Comprehensive Overlay
 ```
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -135,7 +135,7 @@ Comprehensive Overlay
 }
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### Margin Standards
 ```python
@@ -149,14 +149,14 @@ DEEP_MARGIN: float = 10.0  # mm
 PIXELS_PER_MM: float = 10.0  # Calibration factor (adjust based on endoscope)
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/SURGICAL_GUIDANCE.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Complete guide**: `docs/SURGICAL_GUIDANCE.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های راهنمای جراحی با موفقیت پیاده‌سازی شدند و آماده استفاده برای کمک به جراح در حین عمل هستند.
+All surgical guidance systems were implemented successfully and are ready for use to assist the surgeon during surgery.
 
 **Tumor Segmentation**: ✅  
 **Depth Estimation**: ✅  
@@ -164,6 +164,6 @@ PIXELS_PER_MM: float = 10.0  # Calibration factor (adjust based on endoscope)
 **Real-Time Processing**: ✅  
 **WebSocket Support**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

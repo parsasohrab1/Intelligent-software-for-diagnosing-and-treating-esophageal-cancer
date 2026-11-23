@@ -1,6 +1,6 @@
 """
 Production Model Monitoring
-نظارت پیشرفته بر مدل‌ها در محیط تولید
+Advanced monitoring of models in the production environment
 """
 import logging
 from typing import Dict, Optional, List, Any
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 class AlertLevel(str, Enum):
-    """سطح هشدار"""
+    """Alert level"""
     INFO = "info"
     WARNING = "warning"
     CRITICAL = "critical"
@@ -26,7 +26,7 @@ class AlertLevel(str, Enum):
 
 @dataclass
 class MonitoringAlert:
-    """هشدار نظارت"""
+    """Monitoring alert"""
     alert_id: str
     model_id: str
     alert_type: str
@@ -39,7 +39,7 @@ class MonitoringAlert:
 
 
 class ProductionModelMonitoring:
-    """نظارت پیشرفته بر مدل‌ها در تولید"""
+    """Advanced monitoring of models in production"""
 
     def __init__(self):
         self.registry = ModelRegistry()
@@ -48,7 +48,7 @@ class ProductionModelMonitoring:
 
     def monitor_production_models(self) -> Dict:
         """
-        نظارت بر تمام مدل‌های تولید
+        Monitor all production models
         
         Returns:
             Dict with monitoring results for all production models
@@ -66,7 +66,7 @@ class ProductionModelMonitoring:
 
     def monitor_single_model(self, model_id: str) -> Dict:
         """
-        نظارت بر یک مدل
+        Monitor a single model
         
         Returns:
             Dict with comprehensive monitoring results
@@ -106,7 +106,7 @@ class ProductionModelMonitoring:
             }
 
     def _check_data_drift_advanced(self, model_id: str) -> Dict:
-        """بررسی پیشرفته Data Drift"""
+        """Advanced Data Drift check"""
         try:
             # Get baseline statistics
             model_info = self.registry.get_model(model_id)
@@ -166,7 +166,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _check_model_performance(self, model_id: str) -> Dict:
-        """بررسی عملکرد مدل"""
+        """Check model performance"""
         try:
             # Get model metrics
             model_info = self.registry.get_model(model_id)
@@ -199,7 +199,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _check_prediction_distribution(self, model_id: str) -> Dict:
-        """بررسی توزیع پیش‌بینی‌ها"""
+        """Check the distribution of predictions"""
         try:
             recent_predictions = self.monitoring.get_recent_predictions(model_id, limit=1000)
             
@@ -222,7 +222,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _check_feature_importance_drift(self, model_id: str) -> Dict:
-        """بررسی تغییر در اهمیت ویژگی‌ها"""
+        """Check for changes in feature importance"""
         try:
             # This would compare feature importance from training vs current
             # For now, return placeholder
@@ -234,7 +234,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _check_equipment_changes(self, model_id: str) -> Dict:
-        """بررسی تغییرات در تجهیزات تصویربرداری"""
+        """Check for changes in imaging equipment"""
         try:
             # Get metadata from recent predictions
             recent_data = self.monitoring.get_recent_predictions(model_id, limit=1000)
@@ -261,7 +261,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _check_population_changes(self, model_id: str) -> Dict:
-        """بررسی تغییرات در جمعیت بیماران"""
+        """Check for changes in the patient population"""
         try:
             recent_data = self.monitoring.get_recent_predictions(model_id, limit=1000)
             
@@ -298,7 +298,7 @@ class ProductionModelMonitoring:
             return {"status": "error", "error": str(e)}
 
     def _generate_alerts(self, model_id: str, checks: Dict, monitoring_status: Dict) -> List[MonitoringAlert]:
-        """تولید هشدارها بر اساس بررسی‌ها"""
+        """Generate alerts based on the checks"""
         alerts = []
         
         # Data drift alert
@@ -342,7 +342,7 @@ class ProductionModelMonitoring:
         return alerts
 
     def _calculate_health_score(self, checks: Dict) -> float:
-        """محاسبه امتیاز سلامت مدل"""
+        """Calculate the model health score"""
         score = 1.0
         
         # Deduct for data drift
@@ -357,7 +357,7 @@ class ProductionModelMonitoring:
         return max(0.0, score)
 
     def get_alerts(self, model_id: Optional[str] = None, level: Optional[AlertLevel] = None) -> List[Dict]:
-        """دریافت هشدارها"""
+        """Get the alerts"""
         alerts = self.alerts
         
         if model_id:

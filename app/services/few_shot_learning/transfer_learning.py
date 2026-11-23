@@ -1,8 +1,8 @@
 """
 Transfer Learning for Rare Subtypes
-انتقال یادگیری برای زیرگونه‌های نادر
+Transfer learning for rare subtypes
 
-این ماژول از مدل‌های pre-trained برای بهبود دقت در داده‌های کم استفاده می‌کند.
+This module uses pre-trained models to improve accuracy on small datasets.
 """
 import logging
 import numpy as np
@@ -34,10 +34,10 @@ except ImportError:
 
 class TransferLearningOptimizer:
     """
-    بهینه‌ساز Transfer Learning برای داده‌های کم
+    Transfer Learning optimizer for small datasets
     
-    این کلاس متدولوژی نوآورانه‌ای برای بهینه‌سازی transfer learning
-    در داده‌های کم‌حجم ارائه می‌دهد که می‌تواند موضوع ثبت اختراع باشد.
+    This class provides an innovative methodology for optimizing transfer learning
+    on small-volume datasets, which could be the subject of a patent application.
     """
     
     def __init__(
@@ -48,9 +48,9 @@ class TransferLearningOptimizer:
     ):
         """
         Args:
-            base_model_name: نام مدل پایه (resnet50, efficientnet, mobilenet, vgg16)
-            input_shape: شکل ورودی
-            num_classes: تعداد کلاس‌های خروجی
+            base_model_name: base model name (resnet50, efficientnet, mobilenet, vgg16)
+            input_shape: input shape
+            num_classes: number of output classes
         """
         self.base_model_name = base_model_name
         self.input_shape = input_shape
@@ -65,12 +65,12 @@ class TransferLearningOptimizer:
         use_adaptive_unfreezing: bool = True
     ) -> Model:
         """
-        ساخت مدل با transfer learning
+        Build a model with transfer learning
         
         Args:
-            freeze_base: فریز کردن لایه‌های پایه
-            fine_tune_layers: تعداد لایه‌های آخر برای fine-tuning
-            use_adaptive_unfreezing: استفاده از unfreezing تطبیقی (نوآوری)
+            freeze_base: freeze the base layers
+            fine_tune_layers: number of final layers to fine-tune
+            use_adaptive_unfreezing: use adaptive unfreezing (innovation)
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -82,7 +82,7 @@ class TransferLearningOptimizer:
         if freeze_base:
             self.base_model.trainable = False
         
-        # Adaptive unfreezing (نوآوری)
+        # Adaptive unfreezing (innovation)
         if use_adaptive_unfreezing and not freeze_base:
             self._adaptive_unfreeze(fine_tune_layers)
         
@@ -113,7 +113,7 @@ class TransferLearningOptimizer:
         return self.model
     
     def _load_base_model(self) -> Model:
-        """بارگذاری مدل پایه"""
+        """Load the base model"""
         if self.base_model_name == "resnet50":
             return ResNet50(
                 weights='imagenet',
@@ -143,10 +143,10 @@ class TransferLearningOptimizer:
     
     def _adaptive_unfreeze(self, fine_tune_layers: int):
         """
-        Adaptive Unfreezing (نوآوری)
+        Adaptive Unfreezing (innovation)
         
-        به جای unfreezing ساده، این متد لایه‌ها را بر اساس
-        اهمیت و حساسیت به داده‌های کم unfreeze می‌کند.
+        Instead of simple unfreezing, this method unfreezes the layers based on
+        their importance and sensitivity to small datasets.
         """
         if self.base_model is None:
             return
@@ -174,17 +174,17 @@ class TransferLearningOptimizer:
         use_differential_lr: bool = True
     ):
         """
-        Compile مدل برای Few-Shot Learning
+        Compile the model for Few-Shot Learning
         
         Args:
-            learning_rate: نرخ یادگیری پایه
-            use_differential_lr: استفاده از نرخ یادگیری متفاوت برای لایه‌ها (نوآوری)
+            learning_rate: base learning rate
+            use_differential_lr: use different learning rates for the layers (innovation)
         """
         if self.model is None:
             raise ValueError("Model must be built first")
         
         if use_differential_lr:
-            # Differential learning rates (نوآوری)
+            # Differential learning rates (innovation)
             # Different learning rates for base and head
             optimizer = keras.optimizers.Adam(
                 learning_rate=learning_rate * 0.1,  # Lower for base
@@ -217,17 +217,17 @@ class TransferLearningOptimizer:
         use_early_stopping: bool = True
     ) -> Dict[str, Any]:
         """
-        آموزش با داده‌های کم
+        Training with small datasets
         
         Args:
-            X_train: داده‌های آموزشی
-            y_train: برچسب‌های آموزشی
-            X_val: داده‌های validation
-            y_val: برچسب‌های validation
-            epochs: تعداد epochs
-            batch_size: اندازه batch (کوچک برای داده‌های کم)
-            use_data_augmentation: استفاده از data augmentation
-            use_early_stopping: استفاده از early stopping
+            X_train: training data
+            y_train: training labels
+            X_val: validation data
+            y_val: validation labels
+            epochs: number of epochs
+            batch_size: batch size (small for small datasets)
+            use_data_augmentation: use data augmentation
+            use_early_stopping: use early stopping
         """
         if self.model is None:
             raise ValueError("Model must be built and compiled first")
@@ -291,7 +291,7 @@ class TransferLearningOptimizer:
         }
     
     def _create_augmentation_pipeline(self):
-        """ایجاد pipeline برای data augmentation"""
+        """Create a pipeline for data augmentation"""
         return keras.preprocessing.image.ImageDataGenerator(
             rotation_range=20,
             width_shift_range=0.2,

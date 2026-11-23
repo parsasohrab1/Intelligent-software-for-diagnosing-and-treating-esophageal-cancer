@@ -1,6 +1,6 @@
 """
 Few-Shot Learning Service for Rare Subtypes
-سرویس Few-Shot Learning برای تشخیص زیرگونه‌های نادر
+Few-Shot Learning service for detecting rare subtypes
 """
 import logging
 import numpy as np
@@ -19,9 +19,9 @@ logger = logging.getLogger(__name__)
 
 
 class FewShotLearningService:
-    """سرویس Few-Shot Learning برای زیرگونه‌های نادر"""
+    """Few-Shot Learning service for rare subtypes"""
     
-    # زیرگونه‌های نادر سرطان مری
+    # Rare subtypes of esophageal cancer
     RARE_SUBTYPES = {
         "barretts_adenocarcinoma": {
             "prevalence": 0.01,
@@ -52,8 +52,8 @@ class FewShotLearningService:
     ):
         """
         Args:
-            method: روش Few-Shot Learning (prototypical, matching, maml)
-            use_transfer_learning: استفاده از transfer learning
+            method: Few-Shot Learning method (prototypical, matching, maml)
+            use_transfer_learning: whether to use transfer learning
         """
         self.method = method
         self.use_transfer_learning = use_transfer_learning
@@ -67,12 +67,12 @@ class FewShotLearningService:
         num_classes: int = 2
     ):
         """
-        Initialize برای یک زیرگونه خاص
+        Initialize for a specific subtype
         
         Args:
-            subtype: نام زیرگونه
-            input_shape: شکل ورودی
-            num_classes: تعداد کلاس‌ها
+            subtype: subtype name
+            input_shape: input shape
+            num_classes: number of classes
         """
         if subtype not in self.RARE_SUBTYPES:
             logger.warning(f"Unknown subtype: {subtype}, using default settings")
@@ -112,7 +112,7 @@ class FewShotLearningService:
             )
     
     def _build_tabular_embedding(self, input_shape: Tuple[int, ...]):
-        """ساخت embedding برای داده‌های tabular"""
+        """Build an embedding for tabular data"""
         try:
             import tensorflow as tf
             from tensorflow import keras
@@ -142,16 +142,16 @@ class FewShotLearningService:
         epochs: int = 50
     ) -> Dict[str, Any]:
         """
-        آموزش Few-Shot Learning
+        Few-Shot Learning training
         
         Args:
-            support_set: نمونه‌های support
-            support_labels: برچسب‌های support
-            query_set: نمونه‌های query
-            query_labels: برچسب‌های query
-            n_way: تعداد کلاس‌ها
-            k_shot: تعداد نمونه در هر کلاس
-            epochs: تعداد epochs
+            support_set: support samples
+            support_labels: support labels
+            query_set: query samples
+            query_labels: query labels
+            n_way: number of classes
+            k_shot: number of samples per class
+            epochs: number of epochs
         """
         try:
             if self.method == "prototypical" and self.prototypical_net:
@@ -240,12 +240,12 @@ class FewShotLearningService:
         support_labels: Optional[np.ndarray] = None
     ) -> Dict[str, Any]:
         """
-        پیش‌بینی زیرگونه نادر
+        Predict a rare subtype
         
         Args:
-            query_samples: نمونه‌های query
-            support_set: نمونه‌های support (اختیاری)
-            support_labels: برچسب‌های support (اختیاری)
+            query_samples: query samples
+            support_set: support samples (optional)
+            support_labels: support labels (optional)
         """
         try:
             if self.method == "prototypical" and self.prototypical_net:
@@ -299,7 +299,7 @@ class FewShotLearningService:
             raise
     
     def _distances_to_probabilities(self, distances: np.ndarray) -> np.ndarray:
-        """تبدیل فاصله‌ها به احتمال"""
+        """Convert distances to probabilities"""
         # Use softmax over negative distances
         logits = -distances
         exp_logits = np.exp(logits - np.max(logits, axis=1, keepdims=True))
@@ -307,6 +307,6 @@ class FewShotLearningService:
         return probabilities
     
     def get_rare_subtypes_info(self) -> Dict[str, Dict]:
-        """دریافت اطلاعات زیرگونه‌های نادر"""
+        """Get information about the rare subtypes"""
         return self.RARE_SUBTYPES
 

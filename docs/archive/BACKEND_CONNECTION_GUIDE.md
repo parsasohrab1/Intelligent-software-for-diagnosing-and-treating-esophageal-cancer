@@ -1,66 +1,66 @@
-# راهنمای اتصال به Backend
+# Backend Connection Guide
 
-## ⚠️ مشکل: خطای SSL
+## ⚠️ Problem: SSL error
 
-اگر خطای زیر را می‌بینید:
+If you see the following error:
 ```
 Bad Request: You're speaking plain HTTP to an SSL-enabled server port
 ```
 
-این به این معنی است که:
-- پورت 8000 توسط یک service دیگر (احتمالاً Apache/httpd) استفاده می‌شود
-- آن service انتظار HTTPS دارد
+This means that:
+- Port 8000 is being used by another service (probably Apache/httpd)
+- That service expects HTTPS
 
-## ✅ راه‌حل
+## ✅ Solution
 
-### راه‌حل 1: استفاده از پورت 8001 (پیشنهادی)
+### Solution 1: Use port 8001 (recommended)
 
-Backend روی پورت **8001** راه‌اندازی شده است:
+The backend is set up on port **8001**:
 
 ```powershell
-# راه‌اندازی server
+# Start the server
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-**دسترسی:**
+**Access:**
 - API Docs: http://127.0.0.1:8001/docs
 - Health: http://127.0.0.1:8001/api/v1/health
 - Monitoring: http://127.0.0.1:8001/api/v1/monitoring/normal-ranges
 
-### راه‌حل 2: توقف Apache/httpd (نیاز به Admin)
+### Solution 2: Stop Apache/httpd (requires Admin)
 
-اگر می‌خواهید از پورت 8000 استفاده کنید:
+If you want to use port 8000:
 
 ```powershell
-# توقف Apache (نیاز به Admin rights)
-# در PowerShell با Run as Administrator:
+# Stop Apache (requires Admin rights)
+# In PowerShell with Run as Administrator:
 Stop-Service -Name "Apache2.4" -ErrorAction SilentlyContinue
-# یا
+# or
 net stop Apache2.4
 ```
 
-سپس:
+Then:
 ```powershell
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### راه‌حل 3: استفاده از Script
+### Solution 3: Use the Script
 
 ```powershell
 .\scripts\start_backend.ps1
 ```
 
-این script به صورت خودکار پورت مناسب را انتخاب می‌کند.
+This script automatically selects the appropriate port.
 
-## 🔧 تنظیمات Frontend
+## 🔧 Frontend settings
 
-اگر از پورت 8001 استفاده می‌کنید، فایل `frontend/.env` را ایجاد کنید:
+If you use port 8001, create the file `frontend/.env`:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
 ```
 
-یا در `frontend/src/services/api.ts` تغییر دهید:
+Or change it in `frontend/src/services/api.ts`:
 
 ```typescript
 const api = axios.create({
@@ -69,36 +69,36 @@ const api = axios.create({
 })
 ```
 
-## 📝 نکات مهم
+## 📝 Important notes
 
-1. **همیشه از http:// استفاده کنید** (نه https://)
-   - ✅ صحیح: `http://127.0.0.1:8001/docs`
-   - ❌ اشتباه: `https://127.0.0.1:8001/docs`
+1. **Always use http://** (not https://)
+   - ✅ Correct: `http://127.0.0.1:8001/docs`
+   - ❌ Wrong: `https://127.0.0.1:8001/docs`
 
-2. **Browser Cache را پاک کنید:**
+2. **Clear the Browser Cache:**
    - Ctrl + Shift + Delete
-   - یا Hard Refresh: Ctrl + F5
+   - Or Hard Refresh: Ctrl + F5
 
 3. **Proxy Settings:**
-   - اگر از proxy استفاده می‌کنید، آن را غیرفعال کنید
-   - یا proxy را برای localhost bypass کنید
+   - If you use a proxy, disable it
+   - Or bypass the proxy for localhost
 
 4. **Firewall:**
-   - مطمئن شوید که firewall پورت 8001 را block نمی‌کند
+   - Make sure the firewall does not block port 8001
 
-## 🧪 تست اتصال
+## 🧪 Connection test
 
 ```powershell
-# تست Health endpoint
+# Test the Health endpoint
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 
-# یا با curl
+# Or with curl
 curl http://127.0.0.1:8001/api/v1/health
 ```
 
-## 🌐 URL های مهم
+## 🌐 Important URLs
 
-بعد از راه‌اندازی:
+After setup:
 
 - **API Documentation:** http://127.0.0.1:8001/docs
 - **ReDoc:** http://127.0.0.1:8001/redoc
@@ -109,32 +109,32 @@ curl http://127.0.0.1:8001/api/v1/health
 
 ## 🔍 Troubleshooting
 
-### مشکل: هنوز خطای SSL می‌بینم
+### Problem: I still see the SSL error
 
-1. مطمئن شوید از `http://` استفاده می‌کنید
-2. Browser cache را پاک کنید
-3. از Incognito/Private mode استفاده کنید
-4. URL را مستقیماً در address bar تایپ کنید
+1. Make sure you are using `http://`
+2. Clear the browser cache
+3. Use Incognito/Private mode
+4. Type the URL directly into the address bar
 
-### مشکل: Connection Refused
+### Problem: Connection Refused
 
-1. بررسی کنید server در حال اجرا است:
+1. Check that the server is running:
    ```powershell
    netstat -ano | findstr :8001
    ```
 
-2. Server را دوباره راه‌اندازی کنید:
+2. Restart the server:
    ```powershell
    uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
    ```
 
-### مشکل: Port در حال استفاده است
+### Problem: Port is in use
 
 ```powershell
-# پیدا کردن process
+# Find the process
 netstat -ano | findstr :8001
 
-# توقف process (با Admin rights)
+# Stop the process (with Admin rights)
 taskkill /PID <PID> /F
 ```
 

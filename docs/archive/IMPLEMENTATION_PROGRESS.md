@@ -1,25 +1,25 @@
-# پیشرفت پیاده‌سازی - INEsCape
+# Implementation Progress - INEsCape
 
-**تاریخ شروع:** 2024-12-02  
-**وضعیت:** ✅ در حال پیشرفت
+**Start date:** 2024-12-02
+**Status:** ✅ In progress
 
-## ✅ کارهای تکمیل شده
+## ✅ Completed work
 
 ### 1. Rate Limiting ✅ **COMPLETED**
 
-**زمان:** ~1 ساعت  
-**وضعیت:** ✅ تکمیل شده
+**Time:** ~1 hour
+**Status:** ✅ Completed
 
-#### فایل‌های ایجاد شده:
+#### Files created:
 - ✅ `app/middleware/rate_limiter.py` - Rate limiting middleware
-- ✅ `tests/test_rate_limiter.py` - Tests برای rate limiting
+- ✅ `tests/test_rate_limiter.py` - Tests for rate limiting
 
-#### ویژگی‌ها:
+#### Features:
 - ✅ Sliding window algorithm
-- ✅ Support برای Redis و in-memory storage
-- ✅ Different limits برای endpoints مختلف
-- ✅ Rate limit headers در responses
-- ✅ Health endpoints excluded از rate limiting
+- ✅ Support for Redis and in-memory storage
+- ✅ Different limits for different endpoints
+- ✅ Rate limit headers in responses
+- ✅ Health endpoints excluded from rate limiting
 
 #### Configuration:
 ```python
@@ -40,13 +40,13 @@
 
 ### 2. Error Handling ✅ **COMPLETED**
 
-**زمان:** ~2 ساعت  
-**وضعیت:** ✅ تکمیل شده
+**Time:** ~2 hours
+**Status:** ✅ Completed
 
-#### فایل‌های ایجاد شده:
+#### Files created:
 - ✅ `app/core/exceptions.py` - Custom exceptions
-- ✅ `tests/test_exceptions.py` - Tests برای exceptions
-- ✅ Exception handlers در `app/main.py`
+- ✅ `tests/test_exceptions.py` - Tests for exceptions
+- ✅ Exception handlers in `app/main.py`
 
 #### Custom Exceptions:
 - ✅ `ValidationError` - Validation errors (422)
@@ -69,19 +69,19 @@
 - ✅ Exception handlers tested
 - ✅ Error response format tested
 
-## 🚧 در حال انجام
+## 🚧 In progress
 
 ### 3. Test Coverage ⚠️ **IN PROGRESS**
 
-**وضعیت:** در حال شروع  
-**هدف:** 30% → 50% (Sprint 1)
+**Status:** Starting
+**Goal:** 30% → 50% (Sprint 1)
 
 #### Tasks:
-- [ ] تست‌های بیشتر برای CDS services
-- [ ] تست‌های integration برای API endpoints
-- [ ] Mock کردن external dependencies
+- [ ] More tests for the CDS services
+- [ ] Integration tests for the API endpoints
+- [ ] Mock external dependencies
 
-## 📊 آمار
+## 📊 Statistics
 
 ### Files Created:
 - ✅ 2 new files (rate_limiter.py, exceptions.py)
@@ -108,11 +108,11 @@
 
 ## 📝 Notes
 
-- Rate limiting از Redis استفاده می‌کند اگر available باشد، در غیر این صورت از memory
-- Exception handlers برای تمام custom exceptions اضافه شده
-- Tests برای rate limiting و exceptions نوشته شده
+- Rate limiting uses Redis if available, otherwise memory
+- Exception handlers were added for all custom exceptions
+- Tests were written for rate limiting and exceptions
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

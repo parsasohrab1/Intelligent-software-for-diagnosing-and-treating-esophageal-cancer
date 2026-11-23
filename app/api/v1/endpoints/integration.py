@@ -1,6 +1,6 @@
 """
 Clinical System Integration API Endpoints
-API برای یکپارچه‌سازی با سیستم‌های کلینیک (PACS, Endoscopy, EHR)
+API for integration with clinic systems (PACS, Endoscopy, EHR)
 """
 import logging
 from typing import Dict, Optional, List, Any
@@ -52,7 +52,7 @@ async def connect_pacs(
     request: PACSConnectionRequest,
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
-    """اتصال به سیستم PACS"""
+    """Connect to the PACS system"""
     try:
         connection = PACSConnection(
             host=request.host,
@@ -82,7 +82,7 @@ async def store_dicom_image(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ذخیره تصویر DICOM در PACS"""
+    """Store a DICOM image in PACS"""
     try:
         import tempfile
         import os
@@ -118,7 +118,7 @@ async def find_pacs_studies(
     modality: Optional[str] = Query(None),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """جستجوی مطالعات در PACS"""
+    """Search studies in PACS"""
     try:
         manager = get_integration_manager()
         pacs_adapter = manager.adapters.get(IntegrationType.PACS)
@@ -153,7 +153,7 @@ async def connect_endoscopy(
     request: EndoscopyConnectionRequest,
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
-    """اتصال به سیستم آندوسکوپی"""
+    """Connect to the endoscopy system"""
     try:
         connection = EndoscopyConnection(
             system_type=request.system_type,
@@ -183,7 +183,7 @@ async def connect_endoscopy(
 async def get_endoscopy_video_stream(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت جریان ویدیو از سیستم آندوسکوپی"""
+    """Get the video stream from the endoscopy system"""
     try:
         manager = get_integration_manager()
         endoscopy_adapter = manager.adapters.get(IntegrationType.ENDOSCOPY)
@@ -208,7 +208,7 @@ async def send_analysis_to_endoscopy(
     annotations: Optional[List[Dict]] = Body(None),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ارسال نتیجه تحلیل به سیستم آندوسکوپی"""
+    """Send the analysis result to the endoscopy system"""
     try:
         manager = get_integration_manager()
         endoscopy_adapter = manager.adapters.get(IntegrationType.ENDOSCOPY)
@@ -244,7 +244,7 @@ async def connect_ehr(
     request: EHRConnectionRequest,
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
-    """اتصال به سیستم EHR"""
+    """Connect to the EHR system"""
     try:
         connection = EHRConnection(
             system_type=request.system_type,
@@ -276,7 +276,7 @@ async def get_ehr_patient(
     patient_id: str,
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت اطلاعات بیمار از EHR"""
+    """Get patient information from the EHR"""
     try:
         manager = get_integration_manager()
         ehr_adapter = manager.adapters.get(IntegrationType.EHR)
@@ -300,7 +300,7 @@ async def create_ehr_observation(
     observation_data: Dict = Body(...),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ایجاد Observation در EHR"""
+    """Create an Observation in the EHR"""
     try:
         manager = get_integration_manager()
         ehr_adapter = manager.adapters.get(IntegrationType.EHR)
@@ -327,7 +327,7 @@ async def create_ehr_diagnostic_report(
     report_data: Dict = Body(...),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ایجاد Diagnostic Report در EHR"""
+    """Create a Diagnostic Report in the EHR"""
     try:
         manager = get_integration_manager()
         ehr_adapter = manager.adapters.get(IntegrationType.EHR)
@@ -354,7 +354,7 @@ async def create_ehr_diagnostic_report(
 async def get_integration_status(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت وضعیت اتصال تمام سیستم‌ها"""
+    """Get the connection status of all systems"""
     try:
         manager = get_integration_manager()
         status = manager.get_connection_status()
@@ -367,7 +367,7 @@ async def get_integration_status(
 async def connect_all_systems(
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """اتصال به تمام سیستم‌ها"""
+    """Connect to all systems"""
     try:
         manager = get_integration_manager()
         results = manager.connect_all()
@@ -380,7 +380,7 @@ async def connect_all_systems(
 async def disconnect_all_systems(
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
 ):
-    """قطع اتصال از تمام سیستم‌ها"""
+    """Disconnect from all systems"""
     try:
         manager = get_integration_manager()
         results = manager.disconnect_all()
@@ -394,7 +394,7 @@ async def get_patient_data_from_all(
     patient_id: str,
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت داده‌های بیمار از تمام سیستم‌ها"""
+    """Get patient data from all systems"""
     try:
         manager = get_integration_manager()
         data = manager.get_patient_data_from_all(patient_id)
@@ -413,7 +413,7 @@ async def send_results_to_all_systems(
     results: Dict,
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """ارسال نتایج به تمام سیستم‌ها"""
+    """Send results to all systems"""
     try:
         manager = get_integration_manager()
         send_results = manager.send_results_to_all(patient_id, results)

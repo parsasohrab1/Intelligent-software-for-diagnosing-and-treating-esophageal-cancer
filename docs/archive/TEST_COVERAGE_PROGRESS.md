@@ -1,21 +1,21 @@
-# پیشرفت Test Coverage
+# Test Coverage Progress
 
-**تاریخ شروع:** 2024-12-02  
-**هدف:** افزایش از 42% به 50%  
-**وضعیت:** در حال پیشرفت
+**Start date:** 2024-12-02
+**Goal:** Increase from 42% to 50%
+**Status:** In progress
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
-### 1. ایجاد تست‌های جدید
+### 1. Creating new tests
 
-**فایل‌های ایجاد شده:**
-- ✅ `tests/test_ml_models.py` - Tests برای ML models
-- ✅ `tests/test_model_registry.py` - Tests برای model registry
-- ✅ `tests/test_explainable_ai.py` - Tests برای explainable AI
-- ✅ `tests/test_cds_services.py` - Tests برای CDS services
-- ✅ `tests/test_data_services.py` - Tests برای data services
+**Files created:**
+- ✅ `tests/test_ml_models.py` - Tests for the ML models
+- ✅ `tests/test_model_registry.py` - Tests for the model registry
+- ✅ `tests/test_explainable_ai.py` - Tests for explainable AI
+- ✅ `tests/test_cds_services.py` - Tests for the CDS services
+- ✅ `tests/test_data_services.py` - Tests for the data services
 
-### 2. تست‌های اضافه شده
+### 2. Tests added
 
 **ML Models:**
 - ✅ BaseMLModel tests (5 tests)
@@ -45,32 +45,32 @@
 - ✅ Feature engineering
 - ✅ Data augmentation
 
-## 📊 Coverage فعلی
+## 📊 Current Coverage
 
-**قبل از اضافه کردن تست‌ها:** 42%  
-**بعد از اضافه کردن تست‌ها:** در حال بررسی
+**Before adding the tests:** 42%
+**After adding the tests:** Under review
 
-## 🔧 نیاز به اصلاح
+## 🔧 Needs fixing
 
-### مشکلات شناسایی شده:
-1. ML models نیاز به DataFrame دارند نه numpy arrays
-2. Model registry نیاز به MongoDB connection
-3. برخی method names مطابقت ندارند
-4. برخی dependencies ممکن است نصب نباشند
+### Problems identified:
+1. The ML models need a DataFrame, not numpy arrays
+2. The model registry needs a MongoDB connection
+3. Some method names do not match
+4. Some dependencies may not be installed
 
-### راه‌حل‌ها:
-1. استفاده از mocks برای database connections
-2. اصلاح test fixtures
-3. اضافه کردن skip برای tests که نیاز به external dependencies دارند
-4. استفاده از test database
+### Solutions:
+1. Use mocks for database connections
+2. Fix the test fixtures
+3. Add skips for tests that need external dependencies
+4. Use a test database
 
 ## 📝 Next Steps
 
-1. ✅ ایجاد تست‌های پایه
-2. ⚠️ اصلاح تست‌های failing
-3. ⏳ اضافه کردن mocks
-4. ⏳ اجرای coverage report
-5. ⏳ رسیدن به 50% coverage
+1. ✅ Create the basic tests
+2. ⚠️ Fix the failing tests
+3. ⏳ Add mocks
+4. ⏳ Run the coverage report
+5. ⏳ Reach 50% coverage
 
 ## 🎯 Coverage Goals
 
@@ -87,5 +87,5 @@
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

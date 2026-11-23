@@ -1,6 +1,6 @@
 """
 Imaging Data Enrichment Service
-سرویس برای اضافه کردن داده‌های رادیولوژی و آندوسکوپی با تفسیر به بیماران موجود
+Service for adding radiology and endoscopy data with interpretation to existing patients
 """
 import logging
 from typing import Dict, List, Optional
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class ImagingDataEnrichment:
-    """سرویس برای غنی‌سازی داده‌های تصویربرداری"""
+    """Service for enriching imaging data"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -34,19 +34,19 @@ class ImagingDataEnrichment:
         imaging_date: Optional[date] = None
     ) -> ImagingData:
         """
-        اضافه کردن داده رادیولوژی برای یک بیمار
+        Add radiology data for a patient
         
         Args:
-            patient_id: شناسه بیمار
-            modality: نوع تصویربرداری (CT_Chest_Abdomen, MRI, PET_CT, etc.)
-            findings: یافته‌ها
-            impression: تفسیر
-            tumor_length_cm: طول تومور
-            wall_thickness_cm: ضخامت دیواره
-            lymph_nodes_positive: تعداد غدد لنفاوی مثبت
-            contrast_used: استفاده از کنتراست
-            radiologist_id: شناسه رادیولوژیست
-            imaging_date: تاریخ تصویربرداری
+            patient_id: patient ID
+            modality: imaging type (CT_Chest_Abdomen, MRI, PET_CT, etc.)
+            findings: findings
+            impression: interpretation
+            tumor_length_cm: tumor length
+            wall_thickness_cm: wall thickness
+            lymph_nodes_positive: number of positive lymph nodes
+            contrast_used: contrast used
+            radiologist_id: radiologist ID
+            imaging_date: imaging date
             
         Returns:
             ImagingData object
@@ -95,17 +95,17 @@ class ImagingDataEnrichment:
         imaging_date: Optional[date] = None
     ) -> ImagingData:
         """
-        اضافه کردن داده آندوسکوپی برای یک بیمار
+        Add endoscopy data for a patient
         
         Args:
-            patient_id: شناسه بیمار
-            findings: یافته‌ها
-            impression: تفسیر
-            tumor_length_cm: طول تومور
-            wall_thickness_cm: ضخامت دیواره
-            lymph_nodes_positive: تعداد غدد لنفاوی مثبت
-            endoscopist_id: شناسه آندوسکوپیست
-            imaging_date: تاریخ آندوسکوپی
+            patient_id: patient ID
+            findings: findings
+            impression: interpretation
+            tumor_length_cm: tumor length
+            wall_thickness_cm: wall thickness
+            lymph_nodes_positive: number of positive lymph nodes
+            endoscopist_id: endoscopist ID
+            imaging_date: endoscopy date
             
         Returns:
             ImagingData object
@@ -149,15 +149,15 @@ class ImagingDataEnrichment:
         generate_interpretations: bool = True
     ) -> Dict[str, int]:
         """
-        غنی‌سازی داده‌های تصویربرداری برای تمام بیماران
+        Enrich imaging data for all patients
         
         Args:
-            include_radiology: اضافه کردن داده رادیولوژی
-            include_endoscopy: اضافه کردن داده آندوسکوپی
-            generate_interpretations: تولید خودکار تفسیرها
+            include_radiology: add radiology data
+            include_endoscopy: add endoscopy data
+            generate_interpretations: automatically generate interpretations
             
         Returns:
-            آمار عملیات
+            Operation statistics
         """
         try:
             # Get all patients
@@ -232,7 +232,7 @@ class ImagingDataEnrichment:
             raise
 
     def _generate_radiology_interpretation(self, patient: Patient) -> tuple[str, str]:
-        """تولید خودکار تفسیر رادیولوژی"""
+        """Automatically generate a radiology interpretation"""
         if patient.has_cancer:
             findings = (
                 f"Mass lesion identified in the esophagus. "
@@ -258,7 +258,7 @@ class ImagingDataEnrichment:
         return findings, impression
 
     def _generate_endoscopy_interpretation(self, patient: Patient) -> tuple[str, str]:
-        """تولید خودکار تفسیر آندوسکوپی"""
+        """Automatically generate an endoscopy interpretation"""
         if patient.has_cancer:
             findings = (
                 f"Endoscopic examination reveals an irregular, ulcerated mass in the esophagus. "
@@ -285,19 +285,19 @@ class ImagingDataEnrichment:
         return findings, impression
 
     def _generate_tumor_length(self, patient: Patient) -> Optional[float]:
-        """تولید طول تومور"""
+        """Generate the tumor length"""
         if patient.has_cancer:
             return round(random.uniform(2.0, 8.0), 1)
         return None
 
     def _generate_wall_thickness(self, patient: Patient) -> Optional[float]:
-        """تولید ضخامت دیواره"""
+        """Generate the wall thickness"""
         if patient.has_cancer:
             return round(random.uniform(0.8, 2.5), 1)
         return round(random.uniform(0.3, 0.6), 1)
 
     def _generate_lymph_nodes(self, patient: Patient) -> Optional[int]:
-        """تولید تعداد غدد لنفاوی"""
+        """Generate the number of lymph nodes"""
         if patient.has_cancer:
             return random.randint(0, 5)
         return 0

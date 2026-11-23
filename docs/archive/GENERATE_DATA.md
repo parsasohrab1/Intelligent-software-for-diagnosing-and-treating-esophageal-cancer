@@ -1,45 +1,45 @@
-# راهنمای تولید داده بیماران
+# Guide to Generating Patient Data
 
-## مشکل: هیچ بیماری یافت نشد
+## Problem: No patients found
 
-اگر در صفحه Patients پیام "هیچ بیماری یافت نشد" را می‌بینید، باید داده تولید کنید.
+If you see the message "No patients found" on the Patients page, you need to generate data.
 
-## مراحل راه‌اندازی
+## Setup steps
 
-### مرحله 1: Docker Desktop را باز کنید
-- Docker Desktop را از Start Menu اجرا کنید
-- منتظر بمانید تا کاملاً راه‌اندازی شود (آیکون Docker در system tray سبز شود)
+### Step 1: Open Docker Desktop
+- Launch Docker Desktop from the Start Menu
+- Wait until it has fully started (the Docker icon in the system tray turns green)
 
-### مرحله 2: PostgreSQL را راه‌اندازی کنید
+### Step 2: Start PostgreSQL
 ```powershell
 docker-compose up -d postgres
 ```
 
-**نکته:** 30 ثانیه صبر کنید تا PostgreSQL کاملاً آماده شود.
+**Note:** Wait 30 seconds until PostgreSQL is fully ready.
 
-### مرحله 3: دیتابیس را Initialize کنید
+### Step 3: Initialize the database
 ```powershell
 python scripts/init_database.py
 ```
 
-این دستور جداول دیتابیس را ایجاد می‌کند.
+This command creates the database tables.
 
-### مرحله 4: داده تولید کنید
+### Step 4: Generate data
 
-**روش 1 (پیشنهادی):**
+**Method 1 (recommended):**
 ```powershell
 python scripts/generate_and_display_mri_data.py
 ```
 
-این اسکریپت:
-- 50 بیمار تولید می‌کند
-- 40% از بیماران سرطان دارند
-- شامل داده‌های MRI می‌شود
-- داده‌ها را در دیتابیس ذخیره می‌کند
+This script:
+- Generates 50 patients
+- 40% of the patients have cancer
+- Includes MRI data
+- Saves the data in the database
 
-**روش 2 (از API):**
+**Method 2 (from the API):**
 ```powershell
-# با استفاده از PowerShell
+# Using PowerShell
 $body = @{
     n_patients = 50
     cancer_ratio = 0.4
@@ -53,61 +53,61 @@ Invoke-RestMethod -Uri "http://localhost:8001/api/v1/synthetic-data/generate" `
     -Body $body
 ```
 
-**روش 3 (از Frontend):**
-- به صفحه "Data Generation" بروید
-- تعداد بیماران را وارد کنید
-- روی "Generate Data" کلیک کنید
+**Method 3 (from the Frontend):**
+- Go to the "Data Generation" page
+- Enter the number of patients
+- Click "Generate Data"
 
-## بررسی داده‌ها
+## Checking the data
 
-پس از تولید داده، می‌توانید بررسی کنید:
+After generating data, you can check:
 
 ```powershell
-# بررسی تعداد بیماران
+# Check the number of patients
 python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print(f'Patients: {len(r.json())}')"
 ```
 
-یا مستقیماً در Frontend:
-- به صفحه "Patients" بروید
-- لیست بیماران باید نمایش داده شود
+Or directly in the Frontend:
+- Go to the "Patients" page
+- The list of patients should be displayed
 
-## مشکلات رایج
+## Common Problems
 
-### خطا: "Docker Desktop is not running"
-**راه‌حل:** Docker Desktop را باز کنید و منتظر بمانید تا راه‌اندازی شود.
+### Error: "Docker Desktop is not running"
+**Solution:** Open Docker Desktop and wait for it to start.
 
-### خطا: "Connection refused" در PostgreSQL
-**راه‌حل:** 
-1. بررسی کنید Docker Desktop در حال اجرا است
-2. `docker-compose up -d postgres` را دوباره اجرا کنید
-3. 30 ثانیه صبر کنید
+### Error: "Connection refused" in PostgreSQL
+**Solution:**
+1. Check that Docker Desktop is running
+2. Run `docker-compose up -d postgres` again
+3. Wait 30 seconds
 
-### خطا: "Table does not exist"
-**راه‌حل:** 
+### Error: "Table does not exist"
+**Solution:**
 ```powershell
 python scripts/init_database.py
 ```
 
-### داده تولید شد اما نمایش داده نمی‌شود
-**راه‌حل:**
-1. Backend را restart کنید
-2. Frontend را refresh کنید (Ctrl+F5)
-3. بررسی کنید که Backend به PostgreSQL متصل است
+### Data was generated but is not displayed
+**Solution:**
+1. Restart the Backend
+2. Refresh the Frontend (Ctrl+F5)
+3. Check that the Backend is connected to PostgreSQL
 
-## دستورات سریع
+## Quick commands
 
 ```powershell
-# راه‌اندازی کامل (اگر همه چیز آماده است)
+# Full startup (if everything is ready)
 docker-compose up -d postgres
 Start-Sleep -Seconds 30
 python scripts/init_database.py
 python scripts/generate_and_display_mri_data.py
 ```
 
-## نتیجه
+## Result
 
-پس از انجام این مراحل:
-- ✅ 50 بیمار در دیتابیس ذخیره می‌شود
-- ✅ صفحه Patients لیست بیماران را نمایش می‌دهد
-- ✅ Dashboard آمار بیماران را نمایش می‌دهد
+After completing these steps:
+- ✅ 50 patients are saved in the database
+- ✅ The Patients page shows the list of patients
+- ✅ The Dashboard shows patient statistics
 

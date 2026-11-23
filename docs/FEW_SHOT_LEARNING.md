@@ -1,55 +1,55 @@
-# Few-Shot Learning برای تشخیص زیرگونه‌های نادر
+# Few-Shot Learning for Detecting Rare Subtypes
 
-این سند راهنمای سیستم Few-Shot Learning برای تشخیص زیرگونه‌های نادر سرطان مری است.
+This document is a guide to the Few-Shot Learning system for detecting rare subtypes of esophageal cancer.
 
-## نیازمندی
+## Requirement
 
-سیستم باید بتواند با کمترین میزان داده برای زیرگونه‌های نادر سرطان مری (مانند آدنوکارسینوم مری بارت) یا شرایط پیش‌سرطانی پیچیده، دقت بالا را حفظ کند.
+The system must be able to maintain high accuracy with minimal data for rare subtypes of esophageal cancer (such as Barrett's esophageal adenocarcinoma) or complex precancerous conditions.
 
-## روش‌های پیاده‌سازی شده
+## Implemented methods
 
 ### 1. Prototypical Networks ✅
 
-**مفهوم:**
-- یادگیری یک embedding space که در آن نمونه‌های هر کلاس به یک prototype نزدیک می‌شوند
-- محاسبه prototype به عنوان میانگین embeddings نمونه‌های support
-- پیش‌بینی بر اساس فاصله از prototypes
+**Concept:**
+- Learn an embedding space in which the samples of each class move close to a prototype
+- Compute the prototype as the mean of the embeddings of the support samples
+- Predict based on the distance from the prototypes
 
-**مزایا:**
-- ساده و مؤثر
-- کارایی خوب با نمونه‌های بسیار کم (5-shot)
-- Inference سریع
+**Benefits:**
+- Simple and effective
+- Good performance with very few samples (5-shot)
+- Fast inference
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/prototypical_networks.py`
 
-### 2. Transfer Learning با Adaptive Unfreezing ✅
+### 2. Transfer Learning with Adaptive Unfreezing ✅
 
-**نوآوری:** متدولوژی بهینه‌سازی که دقت را در داده‌های کم‌حجم به طرز چشمگیری بهبود می‌بخشد.
+**Innovation:** An optimization methodology that significantly improves accuracy on small-volume datasets.
 
-**ویژگی‌های نوآورانه:**
-- **Adaptive Unfreezing**: Unfreezing تطبیقی لایه‌ها بر اساس اهمیت
-- **Differential Learning Rates**: نرخ یادگیری متفاوت برای لایه‌های مختلف
-- **Few-Shot Optimized Head**: لایه‌های classification بهینه شده برای داده‌های کم
+**Innovative features:**
+- **Adaptive Unfreezing**: Adaptive unfreezing of layers based on importance
+- **Differential Learning Rates**: Different learning rates for different layers
+- **Few-Shot Optimized Head**: Classification layers optimized for small datasets
 
-این متدولوژی می‌تواند موضوع ثبت اختراع باشد.
+This methodology could be the subject of a patent application.
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/transfer_learning.py`
 
 ### 3. Few-Shot Learning Service ✅
 
-سرویس جامع برای Few-Shot Learning
+Comprehensive service for Few-Shot Learning
 
-**ویژگی‌ها:**
-- پشتیبانی از زیرگونه‌های نادر
-- انتخاب خودکار روش
-- یکپارچه‌سازی با transfer learning
+**Features:**
+- Support for rare subtypes
+- Automatic method selection
+- Integration with transfer learning
 
-**فایل‌ها:**
+**Files:**
 - `app/services/few_shot_learning/few_shot_service.py`
 
-## زیرگونه‌های نادر پشتیبانی شده
+## Supported rare subtypes
 
 ### 1. Barrett's Adenocarcinoma
 - **Prevalence**: 1%
@@ -73,23 +73,23 @@
 
 ## API Endpoints
 
-### آموزش Few-Shot Model
+### Training a Few-Shot Model
 ```
 POST /api/v1/few-shot-learning/train
 ```
 
 **Request:**
-- `subtype`: نام زیرگونه نادر
-- `n_way`: تعداد کلاس‌ها
-- `k_shot`: تعداد نمونه در هر کلاس
-- `method`: روش (prototypical, transfer_learning)
-- `use_transfer_learning`: استفاده از transfer learning
+- `subtype`: rare subtype name
+- `n_way`: number of classes
+- `k_shot`: number of samples per class
+- `method`: method (prototypical, transfer_learning)
+- `use_transfer_learning`: use transfer learning
 
 **Files:**
-- `support_files`: تصاویر support set
-- `query_files`: تصاویر query set
-- `support_labels`: برچسب‌های support
-- `query_labels`: برچسب‌های query
+- `support_files`: support set images
+- `query_files`: query set images
+- `support_labels`: support labels
+- `query_labels`: query labels
 
 **Response:**
 ```json
@@ -104,31 +104,31 @@ POST /api/v1/few-shot-learning/train
 }
 ```
 
-### پیش‌بینی زیرگونه نادر
+### Predicting a rare subtype
 ```
 POST /api/v1/few-shot-learning/predict
 ```
 
 **Request:**
-- `subtype`: نام زیرگونه
-- `method`: روش Few-Shot Learning
-- `query_files`: تصاویر query
-- `support_files`: تصاویر support (اختیاری)
-- `support_labels`: برچسب‌های support (اختیاری)
+- `subtype`: subtype name
+- `method`: Few-Shot Learning method
+- `query_files`: query images
+- `support_files`: support images (optional)
+- `support_labels`: support labels (optional)
 
-### دریافت لیست زیرگونه‌های نادر
+### Getting the list of rare subtypes
 ```
 GET /api/v1/few-shot-learning/rare-subtypes
 ```
 
-### اطلاعات روش
+### Method information
 ```
 GET /api/v1/few-shot-learning/method-info?method=prototypical
 ```
 
-## استفاده
+## Usage
 
-### مثال: آموزش Prototypical Network
+### Example: Training a Prototypical Network
 ```python
 from app.services.few_shot_learning.few_shot_service import FewShotLearningService
 import numpy as np
@@ -166,7 +166,7 @@ result = service.train_few_shot(
 print(f"Accuracy: {result['accuracy']:.2%}")
 ```
 
-### مثال: استفاده از Transfer Learning
+### Example: Using Transfer Learning
 ```python
 from app.services.few_shot_learning.transfer_learning import TransferLearningOptimizer
 
@@ -181,13 +181,13 @@ optimizer = TransferLearningOptimizer(
 model = optimizer.build_transfer_model(
     freeze_base=True,
     fine_tune_layers=10,
-    use_adaptive_unfreezing=True  # نوآوری
+    use_adaptive_unfreezing=True  # innovation
 )
 
 # Compile with differential learning rates
 optimizer.compile_for_few_shot(
     learning_rate=0.001,
-    use_differential_lr=True  # نوآوری
+    use_differential_lr=True  # innovation
 )
 
 # Train with few samples
@@ -203,47 +203,47 @@ history = optimizer.train_with_few_samples(
 )
 ```
 
-## نوآوری و ثبت اختراع
+## Innovation and patent
 
 ### Adaptive Unfreezing Strategy
 
-**مشکل:** در transfer learning سنتی، یا همه لایه‌ها freeze می‌شوند یا همه unfreeze می‌شوند.
+**Problem:** In traditional transfer learning, either all layers are frozen or all are unfrozen.
 
-**راه‌حل نوآورانه:**
-- Unfreezing تطبیقی بر اساس عمق و اهمیت لایه
-- Unfreeze کردن لایه‌های top به صورت تدریجی
-- تنظیم learning rate متفاوت برای لایه‌های مختلف
+**Innovative solution:**
+- Adaptive unfreezing based on layer depth and importance
+- Gradually unfreezing the top layers
+- Setting different learning rates for different layers
 
 ### Differential Learning Rates
 
-**مفهوم:**
-- Learning rate پایین‌تر برای لایه‌های پایه (pre-trained)
-- Learning rate بالاتر برای لایه‌های جدید (head)
-- بهبود همگرایی و دقت در داده‌های کم
+**Concept:**
+- Lower learning rate for the base (pre-trained) layers
+- Higher learning rate for the new layers (head)
+- Improved convergence and accuracy on small datasets
 
-این متدولوژی‌ها می‌توانند موضوع ثبت اختراع باشند.
+These methodologies could be the subject of a patent application.
 
-## مزایا
+## Benefits
 
-1. **کارایی با داده‌های کم**: دقت بالا با 5-10 نمونه
-2. **سریع**: آموزش و inference سریع
-3. **انعطاف‌پذیر**: پشتیبانی از انواع مختلف داده
-4. **بهینه‌سازی شده**: متدهای نوآورانه برای بهبود دقت
+1. **Efficiency with little data**: High accuracy with 5-10 samples
+2. **Fast**: Fast training and inference
+3. **Flexible**: Supports different types of data
+4. **Optimized**: Innovative methods to improve accuracy
 
-## تنظیمات
+## Settings
 
 ### Hyperparameters
 ```python
-EMBEDDING_DIM: int = 64  # بعد embedding
-N_WAY: int = 2  # تعداد کلاس‌ها
-K_SHOT: int = 5  # تعداد نمونه در هر کلاس
-LEARNING_RATE: float = 0.001  # نرخ یادگیری
-FINE_TUNE_LAYERS: int = 10  # تعداد لایه‌های fine-tune
+EMBEDDING_DIM: int = 64  # embedding dimension
+N_WAY: int = 2  # number of classes
+K_SHOT: int = 5  # number of samples per class
+LEARNING_RATE: float = 0.001  # learning rate
+FINE_TUNE_LAYERS: int = 10  # number of fine-tune layers
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های Few-Shot Learning با موفقیت پیاده‌سازی شدند.
+All Few-Shot Learning systems have been implemented successfully.
 
 **Prototypical Networks**: ✅  
 **Transfer Learning**: ✅  
@@ -251,7 +251,7 @@ FINE_TUNE_LAYERS: int = 10  # تعداد لایه‌های fine-tune
 **Differential Learning Rates**: ✅  
 **API Endpoints**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده  
-**نوآوری:** ✅ Patent-pending Optimization Methods
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
+**Innovation:** ✅ Patent-pending Optimization Methods
 

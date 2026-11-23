@@ -1,21 +1,21 @@
-# طرح خروجی‌گیری ONNX/TensorRT — چرا در این تغییر پیاده‌سازی نشد
+# ONNX/TensorRT Export Plan — Why It Was Not Implemented in This Change
 
-## هدف این سند
+## Purpose of this document
 
-این سند به‌جای پیاده‌سازی جعلی (fake stub) برای export مدل‌ها به ONNX/TensorRT، به‌صورت شفاف توضیح می‌دهد که:
-1. وضعیت فعلی کد نسبت به ONNX/TensorRT چیست،
-2. چرا در این تغییر پیاده‌سازی واقعی انجام نشد،
-3. برای پیاده‌سازی واقعی در آینده چه مراحلی لازم است.
+Instead of a fake stub implementation for exporting models to ONNX/TensorRT, this document explains transparently:
+1. What the current state of the code is with respect to ONNX/TensorRT,
+2. Why a real implementation was not done in this change,
+3. What steps are required for a real implementation in the future.
 
-یک ممیزی (audit) قبلی مشخص کرد که فایل `app/services/realtime/edge_computing.py` از قبل حاوی ارجاعات و stubهایی به ONNX/TensorRT است بدون پیاده‌سازی واقعی. هدف این تغییر، **جلوگیری از تکرار همان الگو** با اضافه‌کردن یک stub جعلی دیگر است؛ به همین دلیل به‌جای کد، این سند مستندسازی شد.
+A previous audit determined that the file `app/services/realtime/edge_computing.py` already contains references and stubs to ONNX/TensorRT without a real implementation. The goal of this change is to **avoid repeating that same pattern** by adding yet another fake stub; for this reason, this document was written instead of code.
 
-## ۱. وضعیت فعلی کد
+## 1. Current state of the code
 
-در فایل `app/services/realtime/edge_computing.py` نقل‌قول مستقیم زیر وجود دارد (خطوط ۱۴۲ تا ۱۵۲):
+In the file `app/services/realtime/edge_computing.py` there is the following direct quotation (lines 142 to 152):
 
 ```python
 def _optimize_with_tensorrt(self, model: Any, model_format: str) -> Optional[Any]:
-    """بهینه‌سازی با TensorRT (NVIDIA Jetson)"""
+    """Optimize with TensorRT (NVIDIA Jetson)"""
     try:
         import tensorrt as trt
         # TensorRT optimization logic
@@ -27,18 +27,18 @@ def _optimize_with_tensorrt(self, model: Any, model_format: str) -> Optional[Any
         return None
 ```
 
-همچنین در همان فایل، پارامتر `model_format` در چند جا مقدار `"onnx"` را به‌عنوان یک فرمت مجاز در docstring ذکر می‌کند (خط ۱۱۴: `model_format: فرمت مدل (tensorflow, pytorch, onnx)`) و `use_tensorrt: True` در تنظیمات دستگاه Jetson تنظیم شده (خط ۶۴)، اما هیچ منطق واقعی export یا بارگذاری مدل ONNX/TensorRT در کد وجود ندارد — فقط `# Implementation would go here`.
+Also in the same file, the `model_format` parameter mentions `"onnx"` as a permitted format in the docstring in several places (line 114: `model_format: model format (tensorflow, pytorch, onnx)`) and `use_tensorrt: True` is set in the Jetson device settings (line 64), but there is no real ONNX/TensorRT model export or loading logic in the code — only `# Implementation would go here`.
 
-## ۲. چرا در این تغییر پیاده‌سازی نشد
+## 2. Why it was not implemented in this change
 
-بررسی مستقیم محیط اجرا (از ریشه ریپازیتوری) نتیجه زیر را داد:
+A direct inspection of the runtime environment (from the repository root) gave the following result:
 
 ```
 $ python -c "import onnx; print('onnx version:', onnx.__version__)"
 onnx version: 1.22.0
 ```
 
-پکیج `onnx` نصب است (نسخه ۱.۲۲.۰). اما:
+The `onnx` package is installed (version 1.22.0). But:
 
 ```
 $ python -c "import skl2onnx"
@@ -54,50 +54,50 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'tensorrt'
 ```
 
-پکیج‌های `skl2onnx` و `tensorrt` نصب **نیستند**. علاوه بر این:
+The `skl2onnx` and `tensorrt` packages are **not** installed. In addition:
 
-- **دسترسی به شبکه وجود ندارد**: در این محیط اجرا امکان `pip install` برای نصب `skl2onnx` یا `tensorrt` وجود ندارد.
-- **حتی در صورت نصب `tensorrt`، هیچ GPU در این محیط وجود ندارد** تا بتوان خروجی TensorRT را واقعاً ساخت یا تست کرد (TensorRT فقط روی سخت‌افزار NVIDIA کار می‌کند).
-- بنابراین حتی اگر کد export نوشته می‌شد، امکان تست واقعی (export گرفتن از یک مدل واقعی، بارگذاری آن، و مقایسه خروجی) در این محیط وجود نداشت — و نوشتن چنین کدی بدون تست، دقیقاً همان الگوی «stub جعلی» است که قرار است از آن اجتناب شود.
+- **There is no network access**: In this runtime environment, it is not possible to `pip install` `skl2onnx` or `tensorrt`.
+- **Even if `tensorrt` were installed, there is no GPU in this environment** with which to actually build or test the TensorRT output (TensorRT works only on NVIDIA hardware).
+- So even if export code had been written, real testing (exporting a real model, loading it, and comparing the output) would not have been possible in this environment — and writing such untested code is exactly the "fake stub" pattern that is meant to be avoided.
 
-نتیجه: افزودن کد export در این وضعیت یا (الف) یک stub تست‌نشده و بالقوه غلط تولید می‌کرد، یا (ب) نیازمند نصب پکیج‌هایی بود که در این محیط ممکن نیست. به همین دلیل تصمیم گرفته شد که به‌جای کد، این طرح مستند شود.
+Result: adding export code in this situation would have either (a) produced an untested and potentially wrong stub, or (b) required installing packages that is not possible in this environment. For this reason, it was decided to document this plan instead of writing code.
 
-## ۳. مراحل پیاده‌سازی واقعی برای آینده
+## 3. Steps for a real implementation in the future
 
-### ۳.۱ مدل‌های scikit-learn / XGBoost / LightGBM
+### 3.1 scikit-learn / XGBoost / LightGBM models
 
-فایل: `app/services/ml_models/sklearn_models.py`
+File: `app/services/ml_models/sklearn_models.py`
 
-کلاس‌های موجود: `LogisticRegressionModel`، `RandomForestModel`، `XGBoostModel`، `LightGBMModel` (همگی از `BaseMLModel` ارث‌بری می‌کنند).
+Existing classes: `LogisticRegressionModel`, `RandomForestModel`, `XGBoostModel`, `LightGBMModel` (all inherit from `BaseMLModel`).
 
-- باید متد `export_to_onnx(self, filepath: str)` به `BaseMLModel` یا به هر یک از این کلاس‌ها اضافه شود.
-- پکیج لازم: `skl2onnx` (برای `LogisticRegressionModel` و `RandomForestModel`)؛ برای `XGBoostModel` و `LightGBMModel` باید از `onnxmltools` یا مسیر تبدیل اختصاصی خود XGBoost/LightGBM به ONNX استفاده شود (این دو کتابخانه توسط `skl2onnx` به‌طور کامل پشتیبانی نمی‌شوند و نیاز به بررسی جداگانه دارند).
-- این پکیج‌ها در حال حاضر نصب نیستند و باید ابتدا نصب و تست شوند.
+- An `export_to_onnx(self, filepath: str)` method must be added to `BaseMLModel` or to each of these classes.
+- Required package: `skl2onnx` (for `LogisticRegressionModel` and `RandomForestModel`); for `XGBoostModel` and `LightGBMModel`, `onnxmltools` or the dedicated XGBoost/LightGBM-to-ONNX conversion path must be used (these two libraries are not fully supported by `skl2onnx` and need separate investigation).
+- These packages are not currently installed and must first be installed and tested.
 
-### ۳.۲ مدل شبکه عصبی
+### 3.2 Neural network model
 
-فایل: `app/services/ml_models/neural_network.py`
+File: `app/services/ml_models/neural_network.py`
 
-کلاس: `NeuralNetworkModel` — بر اساس بررسی import های فایل (خطوط ۹ تا ۱۶)، این کلاس از **TensorFlow/Keras** استفاده می‌کند (`import tensorflow as tf`, `from tensorflow import keras`)، نه PyTorch. این import به‌صورت اختیاری (try/except) انجام شده و در صورت نبود TensorFlow، خطای `ImportError` صریح پرتاب می‌شود (خط ۴۱).
+Class: `NeuralNetworkModel` — based on a review of the file's imports (lines 9 to 16), this class uses **TensorFlow/Keras** (`import tensorflow as tf`, `from tensorflow import keras`), not PyTorch. This import is done optionally (try/except) and, in the absence of TensorFlow, an explicit `ImportError` is raised (line 41).
 
-- بنابراین برای export این مدل باید از `tf2onnx` استفاده شود (نه `torch.onnx.export`، چون فریمورک پایتورچ نیست).
-- باید متد `export_to_onnx(self, filepath: str)` به `NeuralNetworkModel` اضافه شود که مدل Keras بارگذاری‌شده (`self.model`) را با `tf2onnx.convert.from_keras` به ONNX تبدیل کند.
-- پکیج `tf2onnx` در حال حاضر نصب نیست.
+- Therefore, to export this model `tf2onnx` must be used (not `torch.onnx.export`, because the framework is not PyTorch).
+- An `export_to_onnx(self, filepath: str)` method must be added to `NeuralNetworkModel` that converts the loaded Keras model (`self.model`) to ONNX with `tf2onnx.convert.from_keras`.
+- The `tf2onnx` package is not currently installed.
 
-### ۳.۳ طرح تأیید صحت (verification plan)
+### 3.3 Verification plan
 
-پس از نصب پکیج‌های لازم و پیاده‌سازی `export_to_onnx`:
+After installing the required packages and implementing `export_to_onnx`:
 
-1. یک مدل را روی داده واقعی/نمونه آموزش دهید.
-2. مدل را با `export_to_onnx` به فرمت ONNX خروجی بگیرید.
-3. فایل ONNX را با `onnxruntime.InferenceSession` بارگذاری کنید.
-4. روی یک نمونه‌ی نگه‌داشته‌شده (held-out sample) از داده تست:
-   - پیش‌بینی مدل اصلی (sklearn/xgboost/lightgbm/keras) را بگیرید.
-   - پیش‌بینی مدل ONNX را بگیرید.
-   - دو خروجی را با `numpy.allclose` (یا معیار مشابه) و تلورانس مشخص (مثلاً `atol=1e-4`) مقایسه کنید.
-5. نتیجه مقایسه (تطابق/عدم تطابق و میزان اختلاف) باید در گزارش تست یا PR مربوطه ثبت شود.
-6. برای مسیر TensorRT (مخصوص `edge_computing.py`)، تست واقعی فقط روی سخت‌افزار دارای GPU انویدیا (مثلاً NVIDIA Jetson) قابل انجام است؛ بدون چنین سخت‌افزاری، مسیر TensorRT نباید به‌عنوان کامل یا تست‌شده علامت‌گذاری شود.
+1. Train a model on real/sample data.
+2. Export the model to ONNX format with `export_to_onnx`.
+3. Load the ONNX file with `onnxruntime.InferenceSession`.
+4. On a held-out sample of the test data:
+   - Get the prediction of the original model (sklearn/xgboost/lightgbm/keras).
+   - Get the prediction of the ONNX model.
+   - Compare the two outputs with `numpy.allclose` (or a similar criterion) and a specific tolerance (for example `atol=1e-4`).
+5. The comparison result (match/mismatch and the size of the difference) must be recorded in the test report or the relevant PR.
+6. For the TensorRT path (specific to `edge_computing.py`), real testing can be done only on hardware with an NVIDIA GPU (for example NVIDIA Jetson); without such hardware, the TensorRT path must not be marked as complete or tested.
 
-## ۴. هشدار مهم
+## 4. Important warning
 
-**تا زمانی که مراحل بخش ۳ عملاً پیاده‌سازی و طبق طرح تأیید صحت بخش ۳.۳ تست نشده باشند، قابلیت export به ONNX/TensorRT نباید در هیچ سند پروژه (README، UPDATE_SUGGESTIONS، PRODUCT_OPTIMIZATION_SUGGESTIONS و غیره) به‌عنوان «پیاده‌سازی‌شده» یا «انجام‌شده» علامت‌گذاری شود.** وضعیت فعلی همان stub موجود در `edge_computing.py` است که در بخش ۱ نقل شد و باید همچنان به‌عنوان کار ناتمام (TODO) شناخته شود.
+**Until the steps of section 3 have actually been implemented and tested according to the verification plan of section 3.3, the ONNX/TensorRT export capability must not be marked as "implemented" or "done" in any project document (README, UPDATE_SUGGESTIONS, PRODUCT_OPTIMIZATION_SUGGESTIONS, etc.).** The current state is the stub in `edge_computing.py` quoted in section 1, and it must continue to be treated as unfinished work (TODO).

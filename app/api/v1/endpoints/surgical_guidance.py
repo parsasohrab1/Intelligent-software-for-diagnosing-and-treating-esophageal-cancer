@@ -1,6 +1,6 @@
 """
 Surgical Guidance API Endpoints
-API برای راهنمای جراحی Real-Time
+API for Real-Time surgical guidance
 """
 import logging
 from typing import Dict, Optional
@@ -36,9 +36,9 @@ async def process_frame_surgical_guidance(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    پردازش یک فریم برای راهنمای جراحی
+    Process a frame for surgical guidance
     
-    مشخص کردن مرزهای تومور، تخمین عمق نفوذ، و تعیین حاشیه امن برداشت
+    Delineate tumor boundaries, estimate depth of invasion, and determine the safe resection margin
     """
     try:
         # Read image
@@ -112,7 +112,7 @@ async def process_frame_surgical_guidance(
 @router.websocket("/real-time-stream")
 async def real_time_surgical_guidance(websocket: WebSocket):
     """
-    WebSocket endpoint برای راهنمای جراحی Real-Time
+    WebSocket endpoint for Real-Time surgical guidance
     
     Client sends video frames, server returns surgical guidance results
     """
@@ -193,7 +193,7 @@ async def real_time_surgical_guidance(websocket: WebSocket):
 async def get_margin_standards(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت استانداردهای حاشیه امن"""
+    """Get safe margin standards"""
     return {
         "margin_standards": {
             "superficial": {

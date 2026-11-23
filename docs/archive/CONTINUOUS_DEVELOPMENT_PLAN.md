@@ -1,31 +1,31 @@
-# برنامه ادامه توسعه - INEsCape
+# Continued Development Plan - INEsCape
 
-## 📋 وضعیت فعلی
+## 📋 Current status
 
-**وضعیت:** ✅ MVP Complete  
-**نسخه:** 1.0.0  
-**تاریخ:** 2024-12-02
+**Status:** ✅ MVP Complete
+**Version:** 1.0.0
+**Date:** 2024-12-02
 
-## 🎯 اولویت‌های توسعه
+## 🎯 Development priorities
 
-### 1. بهبود Test Coverage ⚠️ High Priority
+### 1. Improve Test Coverage ⚠️ High Priority
 
-**وضعیت فعلی:** 30-38%  
-**هدف:** 80%+
+**Current status:** 30-38%
+**Goal:** 80%+
 
 #### Tasks:
-- [ ] اضافه کردن تست‌های بیشتر برای CDS services
-- [ ] تست‌های integration برای تمام API endpoints
-- [ ] تست‌های E2E برای workflows کامل
-- [ ] تست‌های performance و load testing
-- [ ] Mock کردن external dependencies
+- [ ] Add more tests for the CDS services
+- [ ] Integration tests for all API endpoints
+- [ ] E2E tests for complete workflows
+- [ ] Performance and load testing
+- [ ] Mock external dependencies
 
 #### Files to Update:
 - `tests/integration/` - Integration tests
 - `tests/e2e/` - End-to-end tests
 - `tests/performance/` - Performance tests
 
-### 2. تکمیل TODO Items
+### 2. Complete the TODO Items
 
 #### Current TODOs:
 - [ ] `app/main.py:78` - Add database connectivity checks to readiness endpoint
@@ -75,21 +75,21 @@ async def readiness_check():
     )
 ```
 
-### 3. بهبود Performance 🚀
+### 3. Improve Performance 🚀
 
 #### Tasks:
-- [ ] اضافه کردن caching برای API responses
-- [ ] بهینه‌سازی database queries
-- [ ] اضافه کردن connection pooling
-- [ ] بهینه‌سازی ML model inference
-- [ ] اضافه کردن async operations
+- [ ] Add caching for API responses
+- [ ] Optimize database queries
+- [ ] Add connection pooling
+- [ ] Optimize ML model inference
+- [ ] Add async operations
 
 #### Files to Update:
 - `app/core/cache.py` - Improve caching
 - `app/core/performance.py` - Performance optimizations
 - Database queries - Add indexes
 
-### 4. اضافه کردن Features جدید
+### 4. Add new Features
 
 #### 4.1 Real-time Notifications
 - [ ] WebSocket support
@@ -112,118 +112,118 @@ async def readiness_check():
 - [ ] Hyperparameter tuning
 - [ ] Transfer learning
 
-### 5. بهبود Frontend 🎨
+### 5. Improve the Frontend 🎨
 
 #### Tasks:
-- [ ] اضافه کردن charts و visualizations بیشتر
-- [ ] بهبود responsive design
-- [ ] اضافه کردن dark mode
-- [ ] بهبود accessibility
-- [ ] اضافه کردن real-time updates
+- [ ] Add more charts and visualizations
+- [ ] Improve responsive design
+- [ ] Add dark mode
+- [ ] Improve accessibility
+- [ ] Add real-time updates
 
 #### Files to Update:
 - `frontend/src/pages/` - Add new pages
 - `frontend/src/components/` - New components
 
-### 6. بهبود Security 🔒
+### 6. Improve Security 🔒
 
 #### Tasks:
-- [ ] اضافه کردن rate limiting
-- [ ] بهبود input validation
-- [ ] اضافه کردن API versioning
-- [ ] بهبود error handling
-- [ ] اضافه کردن security headers
+- [ ] Add rate limiting
+- [ ] Improve input validation
+- [ ] Add API versioning
+- [ ] Improve error handling
+- [ ] Add security headers
 
-### 7. بهبود Monitoring 📊
-
-#### Tasks:
-- [ ] اضافه کردن custom metrics
-- [ ] بهبود Grafana dashboards
-- [ ] اضافه کردن alerting rules
-- [ ] اضافه کردن log aggregation
-- [ ] اضافه کردن distributed tracing
-
-### 8. بهبود Documentation 📚
+### 7. Improve Monitoring 📊
 
 #### Tasks:
-- [ ] اضافه کردن API examples
-- [ ] بهبود code comments
-- [ ] اضافه کردن architecture diagrams
-- [ ] اضافه کردن deployment guides
-- [ ] اضافه کردن troubleshooting guides
+- [ ] Add custom metrics
+- [ ] Improve Grafana dashboards
+- [ ] Add alerting rules
+- [ ] Add log aggregation
+- [ ] Add distributed tracing
 
-### 9. اضافه کردن CI/CD Features
-
-#### Tasks:
-- [ ] اضافه کردن automated security scanning
-- [ ] اضافه کردن dependency updates
-- [ ] اضافه کردن automated testing on PR
-- [ ] اضافه کردن deployment automation
-- [ ] اضافه کردن rollback mechanisms
-
-### 10. بهبود Database Schema
+### 8. Improve Documentation 📚
 
 #### Tasks:
-- [ ] اضافه کردن indexes برای performance
-- [ ] اضافه کردن constraints
-- [ ] بهبود data validation
-- [ ] اضافه کردن database migrations
-- [ ] اضافه کردن data archiving
+- [ ] Add API examples
+- [ ] Improve code comments
+- [ ] Add architecture diagrams
+- [ ] Add deployment guides
+- [ ] Add troubleshooting guides
 
-## 🛠️ Quick Wins (آسان و سریع)
+### 9. Add CI/CD Features
 
-### 1. تکمیل Readiness Endpoint
-- زمان: 30 دقیقه
-- اولویت: High
-- فایل: `app/main.py`
+#### Tasks:
+- [ ] Add automated security scanning
+- [ ] Add dependency updates
+- [ ] Add automated testing on PR
+- [ ] Add deployment automation
+- [ ] Add rollback mechanisms
 
-### 2. اضافه کردن Rate Limiting
-- زمان: 1 ساعت
-- اولویت: Medium
-- فایل: `app/middleware/rate_limiter.py`
+### 10. Improve the Database Schema
 
-### 3. بهبود Error Messages
-- زمان: 2 ساعت
-- اولویت: Medium
-- فایل: `app/core/exceptions.py`
+#### Tasks:
+- [ ] Add indexes for performance
+- [ ] Add constraints
+- [ ] Improve data validation
+- [ ] Add database migrations
+- [ ] Add data archiving
 
-### 4. اضافه کردن Health Check برای Services
-- زمان: 1 ساعت
-- اولویت: High
-- فایل: `app/api/v1/endpoints/health.py`
+## 🛠️ Quick Wins (easy and fast)
 
-### 5. اضافه کردن API Versioning
-- زمان: 2 ساعت
-- اولویت: Low
-- فایل: `app/api/v2/`
+### 1. Complete the Readiness Endpoint
+- Time: 30 minutes
+- Priority: High
+- File: `app/main.py`
 
-## 📅 Timeline پیشنهادی
+### 2. Add Rate Limiting
+- Time: 1 hour
+- Priority: Medium
+- File: `app/middleware/rate_limiter.py`
 
-### Sprint 1 (2 هفته)
-- ✅ تکمیل TODO items
-- ✅ بهبود test coverage به 50%
-- ✅ اضافه کردن rate limiting
-- ✅ بهبود error handling
+### 3. Improve Error Messages
+- Time: 2 hours
+- Priority: Medium
+- File: `app/core/exceptions.py`
 
-### Sprint 2 (2 هفته)
-- ✅ بهبود performance
-- ✅ اضافه کردن caching
-- ✅ بهبود database queries
-- ✅ اضافه کردن indexes
+### 4. Add Health Checks for Services
+- Time: 1 hour
+- Priority: High
+- File: `app/api/v1/endpoints/health.py`
 
-### Sprint 3 (2 هفته)
-- ✅ اضافه کردن real-time features
-- ✅ بهبود frontend
-- ✅ اضافه کردن charts
-- ✅ بهبود UX
+### 5. Add API Versioning
+- Time: 2 hours
+- Priority: Low
+- File: `app/api/v2/`
 
-### Sprint 4 (2 هفته)
-- ✅ اضافه کردن advanced ML features
-- ✅ بهبود monitoring
-- ✅ اضافه کردن analytics
-- ✅ بهبود documentation
+## 📅 Suggested Timeline
 
-## 🎯 Metrics برای Success
+### Sprint 1 (2 weeks)
+- ✅ Complete the TODO items
+- ✅ Improve test coverage to 50%
+- ✅ Add rate limiting
+- ✅ Improve error handling
+
+### Sprint 2 (2 weeks)
+- ✅ Improve performance
+- ✅ Add caching
+- ✅ Improve database queries
+- ✅ Add indexes
+
+### Sprint 3 (2 weeks)
+- ✅ Add real-time features
+- ✅ Improve the frontend
+- ✅ Add charts
+- ✅ Improve UX
+
+### Sprint 4 (2 weeks)
+- ✅ Add advanced ML features
+- ✅ Improve monitoring
+- ✅ Add analytics
+- ✅ Improve documentation
+
+## 🎯 Metrics for Success
 
 - **Test Coverage:** > 80%
 - **API Response Time:** < 200ms (p95)
@@ -233,12 +233,12 @@ async def readiness_check():
 
 ## 📝 Notes
 
-- تمام تغییرات باید با tests همراه باشند
-- Documentation باید به‌روز شود
-- Code review برای تمام PRs
-- Performance testing قبل از merge
+- All changes must be accompanied by tests
+- Documentation must be updated
+- Code review for all PRs
+- Performance testing before merge
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

@@ -1,6 +1,6 @@
 """
 Radiomics Module
-ماژول استخراج ویژگی‌های رادیومیکس
+Radiomics feature extraction module
 """
 from app.services.radiomics.radiomics_extractor import RadiomicsExtractor
 

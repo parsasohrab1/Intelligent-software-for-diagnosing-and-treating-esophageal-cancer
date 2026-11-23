@@ -1,6 +1,6 @@
 """
 Depth Estimation for Tumor Invasion
-تخمین عمق نفوذ احتمالی تومور
+Estimating the possible depth of tumor invasion
 """
 import logging
 import numpy as np
@@ -14,17 +14,17 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class DepthEstimation:
-    """تخمین عمق نفوذ"""
-    mean_depth_mm: float  # عمق متوسط (میلی‌متر)
-    max_depth_mm: float  # حداکثر عمق
-    min_depth_mm: float  # حداقل عمق
-    depth_map: np.ndarray  # نقشه عمق
-    confidence: float  # اطمینان از تخمین
-    invasion_level: str  # سطح نفوذ: "superficial", "moderate", "deep"
+    """Depth of invasion estimate"""
+    mean_depth_mm: float  # mean depth (millimeters)
+    max_depth_mm: float  # maximum depth
+    min_depth_mm: float  # minimum depth
+    depth_map: np.ndarray  # depth map
+    confidence: float  # confidence in the estimate
+    invasion_level: str  # invasion level: "superficial", "moderate", "deep"
 
 
 class DepthEstimator:
-    """تخمین عمق نفوذ تومور"""
+    """Estimate the depth of tumor invasion"""
 
     def __init__(self):
         self.depth_model = None
@@ -37,16 +37,16 @@ class DepthEstimator:
         model: Optional[Any] = None
     ) -> DepthEstimation:
         """
-        تخمین عمق نفوذ احتمالی
+        Estimate the possible depth of invasion
         
         Args:
-            frame: فریم آندوسکوپی
-            tumor_mask: ماسک تومور
-            tumor_boundaries: مرزهای تومور
-            model: مدل تخمین عمق (اختیاری)
+            frame: endoscopy frame
+            tumor_mask: tumor mask
+            tumor_boundaries: tumor boundaries
+            model: depth estimation model (optional)
             
         Returns:
-            تخمین عمق نفوذ
+            Depth of invasion estimate
         """
         try:
             if model is not None:
@@ -103,7 +103,7 @@ class DepthEstimator:
         tumor_mask: np.ndarray,
         model: Any
     ) -> np.ndarray:
-        """تخمین عمق با مدل ML"""
+        """Estimate depth with an ML model"""
         try:
             # Preprocess
             if len(frame.shape) == 3:
@@ -155,7 +155,7 @@ class DepthEstimator:
         frame: np.ndarray,
         tumor_mask: np.ndarray
     ) -> np.ndarray:
-        """تخمین عمق بر اساس قوانین (fallback)"""
+        """Rule-based depth estimation (fallback)"""
         try:
             if len(frame.shape) == 3:
                 gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -196,7 +196,7 @@ class DepthEstimator:
             return np.zeros_like(frame[:, :, 0] if len(frame.shape) == 3 else frame, dtype=np.float32)
 
     def _classify_invasion_level(self, mean_depth: float, max_depth: float) -> str:
-        """دسته‌بندی سطح نفوذ"""
+        """Categorize the invasion level"""
         # Esophageal wall thickness: ~3-5mm
         # Superficial: < 1mm (mucosa)
         # Moderate: 1-3mm (submucosa)
@@ -214,7 +214,7 @@ class DepthEstimator:
         depth_map: np.ndarray,
         tumor_mask: np.ndarray
     ) -> float:
-        """محاسبه اطمینان از تخمین عمق"""
+        """Compute the confidence in the depth estimate"""
         try:
             roi_depths = depth_map[tumor_mask > 0]
             

@@ -1,6 +1,6 @@
 """
 Training API Endpoints
-API برای سیستم آموزش تیم
+API for the team training system
 """
 import logging
 from typing import Dict, Optional, List
@@ -45,7 +45,7 @@ async def get_available_modules(
     current_user: User = Depends(get_current_user_with_role),
     db: Session = Depends(get_db)
 ):
-    """دریافت لیست ماژول‌های آموزش موجود"""
+    """Get the list of available training modules"""
     try:
         training_system = TrainingSystem(db)
         modules = training_system.get_available_modules(user_id=current_user.user_id)
@@ -64,7 +64,7 @@ async def enroll_in_module(
     current_user: User = Depends(get_current_user_with_role),
     db: Session = Depends(get_db)
 ):
-    """ثبت‌نام در ماژول آموزش"""
+    """Enroll in a training module"""
     try:
         training_system = TrainingSystem(db)
         enrollment = training_system.enroll_user(
@@ -88,7 +88,7 @@ async def get_my_progress(
     current_user: User = Depends(get_current_user_with_role),
     db: Session = Depends(get_db)
 ):
-    """دریافت پیشرفت آموزشی کاربر"""
+    """Get a user's training progress"""
     try:
         training_system = TrainingSystem(db)
         progress = training_system.get_user_progress(current_user.user_id)
@@ -104,7 +104,7 @@ async def update_progress(
     current_user: User = Depends(get_current_user_with_role),
     db: Session = Depends(get_db)
 ):
-    """به‌روزرسانی پیشرفت آموزشی"""
+    """Update training progress"""
     try:
         training_system = TrainingSystem(db)
         
@@ -143,7 +143,7 @@ async def complete_training(
     current_user: User = Depends(get_current_user_with_role),
     db: Session = Depends(get_db)
 ):
-    """تکمیل آموزش"""
+    """Complete training"""
     try:
         training_system = TrainingSystem(db)
         

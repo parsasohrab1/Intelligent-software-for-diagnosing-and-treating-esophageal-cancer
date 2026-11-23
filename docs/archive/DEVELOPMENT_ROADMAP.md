@@ -1,46 +1,46 @@
-# نقشه راه توسعه - INEsCape
+# Development Roadmap - INEsCape
 
-## 🎯 اهداف کوتاه‌مدت (1-2 ماه)
+## 🎯 Short-term goals (1-2 months)
 
-### 1. بهبود کیفیت کد
-- [x] تکمیل TODO items
-- [ ] افزایش test coverage به 80%
-- [ ] بهبود error handling
-- [ ] اضافه کردن type hints کامل
+### 1. Improve code quality
+- [x] Complete the TODO items
+- [ ] Increase test coverage to 80%
+- [ ] Improve error handling
+- [ ] Add complete type hints
 
-### 2. بهبود Performance
-- [ ] اضافه کردن caching
-- [ ] بهینه‌سازی database queries
-- [ ] اضافه کردن connection pooling
-- [ ] بهبود ML model inference
+### 2. Improve Performance
+- [ ] Add caching
+- [ ] Optimize database queries
+- [ ] Add connection pooling
+- [ ] Improve ML model inference
 
-### 3. بهبود Security
-- [ ] اضافه کردن rate limiting
-- [ ] بهبود input validation
-- [ ] اضافه کردن security headers
-- [ ] بهبود authentication
+### 3. Improve Security
+- [ ] Add rate limiting
+- [ ] Improve input validation
+- [ ] Add security headers
+- [ ] Improve authentication
 
-## 🚀 اهداف میان‌مدت (3-6 ماه)
+## 🚀 Medium-term goals (3-6 months)
 
-### 1. Features جدید
+### 1. New Features
 - [ ] Real-time notifications (WebSocket)
 - [ ] Advanced analytics dashboard
 - [ ] Data export/import
 - [ ] AutoML capabilities
 
-### 2. بهبود Frontend
-- [ ] اضافه کردن charts بیشتر
-- [ ] بهبود responsive design
-- [ ] اضافه کردن dark mode
-- [ ] بهبود accessibility
+### 2. Improve the Frontend
+- [ ] Add more charts
+- [ ] Improve responsive design
+- [ ] Add dark mode
+- [ ] Improve accessibility
 
-### 3. بهبود Infrastructure
-- [ ] اضافه کردن Kubernetes support
-- [ ] بهبود monitoring
-- [ ] اضافه کردن distributed tracing
-- [ ] بهبود CI/CD pipeline
+### 3. Improve Infrastructure
+- [ ] Add Kubernetes support
+- [ ] Improve monitoring
+- [ ] Add distributed tracing
+- [ ] Improve the CI/CD pipeline
 
-## 🌟 اهداف بلندمدت (6-12 ماه)
+## 🌟 Long-term goals (6-12 months)
 
 ### 1. Advanced Features
 - [ ] Multi-tenant support
@@ -55,12 +55,12 @@
 - [ ] Caching layer
 
 ### 3. Integration
-- [ ] Integration با EHR systems
-- [ ] Integration با imaging systems
+- [ ] Integration with EHR systems
+- [ ] Integration with imaging systems
 - [ ] API for third-party integrations
 - [ ] Plugin system
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

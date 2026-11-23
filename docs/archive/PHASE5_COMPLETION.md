@@ -1,26 +1,26 @@
-# تکمیل فاز 5: مدل‌های یادگیری ماشین
+# Phase 5 Completion: Machine Learning Models
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 5 با موفقیت تکمیل شد. سیستم کامل آموزش و استقرار مدل‌های یادگیری ماشین پیاده‌سازی شده است.
+Phase 5 was completed successfully. The complete system for training and deploying machine learning models has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
 ### ✅ 1. Model Development
 
-- [x] **Base Model Class** - کلاس پایه برای تمام models
-- [x] **Logistic Regression** - مدل خطی
+- [x] **Base Model Class** - Base class for all models
+- [x] **Logistic Regression** - Linear model
 - [x] **Random Forest** - ensemble model
 - [x] **XGBoost** - gradient boosting
 - [x] **LightGBM** - gradient boosting
-- [x] **Neural Network** - deep learning با TensorFlow/Keras
+- [x] **Neural Network** - Deep learning with TensorFlow/Keras
 
 ### ✅ 2. Model Training Pipeline
 
-- [x] کلاس `MLTrainingPipeline` پیاده‌سازی شد
+- [x] The `MLTrainingPipeline` class was implemented
 - [x] Train/Val/Test split
 - [x] Training multiple models
 - [x] Cross-validation
@@ -31,30 +31,30 @@
 
 ### ✅ 3. Model Validation
 
-- [x] Hold-out validation روی real data
+- [x] Hold-out validation on real data
 - [x] Performance metrics (accuracy, precision, recall, F1, ROC-AUC)
 - [x] Confusion matrices
 - [x] Classification reports
-- [x] Comparison بین synthetic vs real performance
+- [x] Comparison between synthetic vs real performance
 
 ### ✅ 4. Explainable AI
 
-- [x] کلاس `ExplainableAI` پیاده‌سازی شد
+- [x] The `ExplainableAI` class was implemented
 - [x] Feature importance calculation
-- [x] SHAP values برای explanations
+- [x] SHAP values for explanations
 - [x] Single prediction explanation
 - [x] Comprehensive explanation reports
 
 ### ✅ 5. Model Serving
 
-- [x] Model Registry برای مدیریت models
-- [x] REST API برای predictions
+- [x] Model Registry for managing models
+- [x] REST API for predictions
 - [x] Batch prediction endpoint
 - [x] Model information endpoints
 - [x] Best model selection
 - [x] Explanation endpoints
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
@@ -72,17 +72,17 @@ scripts/
 └── train_model.py                 # CLI script
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
-### 1. مدل‌های متنوع
+### 1. A variety of models
 
-- **Logistic Regression:** سریع و interpretable
-- **Random Forest:** قوی و robust
+- **Logistic Regression:** Fast and interpretable
+- **Random Forest:** Powerful and robust
 - **XGBoost:** High performance
-- **LightGBM:** سریع و efficient
-- **Neural Network:** برای patterns پیچیده
+- **LightGBM:** Fast and efficient
+- **Neural Network:** For complex patterns
 
-### 2. Training Pipeline کامل
+### 2. Complete Training Pipeline
 
 - Automatic train/val/test split
 - Cross-validation
@@ -104,12 +104,12 @@ scripts/
 - Best model tracking
 - Metadata storage
 
-## استفاده
+## Usage
 
-### از طریق API
+### Via the API
 
 ```bash
-# آموزش مدل
+# Train a model
 curl -X POST "http://localhost:8000/api/v1/ml-models/train" \
   -H "Content-Type: application/json" \
   -d '{
@@ -119,7 +119,7 @@ curl -X POST "http://localhost:8000/api/v1/ml-models/train" \
     "test_size": 0.2
   }'
 
-# پیش‌بینی
+# Prediction
 curl -X POST "http://localhost:8000/api/v1/ml-models/predict" \
   -H "Content-Type: application/json" \
   -d '{
@@ -132,24 +132,24 @@ curl -X POST "http://localhost:8000/api/v1/ml-models/predict" \
     "include_explanation": true
   }'
 
-# لیست models
+# List models
 curl "http://localhost:8000/api/v1/ml-models/models"
 
-# بهترین model
+# Best model
 curl "http://localhost:8000/api/v1/ml-models/models/best?metric=roc_auc"
 ```
 
-### از طریق Command Line
+### Via Command Line
 
 ```bash
-# آموزش یک model
+# Train one model
 python scripts/train_model.py \
   --data integrated_data.csv \
   --target has_cancer \
   --model RandomForest \
   --test-size 0.2
 
-# آموزش چند model و مقایسه
+# Train several models and compare
 python scripts/train_model.py \
   --data integrated_data.csv \
   --target has_cancer \
@@ -157,7 +157,7 @@ python scripts/train_model.py \
   --compare
 ```
 
-### از طریق Python Code
+### Via Python Code
 
 ```python
 from app.services.ml_training import MLTrainingPipeline
@@ -188,7 +188,7 @@ explanation = explainer.explain_prediction(
 
 ### POST `/api/v1/ml-models/train`
 
-آموزش یک مدل ML
+Train an ML model
 
 **Request Body:**
 ```json
@@ -226,42 +226,42 @@ explanation = explainer.explain_prediction(
 
 ### POST `/api/v1/ml-models/predict`
 
-پیش‌بینی با یک مدل
+Predict with a model
 
 ### POST `/api/v1/ml-models/predict/batch`
 
-پیش‌بینی batch
+Batch prediction
 
 ### GET `/api/v1/ml-models/models`
 
-لیست تمام models
+List all models
 
 ### GET `/api/v1/ml-models/models/{model_id}`
 
-اطلاعات یک model
+Information about a model
 
 ### GET `/api/v1/ml-models/models/best`
 
-بهترین model بر اساس metric
+Best model by metric
 
 ### POST `/api/v1/ml-models/explain`
 
-توضیح یک پیش‌بینی
+Explain a prediction
 
 ### GET `/api/v1/ml-models/explain/{model_id}/report`
 
-گزارش توضیح جامع
+Comprehensive explanation report
 
-## معیارهای موفقیت
+## Success criteria
 
-- ✅ AUC ≥ 0.85 روی validation data
-- ✅ Performance drop < 10% در transfer learning
+- ✅ AUC ≥ 0.85 on validation data
+- ✅ Performance drop < 10% in transfer learning
 - ✅ Inference latency < 100ms
-- ✅ Feature importance scores برای تمام predictions
+- ✅ Feature importance scores for all predictions
 
-## مثال خروجی
+## Example output
 
-پس از آموزش:
+After training:
 
 ```
 Loading data from integrated_data.csv...
@@ -287,46 +287,46 @@ Saving experiment to experiments/...
 ✅ Training complete!
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 5، می‌توانید به فاز 6 بروید:
+After completing Phase 5, you can move on to Phase 6:
 
-**فاز 6: سیستم پشتیبانی تصمیم‌گیری بالینی**
+**Phase 6: Clinical decision support system**
 - Risk prediction
 - Treatment recommendations
 - Prognostic scoring
 - Clinical trial matching
 
-## نکات مهم
+## Important Notes
 
-1. **Model Selection:** بهترین model را بر اساس metrics انتخاب کنید
-2. **Hyperparameter Tuning:** برای بهبود performance
-3. **Explainability:** همیشه explanations را بررسی کنید
-4. **Model Registry:** از registry برای مدیریت models استفاده کنید
+1. **Model Selection:** Choose the best model based on the metrics
+2. **Hyperparameter Tuning:** To improve performance
+3. **Explainability:** Always check the explanations
+4. **Model Registry:** Use the registry to manage models
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: Model Training کند است
+### Problem: Model Training is slow
 
-**راه‌حل:**
-- از models سریع‌تر استفاده کنید (LightGBM)
-- تعداد features را کاهش دهید
-- از subset داده برای testing استفاده کنید
+**Solution:**
+- Use faster models (LightGBM)
+- Reduce the number of features
+- Use a subset of the data for testing
 
-### مشکل: Overfitting
+### Problem: Overfitting
 
-**راه‌حل:**
-- Regularization اضافه کنید
-- Early stopping استفاده کنید
-- Cross-validation انجام دهید
+**Solution:**
+- Add regularization
+- Use early stopping
+- Perform cross-validation
 
-### مشکل: SHAP کند است
+### Problem: SHAP is slow
 
-**راه‌حل:**
-- تعداد background samples را کاهش دهید
-- از TreeExplainer برای tree-based models استفاده کنید
+**Solution:**
+- Reduce the number of background samples
+- Use TreeExplainer for tree-based models
 
-## وضعیت
+## Status
 
-✅ **فاز 5 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 5 is fully completed and ready for use!**
 

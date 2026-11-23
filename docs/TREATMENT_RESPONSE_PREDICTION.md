@@ -1,48 +1,48 @@
-# پیش‌بینی پاسخ به درمان نئوادجوانت
+# Predicting Response to Neoadjuvant Treatment
 
-این سند راهنمای سیستم پیش‌بینی پاسخ بیمار به شیمی‌درمانی یا رادیوتراپی نئوادجوانت است.
+This document is a guide to the system for predicting a patient's response to neoadjuvant chemotherapy or radiotherapy.
 
-## نیازمندی
+## Requirement
 
-سیستم باید بر اساس:
-- **ویژگی‌های بیومارکر**: PD-L1, MSI, HER2, mutations, CNV, gene expression
-- **رادیومیکس**: ویژگی‌های استخراج شده از تصاویر پزشکی
+The system must, based on:
+- **Biomarker features**: PD-L1, MSI, HER2, mutations, CNV, gene expression
+- **Radiomics**: Features extracted from medical images
 
-قبل از شروع درمان (نئوادجوانت)، میزان احتمال پاسخ موفقیت‌آمیز بیمار را با دقت بالا پیش‌بینی کند.
+predict, with high accuracy and before treatment begins (neoadjuvant), the probability of a patient's successful response.
 
-## سیستم‌های پیاده‌سازی شده
+## Implemented systems
 
 ### 1. Radiomics Feature Extraction ✅
 
-استخراج ویژگی‌های رادیومیکس از تصاویر پزشکی
+Extracting radiomics features from medical images
 
-**دسته‌های ویژگی:**
+**Feature categories:**
 - **First-Order Features**: Mean, Std, Variance, Skewness, Kurtosis, Entropy
 - **Shape Features**: Area, Perimeter, Compactness, Sphericity, Eccentricity
 - **Texture Features**: GLCM-based (Contrast, Homogeneity, Energy, Correlation)
 - **Wavelet Features**: Multi-resolution analysis
 - **Gradient Features**: Edge and gradient-based features
 
-**فایل‌ها:**
+**Files:**
 - `app/services/radiomics/radiomics_extractor.py`
 
 ### 2. Treatment Response Predictor ✅
 
-پیش‌بینی پاسخ به درمان نئوادجوانت
+Predicting the response to neoadjuvant treatment
 
-**ویژگی‌ها:**
-- ترکیب بیومارکرها و رادیومیکس
-- پیش‌بینی با مدل ML یا rule-based
-- محاسبه سهم هر عامل
-- شناسایی عوامل کلیدی
-- تولید توصیه‌های بالینی
+**Features:**
+- Combining biomarkers and radiomics
+- Prediction with an ML model or rule-based
+- Calculating the contribution of each factor
+- Identifying key factors
+- Generating clinical recommendations
 
-**فایل‌ها:**
+**Files:**
 - `app/services/treatment_response/treatment_response_predictor.py`
 
 ## API Endpoints
 
-### پیش‌بینی پاسخ درمانی
+### Treatment response prediction
 ```
 POST /api/v1/treatment-response/predict
 ```
@@ -85,25 +85,25 @@ POST /api/v1/treatment-response/predict
 }
 ```
 
-### پیش‌بینی با تصویر
+### Prediction with an image
 ```
 POST /api/v1/treatment-response/predict-with-image
 ```
 
 **Parameters:**
-- `patient_id`: شناسه بیمار
-- `treatment_type`: نوع درمان (Chemotherapy یا Radiotherapy)
-- `file`: تصویر برای استخراج رادیومیکس
-- `model_id`: شناسه مدل (اختیاری)
+- `patient_id`: patient ID
+- `treatment_type`: treatment type (Chemotherapy or Radiotherapy)
+- `file`: image for extracting radiomics
+- `model_id`: model ID (optional)
 
-### تاریخچه پیش‌بینی‌ها
+### Prediction history
 ```
 GET /api/v1/treatment-response/patient/{patient_id}/history
 ```
 
-## استفاده
+## Usage
 
-### مثال: پیش‌بینی پاسخ درمانی
+### Example: Treatment response prediction
 ```python
 from app.services.treatment_response.treatment_response_predictor import TreatmentResponsePredictor
 
@@ -135,7 +135,7 @@ print(f"Category: {prediction.response_category}")
 print(f"Recommendation: {prediction.recommendation}")
 ```
 
-### مثال: استخراج رادیومیکس
+### Example: Extracting radiomics
 ```python
 from app.services.radiomics.radiomics_extractor import RadiomicsExtractor
 import cv2
@@ -155,55 +155,55 @@ print(f"First-order features: {features['first_order']}")
 print(f"Texture features: {features['texture']}")
 ```
 
-## عوامل پیش‌بینی
+## Prediction factors
 
-### بیومارکرها
+### Biomarkers
 
 1. **PD-L1**
-   - Positive: افزایش احتمال پاسخ
-   - Percentage: هرچه بیشتر، بهتر
+   - Positive: Increased probability of response
+   - Percentage: The higher, the better
 
 2. **MSI-H**
-   - MSI-H: افزایش قابل توجه احتمال پاسخ
-   - MSS: احتمال متوسط
+   - MSI-H: Significantly increased probability of response
+   - MSS: Moderate probability
 
 3. **HER2**
-   - Positive: برای targeted therapy
+   - Positive: For targeted therapy
 
 4. **Mutation Burden**
-   - High (>5 mutations): افزایش احتمال پاسخ
+   - High (>5 mutations): Increased probability of response
 
-### رادیومیکس
+### Radiomics
 
 1. **Texture Homogeneity**
-   - بالاتر: احتمال پاسخ بهتر
+   - Higher: Better probability of response
 
 2. **First-Order Entropy**
-   - متوسط (2-6): احتمال پاسخ بهتر
+   - Moderate (2-6): Better probability of response
 
 3. **Shape Compactness**
-   - بالاتر: احتمال پاسخ بهتر
+   - Higher: Better probability of response
 
-## دسته‌بندی پاسخ
+## Response categorization
 
-- **High** (≥70%): پاسخ بالا - درمان نئوادجوانت قویاً توصیه می‌شود
-- **Moderate** (40-70%): پاسخ متوسط - درمان با نظارت نزدیک
-- **Low** (<40%): پاسخ پایین - در نظر گرفتن استراتژی‌های جایگزین
+- **High** (≥70%): High response - neoadjuvant treatment is strongly recommended
+- **Moderate** (40-70%): Moderate response - treatment with close monitoring
+- **Low** (<40%): Low response - consider alternative strategies
 
-## یکپارچه‌سازی با CDS
+## Integration with CDS
 
-سیستم پیش‌بینی پاسخ درمانی با سیستم CDS موجود یکپارچه است و می‌تواند در توصیه‌های درمانی استفاده شود.
+The treatment response prediction system is integrated with the existing CDS system and can be used in treatment recommendations.
 
-## بهترین روش‌ها
+## Best practices
 
-1. **داده کامل**: استفاده از هر دو بیومارکر و رادیومیکس برای دقت بهتر
-2. **مدل ML**: استفاده از مدل‌های آموزش دیده برای دقت بالاتر
-3. **Validation**: همیشه پیش‌بینی را با پزشک بررسی کنید
-4. **Monitoring**: نظارت بر نتایج واقعی برای بهبود مدل
+1. **Complete data**: Use both biomarkers and radiomics for better accuracy
+2. **ML model**: Use trained models for higher accuracy
+3. **Validation**: Always review the prediction with a physician
+4. **Monitoring**: Monitor actual outcomes to improve the model
 
-## تنظیمات
+## Settings
 
-### در config.py
+### In config.py
 ```python
 # Treatment Response Prediction
 TREATMENT_RESPONSE_ENABLED: bool = True
@@ -212,9 +212,9 @@ TREATMENT_RESPONSE_HIGH_THRESHOLD: float = 0.7
 TREATMENT_RESPONSE_MODERATE_THRESHOLD: float = 0.4
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های پیش‌بینی پاسخ درمانی با موفقیت پیاده‌سازی شدند و آماده استفاده برای پیش‌بینی پاسخ بیماران به درمان نئوادجوانت هستند.
+All treatment response prediction systems have been implemented successfully and are ready for use in predicting patients' response to neoadjuvant treatment.
 
 **Radiomics Extraction**: ✅  
 **Biomarker Integration**: ✅  
@@ -222,6 +222,6 @@ TREATMENT_RESPONSE_MODERATE_THRESHOLD: float = 0.4
 **ML Model Support**: ✅  
 **Clinical Recommendations**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

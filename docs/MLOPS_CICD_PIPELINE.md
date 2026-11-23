@@ -1,87 +1,87 @@
-# خط لوله CI/CD/MLOps برای مدل‌های ML
+# CI/CD/MLOps Pipeline for ML Models
 
-این سند راهنمای کامل سیستم CI/CD/MLOps برای به‌روزرسانی منظم مدل‌ها و نظارت بر عملکرد در محیط تولید است.
+This document is a complete guide to the CI/CD/MLOps system for regular model updates and monitoring performance in the production environment.
 
-## نیازمندی‌ها
+## Requirements
 
-### نظارت مداوم
-- **Data Drift Detection**: تشخیص تغییرات در توزیع داده‌ها
-- **Model Decay Detection**: تشخیص کاهش عملکرد مدل
-- **Equipment Changes**: تشخیص تغییرات در تجهیزات تصویربرداری
-- **Population Changes**: تشخیص تغییرات در جمعیت بیماران
+### Continuous monitoring
+- **Data Drift Detection**: Detecting changes in the data distribution
+- **Model Decay Detection**: Detecting a decline in model performance
+- **Equipment Changes**: Detecting changes in imaging equipment
+- **Population Changes**: Detecting changes in the patient population
 
-### به‌روزرسانی منظم
-- **Automated Retraining**: آموزش مجدد خودکار
-- **CI/CD Pipeline**: خط لوله کامل برای deployment
-- **A/B Testing**: تست مدل‌های جدید قبل از production
-- **Versioning & Rollback**: مدیریت نسخه‌ها و قابلیت rollback
+### Regular updates
+- **Automated Retraining**: Automatic retraining
+- **CI/CD Pipeline**: A complete pipeline for deployment
+- **A/B Testing**: Testing new models before production
+- **Versioning & Rollback**: Version management and rollback capability
 
-## سیستم‌های پیاده‌سازی شده
+## Implemented systems
 
 ### 1. CI/CD Pipeline ✅
 
-خط لوله کامل برای آموزش، اعتبارسنجی، تست و استقرار مدل‌ها
+A complete pipeline for training, validating, testing and deploying models
 
-**مراحل:**
-1. **Data Collection**: جمع‌آوری داده برای آموزش
-2. **Data Validation**: اعتبارسنجی داده
-3. **Model Training**: آموزش مدل
-4. **Model Validation**: اعتبارسنجی مدل
-5. **Model Testing**: تست مدل
-6. **A/B Testing**: راه‌اندازی A/B test
-7. **Model Deployment**: استقرار مدل
-8. **Production Monitoring**: راه‌اندازی نظارت
+**Stages:**
+1. **Data Collection**: Collect data for training
+2. **Data Validation**: Validate the data
+3. **Model Training**: Train the model
+4. **Model Validation**: Validate the model
+5. **Model Testing**: Test the model
+6. **A/B Testing**: Set up the A/B test
+7. **Model Deployment**: Deploy the model
+8. **Production Monitoring**: Set up monitoring
 
 **API Endpoints:**
-- `POST /api/v1/mlops/cicd/run-pipeline` - اجرای خط لوله
-- `GET /api/v1/mlops/cicd/pipeline-history` - تاریخچه خط لوله
-- `GET /api/v1/mlops/cicd/check-retrain/{model_id}` - بررسی نیاز به retraining
+- `POST /api/v1/mlops/cicd/run-pipeline` - Run the pipeline
+- `GET /api/v1/mlops/cicd/pipeline-history` - Pipeline history
+- `GET /api/v1/mlops/cicd/check-retrain/{model_id}` - Check the need for retraining
 
 ### 2. Automated Retraining ✅
 
-سیستم آموزش مجدد خودکار بر اساس شرایط
+Condition-based automated retraining system
 
-**محرک‌های Retraining:**
-- **Scheduled**: زمان‌بندی شده (مثلاً هر 30 روز)
-- **Drift Detected**: تشخیص data drift
-- **Decay Detected**: تشخیص model decay
-- **Manual**: دستی
-- **Data Accumulation**: تجمع داده جدید
+**Retraining triggers:**
+- **Scheduled**: Scheduled (for example every 30 days)
+- **Drift Detected**: Data drift detected
+- **Decay Detected**: Model decay detected
+- **Manual**: Manual
+- **Data Accumulation**: New data accumulation
 
 **API Endpoints:**
-- `POST /api/v1/mlops/retraining/start` - شروع retraining خودکار
-- `POST /api/v1/mlops/retraining/stop` - توقف retraining خودکار
-- `POST /api/v1/mlops/retraining/trigger` - راه‌اندازی دستی retraining
-- `GET /api/v1/mlops/retraining/history` - تاریخچه retraining
-- `GET /api/v1/mlops/retraining/stats` - آمار retraining
+- `POST /api/v1/mlops/retraining/start` - Start automated retraining
+- `POST /api/v1/mlops/retraining/stop` - Stop automated retraining
+- `POST /api/v1/mlops/retraining/trigger` - Manually trigger retraining
+- `GET /api/v1/mlops/retraining/history` - Retraining history
+- `GET /api/v1/mlops/retraining/stats` - Retraining statistics
 
 ### 3. Production Model Monitoring ✅
 
-نظارت پیشرفته بر مدل‌ها در محیط تولید
+Advanced monitoring of models in the production environment
 
-**بررسی‌ها:**
-- **Data Drift**: بررسی پیشرفته drift در ویژگی‌ها
-- **Model Performance**: بررسی عملکرد مدل
-- **Prediction Distribution**: بررسی توزیع پیش‌بینی‌ها
-- **Feature Importance Drift**: تغییر در اهمیت ویژگی‌ها
-- **Equipment Changes**: تغییرات در تجهیزات
-- **Population Changes**: تغییرات در جمعیت بیماران
+**Checks:**
+- **Data Drift**: Advanced drift check on the features
+- **Model Performance**: Check model performance
+- **Prediction Distribution**: Check the distribution of predictions
+- **Feature Importance Drift**: Change in feature importance
+- **Equipment Changes**: Changes in equipment
+- **Population Changes**: Changes in the patient population
 
 **API Endpoints:**
-- `GET /api/v1/mlops/production-monitoring` - نظارت تمام مدل‌ها
-- `GET /api/v1/mlops/production-monitoring/{model_id}` - نظارت یک مدل
-- `GET /api/v1/mlops/production-monitoring/alerts` - دریافت هشدارها
+- `GET /api/v1/mlops/production-monitoring` - Monitor all models
+- `GET /api/v1/mlops/production-monitoring/{model_id}` - Monitor a single model
+- `GET /api/v1/mlops/production-monitoring/alerts` - Get the alerts
 
 ### 4. Advanced Alerting System ✅
 
-سیستم هشدار پیشرفته برای رویدادهای مهم
+Advanced alerting system for important events
 
-**سطح‌های هشدار:**
-- **INFO**: اطلاعاتی
-- **WARNING**: هشدار
-- **CRITICAL**: بحرانی
+**Alert levels:**
+- **INFO**: Informational
+- **WARNING**: Warning
+- **CRITICAL**: Critical
 
-**انواع هشدار:**
+**Alert types:**
 - Data drift detected
 - Model decay detected
 - Equipment changes
@@ -89,33 +89,33 @@
 
 ### 5. Model Versioning & Rollback ✅
 
-مدیریت نسخه‌های مدل و قابلیت rollback
+Model version management and rollback capability
 
-**ویژگی‌ها:**
+**Features:**
 - Semantic versioning (major.minor.patch)
 - Version history
 - Rollback to previous version
 - Promotion workflow (Development → Staging → Production)
 
 **API Endpoints:**
-- `POST /api/v1/mlops/versioning/create-version` - ایجاد نسخه جدید
-- `GET /api/v1/mlops/versioning/{model_id}/versions` - دریافت نسخه‌ها
-- `POST /api/v1/mlops/versioning/{version_id}/promote-to-production` - ارتقا به production
+- `POST /api/v1/mlops/versioning/create-version` - Create a new version
+- `GET /api/v1/mlops/versioning/{model_id}/versions` - Get the versions
+- `POST /api/v1/mlops/versioning/{version_id}/promote-to-production` - Promote to production
 - `POST /api/v1/mlops/versioning/{model_id}/rollback` - Rollback
 
 ### 6. A/B Testing ✅
 
-تست مدل‌های جدید قبل از production
+Test new models before production
 
-**ویژگی‌ها:**
+**Features:**
 - Traffic splitting
 - Performance comparison
 - Statistical significance testing
 - Automatic winner selection
 
-## استفاده
+## Usage
 
-### مثال: اجرای CI/CD Pipeline
+### Example: Running the CI/CD Pipeline
 ```python
 from app.services.mlops.cicd_pipeline import MLModelCICDPipeline
 
@@ -129,7 +129,7 @@ print(f"Pipeline status: {result.status}")
 print(f"New model ID: {result.model_id}")
 ```
 
-### مثال: شروع Automated Retraining
+### Example: Starting Automated Retraining
 ```python
 from app.services.mlops.automated_retraining import AutomatedRetraining
 
@@ -142,7 +142,7 @@ retraining.start_automated_retraining()
 # - Run daily retraining check at 2 AM
 ```
 
-### مثال: نظارت Production
+### Example: Production Monitoring
 ```python
 from app.services.mlops.production_monitoring import ProductionModelMonitoring
 
@@ -155,7 +155,7 @@ for model_id, result in results.items():
     print(f"  Alerts: {len(result['alerts'])}")
 ```
 
-### مثال: Rollback
+### Example: Rollback
 ```python
 from app.services.mlops.model_versioning import ModelVersioning
 
@@ -165,14 +165,14 @@ previous_version = versioning.rollback_to_previous("RandomForest_20240101")
 print(f"Rolled back to version {previous_version.version_number}")
 ```
 
-## Workflow پیشنهادی
+## Suggested workflow
 
-### 1. نظارت مداوم
+### 1. Continuous monitoring
 ```
 Production Model → Monitoring → Detect Issues → Trigger Retraining
 ```
 
-### 2. Retraining خودکار
+### 2. Automated Retraining
 ```
 Drift/Decay Detected → Check Conditions → Run CI/CD Pipeline → A/B Test → Deploy
 ```
@@ -187,9 +187,9 @@ New Model → A/B Test (10% traffic) → Monitor Performance → Increase Traffi
 Issue Detected → Rollback to Previous Version → Investigate → Fix → Retrain
 ```
 
-## تنظیمات
+## Settings
 
-### در config.py
+### In config.py
 ```python
 # Model Monitoring
 MODEL_MONITORING_ENABLED: bool = True
@@ -203,26 +203,26 @@ AB_TESTING_ENABLED: bool = True
 AB_TEST_DEFAULT_TRAFFIC_SPLIT: float = 0.5
 ```
 
-## بهترین روش‌ها
+## Best practices
 
-1. **نظارت مداوم**: نظارت بر تمام مدل‌های production
-2. **Retraining منظم**: retraining بر اساس شرایط یا زمان‌بندی
-3. **A/B Testing**: همیشه مدل‌های جدید را با A/B test تست کنید
-4. **Versioning**: تمام نسخه‌ها را نگه دارید
-5. **Rollback Plan**: همیشه یک plan برای rollback داشته باشید
-6. **Documentation**: تمام تغییرات را مستند کنید
-7. **Alerting**: هشدارهای مناسب تنظیم کنید
+1. **Continuous monitoring**: Monitor all production models
+2. **Regular retraining**: Retrain based on conditions or a schedule
+3. **A/B Testing**: Always test new models with an A/B test
+4. **Versioning**: Keep all versions
+5. **Rollback Plan**: Always have a plan for rollback
+6. **Documentation**: Document all changes
+7. **Alerting**: Set up appropriate alerts
 
-## معیارهای کلیدی
+## Key metrics
 
 ### Data Drift
 - **Threshold**: 0.1 (Kolmogorov-Smirnov statistic)
-- **Check Frequency**: هر 100 پیش‌بینی یا هر ساعت
+- **Check Frequency**: Every 100 predictions or every hour
 - **Action**: Retrain if drift detected
 
 ### Model Decay
 - **Threshold**: 0.05 (5% accuracy drop)
-- **Check Frequency**: هر 100 پیش‌بینی با ground truth
+- **Check Frequency**: Every 100 predictions with ground truth
 - **Action**: Retrain if decay detected
 
 ### Health Score
@@ -231,10 +231,10 @@ AB_TEST_DEFAULT_TRAFFIC_SPLIT: float = 0.5
 - **Warning**: 0.6 - 0.8
 - **Critical**: < 0.6
 
-## وضعیت
+## Status
 
-تمام سیستم‌های CI/CD/MLOps با موفقیت پیاده‌سازی شدند و آماده استفاده برای نظارت و به‌روزرسانی مدل‌ها در محیط تولید هستند.
+All CI/CD/MLOps systems have been implemented successfully and are ready for use in monitoring and updating models in the production environment.
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

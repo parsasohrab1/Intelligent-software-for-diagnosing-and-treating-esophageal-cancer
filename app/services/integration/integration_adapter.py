@@ -1,6 +1,6 @@
 """
 Integration Adapter Pattern
-الگوی Adapter برای یکپارچه‌سازی با سیستم‌های مختلف
+Adapter pattern for integration with various systems
 """
 import logging
 from typing import Dict, Optional, List, Any, Protocol
@@ -16,43 +16,43 @@ logger = logging.getLogger(__name__)
 
 
 class IntegrationType(str, Enum):
-    """انواع یکپارچه‌سازی"""
+    """Integration types"""
     PACS = "pacs"
     ENDOSCOPY = "endoscopy"
     EHR = "ehr"
 
 
 class IntegrationAdapter(ABC):
-    """Interface برای Adapterهای یکپارچه‌سازی"""
+    """Interface for integration Adapters"""
 
     @abstractmethod
     def connect(self) -> bool:
-        """اتصال به سیستم"""
+        """Connect to the system"""
         pass
 
     @abstractmethod
     def disconnect(self) -> bool:
-        """قطع اتصال"""
+        """Disconnect"""
         pass
 
     @abstractmethod
     def is_connected(self) -> bool:
-        """بررسی وضعیت اتصال"""
+        """Check the connection status"""
         pass
 
     @abstractmethod
     def get_patient_data(self, patient_id: str) -> Optional[Dict]:
-        """دریافت داده‌های بیمار"""
+        """Get patient data"""
         pass
 
     @abstractmethod
     def send_results(self, patient_id: str, results: Dict) -> bool:
-        """ارسال نتایج"""
+        """Send results"""
         pass
 
 
 class PACSAdapter(IntegrationAdapter):
-    """Adapter برای PACS"""
+    """Adapter for PACS"""
 
     def __init__(self, connection: PACSConnection):
         self.connection = connection
@@ -60,7 +60,7 @@ class PACSAdapter(IntegrationAdapter):
         self.connected = False
 
     def connect(self) -> bool:
-        """اتصال به PACS"""
+        """Connect to PACS"""
         try:
             # PACS connection is established on-demand
             self.connected = True
@@ -71,16 +71,16 @@ class PACSAdapter(IntegrationAdapter):
             return False
 
     def disconnect(self) -> bool:
-        """قطع اتصال از PACS"""
+        """Disconnect from PACS"""
         self.connected = False
         return True
 
     def is_connected(self) -> bool:
-        """بررسی وضعیت اتصال"""
+        """Check the connection status"""
         return self.connected
 
     def get_patient_data(self, patient_id: str) -> Optional[Dict]:
-        """دریافت داده‌های بیمار از PACS"""
+        """Get patient data from PACS"""
         try:
             studies = self.integration.find_studies(patient_id=patient_id)
             return {
@@ -93,7 +93,7 @@ class PACSAdapter(IntegrationAdapter):
             return None
 
     def send_results(self, patient_id: str, results: Dict) -> bool:
-        """ارسال نتایج به PACS"""
+        """Send results to PACS"""
         try:
             # Store DICOM images with annotations
             if "dicom_path" in results:
@@ -106,7 +106,7 @@ class PACSAdapter(IntegrationAdapter):
 
 
 class EndoscopyAdapter(IntegrationAdapter):
-    """Adapter برای Endoscopy Software"""
+    """Adapter for Endoscopy Software"""
 
     def __init__(self, connection: EndoscopyConnection):
         self.connection = connection
@@ -114,7 +114,7 @@ class EndoscopyAdapter(IntegrationAdapter):
         self.connected = False
 
     def connect(self) -> bool:
-        """اتصال به سیستم آندوسکوپی"""
+        """Connect to the endoscopy system"""
         try:
             self.connected = True
             logger.info("Endoscopy adapter connected")
@@ -124,16 +124,16 @@ class EndoscopyAdapter(IntegrationAdapter):
             return False
 
     def disconnect(self) -> bool:
-        """قطع اتصال"""
+        """Disconnect"""
         self.connected = False
         return True
 
     def is_connected(self) -> bool:
-        """بررسی وضعیت اتصال"""
+        """Check the connection status"""
         return self.connected
 
     def get_patient_data(self, patient_id: str) -> Optional[Dict]:
-        """دریافت داده‌های بیمار از سیستم آندوسکوپی"""
+        """Get patient data from the endoscopy system"""
         try:
             procedures = self.integration.get_patient_procedures(patient_id)
             return {
@@ -146,7 +146,7 @@ class EndoscopyAdapter(IntegrationAdapter):
             return None
 
     def send_results(self, patient_id: str, results: Dict) -> bool:
-        """ارسال نتایج به سیستم آندوسکوپی"""
+        """Send results to the endoscopy system"""
         try:
             procedure_id = results.get("procedure_id")
             if procedure_id:
@@ -162,7 +162,7 @@ class EndoscopyAdapter(IntegrationAdapter):
 
 
 class EHRAdapter(IntegrationAdapter):
-    """Adapter برای EHR"""
+    """Adapter for EHR"""
 
     def __init__(self, connection: EHRConnection):
         self.connection = connection
@@ -170,7 +170,7 @@ class EHRAdapter(IntegrationAdapter):
         self.connected = False
 
     def connect(self) -> bool:
-        """اتصال به EHR"""
+        """Connect to the EHR"""
         try:
             self.connected = self.integration.authenticate()
             if self.connected:
@@ -181,16 +181,16 @@ class EHRAdapter(IntegrationAdapter):
             return False
 
     def disconnect(self) -> bool:
-        """قطع اتصال"""
+        """Disconnect"""
         self.connected = False
         return True
 
     def is_connected(self) -> bool:
-        """بررسی وضعیت اتصال"""
+        """Check the connection status"""
         return self.connected
 
     def get_patient_data(self, patient_id: str) -> Optional[Dict]:
-        """دریافت داده‌های بیمار از EHR"""
+        """Get patient data from the EHR"""
         try:
             patient = self.integration.get_patient(patient_id)
             observations = self.integration.get_patient_observations(patient_id)
@@ -206,7 +206,7 @@ class EHRAdapter(IntegrationAdapter):
             return None
 
     def send_results(self, patient_id: str, results: Dict) -> bool:
-        """ارسال نتایج به EHR"""
+        """Send results to the EHR"""
         try:
             # Create observation
             if "observation" in results:
@@ -233,7 +233,7 @@ class EHRAdapter(IntegrationAdapter):
 
 
 class IntegrationManager:
-    """مدیریت یکپارچه‌سازی با سیستم‌های مختلف"""
+    """Manage integration with various systems"""
 
     def __init__(self):
         self.adapters: Dict[IntegrationType, IntegrationAdapter] = {}
@@ -243,12 +243,12 @@ class IntegrationManager:
         integration_type: IntegrationType,
         adapter: IntegrationAdapter
     ):
-        """ثبت adapter"""
+        """Register an adapter"""
         self.adapters[integration_type] = adapter
         logger.info(f"Registered adapter for {integration_type.value}")
 
     def connect_all(self) -> Dict[str, bool]:
-        """اتصال به تمام سیستم‌ها"""
+        """Connect to all systems"""
         results = {}
         for integration_type, adapter in self.adapters.items():
             try:
@@ -259,7 +259,7 @@ class IntegrationManager:
         return results
 
     def disconnect_all(self) -> Dict[str, bool]:
-        """قطع اتصال از تمام سیستم‌ها"""
+        """Disconnect from all systems"""
         results = {}
         for integration_type, adapter in self.adapters.items():
             try:
@@ -270,7 +270,7 @@ class IntegrationManager:
         return results
 
     def get_patient_data_from_all(self, patient_id: str) -> Dict[str, Optional[Dict]]:
-        """دریافت داده‌های بیمار از تمام سیستم‌ها"""
+        """Get patient data from all systems"""
         results = {}
         for integration_type, adapter in self.adapters.items():
             if adapter.is_connected():
@@ -285,7 +285,7 @@ class IntegrationManager:
         return results
 
     def send_results_to_all(self, patient_id: str, results: Dict) -> Dict[str, bool]:
-        """ارسال نتایج به تمام سیستم‌ها"""
+        """Send results to all systems"""
         send_results = {}
         for integration_type, adapter in self.adapters.items():
             if adapter.is_connected():
@@ -300,7 +300,7 @@ class IntegrationManager:
         return send_results
 
     def get_connection_status(self) -> Dict[str, bool]:
-        """دریافت وضعیت اتصال تمام سیستم‌ها"""
+        """Get the connection status of all systems"""
         return {
             integration_type.value: adapter.is_connected()
             for integration_type, adapter in self.adapters.items()

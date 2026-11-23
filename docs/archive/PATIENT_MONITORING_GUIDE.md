@@ -1,16 +1,16 @@
-# راهنمای Patient Monitoring Dashboard
+# Patient Monitoring Dashboard Guide
 
-## 📊 معرفی
+## 📊 Introduction
 
-Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنترل تمام پارامترهای مهم بیماران است که شامل:
-- **Vital Signs** (علائم حیاتی)
-- **Lab Results** (نتایج آزمایش)
-- **Clinical Parameters** (پارامترهای بالینی)
-- **Imaging Results** (نتایج تصویربرداری)
+The Patient Monitoring Dashboard is a comprehensive system for tracking and controlling all important patient parameters, including:
+- **Vital Signs**
+- **Lab Results**
+- **Clinical Parameters**
+- **Imaging Results**
 
-## 🎯 ویژگی‌ها
+## 🎯 Features
 
-### 1. Vital Signs (علائم حیاتی)
+### 1. Vital Signs
 
 | Parameter | Normal Range | Unit |
 |-----------|--------------|------|
@@ -21,7 +21,7 @@ Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنت�
 | Temperature | 36.1 - 37.2 | °C |
 | Oxygen Saturation | 95 - 100 | % |
 
-### 2. Lab Results (نتایج آزمایش)
+### 2. Lab Results
 
 | Parameter | Normal Range (Male) | Normal Range (Female) | Unit |
 |-----------|---------------------|----------------------|------|
@@ -36,7 +36,7 @@ Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنت�
 | CEA (Tumor Marker) | 0 - 3.0 | 0 - 3.0 | ng/mL |
 | CA19-9 (Tumor Marker) | 0 - 37 | 0 - 37 | U/mL |
 
-### 3. Clinical Parameters (پارامترهای بالینی)
+### 3. Clinical Parameters
 
 | Parameter | Normal Range | Unit |
 |-----------|--------------|------|
@@ -45,7 +45,7 @@ Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنت�
 | ECOG Performance Status | 0 - 1 | score |
 | Pain Score | 0 - 3 | 0-10 scale |
 
-### 4. Imaging Results (نتایج تصویربرداری)
+### 4. Imaging Results
 
 | Parameter | Normal Range | Unit |
 |-----------|--------------|------|
@@ -53,11 +53,11 @@ Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنت�
 | Wall Thickness | 0.3 - 0.5 | cm |
 | Lymph Nodes Positive | 0 (no positive nodes) | count |
 
-## 🚀 دسترسی
+## 🚀 Access
 
 ### Frontend
 - **URL:** http://localhost:3000/monitoring
-- **Menu:** "Patient Monitoring" در sidebar
+- **Menu:** "Patient Monitoring" in the sidebar
 
 ### API Endpoints
 
@@ -79,36 +79,36 @@ Patient Monitoring Dashboard یک سیستم جامع برای رصد و کنت�
 ## 📋 Status Indicators
 
 ### Status Types:
-- **Normal** (سبز): مقدار در محدوده نرمال
-- **Abnormal** (زرد): مقدار خارج از محدوده نرمال
-- **Critical** (قرمز): مقدار به شدت خارج از محدوده (30% بیشتر/کمتر)
-- **Missing** (خاکستری): داده موجود نیست
+- **Normal** (green): The value is within the normal range
+- **Abnormal** (yellow): The value is outside the normal range
+- **Critical** (red): The value is far outside the range (30% above/below)
+- **Missing** (gray): No data is available
 
 ## ⚠️ Alerts
 
-Dashboard به صورت خودکار alerts ایجاد می‌کند برای:
-- مقادیر Critical
-- مقادیر Abnormal
-- مقادیر Missing برای پارامترهای مهم
+The Dashboard automatically creates alerts for:
+- Critical values
+- Abnormal values
+- Missing values for important parameters
 
 ## 🎨 Interface Features
 
-1. **Patient Selection:** Dropdown برای انتخاب بیمار
+1. **Patient Selection:** Dropdown for selecting a patient
 2. **Tabbed View:** 
    - Tab 1: Vital Signs
    - Tab 2: Lab Results
    - Tab 3: Clinical Parameters
    - Tab 4: Imaging Results
-3. **Status Cards:** نمایش Overall Status بیمار
-4. **Alerts Panel:** نمایش تمام alerts
-5. **Parameter Table:** جدول کامل با:
-   - نام پارامتر
-   - مقدار فعلی
-   - محدوده نرمال
-   - وضعیت (normal/abnormal/critical)
-   - تاریخ آخرین بروزرسانی
+3. **Status Cards:** Display the patient's Overall Status
+4. **Alerts Panel:** Display all alerts
+5. **Parameter Table:** A complete table with:
+   - Parameter name
+   - Current value
+   - Normal range
+   - Status (normal/abnormal/critical)
+   - Last update date
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -138,48 +138,48 @@ Dashboard به صورت خودکار alerts ایجاد می‌کند برای:
 }
 ```
 
-## 🔧 استفاده
+## 🔧 Usage
 
-### 1. انتخاب بیمار
-از dropdown در بالای صفحه، بیمار مورد نظر را انتخاب کنید.
+### 1. Selecting a patient
+Select the desired patient from the dropdown at the top of the page.
 
-### 2. مشاهده داده‌ها
-- داده‌ها به صورت خودکار بارگذاری می‌شوند
-- از tabs برای مشاهده دسته‌های مختلف استفاده کنید
+### 2. Viewing the data
+- The data is loaded automatically
+- Use the tabs to view the different categories
 
-### 3. بررسی Alerts
-- Alerts در بالای صفحه نمایش داده می‌شوند
-- رنگ alert نشان‌دهنده سطح اهمیت است
+### 3. Checking Alerts
+- Alerts are displayed at the top of the page
+- The alert color indicates the severity level
 
-### 4. بررسی Normal Ranges
-- برای هر پارامتر، محدوده نرمال در جدول نمایش داده می‌شود
-- Status indicator نشان می‌دهد که آیا مقدار در محدوده نرمال است یا خیر
+### 4. Checking Normal Ranges
+- For each parameter, the normal range is displayed in the table
+- The Status indicator shows whether the value is within the normal range
 
-## 📝 نکات مهم
+## 📝 Important notes
 
-1. **Gender-Specific Ranges:** Hemoglobin برای مردان و زنان محدوده‌های متفاوتی دارد
-2. **Critical Threshold:** مقادیر 30% بیشتر یا کمتر از محدوده نرمال به عنوان Critical در نظر گرفته می‌شوند
-3. **Missing Data:** اگر داده‌ای موجود نباشد، status به صورت "missing" نمایش داده می‌شود
-4. **Overall Status:** بر اساس تعداد پارامترهای abnormal/critical تعیین می‌شود:
-   - **Stable:** همه پارامترها نرمال
-   - **Monitoring Required:** 1-2 پارامتر abnormal
-   - **Intervention Needed:** بیش از 2 پارامتر abnormal
-   - **Critical:** حداقل یک پارامتر critical
+1. **Gender-Specific Ranges:** Hemoglobin has different ranges for men and women
+2. **Critical Threshold:** Values 30% above or below the normal range are considered Critical
+3. **Missing Data:** If no data is available, the status is displayed as "missing"
+4. **Overall Status:** Determined based on the number of abnormal/critical parameters:
+   - **Stable:** All parameters are normal
+   - **Monitoring Required:** 1-2 abnormal parameters
+   - **Intervention Needed:** More than 2 abnormal parameters
+   - **Critical:** At least one critical parameter
 
-## 🔄 به‌روزرسانی داده‌ها
+## 🔄 Data updates
 
-داده‌ها از منابع زیر جمع‌آوری می‌شوند:
-- **Clinical Data:** از جدول `clinical_data`
-- **Lab Results:** از جدول `lab_results`
-- **Imaging Data:** از جدول `imaging_data`
-- **Patient Info:** از جدول `patients`
+The data is collected from the following sources:
+- **Clinical Data:** From the `clinical_data` table
+- **Lab Results:** From the `lab_results` table
+- **Imaging Data:** From the `imaging_data` table
+- **Patient Info:** From the `patients` table
 
-## 🎯 استفاده در Clinical Practice
+## 🎯 Use in Clinical Practice
 
-این dashboard برای:
-- **Monitoring روزانه** بیماران
-- **تشخیص زودهنگام** مشکلات
-- **Tracking پیشرفت** درمان
-- **Alert generation** برای موارد نیازمند توجه
-- **Documentation** برای گزارش‌های بالینی
+This dashboard is for:
+- **Daily monitoring** of patients
+- **Early detection** of problems
+- **Tracking the progress** of treatment
+- **Alert generation** for cases needing attention
+- **Documentation** for clinical reports
 

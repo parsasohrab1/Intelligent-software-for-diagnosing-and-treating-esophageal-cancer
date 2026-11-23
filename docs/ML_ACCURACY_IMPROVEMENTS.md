@@ -1,21 +1,21 @@
-# بهبودهای دقت در یادگیری ماشین (ML Accuracy Improvements)
+# ML Accuracy Improvements
 
-## خلاصه بهبودها
+## Summary of improvements
 
-این سند تمام بهبودهای اعمال شده برای افزایش دقت مدل‌های یادگیری ماشین را شرح می‌دهد.
+This document describes all the improvements applied to increase the accuracy of the machine learning models.
 
-## 1. بهینه‌سازی Hyperparameters (پارامترهای بهینه)
+## 1. Hyperparameter optimization
 
-### بهبودهای اعمال شده:
+### Improvements applied:
 - **LogisticRegression**: 
   - `max_iter`: 1000 → 2000
-  - `C`: 1.0 (بهینه)
-  - `class_weight`: 'balanced' (برای مدیریت عدم تعادل کلاس)
-  - `solver`: 'lbfgs' (برای دقت بهتر)
+  - `C`: 1.0 (optimal)
+  - `class_weight`: 'balanced' (to handle class imbalance)
+  - `solver`: 'lbfgs' (for better accuracy)
 
 - **RandomForest**:
   - `n_estimators`: 100 → 200
-  - `max_depth`: 15 (بهینه)
+  - `max_depth`: 15 (optimal)
   - `min_samples_split`: 5
   - `min_samples_leaf`: 2
   - `max_features`: 'sqrt'
@@ -24,7 +24,7 @@
 - **XGBoost**:
   - `n_estimators`: 200
   - `max_depth`: 8
-  - `learning_rate`: 0.05 (کاهش برای دقت بهتر)
+  - `learning_rate`: 0.05 (reduced for better accuracy)
   - `subsample`: 0.8
   - `colsample_bytree`: 0.8
   - `min_child_weight`: 3
@@ -41,105 +41,105 @@
   - `reg_lambda`: 0.1
 
 - **NeuralNetwork**:
-  - معماری بهبود یافته با BatchNormalization
-  - لایه‌های بیشتر (128 → 256 برای deep)
-  - Dropout بهینه (0.2-0.4)
-  - Early Stopping با patience=10
-  - ReduceLROnPlateau برای تنظیم learning rate
+  - Improved architecture with BatchNormalization
+  - More layers (128 → 256 for deep)
+  - Optimal Dropout (0.2-0.4)
+  - Early Stopping with patience=10
+  - ReduceLROnPlateau to adjust the learning rate
 
-## 2. Feature Engineering (مهندسی ویژگی)
+## 2. Feature Engineering
 
-### پیش‌پردازش داده:
-- **Standard Scaling**: نرمال‌سازی ویژگی‌ها
-- **Missing Value Imputation**: جایگزینی مقادیر گمشده با median
-- **Feature Selection**: انتخاب ویژگی‌های مهم (KBest, RFE)
-- **PCA**: کاهش ابعاد برای مدل‌های پیچیده
+### Data preprocessing:
+- **Standard Scaling**: Normalizing features
+- **Missing Value Imputation**: Replacing missing values with the median
+- **Feature Selection**: Selecting important features (KBest, RFE)
+- **PCA**: Dimensionality reduction for complex models
 
-## 3. مدیریت عدم تعادل کلاس (Class Imbalance)
+## 3. Class Imbalance management
 
-- استفاده از `class_weight='balanced'` برای تمام مدل‌ها
-- محاسبه خودکار وزن کلاس‌ها
-- بهبود دقت در کلاس‌های اقلیت
+- Use of `class_weight='balanced'` for all models
+- Automatic calculation of class weights
+- Improved accuracy on minority classes
 
-## 4. Cross-Validation و Early Stopping
+## 4. Cross-Validation and Early Stopping
 
-- **Stratified K-Fold**: برای تقسیم داده با حفظ نسبت کلاس‌ها
-- **Early Stopping**: برای XGBoost و LightGBM (stopping_rounds=10)
-- **Early Stopping برای Neural Networks**: با restore_best_weights
+- **Stratified K-Fold**: For splitting data while preserving class proportions
+- **Early Stopping**: For XGBoost and LightGBM (stopping_rounds=10)
+- **Early Stopping for Neural Networks**: With restore_best_weights
 
-## 5. Callbacks برای Neural Networks
+## 5. Callbacks for Neural Networks
 
-- **EarlyStopping**: توقف زودهنگام برای جلوگیری از overfitting
-- **ReduceLROnPlateau**: کاهش learning rate هنگام توقف بهبود
-- **BatchNormalization**: برای آموزش پایدارتر
+- **EarlyStopping**: Early stopping to prevent overfitting
+- **ReduceLROnPlateau**: Reduce the learning rate when improvement stalls
+- **BatchNormalization**: For more stable training
 
-## 6. استفاده از ماژول AccuracyOptimizer
+## 6. Using the AccuracyOptimizer module
 
-### کلاس‌های جدید:
-- `AccuracyOptimizer`: کلاس اصلی برای بهینه‌سازی
-- `HyperparameterTuner`: تنظیم hyperparameters
-- `FeatureEngineer`: مهندسی ویژگی
-- `EnsembleBuilder`: ساخت ensemble models
+### New classes:
+- `AccuracyOptimizer`: Main class for optimization
+- `HyperparameterTuner`: Hyperparameter tuning
+- `FeatureEngineer`: Feature engineering
+- `EnsembleBuilder`: Building ensemble models
 
-## نحوه استفاده
+## How to Use
 
-### در API:
+### In the API:
 ```python
 POST /api/v1/ml-models/train
 {
     "data_path": "path/to/data.csv",
     "target_column": "target",
     "model_type": "RandomForest",
-    "optimize_accuracy": true,  # فعال کردن بهینه‌سازی
+    "optimize_accuracy": true,  # enable optimization
     "enable_hyperparameter_tuning": true
 }
 ```
 
-### در کد Python:
+### In Python code:
 ```python
 from app.services.ml_training import MLTrainingPipeline
 
 pipeline = MLTrainingPipeline(
     experiment_name="my_experiment",
-    optimize_accuracy=True  # فعال کردن بهینه‌سازی
+    optimize_accuracy=True  # enable optimization
 )
 
-# آماده‌سازی داده با پیش‌پردازش
+# Prepare data with preprocessing
 X_train, y_train, X_val, y_val, X_test, y_test = pipeline.prepare_data(
     data,
     target_column="target",
-    preprocess=True  # فعال کردن پیش‌پردازش
+    preprocess=True  # enable preprocessing
 )
 
-# آموزش با بهینه‌سازی
+# Train with optimization
 history = pipeline.train_model(
     "RandomForest",
     X_train,
     y_train,
     X_val,
     y_val,
-    optimize=True  # استفاده از hyperparameters بهینه
+    optimize=True  # use the optimal hyperparameters
 )
 ```
 
-## نتایج مورد انتظار
+## Expected results
 
-با این بهبودها، انتظار می‌رود:
-- **افزایش 5-15% در accuracy** برای اکثر مدل‌ها
-- **کاهش overfitting** با استفاده از regularization و early stopping
-- **عملکرد بهتر در کلاس‌های اقلیت** با class_weight balanced
-- **آموزش پایدارتر** با feature scaling و normalization
+With these improvements, the following are expected:
+- **A 5-15% increase in accuracy** for most models
+- **Reduced overfitting** by using regularization and early stopping
+- **Better performance on minority classes** with balanced class_weight
+- **More stable training** with feature scaling and normalization
 
-## فایل‌های تغییر یافته
+## Changed files
 
-1. `app/services/ml_training.py` - اضافه شدن بهینه‌سازی
-2. `app/services/ml_models/sklearn_models.py` - بهبود hyperparameters پیش‌فرض
-3. `app/services/ml_models/neural_network.py` - بهبود معماری و callbacks
-4. `app/services/ml_improvements/accuracy_optimizer.py` - ماژول جدید
-5. `app/api/v1/endpoints/ml_models.py` - اضافه شدن گزینه‌های بهینه‌سازی
+1. `app/services/ml_training.py` - Added optimization
+2. `app/services/ml_models/sklearn_models.py` - Improved default hyperparameters
+3. `app/services/ml_models/neural_network.py` - Improved architecture and callbacks
+4. `app/services/ml_improvements/accuracy_optimizer.py` - New module
+5. `app/api/v1/endpoints/ml_models.py` - Added optimization options
 
-## نکات مهم
+## Important Notes
 
-- بهینه‌سازی به صورت پیش‌فرض فعال است (`optimize_accuracy=True`)
-- می‌توانید با تنظیم `optimize_accuracy=False` آن را غیرفعال کنید
-- Hyperparameter tuning ممکن است زمان بیشتری بگیرد اما دقت را بهبود می‌بخشد
+- Optimization is enabled by default (`optimize_accuracy=True`)
+- You can disable it by setting `optimize_accuracy=False`
+- Hyperparameter tuning may take more time but improves accuracy

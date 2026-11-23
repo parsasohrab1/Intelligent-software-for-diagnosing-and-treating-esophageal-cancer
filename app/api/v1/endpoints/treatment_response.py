@@ -1,6 +1,6 @@
 """
 Treatment Response Prediction API Endpoints
-API برای پیش‌بینی پاسخ به درمان نئوادجوانت
+API for predicting response to neoadjuvant treatment
 """
 import logging
 from typing import Dict, Optional, List
@@ -40,9 +40,9 @@ async def predict_treatment_response(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    پیش‌بینی پاسخ بیمار به شیمی‌درمانی یا رادیوتراپی نئوادجوانت
+    Predict a patient's response to neoadjuvant chemotherapy or radiotherapy
     
-    این endpoint بر اساس ویژگی‌های بیومارکر و رادیومیکس، احتمال پاسخ موفقیت‌آمیز را پیش‌بینی می‌کند.
+    Based on biomarker and radiomics features, this endpoint predicts the probability of a successful response.
     """
     try:
         # Get patient
@@ -141,7 +141,7 @@ async def predict_treatment_response_with_image(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    پیش‌بینی پاسخ درمانی با استفاده از تصویر برای استخراج رادیومیکس
+    Predict treatment response using an image to extract radiomics
     """
     try:
         # Read image
@@ -215,7 +215,7 @@ async def get_treatment_response_history(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    دریافت تاریخچه پیش‌بینی‌های پاسخ درمانی برای یک بیمار
+    Get the history of treatment response predictions for a patient
     """
     try:
         # In production, this would query a treatment_response_predictions table

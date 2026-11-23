@@ -54,7 +54,7 @@ export function validatePatientDataClient(patientData: Record<string, unknown>):
       field: 'age',
       severity: 'error',
       message: 'Patient age is required.',
-      message_fa: 'سن بیمار الزامی است.',
+      message_fa: 'Patient age is required.',
     })
   }
 
@@ -64,18 +64,18 @@ export function validatePatientDataClient(patientData: Record<string, unknown>):
       field: 'gender',
       severity: 'error',
       message: 'Patient gender is required.',
-      message_fa: 'جنسیت بیمار الزامی است.',
+      message_fa: 'Patient sex is required.',
     })
   }
 
   const recommended = ['bmi', 'smoking', 'alcohol', 'gerd', 'barretts_esophagus', 'family_history'] as const
   const labels: Record<string, { en: string; fa: string }> = {
-    bmi: { en: 'BMI not documented', fa: 'BMI مستند نشده' },
-    smoking: { en: 'Smoking status not documented', fa: 'وضعیت سیگار مستند نشده' },
-    alcohol: { en: 'Alcohol use not documented', fa: 'مصرف الکل مستند نشده' },
-    gerd: { en: 'GERD history not documented', fa: 'سابقه GERD مستند نشده' },
-    barretts_esophagus: { en: "Barrett's esophagus not documented", fa: 'مری بارت مستند نشده' },
-    family_history: { en: 'Family history not documented', fa: 'سابقه خانوادگی مستند نشده' },
+    bmi: { en: 'BMI not documented', fa: 'BMI not documented' },
+    smoking: { en: 'Smoking status not documented', fa: 'Smoking status not documented' },
+    alcohol: { en: 'Alcohol use not documented', fa: 'Alcohol use not documented' },
+    gerd: { en: 'GERD history not documented', fa: 'GERD history not documented' },
+    barretts_esophagus: { en: "Barrett's esophagus not documented", fa: "Barrett's esophagus not documented" },
+    family_history: { en: 'Family history not documented', fa: 'Family history not documented' },
   }
 
   recommended.forEach((field) => {
@@ -122,7 +122,7 @@ export function validateCancerDataClient(cancerData: Record<string, unknown> | n
           field: 'cancer_data',
           severity: 'error',
           message: 'Tumor staging data is required for treatment recommendations.',
-          message_fa: 'داده staging برای پیشنهاد درمان الزامی است.',
+          message_fa: 'Staging data is required for treatment recommendation.',
         },
       ],
       prediction_reliable: false,
@@ -144,7 +144,7 @@ export function validateCancerDataClient(cancerData: Record<string, unknown> | n
         field,
         severity: 'error',
         message: `${field.replace('_', ' ').toUpperCase()} is required for treatment staging.`,
-        message_fa: `${field} برای staging درمان الزامی است.`,
+        message_fa: `${field} is required for treatment staging.`,
       })
     }
   })
@@ -156,7 +156,7 @@ export function validateCancerDataClient(cancerData: Record<string, unknown> | n
         field,
         severity: 'warning',
         message: `${field.replace(/_/g, ' ')} not fully documented.`,
-        message_fa: `${field} به‌طور کامل مستند نشده است.`,
+        message_fa: `${field} is not fully documented.`,
       })
     }
   })

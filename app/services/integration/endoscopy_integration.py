@@ -1,6 +1,6 @@
 """
 Endoscopy Software Integration
-یکپارچه‌سازی با نرم‌افزارهای آندوسکوپی
+Integration with endoscopy software
 """
 import logging
 from typing import Dict, Optional, List, Any
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class EndoscopySystemType(str, Enum):
-    """انواع سیستم‌های آندوسکوپی"""
+    """Endoscopy system types"""
     OLYMPUS = "olympus"
     PENTAX = "pentax"
     FUJIFILM = "fujifilm"
@@ -23,17 +23,17 @@ class EndoscopySystemType(str, Enum):
 
 @dataclass
 class EndoscopyConnection:
-    """اطلاعات اتصال سیستم آندوسکوپی"""
+    """Endoscopy system connection information"""
     system_type: EndoscopySystemType
     host: Optional[str] = None
     port: Optional[int] = None
     api_endpoint: Optional[str] = None
     api_key: Optional[str] = None
-    database_path: Optional[str] = None  # برای سیستم‌های مبتنی بر فایل
+    database_path: Optional[str] = None  # for file-based systems
 
 
 class EndoscopyIntegration:
-    """یکپارچه‌سازی با نرم‌افزار آندوسکوپی"""
+    """Integration with endoscopy software"""
 
     def __init__(self, connection: EndoscopyConnection):
         self.connection = connection
@@ -41,10 +41,10 @@ class EndoscopyIntegration:
 
     def get_live_video_stream(self) -> Optional[str]:
         """
-        دریافت جریان ویدیو زنده از سیستم آندوسکوپی
+        Get a live video stream from the endoscopy system
         
         Returns:
-            URL یا endpoint برای جریان ویدیو
+            URL or endpoint for the video stream
         """
         try:
             if self.system_type == EndoscopySystemType.OLYMPUS:
@@ -64,41 +64,41 @@ class EndoscopyIntegration:
             return None
 
     def _get_olympus_stream(self) -> Optional[str]:
-        """دریافت جریان از سیستم Olympus"""
+        """Get a stream from an Olympus system"""
         # Implementation for Olympus systems
         if self.connection.api_endpoint:
             return f"{self.connection.api_endpoint}/video/stream"
         return None
 
     def _get_pentax_stream(self) -> Optional[str]:
-        """دریافت جریان از سیستم Pentax"""
+        """Get a stream from a Pentax system"""
         # Implementation for Pentax systems
         if self.connection.api_endpoint:
             return f"{self.connection.api_endpoint}/live"
         return None
 
     def _get_fujifilm_stream(self) -> Optional[str]:
-        """دریافت جریان از سیستم Fujifilm"""
+        """Get a stream from a Fujifilm system"""
         # Implementation for Fujifilm systems
         if self.connection.api_endpoint:
             return f"{self.connection.api_endpoint}/stream"
         return None
 
     def _get_generic_stream(self) -> Optional[str]:
-        """دریافت جریان از سیستم Generic"""
+        """Get a stream from a Generic system"""
         if self.connection.host and self.connection.port:
             return f"rtsp://{self.connection.host}:{self.connection.port}/stream"
         return None
 
     def get_procedure_data(self, procedure_id: str) -> Dict:
         """
-        دریافت داده‌های یک پروسیجر آندوسکوپی
+        Get the data of an endoscopy procedure
         
         Args:
-            procedure_id: شناسه پروسیجر
+            procedure_id: procedure ID
             
         Returns:
-            داده‌های پروسیجر
+            Procedure data
         """
         try:
             if self.system_type == EndoscopySystemType.OLYMPUS:
@@ -112,7 +112,7 @@ class EndoscopyIntegration:
             return {"error": str(e)}
 
     def _get_olympus_procedure(self, procedure_id: str) -> Dict:
-        """دریافت پروسیجر از Olympus"""
+        """Get a procedure from Olympus"""
         # Implementation would query Olympus database/API
         return {
             "procedure_id": procedure_id,
@@ -121,7 +121,7 @@ class EndoscopyIntegration:
         }
 
     def _get_pentax_procedure(self, procedure_id: str) -> Dict:
-        """دریافت پروسیجر از Pentax"""
+        """Get a procedure from Pentax"""
         # Implementation would query Pentax database/API
         return {
             "procedure_id": procedure_id,
@@ -130,7 +130,7 @@ class EndoscopyIntegration:
         }
 
     def _get_generic_procedure(self, procedure_id: str) -> Dict:
-        """دریافت پروسیجر از سیستم Generic"""
+        """Get a procedure from a Generic system"""
         return {
             "procedure_id": procedure_id,
             "system": "generic",
@@ -144,12 +144,12 @@ class EndoscopyIntegration:
         annotations: Optional[List[Dict]] = None
     ) -> bool:
         """
-        ارسال نتیجه تحلیل به سیستم آندوسکوپی
+        Send the analysis result to the endoscopy system
         
         Args:
-            procedure_id: شناسه پروسیجر
-            analysis_result: نتیجه تحلیل
-            annotations: حاشیه‌نویسی‌ها
+            procedure_id: procedure ID
+            analysis_result: analysis result
+            annotations: annotations
             
         Returns:
             True if successful
@@ -176,32 +176,32 @@ class EndoscopyIntegration:
             return False
 
     def _send_to_olympus(self, result: Dict) -> bool:
-        """ارسال به سیستم Olympus"""
+        """Send to an Olympus system"""
         # Implementation
         logger.info(f"Sending result to Olympus: {result['procedure_id']}")
         return True
 
     def _send_to_pentax(self, result: Dict) -> bool:
-        """ارسال به سیستم Pentax"""
+        """Send to a Pentax system"""
         # Implementation
         logger.info(f"Sending result to Pentax: {result['procedure_id']}")
         return True
 
     def _send_to_generic(self, result: Dict) -> bool:
-        """ارسال به سیستم Generic"""
+        """Send to a Generic system"""
         # Implementation
         logger.info(f"Sending result to generic system: {result['procedure_id']}")
         return True
 
     def get_patient_procedures(self, patient_id: str) -> List[Dict]:
         """
-        دریافت لیست پروسیجرهای یک بیمار
+        Get the list of a patient's procedures
         
         Args:
-            patient_id: شناسه بیمار
+            patient_id: patient ID
             
         Returns:
-            لیست پروسیجرها
+            List of procedures
         """
         try:
             # Query endoscopy system for patient procedures

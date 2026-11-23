@@ -1,128 +1,128 @@
-# اولویت‌های انتخاب شده - INEsCape
+# Selected Priorities - INEsCape
 
-**تاریخ انتخاب:** 2024-12-02  
-**استراتژی:** Security & Quality First
+**Selection date:** 2024-12-02
+**Strategy:** Security & Quality First
 
-## 🎯 اولویت‌های Tier 1 (این هفته)
+## 🎯 Tier 1 priorities (this week)
 
-### ✅ 1. اضافه کردن Rate Limiting
+### ✅ 1. Add Rate Limiting
 - **Status:** Selected
 - **Priority:** Critical
-- **Effort:** 1 ساعت
+- **Effort:** 1 hour
 - **Impact:** High (Security)
 - **Dependencies:** None
 - **File:** `app/middleware/rate_limiter.py`
 
 **Tasks:**
-- [ ] ایجاد rate limiter middleware
-- [ ] تنظیم limits برای endpoints مختلف
-- [ ] اضافه کردن tests
-- [ ] مستندسازی
+- [ ] Create the rate limiter middleware
+- [ ] Configure limits for various endpoints
+- [ ] Add tests
+- [ ] Documentation
 
-**Why:** جلوگیری از abuse و DDoS attacks
+**Why:** Prevent abuse and DDoS attacks
 
-### ✅ 2. افزایش Test Coverage
+### ✅ 2. Increase Test Coverage
 - **Status:** Selected
 - **Priority:** High
-- **Effort:** 2-3 روز
+- **Effort:** 2-3 days
 - **Impact:** High (Quality)
 - **Dependencies:** None
 - **Target:** 30% → 50% (Sprint 1)
 
 **Tasks:**
-- [ ] تست‌های بیشتر برای CDS services
-- [ ] تست‌های integration برای API endpoints
-- [ ] Mock کردن external dependencies
-- [ ] بهبود test fixtures
+- [ ] More tests for the CDS services
+- [ ] Integration tests for the API endpoints
+- [ ] Mock external dependencies
+- [ ] Improve the test fixtures
 
-**Why:** بهبود کیفیت کد و کاهش bugs
+**Why:** Improve code quality and reduce bugs
 
-### ✅ 3. بهبود Error Handling
+### ✅ 3. Improve Error Handling
 - **Status:** Selected
 - **Priority:** High
-- **Effort:** 2 ساعت
+- **Effort:** 2 hours
 - **Impact:** High (UX, Debugging)
 - **Dependencies:** None
 - **File:** `app/core/exceptions.py`
 
 **Tasks:**
-- [ ] ایجاد custom exceptions
-- [ ] بهبود error messages
-- [ ] اضافه کردن error handlers
-- [ ] مستندسازی error codes
+- [ ] Create custom exceptions
+- [ ] Improve the error messages
+- [ ] Add error handlers
+- [ ] Document the error codes
 
-**Why:** بهبود تجربه کاربری و debugging
+**Why:** Improve user experience and debugging
 
-## 🎯 اولویت‌های Tier 2 (این ماه)
+## 🎯 Tier 2 priorities (this month)
 
-### ✅ 4. بهبود Performance (Caching)
+### ✅ 4. Improve Performance (Caching)
 - **Status:** Selected
 - **Priority:** Medium
-- **Effort:** 3-5 روز
+- **Effort:** 3-5 days
 - **Impact:** High (Performance)
 - **Dependencies:** None
 
 **Tasks:**
-- [ ] بهبود caching layer
-- [ ] اضافه کردن cache برای API responses
-- [ ] بهینه‌سازی database queries
-- [ ] اضافه کردن indexes
+- [ ] Improve the caching layer
+- [ ] Add a cache for API responses
+- [ ] Optimize database queries
+- [ ] Add indexes
 
-**Why:** بهبود سرعت و تجربه کاربری
+**Why:** Improve speed and user experience
 
-### ✅ 5. اضافه کردن Health Checks
+### ✅ 5. Add Health Checks
 - **Status:** Selected
 - **Priority:** Medium
-- **Effort:** 1 ساعت
+- **Effort:** 1 hour
 - **Impact:** Medium (Monitoring)
 - **Dependencies:** None
 
 **Tasks:**
-- [ ] بهبود health endpoint
-- [ ] اضافه کردن service checks
-- [ ] اضافه کردن tests
+- [ ] Improve the health endpoint
+- [ ] Add service checks
+- [ ] Add tests
 
-**Why:** بهبود monitoring
+**Why:** Improve monitoring
 
-### ✅ 6. بهبود Security Headers
+### ✅ 6. Improve Security Headers
 - **Status:** Selected
 - **Priority:** Medium
-- **Effort:** 2 ساعت
+- **Effort:** 2 hours
 - **Impact:** Medium (Security)
 - **Dependencies:** None
 
 **Tasks:**
-- [ ] اضافه کردن security headers
-- [ ] بهبود CORS settings
-- [ ] اضافه کردن tests
+- [ ] Add security headers
+- [ ] Improve the CORS settings
+- [ ] Add tests
 
-**Why:** بهبود امنیت
+**Why:** Improve security
 
 ## 📅 Timeline
 
-### Week 1 (این هفته)
-- [x] Day 1: Rate Limiting (1 ساعت)
-- [ ] Day 1-2: Error Handling (2 ساعت)
-- [ ] Day 2-5: Test Coverage (2-3 روز)
+### Week 1 (this week)
+- [x] Day 1: Rate Limiting (1 hour)
+- [ ] Day 1-2: Error Handling (2 hours)
+- [ ] Day 2-5: Test Coverage (2-3 days)
 
-### Week 2-3 (این ماه)
-- [ ] Health Checks (1 ساعت)
-- [ ] Security Headers (2 ساعت)
-- [ ] Performance (3-5 روز)
+### Week 2-3 (this month)
+- [ ] Health Checks (1 hour)
+- [ ] Security Headers (2 hours)
+- [ ] Performance (3-5 days)
 
 ## 📊 Expected Results
 
 ### After Week 1:
-- ✅ Rate limiting فعال
+- ✅ Rate limiting enabled
 - ✅ Test coverage: 50%+
-- ✅ Error handling بهبود یافته
-- ✅ Security: بهتر
+- ✅ Error handling improved
+- ✅ Security: Better
 
 ### After Month 1:
-- ✅ Performance: بهتر
-- ✅ Monitoring: بهتر
-- ✅ Security: کامل‌تر
-- ✅ Quality: بهتر
+- ✅ Performance: Better
+- ✅ Monitoring: Better
+- ✅ Security: More complete
+- ✅ Quality: Better
 
 ## 🎯 Success Metrics
 
@@ -154,11 +154,11 @@
 
 ## 🔄 Review & Adjust
 
-**Review Date:** هر هفته  
-**Adjustment:** بر اساس نتایج و نیازها
+**Review Date:** Every week
+**Adjustment:** Based on results and needs
 
 ---
 
 **Status:** ✅ Ready to Start  
-**Next Action:** شروع با Rate Limiting
+**Next Action:** Start with Rate Limiting
 

@@ -1,26 +1,26 @@
-# خلاصه پیاده‌سازی انطباق نظارتی
+# Regulatory Compliance Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Regulatory Compliance Tracking ✅
-- ✅ سیستم ردیابی ارسال‌های نظارتی
-- ✅ پشتیبانی از FDA (510(k), PMA, De Novo)
-- ✅ پشتیبانی از CE Mark (Class I, IIa, IIb, III)
-- ✅ پشتیبانی از وزارت بهداشت ایران
-- ✅ مدیریت الزامات نظارتی
-- ✅ مدیریت مستندات نظارتی
+- ✅ Regulatory submission tracking system
+- ✅ Support for FDA (510(k), PMA, De Novo)
+- ✅ Support for CE Mark (Class I, IIa, IIb, III)
+- ✅ Support for the Iranian Ministry of Health
+- ✅ Regulatory requirements management
+- ✅ Regulatory documentation management
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/regulatory_tracking.py`
 
 ### 2. Validation Documentation ✅
-- ✅ سیستم مستندسازی اعتبارسنجی
-- ✅ پروتکل‌های اعتبارسنجی
-- ✅ موارد تست
-- ✅ اجرای تست‌ها
-- ✅ نتایج اعتبارسنجی
+- ✅ Validation documentation system
+- ✅ Validation protocols
+- ✅ Test cases
+- ✅ Test execution
+- ✅ Validation results
 
-**انواع اعتبارسنجی:**
+**Validation types:**
 - Software Validation
 - Clinical Validation
 - Performance Validation
@@ -29,113 +29,113 @@
 - Data Validation
 - Algorithm Validation
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/validation_documentation.py`
 
 ### 3. Quality Assurance (ISO 13485) ✅
-- ✅ مدیریت مستندات QA
-- ✅ ممیزی‌های کیفیت
-- ✅ اقدامات اصلاحی (CAPA)
-- ✅ مدیریت عدم انطباق
-- ✅ معیارهای کیفیت
+- ✅ QA documentation management
+- ✅ Quality audits
+- ✅ Corrective actions (CAPA)
+- ✅ Non-conformance management
+- ✅ Quality metrics
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/quality_assurance.py`
 
 ### 4. Risk Management (ISO 14971) ✅
-- ✅ شناسایی و تحلیل ریسک
-- ✅ ارزیابی ریسک (Severity × Probability)
-- ✅ کنترل ریسک
-- ✅ کاهش ریسک
+- ✅ Risk identification and analysis
+- ✅ Risk assessment (Severity × Probability)
+- ✅ Risk control
+- ✅ Risk mitigation
 - ✅ Risk Matrix
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/risk_management.py`
 
 ### 5. Change Control ✅
-- ✅ درخواست تغییر
-- ✅ تایید تغییر
-- ✅ تست تغییر
+- ✅ Change request
+- ✅ Change approval
+- ✅ Change testing
 - ✅ Device History Records (DHR)
-- ✅ Traceability تغییرات
+- ✅ Change traceability
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/change_control.py`
 
 ### 6. Software Lifecycle Management (IEC 62304) ✅
-- ✅ مدیریت آیتم‌های نرم‌افزاری
-- ✅ الزامات نرم‌افزاری
-- ✅ مستندات طراحی
-- ✅ مستندات تست
-- ✅ مدیریت فازهای چرخه حیات
+- ✅ Software item management
+- ✅ Software requirements
+- ✅ Design documentation
+- ✅ Test documentation
+- ✅ Lifecycle phase management
 
-**فایل‌ها:**
+**Files:**
 - `app/core/compliance/software_lifecycle.py`
 
 ## 📋 API Endpoints
 
 ### Regulatory Tracking
-- `POST /api/v1/compliance/regulatory/submissions` - ایجاد ارسال نظارتی
-- `GET /api/v1/compliance/regulatory/submissions/{submission_id}` - وضعیت ارسال
-- `GET /api/v1/compliance/regulatory/compliance-summary` - خلاصه انطباق
+- `POST /api/v1/compliance/regulatory/submissions` - Create a regulatory submission
+- `GET /api/v1/compliance/regulatory/submissions/{submission_id}` - Submission status
+- `GET /api/v1/compliance/regulatory/compliance-summary` - Compliance summary
 
 ### Validation
-- `POST /api/v1/compliance/validation/protocols` - ایجاد پروتکل اعتبارسنجی
-- `GET /api/v1/compliance/validation/protocols/{protocol_id}` - خلاصه پروتکل
+- `POST /api/v1/compliance/validation/protocols` - Create a validation protocol
+- `GET /api/v1/compliance/validation/protocols/{protocol_id}` - Protocol summary
 
 ### Quality Assurance
-- `GET /api/v1/compliance/quality/metrics` - معیارهای کیفیت
+- `GET /api/v1/compliance/quality/metrics` - Quality metrics
 
 ### Risk Management
-- `POST /api/v1/compliance/risk/risks` - ایجاد ریسک
-- `GET /api/v1/compliance/risk/summary` - خلاصه ریسک‌ها
+- `POST /api/v1/compliance/risk/risks` - Create a risk
+- `GET /api/v1/compliance/risk/summary` - Risk summary
 
 ### Change Control
-- `POST /api/v1/compliance/change-control/requests` - ایجاد درخواست تغییر
-- `GET /api/v1/compliance/change-control/summary` - خلاصه تغییرات
+- `POST /api/v1/compliance/change-control/requests` - Create a change request
+- `GET /api/v1/compliance/change-control/summary` - Change summary
 
 ### Software Lifecycle
-- `POST /api/v1/compliance/software-lifecycle/items` - ایجاد آیتم نرم‌افزاری
-- `GET /api/v1/compliance/software-lifecycle/items/{item_id}` - خلاصه چرخه حیات
+- `POST /api/v1/compliance/software-lifecycle/items` - Create a software item
+- `GET /api/v1/compliance/software-lifecycle/items/{item_id}` - Lifecycle summary
 
-## 📊 مدل‌های دیتابیس
+## 📊 Database models
 
 ### Regulatory Tracking
-- `RegulatorySubmission` - ارسال‌های نظارتی
-- `RegulatoryRequirement` - الزامات نظارتی
-- `RegulatoryDocument` - مستندات نظارتی
+- `RegulatorySubmission` - Regulatory submissions
+- `RegulatoryRequirement` - Regulatory requirements
+- `RegulatoryDocument` - Regulatory documents
 
 ### Validation
-- `ValidationProtocol` - پروتکل‌های اعتبارسنجی
-- `ValidationTestCase` - موارد تست
-- `ValidationExecution` - اجرای تست‌ها
-- `ValidationResult` - نتایج اعتبارسنجی
+- `ValidationProtocol` - Validation protocols
+- `ValidationTestCase` - Test cases
+- `ValidationExecution` - Test executions
+- `ValidationResult` - Validation results
 
 ### Quality Assurance
-- `QADocument` - مستندات QA
-- `QualityAudit` - ممیزی‌های کیفیت
-- `CorrectiveAction` - اقدامات اصلاحی
-- `NonConformance` - عدم انطباق
+- `QADocument` - QA documents
+- `QualityAudit` - Quality audits
+- `CorrectiveAction` - Corrective actions
+- `NonConformance` - Non-conformance
 
 ### Risk Management
-- `Risk` - ریسک‌ها
-- `RiskControl` - کنترل‌های ریسک
+- `Risk` - Risks
+- `RiskControl` - Risk controls
 
 ### Change Control
-- `ChangeRequest` - درخواست‌های تغییر
-- `ChangeApproval` - تایید تغییرات
-- `ChangeTestResult` - نتایج تست تغییرات
-- `DeviceHistoryRecord` - سابقه دستگاه
+- `ChangeRequest` - Change requests
+- `ChangeApproval` - Change approvals
+- `ChangeTestResult` - Change test results
+- `DeviceHistoryRecord` - Device history
 
 ### Software Lifecycle
-- `SoftwareItem` - آیتم‌های نرم‌افزاری
-- `SoftwareRequirement` - الزامات نرم‌افزاری
-- `SoftwareDesignDoc` - مستندات طراحی
-- `SoftwareTestDoc` - مستندات تست
+- `SoftwareItem` - Software items
+- `SoftwareRequirement` - Software requirements
+- `SoftwareDesignDoc` - Design documents
+- `SoftwareTestDoc` - Test documents
 
-## 🔧 استفاده
+## 🔧 Usage
 
-### مثال: ایجاد ارسال نظارتی
+### Example: Creating a regulatory submission
 ```python
 from app.core.compliance.regulatory_tracking import RegulatoryTracker, RegulatoryStandard
 
@@ -147,7 +147,7 @@ submission = tracker.create_submission(
 )
 ```
 
-### مثال: ایجاد پروتکل اعتبارسنجی
+### Example: Creating a validation protocol
 ```python
 from app.core.compliance.validation_documentation import ValidationDocumentation, ValidationType
 
@@ -160,7 +160,7 @@ protocol = validation.create_protocol(
 )
 ```
 
-### مثال: مدیریت ریسک
+### Example: Risk management
 ```python
 from app.core.compliance.risk_management import RiskManagement, RiskCategory, SeverityLevel, ProbabilityLevel
 
@@ -175,12 +175,12 @@ risk = risk_mgmt.create_risk(
 # Risk Score: 3 × 3 = 9 (Medium Risk)
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/REGULATORY_COMPLIANCE.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Complete guide**: `docs/REGULATORY_COMPLIANCE.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ انطباق با استانداردها
+## ✅ Compliance with standards
 
 ### FDA ✅
 - ✅ 510(k) Clearance support
@@ -215,41 +215,41 @@ risk = risk_mgmt.create_risk(
 - ✅ Risk control
 - ✅ Residual risk assessment
 
-### وزارت بهداشت ایران ✅
+### Iranian Ministry of Health ✅
 - ✅ Regulatory submission tracking
 - ✅ Documentation requirements
 - ✅ Quality assurance
 
-## 🚀 مراحل بعدی
+## 🚀 Next steps
 
-### برای Production:
-1. **Migration**: ایجاد جداول دیتابیس با Alembic
-2. **Initial Data**: وارد کردن داده‌های اولیه
-3. **Training**: آموزش تیم در مورد استفاده از سیستم
-4. **Integration**: یکپارچه‌سازی با سیستم‌های موجود
-5. **Testing**: تست کامل تمام قابلیت‌ها
-6. **Documentation**: تکمیل مستندات کاربری
+### For Production:
+1. **Migration**: Create the database tables with Alembic
+2. **Initial Data**: Import the initial data
+3. **Training**: Train the team on using the system
+4. **Integration**: Integrate with existing systems
+5. **Testing**: Fully test all capabilities
+6. **Documentation**: Complete the user documentation
 
-### برای Regulatory Submission:
-1. **Documentation**: آماده‌سازی تمام مستندات مورد نیاز
-2. **Validation**: اجرای تمام پروتکل‌های اعتبارسنجی
-3. **Risk Management**: تکمیل تحلیل ریسک
-4. **Quality Assurance**: تکمیل ممیزی‌های کیفیت
-5. **Submission**: ارسال به سازمان نظارتی
+### For Regulatory Submission:
+1. **Documentation**: Prepare all the required documentation
+2. **Validation**: Run all validation protocols
+3. **Risk Management**: Complete the risk analysis
+4. **Quality Assurance**: Complete the quality audits
+5. **Submission**: Submit to the regulatory body
 
-## 📝 نکات مهم
+## 📝 Important notes
 
-1. **مستندسازی مداوم**: تمام فرآیندها را در طول توسعه مستند کنید
-2. **Traceability**: اطمینان از traceability الزامات تا تست
-3. **Change Control**: تمام تغییرات را کنترل و مستند کنید
-4. **Risk Management**: ریسک‌ها را به صورت مداوم مدیریت کنید
-5. **Quality Assurance**: سیستم QA را فعال نگه دارید
-6. **Audit Trail**: تمام اقدامات را ثبت کنید
+1. **Continuous documentation**: Document all processes throughout development
+2. **Traceability**: Ensure traceability from requirements to tests
+3. **Change Control**: Control and document all changes
+4. **Risk Management**: Manage risks continuously
+5. **Quality Assurance**: Keep the QA system active
+6. **Audit Trail**: Record all actions
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های انطباق نظارتی با موفقیت پیاده‌سازی شدند و سیستم آماده استفاده برای تجاری‌سازی و استفاده بالینی است.
+All regulatory compliance systems were implemented successfully and the system is ready for commercialization and clinical use.
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

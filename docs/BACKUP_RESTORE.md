@@ -1,99 +1,99 @@
-# پشتیبان‌گیری و بازیابی پایگاه‌های داده (Backup & Restore)
+# Backup & Restore of the Databases
 
-> **وضعیت:** اسکریپت‌های این سند تازه اضافه شده‌اند و **هنوز روی یک پایگاه‌دادهٔ واقعی (زنده) اجرا و تأیید نشده‌اند** (به دلیل نبود دسترسی Docker/DB در محیط توسعهٔ فعلی). پیش از تکیه‌کردن بر این ابزارها در عملیات واقعی، حتماً بخش «۶. رویهٔ تأیید دستی» را یک‌بار کامل اجرا کنید.
+> **Status:** The scripts in this document have just been added and **have not yet been run and verified against a real (live) database** (due to the lack of Docker/DB access in the current development environment). Before relying on these tools in real operations, be sure to run the "6. Manual verification procedure" section completely once.
 
-این سند نحوهٔ پشتیبان‌گیری و بازیابی پایگاه‌های داده PostgreSQL و MongoDB پروژه INEsCape را توضیح می‌دهد.
+This document explains how to back up and restore the PostgreSQL and MongoDB databases of the INEsCape project.
 
 ---
 
-## ۱. چه چیزی پشتیبان‌گیری می‌شود و چه چیزی نه
+## 1. What is backed up and what is not
 
-| منبع داده | پشتیبان‌گیری می‌شود؟ | ابزار | توضیح |
+| Data source | Backed up? | Tool | Description |
 |---|---|---|---|
-| PostgreSQL (`POSTGRES_DB`) | ✅ بله | `pg_dump` / `pg_restore` | داده‌های بالینی بیماران (Patient، ClinicalData، TreatmentData، GenomicData و غیره) اینجا نگه‌داری می‌شود. |
-| MongoDB (`MONGODB_DB`) | ✅ بله | `mongodump` / `mongorestore` | متادیتا/داده‌های تکمیلی که در Mongo نگه‌داری می‌شوند. |
-| Redis (کش) | ❌ خیر | — | Redis صرفاً کش است (`app/core/cache.py`, `app/core/advanced_cache.py`). داده در آن دورریختنی و قابل بازسازی از PostgreSQL/Mongo است؛ پشتیبان‌گیری از آن لازم و ارزشمند نیست. |
-| فایل‌های مدل ML / تصاویر MRI روی دیسک (`models/`, `data/`, `collected_data/`) | ❌ خیر (خارج از محدودهٔ این سند) | — | این‌ها فایل‌سیستمی هستند، نه پایگاه‌داده؛ نیاز به راهکار پشتیبان‌گیری فایل جداگانه (مثلاً rsync/snapshot دیسک) دارند که در این تغییر پیاده‌سازی نشده است. |
+| PostgreSQL (`POSTGRES_DB`) | ✅ Yes | `pg_dump` / `pg_restore` | Patients' clinical data (Patient, ClinicalData, TreatmentData, GenomicData, etc.) is kept here. |
+| MongoDB (`MONGODB_DB`) | ✅ Yes | `mongodump` / `mongorestore` | Metadata/supplementary data kept in Mongo. |
+| Redis (cache) | ❌ No | — | Redis is only a cache (`app/core/cache.py`, `app/core/advanced_cache.py`). Its data is disposable and can be rebuilt from PostgreSQL/Mongo; backing it up is neither necessary nor worthwhile. |
+| ML model files / MRI images on disk (`models/`, `data/`, `collected_data/`) | ❌ No (outside the scope of this document) | — | These are filesystem items, not databases; they need a separate file backup solution (for example rsync/disk snapshot) that has not been implemented in this change. |
 
 ---
 
-## ۲. اسکریپت‌ها
+## 2. Scripts
 
-| اسکریپت | پلتفرم | کار |
+| Script | Platform | Action |
 |---|---|---|
-| `scripts/backup_postgres.sh` / `.ps1` | Linux/macOS · Windows | گرفتن dump از PostgreSQL با `pg_dump -Fc` (فرمت custom) در `backups/postgres/<db>_<timestamp>.dump` |
-| `scripts/restore_postgres.sh` / `.ps1` | Linux/macOS · Windows | بازیابی PostgreSQL از فایل dump با `pg_restore --clean --if-exists` |
-| `scripts/backup_mongo.sh` / `.ps1` | Linux/macOS · Windows | گرفتن dump از MongoDB با `mongodump` در `backups/mongo/<timestamp>/` |
-| `scripts/restore_mongo.sh` / `.ps1` | Linux/macOS · Windows | بازیابی MongoDB از پوشهٔ dump با `mongorestore --drop` |
+| `scripts/backup_postgres.sh` / `.ps1` | Linux/macOS · Windows | Takes a dump of PostgreSQL with `pg_dump -Fc` (custom format) into `backups/postgres/<db>_<timestamp>.dump` |
+| `scripts/restore_postgres.sh` / `.ps1` | Linux/macOS · Windows | Restores PostgreSQL from a dump file with `pg_restore --clean --if-exists` |
+| `scripts/backup_mongo.sh` / `.ps1` | Linux/macOS · Windows | Takes a dump of MongoDB with `mongodump` into `backups/mongo/<timestamp>/` |
+| `scripts/restore_mongo.sh` / `.ps1` | Linux/macOS · Windows | Restores MongoDB from a dump folder with `mongorestore --drop` |
 
-### ۲.۱ متغیرهای محیطی مورد نیاز
+### 2.1 Required environment variables
 
-همان نام‌هایی که در `app/core/config.py` و `docker-compose.prod.yml` استفاده شده‌اند:
+The same names used in `app/core/config.py` and `docker-compose.prod.yml`:
 
 **PostgreSQL:** `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
 
 **MongoDB:** `MONGODB_HOST`, `MONGODB_PORT`, `MONGODB_DB`, `MONGODB_USER`, `MONGODB_PASSWORD`
-(اختیاری: `MONGODB_AUTH_DB` اگر کاربر Mongo روی دیتابیس دیگری غیر از `MONGODB_DB` احراز هویت می‌شود، مثلاً `admin`.)
+(Optional: `MONGODB_AUTH_DB` if the Mongo user authenticates against a database other than `MONGODB_DB`, for example `admin`.)
 
-اگر هرکدام از متغیرهای الزامی تنظیم نشده باشند، اسکریپت‌ها بلافاصله با پیام خطا و کد خروج غیرصفر متوقف می‌شوند (fail-fast).
+If any of the required variables is not set, the scripts stop immediately with an error message and a non-zero exit code (fail-fast).
 
-### ۲.۲ نمونهٔ استفاده
+### 2.2 Usage example
 
 ```bash
-# پشتیبان‌گیری PostgreSQL
+# PostgreSQL backup
 export POSTGRES_HOST=localhost POSTGRES_PORT=5432 POSTGRES_DB=inescape \
        POSTGRES_USER=inescape_user POSTGRES_PASSWORD=********
 ./scripts/backup_postgres.sh
-# خروجی: backups/postgres/inescape_20260712T083000Z.dump
+# Output: backups/postgres/inescape_20260712T083000Z.dump
 
-# بازیابی PostgreSQL (ابتدا بدون --yes برای پیش‌نمایش)
+# PostgreSQL restore (first without --yes for a preview)
 ./scripts/restore_postgres.sh backups/postgres/inescape_20260712T083000Z.dump
 ./scripts/restore_postgres.sh backups/postgres/inescape_20260712T083000Z.dump --yes
 
-# پشتیبان‌گیری MongoDB
+# MongoDB backup
 export MONGODB_HOST=localhost MONGODB_PORT=27017 MONGODB_DB=inescape_metadata \
        MONGODB_USER=inescape_user MONGODB_PASSWORD=********
 ./scripts/backup_mongo.sh
-# خروجی: backups/mongo/20260712T083000Z/
+# Output: backups/mongo/20260712T083000Z/
 
-# بازیابی MongoDB
+# MongoDB restore
 ./scripts/restore_mongo.sh backups/mongo/20260712T083000Z
 ./scripts/restore_mongo.sh backups/mongo/20260712T083000Z --yes
 ```
 
-معادل PowerShell همین دستورات با پسوند `.ps1` و همان آرگومان‌ها در دسترس است (مثلاً `.\scripts\backup_postgres.ps1`).
+The PowerShell equivalent of these commands is available with the `.ps1` extension and the same arguments (for example `.\scripts\backup_postgres.ps1`).
 
-### ۲.۳ نکتهٔ ایمنی (Restore مخرب است)
+### 2.3 Safety note (Restore is destructive)
 
-هر دو اسکریپت `restore_*` **بدون آرگومان `--yes`** فقط توضیح می‌دهند چه کاری قرار است انجام شود و بدون هیچ تغییری در پایگاه‌داده خارج می‌شوند. اجرای واقعی (که داده‌های موجود را با `--clean --if-exists` / `--drop` پاک و جایگزین می‌کند) فقط با پاس‌دادن `--yes` انجام می‌شود.
+Both `restore_*` scripts, **without the `--yes` argument**, only describe what they are going to do and exit without any change to the database. Actual execution (which deletes and replaces existing data with `--clean --if-exists` / `--drop`) happens only when `--yes` is passed.
 
 ---
 
-## ۳. تفاوت نگه‌داری عملیاتی (Backup Retention) با نگه‌داری قانونی (Compliance Retention)
+## 3. Operational retention (Backup Retention) versus legal retention (Compliance Retention)
 
-این دو مفهوم را نباید با هم اشتباه گرفت:
+These two concepts should not be confused:
 
-- **`DATA_RETENTION_DAYS = 2555` روز (۷ سال)** در `app/core/config.py` یک تنظیم **قانونی/انطباقی (HIPAA)** است: مدت‌زمانی که رکوردهای بیمار باید در سیستم production در دسترس/قابل‌بازیابی بمانند، نه سیاست نگه‌داری فایل‌های backup.
-- **نگه‌داری فایل‌های backup عملیاتی** (خروجی همین اسکریپت‌ها) یک دغدغهٔ جداست: هدف آن بازیابی سریع در برابر خرابی/حذف تصادفی/فساد داده است، نه بایگانی قانونی بلندمدت. نگه‌داری همهٔ backupهای روزانه به مدت ۷ سال هم غیرضروری است و هم پرهزینه (فضای ذخیره‌سازی).
+- **`DATA_RETENTION_DAYS = 2555` days (7 years)** in `app/core/config.py` is a **legal/compliance (HIPAA)** setting: the period during which patient records must remain available/recoverable in the production system, not the retention policy for backup files.
+- **Retention of operational backup files** (the output of these scripts) is a separate concern: its goal is fast recovery from failure/accidental deletion/data corruption, not long-term legal archiving. Keeping all daily backups for 7 years is both unnecessary and costly (storage space).
 
-### پیشنهاد سیاست نگه‌داری backup عملیاتی
+### Suggested operational backup retention policy
 
-| نوع backup | فرکانس | نگه‌داری پیشنهادی |
+| Backup type | Frequency | Suggested retention |
 |---|---|---|
-| Daily (روزانه) | هر شب | ۱۴ روز |
-| Weekly (هفتگی) | یکشنبه‌ها | ۸ هفته (۲ ماه) |
-| Monthly (ماهانه) | اول هر ماه | ۱۲ ماه |
+| Daily | Every night | 14 days |
+| Weekly | Sundays | 8 weeks (2 months) |
+| Monthly | First of each month | 12 months |
 
-> نکته: اگر نیاز قانونی/انطباقی به نگه‌داری آرشیوی طولانی‌تر (هم‌راستا با ۷ سال `DATA_RETENTION_DAYS`) وجود دارد، آن باید به‌صورت جداگانه — مثلاً با انتقال دوره‌ای backupهای ماهانهٔ منتخب به یک storage آرشیوی ارزان و immutable (WORM) — پیاده‌سازی شود؛ این خارج از محدودهٔ اسکریپت‌های ساده‌ای است که در این تغییر اضافه شدند.
+> Note: If there is a legal/compliance need for longer archival retention (in line with the 7 years of `DATA_RETENTION_DAYS`), it must be implemented separately — for example by periodically moving selected monthly backups to cheap, immutable (WORM) archival storage; this is outside the scope of the simple scripts added in this change.
 
 ---
 
-## ۴. زمان‌بندی پیشنهادی (cron)
+## 4. Suggested schedule (cron)
 
-نمونهٔ crontab برای اجرای روزانهٔ هر دو backup در ساعت کم‌ترافیک (مثلاً ۰۲:۳۰ بامداد به وقت سرور):
+Sample crontab for running both backups daily at a low-traffic hour (for example 02:30 AM server time):
 
 ```cron
-# پشتیبان‌گیری روزانهٔ PostgreSQL و MongoDB — ساعت 02:30
+# Daily PostgreSQL and MongoDB backup — 02:30
 30 2 * * * cd /path/to/repo && \
   POSTGRES_HOST=localhost POSTGRES_PORT=5432 POSTGRES_DB=inescape \
   POSTGRES_USER=inescape_user POSTGRES_PASSWORD=xxx \
@@ -105,44 +105,44 @@ export MONGODB_HOST=localhost MONGODB_PORT=27017 MONGODB_DB=inescape_metadata \
   ./scripts/backup_mongo.sh >> /var/log/inescape/backup_mongo.log 2>&1
 ```
 
-نکات:
-- بهتر است رمزهای عبور به‌جای درج مستقیم در crontab، از یک فایل env محافظت‌شده (`chmod 600`) با `source` بارگذاری شوند.
-- پاک‌سازی backupهای قدیمی‌تر از سیاست نگه‌داری بخش ۳ (مثلاً با یک job جداگانهٔ `find backups/postgres -mtime +14 -delete`) باید جدا از این job زمان‌بندی شود.
-- برای سرورهای Windows معادل با Task Scheduler و اسکریپت‌های `.ps1` قابل انجام است.
+Notes:
+- It is better to load passwords from a protected env file (`chmod 600`) with `source` rather than putting them directly in the crontab.
+- Cleaning up backups older than the retention policy in section 3 (for example with a separate `find backups/postgres -mtime +14 -delete` job) should be scheduled separately from this job.
+- For Windows servers, the equivalent can be done with Task Scheduler and the `.ps1` scripts.
 
 ---
 
-## ۵. محل ذخیرهٔ فایل‌های backup
+## 5. Where backup files are stored
 
-اسکریپت‌ها به‌صورت پیش‌فرض داخل مخزن در `backups/postgres/` و `backups/mongo/` می‌نویسند. **این پوشه‌ها نباید در سیستم production روی همان دیسک پایگاه‌داده باقی بمانند** — پیشنهاد می‌شود پس از هر اجرای موفق، فایل‌های تولیدشده به یک محل ذخیره‌سازی خارج از سرور (مثلاً S3/Object Storage یا یک سرور backup جدا) منتقل شوند تا در صورت از دست رفتن کامل سرور اصلی نیز backup در دسترس باشد. این انتقال در اسکریپت‌های فعلی پیاده‌سازی نشده و باید جداگانه اضافه شود.
+By default, the scripts write inside the repository to `backups/postgres/` and `backups/mongo/`. **These folders should not remain on the same disk as the database in the production system** — it is suggested that after each successful run, the generated files be moved to an off-server storage location (for example S3/Object Storage or a separate backup server) so that the backup is available even if the main server is lost entirely. This transfer is not implemented in the current scripts and must be added separately.
 
 ---
 
-## ۶. رویهٔ تأیید دستی (الزامی پیش از اتکا به این اسکریپت‌ها)
+## 6. Manual verification procedure (required before relying on these scripts)
 
-از آنجا که این اسکریپت‌ها هنوز روی یک پایگاه‌دادهٔ واقعی اجرا نشده‌اند، پیش از استفادهٔ عملیاتی حتماً مراحل زیر را یک‌بار به‌صورت دستی (روی یک محیط تست/staging، هرگز روی production) انجام دهید:
+Since these scripts have not yet been run on a real database, before operational use be sure to perform the following steps once manually (on a test/staging environment, never on production):
 
-1. **آماده‌سازی داده نمونه:** یک نمونه از PostgreSQL و MongoDB با چند رکورد بیمار واقعی/synthetic آماده کنید (می‌توان از `scripts/seed_initial_data.py` یا `scripts/generate_synthetic_data.py` استفاده کرد).
-2. **ثبت تعداد رکوردهای مرجع:** پیش از backup، تعداد ردیف‌های چند جدول کلیدی را ثبت کنید:
+1. **Prepare sample data:** Prepare a PostgreSQL and MongoDB sample with a few real/synthetic patient records (you can use `scripts/seed_initial_data.py` or `scripts/generate_synthetic_data.py`).
+2. **Record the reference record counts:** Before the backup, record the row counts of a few key tables:
    ```sql
    SELECT count(*) FROM patients;
    SELECT count(*) FROM clinical_data;
    SELECT count(*) FROM treatment_data;
    ```
-   و برای Mongo:
+   And for Mongo:
    ```js
    db.getCollectionNames().forEach(c => print(c, db[c].countDocuments()))
    ```
-3. **اجرای backup:** `./scripts/backup_postgres.sh` و `./scripts/backup_mongo.sh` را اجرا کنید و مطمئن شوید فایل/پوشهٔ خروجی ساخته شده و حجم آن غیرصفر است.
-4. **ساخت پایگاه‌دادهٔ scratch (آزمایشی) جدا:** یک دیتابیس PostgreSQL جدید و خالی (مثلاً `inescape_restore_test`) و یک نام‌دیتابیس Mongo جدید (مثلاً `inescape_metadata_restore_test`) بسازید. **هرگز backup را مستقیماً روی دیتابیس production بازیابی نکنید مگر در یک رویداد بازیابی واقعی و تأییدشده.**
-5. **بازیابی روی scratch:**
+3. **Run the backup:** Run `./scripts/backup_postgres.sh` and `./scripts/backup_mongo.sh` and make sure the output file/folder is created and its size is non-zero.
+4. **Create a separate scratch (test) database:** Create a new, empty PostgreSQL database (for example `inescape_restore_test`) and a new Mongo database name (for example `inescape_metadata_restore_test`). **Never restore a backup directly onto the production database except in a real, approved recovery event.**
+5. **Restore onto scratch:**
    ```bash
    POSTGRES_DB=inescape_restore_test ./scripts/restore_postgres.sh backups/postgres/<file>.dump --yes
    MONGODB_DB=inescape_metadata_restore_test ./scripts/restore_mongo.sh backups/mongo/<timestamp> --yes
    ```
-6. **مقایسهٔ تعداد رکوردها:** همان کوئری‌های شمارش مرحلهٔ ۲ را روی دیتابیس scratch اجرا کنید و مطمئن شوید اعداد دقیقاً با مقادیر مرجع یکسان است.
-7. **بررسی نمونه‌ای محتوا (spot-check):** چند رکورد بیمار خاص را با `patient_id` مشخص در دیتابیس اصلی و scratch مقایسه کنید تا از صحت محتوا (نه فقط تعداد) مطمئن شوید.
-8. **پاک‌سازی:** دیتابیس‌های scratch را پس از تأیید حذف کنید.
-9. **ثبت نتیجه:** نتیجهٔ این تست (تاریخ، نسخهٔ اسکریپت، موفق/ناموفق) را در یک لاگ تیمی یا این سند ثبت کنید تا مرجع بعدی مشخص باشد که این ابزارها حداقل یک‌بار تأیید شده‌اند.
+6. **Compare the record counts:** Run the same count queries from step 2 on the scratch database and make sure the numbers are exactly equal to the reference values.
+7. **Spot-check the content:** Compare a few specific patient records by `patient_id` in the main and scratch databases to make sure the content (not just the count) is correct.
+8. **Clean up:** Delete the scratch databases after verification.
+9. **Record the result:** Record the result of this test (date, script version, success/failure) in a team log or this document so that it is clear to later readers that these tools have been verified at least once.
 
-تا زمانی که مراحل بالا حداقل یک‌بار با موفقیت کامل انجام نشده، این اسکریپت‌ها باید «تأییدنشده» در نظر گرفته شوند و نباید تنها راه بازیابی فاجعه (disaster recovery) این پروژه باشند.
+Until the steps above have been completed successfully at least once, these scripts should be considered "unverified" and should not be this project's only disaster recovery method.

@@ -1,29 +1,29 @@
-# راهنمای مدیریت سیستم
+# System Administration Guide
 
-این راهنمای جامع برای مدیران سیستم و توسعه‌دهندگان تهیه شده است.
+This comprehensive guide is prepared for system administrators and developers.
 
-## فهرست مطالب
+## Table of Contents
 
-1. [نصب و راه‌اندازی](#نصب-و-راه‌اندازی)
-2. [مدیریت دیتابیس](#مدیریت-دیتابیس)
+1. [Installation and setup](#installation-and-setup)
+2. [Database management](#database-management)
 3. [Migration](#migration)
-4. [مدیریت کاربران](#مدیریت-کاربران)
-5. [پیکربندی سیستم](#پیکربندی-سیستم)
-6. [نظارت و مانیتورینگ](#نظارت-و-مانیتورینگ)
-7. [پشتیبان‌گیری](#پشتیبان‌گیری)
+4. [User management](#user-management)
+5. [System configuration](#system-configuration)
+6. [Monitoring](#monitoring)
+7. [Backup](#backup)
 
 ---
 
-## نصب و راه‌اندازی
+## Installation and Setup
 
-### پیش‌نیازها
+### Prerequisites
 
 - Python 3.8+
-- PostgreSQL 12+ یا SQLite
-- Docker (اختیاری)
-- MongoDB (برای Model Registry)
+- PostgreSQL 12+ or SQLite
+- Docker (optional)
+- MongoDB (for the Model Registry)
 
-### نصب
+### Installation
 
 ```bash
 # Clone repository
@@ -38,7 +38,7 @@ cp .env.example .env
 # Edit .env with your settings
 ```
 
-### راه‌اندازی دیتابیس
+### Database setup
 
 ```bash
 # Create database
@@ -53,17 +53,17 @@ python scripts/seed_initial_data.py
 
 ---
 
-## مدیریت دیتابیس
+## Database management
 
 ### Migration
 
-#### ایجاد Migration جدید
+#### Creating a new Migration
 
 ```bash
 alembic revision --autogenerate -m "Description"
 ```
 
-#### اعمال Migration
+#### Applying a Migration
 
 ```bash
 alembic upgrade head
@@ -87,9 +87,9 @@ psql -U username inescape_db < backup.sql
 
 ---
 
-## مدیریت کاربران
+## User management
 
-### ایجاد کاربر جدید
+### Creating a new user
 
 ```bash
 python scripts/create_admin_user.py \
@@ -99,22 +99,22 @@ python scripts/create_admin_user.py \
     --role physician
 ```
 
-### نقش‌های موجود
+### Available roles
 
-- `admin`: مدیر سیستم
-- `physician`: پزشک
-- `radiologist`: رادیولوژیست
-- `nurse`: پرستار
-- `researcher`: محقق
-- `developer`: توسعه‌دهنده
+- `admin`: System administrator
+- `physician`: Physician
+- `radiologist`: Radiologist
+- `nurse`: Nurse
+- `researcher`: Researcher
+- `developer`: Developer
 
 ---
 
-## پیکربندی سیستم
+## System configuration
 
-### تنظیمات اصلی
+### Main settings
 
-فایل `.env` شامل:
+The `.env` file includes:
 
 ```env
 # Database
@@ -134,7 +134,7 @@ XAI_ENABLED=true
 
 ---
 
-## نظارت و مانیتورینگ
+## Monitoring
 
 ### Health Check
 
@@ -154,9 +154,9 @@ tail -f logs/error.log
 
 ---
 
-## پشتیبان‌گیری
+## Backup
 
-### Backup روزانه
+### Daily Backup
 
 ```bash
 # Database backup
@@ -168,6 +168,6 @@ tar -czf models_backup_$(date +%Y%m%d).tar.gz models/
 
 ---
 
-**نسخه:** 1.0  
-**تاریخ به‌روزرسانی:** 2024-12-19
+**Version:** 1.0
+**Last updated:** 2024-12-19
 

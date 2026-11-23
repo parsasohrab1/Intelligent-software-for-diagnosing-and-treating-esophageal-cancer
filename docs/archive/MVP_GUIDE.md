@@ -1,49 +1,49 @@
-# راهنمای MVP - INEsCape
+# MVP Guide - INEsCape
 
-## 🎯 MVP چیست؟
+## 🎯 What is an MVP?
 
-MVP (Minimum Viable Product) نسخه حداقلی از INEsCape است که شامل قابلیت‌های اصلی برای استفاده اولیه می‌باشد.
+The MVP (Minimum Viable Product) is a minimal version of INEsCape that includes the core capabilities for initial use.
 
-## ✨ قابلیت‌های MVP
+## ✨ MVP capabilities
 
-### ✅ شامل شده
+### ✅ Included
 
-1. **تولید داده سنتتیک**
-   - تولید 100-1000 نمونه داده
-   - Validation اولیه
-   - Export به CSV
+1. **Synthetic data generation**
+   - Generating 100-1000 data samples
+   - Basic validation
+   - Export to CSV
 
-2. **مدل‌های ML پایه**
+2. **Basic ML models**
    - Random Forest
    - Logistic Regression
-   - Training و evaluation
+   - Training and evaluation
 
-3. **CDS پایه**
+3. **Basic CDS**
    - Risk prediction
    - Treatment recommendations
    - Prognostic scoring
 
-4. **رابط کاربری**
+4. **User interface**
    - Dashboard
    - Data generation interface
    - CDS interface
 
-5. **امنیت پایه**
+5. **Basic security**
    - Authentication
    - RBAC
    - Audit logging
 
-### ⏳ خارج از MVP (برای نسخه‌های بعدی)
+### ⏳ Outside the MVP (for later versions)
 
-- جمع‌آوری داده واقعی از TCGA/GEO
-- مدل‌های پیشرفته (Neural Networks)
+- Real data collection from TCGA/GEO
+- Advanced models (Neural Networks)
 - Clinical trial matching
 - Advanced analytics
 - Mobile app
 
-## 🚀 راه‌اندازی سریع MVP
+## 🚀 Quick MVP setup
 
-### گام 1: نصب پیش‌نیازها
+### Step 1: Install the prerequisites
 
 ```bash
 # Python 3.11+
@@ -54,7 +54,7 @@ docker --version
 docker-compose --version
 ```
 
-### گام 2: Clone و Setup
+### Step 2: Clone and Setup
 
 ```bash
 # Clone repository
@@ -65,7 +65,7 @@ cd Intelligent-software-for-diagnosing-and-treating-esophageal-cancer
 pip install -r requirements.txt
 ```
 
-### گام 3: راه‌اندازی Services
+### Step 3: Start the Services
 
 ```bash
 # Start Docker services
@@ -78,7 +78,7 @@ python scripts/check_services.py
 python scripts/init_database.py
 ```
 
-### گام 4: ایجاد Admin User
+### Step 4: Create an Admin User
 
 ```bash
 python scripts/create_admin_user.py \
@@ -87,17 +87,17 @@ python scripts/create_admin_user.py \
   --password admin123
 ```
 
-### گام 5: راه‌اندازی Backend
+### Step 5: Start the Backend
 
 ```bash
 # Start FastAPI server
 python scripts/run_server.py
 
-# یا با uvicorn مستقیم
+# Or with uvicorn directly
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### گام 6: راه‌اندازی Frontend (اختیاری)
+### Step 6: Start the Frontend (optional)
 
 ```bash
 cd frontend
@@ -105,12 +105,12 @@ npm install
 npm run dev
 ```
 
-## 🎮 استفاده از MVP
+## 🎮 Using the MVP
 
-### سناریو 1: تولید داده سنتتیک
+### Scenario 1: Generating synthetic data
 
 ```bash
-# از طریق API
+# Via the API
 curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
   -H "Content-Type: application/json" \
   -d '{
@@ -120,17 +120,17 @@ curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
     "save_to_db": false
   }'
 
-# یا از طریق Python
+# Or via Python
 python scripts/generate_synthetic_data.py \
   --n-patients 100 \
   --cancer-ratio 0.3 \
   --output synthetic_data.csv
 ```
 
-### سناریو 2: آموزش مدل
+### Scenario 2: Training a model
 
 ```bash
-# از طریق API
+# Via the API
 curl -X POST "http://localhost:8000/api/v1/ml-models/train" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
@@ -140,14 +140,14 @@ curl -X POST "http://localhost:8000/api/v1/ml-models/train" \
     "model_type": "RandomForest"
   }'
 
-# یا از طریق Python
+# Or via Python
 python scripts/train_model.py \
   --data synthetic_data.csv \
   --target has_cancer \
   --model RandomForest
 ```
 
-### سناریو 3: استفاده از CDS
+### Scenario 3: Using the CDS
 
 ```bash
 # Risk Prediction
@@ -173,17 +173,17 @@ curl -X POST "http://localhost:8000/api/v1/cds/treatment-recommendation" \
   }'
 ```
 
-### سناریو 4: استفاده از Frontend
+### Scenario 4: Using the Frontend
 
-1. باز کردن http://localhost:3000
-2. Login با credentials
-3. استفاده از Dashboard
-4. تولید داده از Data Generation page
-5. استفاده از CDS از CDS page
+1. Open http://localhost:3000
+2. Log in with credentials
+3. Use the Dashboard
+4. Generate data from the Data Generation page
+5. Use the CDS from the CDS page
 
 ## 📊 Demo Workflow
 
-### کامل Workflow برای MVP
+### Complete Workflow for the MVP
 
 ```python
 # 1. Import libraries
@@ -228,7 +228,7 @@ treatments = recommender.recommend_treatment(
 print(f"Found {len(treatments['recommendations'])} treatment recommendations")
 ```
 
-## 🧪 تست MVP
+## 🧪 Testing the MVP
 
 ```bash
 # Health check
@@ -245,7 +245,7 @@ python scripts/load_test.py \
   --concurrency 10
 ```
 
-## 📈 معیارهای موفقیت MVP
+## 📈 MVP success metrics
 
 - ✅ System health check passing
 - ✅ Synthetic data generation working
@@ -257,7 +257,7 @@ python scripts/load_test.py \
 
 ## 🔧 Troubleshooting MVP
 
-### مشکل: Services شروع نمی‌شوند
+### Problem: The Services do not start
 
 ```bash
 # Check Docker
@@ -270,7 +270,7 @@ docker-compose logs
 docker-compose restart
 ```
 
-### مشکل: Database connection failed
+### Problem: Database connection failed
 
 ```bash
 # Check PostgreSQL
@@ -280,7 +280,7 @@ python scripts/check_services.py
 python scripts/init_database.py
 ```
 
-### مشکل: API errors
+### Problem: API errors
 
 ```bash
 # Check server logs
@@ -290,22 +290,22 @@ tail -f logs/app.log
 curl http://localhost:8000/api/v1/health
 ```
 
-## 📝 Next Steps بعد از MVP
+## 📝 Next Steps after the MVP
 
-1. **جمع‌آوری داده واقعی:** اتصال به TCGA/GEO
-2. **مدل‌های پیشرفته:** Neural Networks, Transfer Learning
+1. **Real data collection:** Connect to TCGA/GEO
+2. **Advanced models:** Neural Networks, Transfer Learning
 3. **Advanced CDS:** Clinical trial matching, Nanosystem design
 4. **Analytics:** Advanced visualizations, Reports
 5. **Mobile App:** iOS/Android applications
 
-## 🎉 خلاصه MVP
+## 🎉 MVP summary
 
-MVP شامل:
-- ✅ تولید داده سنتتیک
-- ✅ مدل‌های ML پایه
-- ✅ CDS پایه
-- ✅ رابط کاربری
-- ✅ امنیت
+The MVP includes:
+- ✅ Synthetic data generation
+- ✅ Basic ML models
+- ✅ Basic CDS
+- ✅ User interface
+- ✅ Security
 
-**MVP آماده استفاده است!** 🚀
+**The MVP is ready for use!** 🚀
 

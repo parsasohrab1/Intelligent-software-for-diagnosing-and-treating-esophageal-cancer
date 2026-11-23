@@ -1,13 +1,13 @@
-# راهنمای تولید داده MRI و نمایش در Dashboard
+# Guide to Generating MRI Data and Displaying It in the Dashboard
 
-## 📋 مراحل راه‌اندازی
+## 📋 Setup steps
 
-### مرحله 1: راه‌اندازی Docker Desktop
+### Step 1: Start Docker Desktop
 
-1. **Docker Desktop را باز کنید**
-2. **منتظر بمانید** تا Docker engine شروع شود (آیکون سبز شود)
+1. **Open Docker Desktop**
+2. **Wait** until the Docker engine starts (the icon turns green)
 
-### مرحله 2: راه‌اندازی Services
+### Step 2: Start the Services
 
 ```powershell
 # Start all Docker services (PostgreSQL, MongoDB, Redis)
@@ -20,7 +20,7 @@ timeout /t 30
 docker-compose ps
 ```
 
-### مرحله 3: Initialize Database
+### Step 3: Initialize the Database
 
 ```powershell
 # Initialize database tables
@@ -30,15 +30,15 @@ python scripts/init_database.py
 python scripts/create_admin_user.py --username admin --email admin@example.com --password admin123
 ```
 
-### مرحله 4: تولید داده Synthetic با MRI
+### Step 4: Generate Synthetic data with MRI
 
-**روش 1: استفاده از Script (پیشنهادی)**
+**Method 1: Using the Script (recommended)**
 
 ```powershell
 python scripts/generate_and_display_mri_data.py
 ```
 
-**روش 2: استفاده از API (بعد از راه‌اندازی سرور)**
+**Method 2: Using the API (after starting the server)**
 
 ```powershell
 # First, start the server
@@ -48,7 +48,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 python scripts/generate_mri_data.py
 ```
 
-**روش 3: استفاده مستقیم از API**
+**Method 3: Using the API directly**
 
 ```powershell
 # Using curl or Postman
@@ -62,7 +62,7 @@ curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
   }'
 ```
 
-### مرحله 5: راه‌اندازی FastAPI Server
+### Step 5: Start the FastAPI Server
 
 ```powershell
 # Start the server
@@ -72,7 +72,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 .\scripts\start_server.ps1
 ```
 
-### مرحله 6: راه‌اندازی Frontend (اختیاری)
+### Step 6: Start the Frontend (optional)
 
 ```powershell
 cd frontend
@@ -80,9 +80,9 @@ npm install
 npm run dev
 ```
 
-## ✅ بررسی داده‌ها
+## ✅ Checking the data
 
-### بررسی از طریق API
+### Checking via the API
 
 ```powershell
 # Check MRI images
@@ -92,13 +92,13 @@ curl http://localhost:8000/api/v1/imaging/mri
 curl http://localhost:8000/api/v1/imaging/mri/reports
 ```
 
-### بررسی از طریق Browser
+### Checking via the Browser
 
 - **API Docs:** http://localhost:8000/docs
 - **MRI API:** http://localhost:8000/api/v1/imaging/mri
-- **Frontend Dashboard:** http://localhost:3000/mri (اگر frontend اجرا است)
+- **Frontend Dashboard:** http://localhost:3000/mri (if the frontend is running)
 
-## 🎯 دستورات سریع (یکجا)
+## 🎯 Quick commands (all at once)
 
 ```powershell
 # 1. Start Docker services
@@ -117,22 +117,22 @@ python scripts/generate_and_display_mri_data.py
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## 📊 داده‌های تولید شده
+## 📊 Generated data
 
-بعد از تولید داده، شما خواهید داشت:
+After generating the data, you will have:
 
-- **50 بیمار** با اطلاعات کامل
-- **40% با سرطان** (20 بیمار)
-- **60% بدون سرطان** (30 بیمار)
-- **تصاویر MRI** برای هر بیمار
-- **گزارش‌های MRI** با findings و impression
-- **اندازه‌گیری‌ها:** Tumor Length, Wall Thickness, Lymph Nodes
+- **50 patients** with complete information
+- **40% with cancer** (20 patients)
+- **60% without cancer** (30 patients)
+- **MRI images** for each patient
+- **MRI reports** with findings and impression
+- **Measurements:** Tumor Length, Wall Thickness, Lymph Nodes
 
 ## 🔍 Troubleshooting
 
-### خطا: Connection refused to PostgreSQL
+### Error: Connection refused to PostgreSQL
 
-**راه‌حل:**
+**Solution:**
 ```powershell
 # Check if Docker is running
 docker ps
@@ -141,9 +141,9 @@ docker ps
 docker-compose up -d
 ```
 
-### خطا: Port 8000 already in use
+### Error: Port 8000 already in use
 
-**راه‌حل:**
+**Solution:**
 ```powershell
 # Find process using port 8000
 netstat -ano | findstr :8000
@@ -155,17 +155,17 @@ taskkill /PID <PID> /F
 uvicorn app.main:app --reload --port 8001
 ```
 
-### خطا: No MRI data in dashboard
+### Error: No MRI data in dashboard
 
-**راه‌حل:**
-1. بررسی کنید که `save_to_db: true` در request باشد
-2. بررسی کنید که database initialized شده باشد
-3. دوباره داده تولید کنید
+**Solution:**
+1. Check that `save_to_db: true` is in the request
+2. Check that the database has been initialized
+3. Generate the data again
 
-## 📝 نکات مهم
+## 📝 Important notes
 
-1. **Docker Desktop باید در حال اجرا باشد** قبل از هر کاری
-2. **Services باید fully started باشند** قبل از تولید داده
-3. **Database باید initialized باشد** قبل از save کردن داده
-4. **Server باید در حال اجرا باشد** برای دسترسی به API و Dashboard
+1. **Docker Desktop must be running** before anything else
+2. **The Services must be fully started** before generating data
+3. **The Database must be initialized** before saving data
+4. **The Server must be running** to access the API and the Dashboard
 

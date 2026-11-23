@@ -42,7 +42,7 @@ def main() -> int:
     results, final_model = run_loco_validation(cohort, provenance, protocol_commit=_protocol_commit())
 
     out = ROOT / "docs/validation"
-    title = "گزارش اعتبارسنجی v2 — مدل Cox داده‌محور (Leave-One-Cohort-Out)"
+    title = "v2 validation report — data-driven Cox model (Leave-One-Cohort-Out)"
     save_results(results, out / "REAL_DATA_VALIDATION_REPORT_v2.md", out / "real_data_validation_results_v2.json",
                  title=title, protocol_file="VALIDATION_PROTOCOL_v2.md")
     with open(out / "REAL_DATA_VALIDATION_REPORT_v2.md", "a", encoding="utf-8") as fh:

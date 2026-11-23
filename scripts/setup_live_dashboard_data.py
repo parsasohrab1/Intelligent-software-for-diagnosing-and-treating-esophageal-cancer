@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-تنظیم داده‌های داشبورد برای اجرای زنده
+Configure the dashboard data for a live run
 Setup dashboard data for live execution with saved data
 """
 import sys

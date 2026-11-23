@@ -1,6 +1,6 @@
 """
 Multi-Modal Fusion Service
-سرویس ادغام چندوجهی برای استفاده در production
+Multimodal fusion service for use in production
 """
 import logging
 import numpy as np
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 
 class MultiModalFusionService:
-    """سرویس ادغام چندوجهی"""
+    """Multimodal fusion service"""
     
     def __init__(self):
         self.fusion_model = None
@@ -25,7 +25,7 @@ class MultiModalFusionService:
         self.is_loaded = False
     
     def load_model(self, model_path: str):
-        """بارگذاری مدل از فایل"""
+        """Load the model from a file"""
         try:
             import tensorflow as tf
             self.fusion_model = tf.keras.models.load_model(model_path)
@@ -46,7 +46,7 @@ class MultiModalFusionService:
         num_attention_heads: int = 8,
         num_attention_layers: int = 2
     ):
-        """ساخت و compile مدل"""
+        """Build and compile the model"""
         try:
             fusion = MultiModalAttentionFusion(
                 embed_dim=embed_dim,
@@ -83,14 +83,14 @@ class MultiModalFusionService:
         genomic_features: Optional[np.ndarray] = None
     ) -> Dict[str, np.ndarray]:
         """
-        آماده‌سازی ورودی‌ها برای مدل
+        Prepare the inputs for the model
         
         Args:
-            endoscopy_image: تصویر آندوسکوپی
-            radiomics_features: ویژگی‌های رادیومیکس (array)
-            radiomics_dict: ویژگی‌های رادیومیکس (dict) - تبدیل به array می‌شود
-            lab_features: ویژگی‌های آزمایشگاهی
-            genomic_features: ویژگی‌های ژنتیکی
+            endoscopy_image: endoscopy image
+            radiomics_features: radiomics features (array)
+            radiomics_dict: radiomics features (dict) - converted to an array
+            lab_features: laboratory features
+            genomic_features: genetic features
             
         Returns:
             Dictionary of prepared inputs
@@ -138,7 +138,7 @@ class MultiModalFusionService:
         return inputs
     
     def _dict_to_radiomics_array(self, radiomics_dict: Dict) -> np.ndarray:
-        """تبدیل dict رادیومیکس به array"""
+        """Convert the radiomics dict to an array"""
         features = []
         
         # First-order features
@@ -177,14 +177,14 @@ class MultiModalFusionService:
         return_attention_weights: bool = False
     ) -> Dict[str, Any]:
         """
-        پیش‌بینی با مدل ادغام چندوجهی
+        Prediction with the multimodal fusion model
         
         Args:
-            inputs: ورودی‌های آماده شده
-            return_attention_weights: برگرداندن وزن‌های attention
+            inputs: prepared inputs
+            return_attention_weights: return the attention weights
             
         Returns:
-            نتایج پیش‌بینی
+            Prediction results
         """
         if not self.is_loaded or self.fusion_model is None:
             raise ValueError("Model must be loaded or built before prediction")
@@ -234,7 +234,7 @@ class MultiModalFusionService:
         weights: np.ndarray,
         modality_names: List[str]
     ) -> Dict[str, float]:
-        """تفسیر وزن‌های attention"""
+        """Interpret the attention weights"""
         contributions = {}
         total = np.sum(weights)
         
@@ -253,9 +253,9 @@ class MultiModalFusionService:
         genomic_data: Optional[Dict] = None
     ) -> Dict[str, np.ndarray]:
         """
-        استخراج ویژگی‌ها از داده‌های بیمار
+        Extract features from patient data
         
-        این متد داده‌های خام را به ویژگی‌های آماده برای مدل تبدیل می‌کند
+        This method converts raw data into model-ready features
         """
         features = {}
         
@@ -296,7 +296,7 @@ class MultiModalFusionService:
         return features
     
     def _extract_lab_features(self, lab_results: Dict) -> np.ndarray:
-        """استخراج ویژگی‌های آزمایشگاهی"""
+        """Extract laboratory features"""
         features = []
         
         # Common lab values
@@ -314,7 +314,7 @@ class MultiModalFusionService:
         return np.array(features, dtype=np.float32)
     
     def _extract_genomic_features(self, genomic_data: Dict) -> np.ndarray:
-        """استخراج ویژگی‌های ژنتیکی"""
+        """Extract genetic features"""
         features = []
         
         # PD-L1

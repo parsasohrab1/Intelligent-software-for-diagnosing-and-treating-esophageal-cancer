@@ -1,31 +1,31 @@
-# رمزنگاری داده در حالت سکون (Encryption at Rest)
+# Encryption at Rest
 
-## وضعیت فعلی
+## Current status
 
-پیش‌تر پرچم `settings.USE_AES256_ENCRYPTION` در `app/core/config.py` تعریف شده بود اما هیچ‌جای کد از آن استفاده نمی‌کرد؛ یعنی هیچ فیلدی در عمل رمزنگاری نمی‌شد.
+Previously, the `settings.USE_AES256_ENCRYPTION` flag was defined in `app/core/config.py`, but nowhere in the code was it used; that is, in practice no field was encrypted.
 
-در این تغییر یک ابزار عمومی برای رمزنگاری در سطح فیلد اضافه شد:
+In this change, a generic tool for field-level encryption was added:
 
-- **فایل جدید:** `app/core/security/field_encryption.py`
-  کلاس `EncryptedString` (زیرکلاس `sqlalchemy.types.TypeDecorator`) که با استفاده از `cryptography.fernet.Fernet` مقدار را هنگام نوشتن در دیتابیس رمزنگاری و هنگام خواندن رمزگشایی می‌کند. کلید Fernet از `settings.ENCRYPTION_KEY` با هش SHA-256 مشتق می‌شود. اگر `ENCRYPTION_KEY` خالی باشد، در همان لحظه استفاده خطای `RuntimeError` روشن پرتاب می‌شود (نه در زمان import).
+- **New file:** `app/core/security/field_encryption.py`
+  The `EncryptedString` class (a subclass of `sqlalchemy.types.TypeDecorator`) which, using `cryptography.fernet.Fernet`, encrypts the value when writing to the database and decrypts it when reading. The Fernet key is derived from `settings.ENCRYPTION_KEY` via a SHA-256 hash. If `ENCRYPTION_KEY` is empty, a clear `RuntimeError` is raised at the moment of use (not at import time).
 
-- **فیلد رمزنگاری‌شده:** `User.mfa_secret` در `app/models/user.py`
-  این فیلد، سیدِ مخفی TOTP/MFA کاربر است و یک راز واقعی محسوب می‌شود که هرگز نباید به‌صورت متن ساده در دیتابیس ذخیره شود. ستون از `String(255)` به `EncryptedString(255)` تغییر کرد.
+- **Encrypted field:** `User.mfa_secret` in `app/models/user.py`
+  This field is the user's secret TOTP/MFA seed and counts as a real secret that must never be stored as plain text in the database. The column was changed from `String(255)` to `EncryptedString(255)`.
 
-⚠️ **نکته فنی:** متن رمزشده (ciphertext) طولانی‌تر از متن اصلی است. طول فعلی ستون (255 کاراکتر) برای مقادیر کوتاه TOTP کافی است، اما اگر این قابلیت در محیط تولید فعال شود، نیاز به یک migration با Alembic برای افزایش طول ستون (مثلاً `VARCHAR(512)` یا `TEXT`) وجود دارد. نوشتن این migration خارج از محدوده این تغییر است.
+⚠️ **Technical note:** The encrypted text (ciphertext) is longer than the original text. The current column length (255 characters) is sufficient for short TOTP values, but if this feature is enabled in production, an Alembic migration is needed to increase the column length (for example `VARCHAR(512)` or `TEXT`). Writing this migration is outside the scope of this change.
 
-## این یک راه‌حل جامع نیست
+## This is not a comprehensive solution
 
-این پیاده‌سازی یک **نمونهٔ کاری (worked example)** روی یک فیلد است، نه یک راه‌حل فراگیر برای همهٔ داده‌های حساس پروژه. برای رمزنگاری فیلدهای دیگر باید همین الگو (`EncryptedString`) به‌صورت آگاهانه و فیلد‌به‌فیلد اعمال شود، چون هر فیلد رمزشده دیگر قابل جست‌وجو یا ایندکس‌گذاری مستقیم در دیتابیس نخواهد بود.
+This implementation is a **worked example** on a single field, not a blanket solution for all of the project's sensitive data. To encrypt other fields, this same pattern (`EncryptedString`) must be applied deliberately, field by field, because an encrypted field can no longer be searched or indexed directly in the database.
 
-## فیلدهای کاندید بعدی
+## Next candidate fields
 
-با جست‌وجوی ستون‌های نوع `Text` در `app/models/*.py`، این موارد به‌عنوان کاندیدهای بعدی شناسایی شدند (همگی می‌توانند حاوی یادداشت‌های بالینی آزاد یا اطلاعات هویتی/حساس بیمار باشند):
+By searching for `Text`-type columns in `app/models/*.py`, these items were identified as next candidates (all of which may contain free-text clinical notes or a patient's identifying/sensitive information):
 
-| فیلد | محل (file:line) | توضیح |
+| Field | Location (file:line) | Description |
 |---|---|---|
-| `findings` | `app/models/imaging_data.py:50` | یافته‌های متنی آزاد گزارش تصویربرداری |
-| `impression` | `app/models/imaging_data.py:51` | جمع‌بندی/برداشت بالینی متنی آزاد رادیولوژیست |
-| `complication_details` | `app/models/treatment_data.py:57` | شرح متنی آزاد عوارض درمان |
+| `findings` | `app/models/imaging_data.py:50` | Free-text findings of the imaging report |
+| `impression` | `app/models/imaging_data.py:51` | Free-text clinical impression/summary of the radiologist |
+| `complication_details` | `app/models/treatment_data.py:57` | Free-text description of treatment complications |
 
-توصیه می‌شود همکاران این فیلدها را بررسی کنند و در صورت لزوم با همان الگوی `EncryptedString` رمزنگاری شوند؛ به‌ویژه اگر این متون آزاد ممکن است شامل اطلاعات قابل شناسایی بیمار (PHI) باشند.
+It is recommended that colleagues review these fields and, if necessary, encrypt them with the same `EncryptedString` pattern; especially if these free texts may include personally identifiable patient information (PHI).

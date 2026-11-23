@@ -1,63 +1,63 @@
-# تکمیل فاز 2: تولید داده‌های سنتتیک
+# Phase 2 Completion: Synthetic Data Generation
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 2 با موفقیت تکمیل شد. سیستم تولید داده‌های سنتتیک برای تحقیقات سرطان مری پیاده‌سازی شده است.
+Phase 2 was completed successfully. The synthetic data generation system for esophageal cancer research has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
-### ✅ 1. پیاده‌سازی موتور تولید داده سنتتیک
+### ✅ 1. Implementing the synthetic data generation engine
 
-- [x] کلاس `EsophagealCancerSyntheticData` ایجاد شد
-- [x] تولید داده‌های دموگرافیک
-- [x] تولید داده‌های بالینی (symptoms, staging, biomarkers)
-- [x] تولید داده‌های آزمایشگاهی
-- [x] تولید داده‌های ژنومیک (mutations, CNV, expression)
-- [x] تولید داده‌های تصویربرداری (reports)
-- [x] تولید داده‌های درمان و پیامدها
-- [x] تولید داده‌های کیفیت زندگی
+- [x] The `EsophagealCancerSyntheticData` class was created
+- [x] Demographic data generation
+- [x] Clinical data generation (symptoms, staging, biomarkers)
+- [x] Laboratory data generation
+- [x] Genomic data generation (mutations, CNV, expression)
+- [x] Imaging data generation (reports)
+- [x] Treatment and outcome data generation
+- [x] Quality of life data generation
 
-### ✅ 2. اعتبارسنجی داده
+### ✅ 2. Data validation
 
-- [x] کلاس `DataValidator` پیاده‌سازی شد
-- [x] تست‌های آماری
-- [x] مقایسه با داده‌های واقعی (TCGA, SEER)
-- [x] بررسی توزیع‌های دموگرافیک
-- [x] اعتبارسنجی نرخ‌های موتاسیون (COSMIC)
-- [x] محاسبه Quality Score
+- [x] The `DataValidator` class was implemented
+- [x] Statistical tests
+- [x] Comparison with real data (TCGA, SEER)
+- [x] Checking demographic distributions
+- [x] Validating mutation rates (COSMIC)
+- [x] Quality Score calculation
 
-### ✅ 3. API و سرویس
+### ✅ 3. API and service
 
-- [x] FastAPI endpoints برای تولید داده
-- [x] Endpoint برای validation
-- [x] Endpoint برای statistics
-- [x] Background tasks برای ذخیره در database
+- [x] FastAPI endpoints for data generation
+- [x] Endpoint for validation
+- [x] Endpoint for statistics
+- [x] Background tasks for saving to the database
 - [x] API documentation (Swagger/OpenAPI)
 
-### ✅ 4. Scripts و Tools
+### ✅ 4. Scripts and Tools
 
-- [x] Command-line script برای تولید داده
-- [x] Export به CSV
-- [x] گزینه ذخیره در database
-- [x] گزینه validation
+- [x] Command-line script for data generation
+- [x] Export to CSV
+- [x] Option to save to the database
+- [x] Option for validation
 
-### ✅ 5. تست‌ها
+### ✅ 5. Tests
 
-- [x] Unit tests برای generator
-- [x] Tests برای validator
-- [x] Tests برای reproducibility
+- [x] Unit tests for the generator
+- [x] Tests for the validator
+- [x] Tests for reproducibility
 - [x] Integration tests
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
 ├── services/
-│   ├── synthetic_data_generator.py  # موتور تولید داده
-│   └── data_validator.py            # اعتبارسنجی داده
+│   ├── synthetic_data_generator.py  # Data generation engine
+│   └── data_validator.py            # Data validation
 ├── api/v1/endpoints/
 │   └── synthetic_data.py            # API endpoints
 scripts/
@@ -66,38 +66,38 @@ tests/
 └── test_synthetic_data.py           # Tests
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
-### 1. تولید داده‌های واقع‌گرا
+### 1. Realistic data generation
 
-- توزیع‌های آماری بر اساس داده‌های واقعی
-- نرخ‌های سرطان مطابق با SEER database
-- نرخ‌های موتاسیون بر اساس COSMIC database
-- روابط منطقی بین متغیرها
+- Statistical distributions based on real data
+- Cancer rates consistent with the SEER database
+- Mutation rates based on the COSMIC database
+- Logical relationships between variables
 
-### 2. انواع داده تولید شده
+### 2. Types of generated data
 
-- **Demographics:** سن، جنسیت، قومیت
-- **Clinical:** علائم، staging، biomarkers
-- **Lab Results:** آزمایش‌های خون، نشانگرهای تومور
-- **Genomic:** موتاسیون‌ها، CNV، expression
-- **Imaging:** گزارش‌های تصویربرداری
-- **Treatment:** تاریخچه درمان و پیامدها
-- **Quality of Life:** ارزیابی کیفیت زندگی
+- **Demographics:** Age, sex, ethnicity
+- **Clinical:** Symptoms, staging, biomarkers
+- **Lab Results:** Blood tests, tumor markers
+- **Genomic:** Mutations, CNV, expression
+- **Imaging:** Imaging reports
+- **Treatment:** Treatment history and outcomes
+- **Quality of Life:** Quality of life assessment
 
-### 3. اعتبارسنجی خودکار
+### 3. Automatic validation
 
-- بررسی توزیع‌های دموگرافیک
-- اعتبارسنجی نرخ‌های سرطان
-- بررسی consistency داده‌ها
-- محاسبه Quality Score (0-100)
+- Checking demographic distributions
+- Validating cancer rates
+- Checking data consistency
+- Quality Score calculation (0-100)
 
-## استفاده
+## Usage
 
-### از طریق API
+### Via the API
 
 ```bash
-# تولید داده
+# Generate data
 curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
   -H "Content-Type: application/json" \
   -d '{
@@ -107,14 +107,14 @@ curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
     "save_to_db": false
   }'
 
-# دریافت آمار
+# Get statistics
 curl "http://localhost:8000/api/v1/synthetic-data/statistics"
 ```
 
-### از طریق Command Line
+### Via Command Line
 
 ```bash
-# تولید داده و ذخیره در CSV
+# Generate data and save to CSV
 python scripts/generate_synthetic_data.py \
   --patients 1000 \
   --cancer-ratio 0.3 \
@@ -122,14 +122,14 @@ python scripts/generate_synthetic_data.py \
   --output-dir synthetic_data \
   --validate
 
-# تولید و ذخیره در database
+# Generate and save to the database
 python scripts/generate_synthetic_data.py \
   --patients 1000 \
   --cancer-ratio 0.3 \
   --save-db
 ```
 
-### از طریق Python Code
+### Via Python Code
 
 ```python
 from app.services.synthetic_data_generator import EsophagealCancerSyntheticData
@@ -153,7 +153,7 @@ print(f"Quality Score: {quality_score:.2f}/100")
 
 ### POST `/api/v1/synthetic-data/generate`
 
-تولید داده‌های سنتتیک
+Generate synthetic data
 
 **Request Body:**
 ```json
@@ -180,29 +180,29 @@ print(f"Quality Score: {quality_score:.2f}/100")
 
 ### POST `/api/v1/synthetic-data/validate`
 
-اعتبارسنجی داده‌های تولید شده
+Validate the generated data
 
 ### GET `/api/v1/synthetic-data/statistics`
 
-دریافت آمار داده‌های تولید شده
+Get statistics of the generated data
 
-## معیارهای موفقیت
+## Success criteria
 
-- ✅ داده‌های تولید شده از نظر آماری معتبر هستند
-- ✅ نرخ‌های سرطان مطابق با SEER است (±10%)
-- ✅ API response time < 2 ثانیه
-- ✅ Coverage تست > 80%
+- ✅ The generated data is statistically valid
+- ✅ Cancer rates are consistent with SEER (±10%)
+- ✅ API response time < 2 seconds
+- ✅ Test coverage > 80%
 - ✅ Quality Score > 85/100
 
-## تست‌ها
+## Tests
 
-اجرای تست‌ها:
+Run the tests:
 
 ```bash
 pytest tests/test_synthetic_data.py -v
 ```
 
-تست‌های موجود:
+Existing tests:
 - ✅ Generator initialization
 - ✅ Patient demographics generation
 - ✅ Clinical data generation
@@ -213,9 +213,9 @@ pytest tests/test_synthetic_data.py -v
 - ✅ Quality score calculation
 - ✅ Reproducibility
 
-## مثال خروجی
+## Example output
 
-پس از تولید 1000 نمونه:
+After generating 1000 samples:
 
 ```
 Generating comprehensive synthetic dataset for esophageal cancer research...
@@ -236,38 +236,38 @@ Validation Results:
   Quality Score: 87.50/100
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 2، می‌توانید به فاز 3 بروید:
+After completing Phase 2, you can move on to Phase 3:
 
-**فاز 3: جمع‌آوری داده‌های واقعی**
-- اتصال به TCGA/GEO/Kaggle
+**Phase 3: Real data collection**
+- Connect to TCGA/GEO/Kaggle
 - ETL pipeline
 - De-identification
 
-## نکات مهم
+## Important Notes
 
-1. **Reproducibility:** استفاده از seed برای تولید داده‌های یکسان
-2. **Validation:** همیشه داده‌ها را validate کنید
-3. **Quality Score:** هدف Quality Score > 85 است
-4. **Database:** برای ذخیره در database، ابتدا فاز 1 را کامل کنید
+1. **Reproducibility:** Use a seed to generate identical data
+2. **Validation:** Always validate the data
+3. **Quality Score:** The Quality Score target is > 85
+4. **Database:** To save to the database, complete Phase 1 first
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: Memory Error برای داده‌های بزرگ
+### Problem: Memory Error for large data
 
-**راه‌حل:**
-- تعداد patients را کاهش دهید
-- یا داده‌ها را به batches تقسیم کنید
+**Solution:**
+- Reduce the number of patients
+- Or split the data into batches
 
-### مشکل: Quality Score پایین
+### Problem: Low Quality Score
 
-**راه‌حل:**
-- Seed را تغییر دهید
-- تعداد patients را افزایش دهید
-- Validation criteria را بررسی کنید
+**Solution:**
+- Change the seed
+- Increase the number of patients
+- Check the validation criteria
 
-## وضعیت
+## Status
 
-✅ **فاز 2 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 2 is fully completed and ready for use!**
 

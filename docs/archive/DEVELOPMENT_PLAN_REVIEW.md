@@ -1,249 +1,249 @@
-# بررسی برنامه توسعه - INEsCape
+# Development Plan Review - INEsCape
 
-**تاریخ بررسی:** 2024-12-02  
-**وضعیت:** ✅ برنامه توسعه کامل و آماده
+**Review date:** 2024-12-02
+**Status:** ✅ The development plan is complete and ready
 
-## 📊 خلاصه برنامه توسعه
+## 📊 Development plan summary
 
-### وضعیت فعلی
+### Current status
 - ✅ **MVP:** Complete
-- ✅ **TODO Items:** 1/1 تکمیل شده (Readiness endpoint)
-- ⚠️ **Test Coverage:** 30-38% (هدف: 80%)
-- ✅ **Documentation:** کامل
+- ✅ **TODO Items:** 1/1 completed (Readiness endpoint)
+- ⚠️ **Test Coverage:** 30-38% (goal: 80%)
+- ✅ **Documentation:** Complete
 
-## 🎯 اولویت‌های توسعه (10 مورد)
+## 🎯 Development priorities (10 items)
 
-### 1. بهبود Test Coverage ⚠️ **HIGH PRIORITY**
+### 1. Improve Test Coverage ⚠️ **HIGH PRIORITY**
 
-**وضعیت:** 30-38% → هدف: 80%+
+**Status:** 30-38% → goal: 80%+
 
-#### تحلیل وضعیت فعلی:
+#### Current status analysis:
 - ✅ **Unit Tests:** 17 tests passing
   - Health endpoints: 2 tests
   - Synthetic data: 9 tests
   - Usability: 6 tests
-- ⚠️ **Integration Tests:** نیاز به services
-- ⚠️ **E2E Tests:** نیاز به services
-- ⚠️ **Performance Tests:** موجود اما نیاز به اجرا
+- ⚠️ **Integration Tests:** Need services
+- ⚠️ **E2E Tests:** Need services
+- ⚠️ **Performance Tests:** Exist but need to be run
 
 #### Tasks:
-- [ ] تست‌های بیشتر برای CDS services (12% coverage)
-- [ ] تست‌های integration برای تمام API endpoints
-- [ ] تست‌های E2E برای workflows کامل
-- [ ] تست‌های performance و load testing
-- [ ] Mock کردن external dependencies
+- [ ] More tests for the CDS services (12% coverage)
+- [ ] Integration tests for all API endpoints
+- [ ] E2E tests for complete workflows
+- [ ] Performance and load testing
+- [ ] Mock external dependencies
 
-#### زمان تخمینی: 2-3 هفته
+#### Estimated time: 2-3 weeks
 
-### 2. تکمیل TODO Items ✅ **COMPLETED**
+### 2. Complete the TODO Items ✅ **COMPLETED**
 
-- [x] `app/main.py:78` - Readiness endpoint تکمیل شد
-  - ✅ Database connectivity checks اضافه شد
-  - ✅ Health checks برای PostgreSQL, MongoDB, Redis
-  - ✅ Status code مناسب (200/503)
+- [x] `app/main.py:78` - Readiness endpoint completed
+  - ✅ Database connectivity checks added
+  - ✅ Health checks for PostgreSQL, MongoDB, Redis
+  - ✅ Appropriate status code (200/503)
 
-### 3. بهبود Performance 🚀 **MEDIUM PRIORITY**
+### 3. Improve Performance 🚀 **MEDIUM PRIORITY**
 
-#### وضعیت فعلی:
-- ⚠️ Caching: موجود اما نیاز به بهبود
-- ⚠️ Database queries: نیاز به بهینه‌سازی
-- ⚠️ Connection pooling: نیاز به بررسی
+#### Current status:
+- ⚠️ Caching: Exists but needs improvement
+- ⚠️ Database queries: Need optimization
+- ⚠️ Connection pooling: Needs review
 
 #### Tasks:
-- [ ] اضافه کردن caching برای API responses
-- [ ] بهینه‌سازی database queries
-- [ ] اضافه کردن indexes
-- [ ] بهینه‌سازی ML model inference
-- [ ] اضافه کردن async operations
+- [ ] Add caching for API responses
+- [ ] Optimize database queries
+- [ ] Add indexes
+- [ ] Optimize ML model inference
+- [ ] Add async operations
 
-#### زمان تخمینی: 1-2 هفته
+#### Estimated time: 1-2 weeks
 
-### 4. اضافه کردن Features جدید
+### 4. Add new Features
 
 #### 4.1 Real-time Notifications
 - [ ] WebSocket support
 - [ ] Real-time alerts
 - [ ] Live dashboard updates
-- **زمان:** 1-2 هفته
+- **Time:** 1-2 weeks
 
 #### 4.2 Advanced Analytics
 - [ ] Time-series analysis
 - [ ] Predictive analytics dashboard
 - [ ] Comparative analysis tools
-- **زمان:** 2-3 هفته
+- **Time:** 2-3 weeks
 
 #### 4.3 Data Export/Import
 - [ ] Export to Excel/CSV
 - [ ] Import from external sources
 - [ ] Batch operations
-- **زمان:** 1 هفته
+- **Time:** 1 week
 
 #### 4.4 Advanced ML Features
 - [ ] AutoML capabilities
 - [ ] Model ensemble
 - [ ] Hyperparameter tuning
 - [ ] Transfer learning
-- **زمان:** 3-4 هفته
+- **Time:** 3-4 weeks
 
-### 5. بهبود Frontend 🎨
+### 5. Improve the Frontend 🎨
 
-#### وضعیت فعلی:
+#### Current status:
 - ✅ React/TypeScript setup
 - ✅ Material-UI components
 - ✅ Basic pages
-- ⚠️ نیاز به charts بیشتر
-- ⚠️ نیاز به responsive design
+- ⚠️ Needs more charts
+- ⚠️ Needs responsive design
 
 #### Tasks:
-- [ ] اضافه کردن charts و visualizations
-- [ ] بهبود responsive design
-- [ ] اضافه کردن dark mode
-- [ ] بهبود accessibility
-- [ ] اضافه کردن real-time updates
+- [ ] Add charts and visualizations
+- [ ] Improve responsive design
+- [ ] Add dark mode
+- [ ] Improve accessibility
+- [ ] Add real-time updates
 
-#### زمان تخمینی: 2-3 هفته
+#### Estimated time: 2-3 weeks
 
-### 6. بهبود Security 🔒 **HIGH PRIORITY**
+### 6. Improve Security 🔒 **HIGH PRIORITY**
 
-#### وضعیت فعلی:
+#### Current status:
 - ✅ JWT authentication
 - ✅ RBAC
 - ✅ Encryption
 - ✅ Audit logging
-- ⚠️ Rate limiting: موجود نیست
-- ⚠️ Security headers: نیاز به بهبود
+- ⚠️ Rate limiting: Does not exist
+- ⚠️ Security headers: Need improvement
 
 #### Tasks:
-- [ ] اضافه کردن rate limiting (Quick Win - 1 ساعت)
-- [ ] بهبود input validation
-- [ ] اضافه کردن API versioning
-- [ ] بهبود error handling
-- [ ] اضافه کردن security headers
+- [ ] Add rate limiting (Quick Win - 1 hour)
+- [ ] Improve input validation
+- [ ] Add API versioning
+- [ ] Improve error handling
+- [ ] Add security headers
 
-#### زمان تخمینی: 1 هفته
+#### Estimated time: 1 week
 
-### 7. بهبود Monitoring 📊
+### 7. Improve Monitoring 📊
 
-#### وضعیت فعلی:
+#### Current status:
 - ✅ Prometheus setup
 - ✅ Grafana dashboards
-- ⚠️ نیاز به custom metrics
-- ⚠️ نیاز به alerting rules
+- ⚠️ Needs custom metrics
+- ⚠️ Needs alerting rules
 
 #### Tasks:
-- [ ] اضافه کردن custom metrics
-- [ ] بهبود Grafana dashboards
-- [ ] اضافه کردن alerting rules
-- [ ] اضافه کردن log aggregation
-- [ ] اضافه کردن distributed tracing
+- [ ] Add custom metrics
+- [ ] Improve Grafana dashboards
+- [ ] Add alerting rules
+- [ ] Add log aggregation
+- [ ] Add distributed tracing
 
-#### زمان تخمینی: 1-2 هفته
+#### Estimated time: 1-2 weeks
 
-### 8. بهبود Documentation 📚
+### 8. Improve Documentation 📚
 
-#### وضعیت فعلی:
-- ✅ README کامل
+#### Current status:
+- ✅ README complete
 - ✅ API documentation
 - ✅ User manual
 - ✅ Deployment guides
-- ⚠️ نیاز به API examples
-- ⚠️ نیاز به architecture diagrams
+- ⚠️ Needs API examples
+- ⚠️ Needs architecture diagrams
 
 #### Tasks:
-- [ ] اضافه کردن API examples
-- [ ] بهبود code comments
-- [ ] اضافه کردن architecture diagrams
-- [ ] اضافه کردن troubleshooting guides
+- [ ] Add API examples
+- [ ] Improve code comments
+- [ ] Add architecture diagrams
+- [ ] Add troubleshooting guides
 
-#### زمان تخمینی: 1 هفته
+#### Estimated time: 1 week
 
-### 9. اضافه کردن CI/CD Features
+### 9. Add CI/CD Features
 
-#### وضعیت فعلی:
+#### Current status:
 - ✅ GitHub Actions setup
 - ✅ Automated testing
-- ⚠️ نیاز به security scanning
-- ⚠️ نیاز به dependency updates
+- ⚠️ Needs security scanning
+- ⚠️ Needs dependency updates
 
 #### Tasks:
-- [ ] اضافه کردن automated security scanning
-- [ ] اضافه کردن dependency updates
-- [ ] بهبود automated testing on PR
-- [ ] اضافه کردن deployment automation
-- [ ] اضافه کردن rollback mechanisms
+- [ ] Add automated security scanning
+- [ ] Add dependency updates
+- [ ] Improve automated testing on PR
+- [ ] Add deployment automation
+- [ ] Add rollback mechanisms
 
-#### زمان تخمینی: 1 هفته
+#### Estimated time: 1 week
 
-### 10. بهبود Database Schema
+### 10. Improve the Database Schema
 
 #### Tasks:
-- [ ] اضافه کردن indexes برای performance
-- [ ] اضافه کردن constraints
-- [ ] بهبود data validation
-- [ ] اضافه کردن database migrations
-- [ ] اضافه کردن data archiving
+- [ ] Add indexes for performance
+- [ ] Add constraints
+- [ ] Improve data validation
+- [ ] Add database migrations
+- [ ] Add data archiving
 
-#### زمان تخمینی: 1 هفته
+#### Estimated time: 1 week
 
-## 🛠️ Quick Wins (آسان و سریع)
+## 🛠️ Quick Wins (easy and fast)
 
-### ✅ 1. تکمیل Readiness Endpoint - **COMPLETED**
-- زمان: 30 دقیقه ✅
-- اولویت: High ✅
+### ✅ 1. Complete the Readiness Endpoint - **COMPLETED**
+- Time: 30 minutes ✅
+- Priority: High ✅
 
-### 2. اضافه کردن Rate Limiting
-- زمان: 1 ساعت
-- اولویت: Medium
-- فایل: `app/middleware/rate_limiter.py`
+### 2. Add Rate Limiting
+- Time: 1 hour
+- Priority: Medium
+- File: `app/middleware/rate_limiter.py`
 - **Impact:** High (Security)
 
-### 3. بهبود Error Messages
-- زمان: 2 ساعت
-- اولویت: Medium
-- فایل: `app/core/exceptions.py`
+### 3. Improve Error Messages
+- Time: 2 hours
+- Priority: Medium
+- File: `app/core/exceptions.py`
 - **Impact:** Medium (UX)
 
-### 4. اضافه کردن Health Check برای Services
-- زمان: 1 ساعت
-- اولویت: High
-- فایل: `app/api/v1/endpoints/health.py`
+### 4. Add Health Checks for Services
+- Time: 1 hour
+- Priority: High
+- File: `app/api/v1/endpoints/health.py`
 - **Impact:** High (Monitoring)
 
-### 5. اضافه کردن API Versioning
-- زمان: 2 ساعت
-- اولویت: Low
-- فایل: `app/api/v2/`
+### 5. Add API Versioning
+- Time: 2 hours
+- Priority: Low
+- File: `app/api/v2/`
 - **Impact:** Low (Future-proofing)
 
-## 📅 Timeline پیشنهادی
+## 📅 Suggested Timeline
 
-### Sprint 1 (2 هفته) - **Current**
-- [x] تکمیل TODO items ✅
-- [ ] بهبود test coverage به 50%
-- [ ] اضافه کردن rate limiting
-- [ ] بهبود error handling
+### Sprint 1 (2 weeks) - **Current**
+- [x] Complete the TODO items ✅
+- [ ] Improve test coverage to 50%
+- [ ] Add rate limiting
+- [ ] Improve error handling
 
 **Progress:** 25% (1/4 tasks)
 
-### Sprint 2 (2 هفته)
-- [ ] بهبود performance
-- [ ] اضافه کردن caching
-- [ ] بهبود database queries
-- [ ] اضافه کردن indexes
+### Sprint 2 (2 weeks)
+- [ ] Improve performance
+- [ ] Add caching
+- [ ] Improve database queries
+- [ ] Add indexes
 
-### Sprint 3 (2 هفته)
-- [ ] اضافه کردن real-time features
-- [ ] بهبود frontend
-- [ ] اضافه کردن charts
-- [ ] بهبود UX
+### Sprint 3 (2 weeks)
+- [ ] Add real-time features
+- [ ] Improve the frontend
+- [ ] Add charts
+- [ ] Improve UX
 
-### Sprint 4 (2 هفته)
-- [ ] اضافه کردن advanced ML features
-- [ ] بهبود monitoring
-- [ ] اضافه کردن analytics
-- [ ] بهبود documentation
+### Sprint 4 (2 weeks)
+- [ ] Add advanced ML features
+- [ ] Improve monitoring
+- [ ] Add analytics
+- [ ] Improve documentation
 
-## 🎯 Metrics برای Success
+## 🎯 Metrics for Success
 
 ### Current Metrics:
 - **Test Coverage:** 30-38% ⚠️
@@ -258,71 +258,71 @@
 - **Uptime:** > 99.9% ✅
 - **User Satisfaction:** > 4.5/5 ✅
 
-## 📊 تحلیل اولویت‌ها
+## 📊 Priority analysis
 
-### High Priority (این ماه)
-1. ✅ تکمیل TODO items - **DONE**
-2. ⚠️ افزایش test coverage - **IN PROGRESS**
-3. ⚠️ اضافه کردن rate limiting - **PENDING**
-4. ⚠️ بهبود error handling - **PENDING**
+### High Priority (this month)
+1. ✅ Complete the TODO items - **DONE**
+2. ⚠️ Increase test coverage - **IN PROGRESS**
+3. ⚠️ Add rate limiting - **PENDING**
+4. ⚠️ Improve error handling - **PENDING**
 
-### Medium Priority (1-2 ماه)
-1. بهبود performance
-2. اضافه کردن caching
-3. بهبود security
-4. بهبود monitoring
+### Medium Priority (1-2 months)
+1. Improve performance
+2. Add caching
+3. Improve security
+4. Improve monitoring
 
-### Low Priority (3-6 ماه)
+### Low Priority (3-6 months)
 1. Real-time features
 2. Advanced analytics
 3. Mobile app
 4. Multi-tenant support
 
-## 🔍 نقاط قوت
+## 🔍 Strengths
 
-1. ✅ **Architecture:** معماری خوب و قابل توسعه
-2. ✅ **Documentation:** مستندات کامل
-3. ✅ **Security:** امنیت پایه خوب
-4. ✅ **Testing Infrastructure:** زیرساخت تست موجود
-5. ✅ **CI/CD:** Pipeline فعال
+1. ✅ **Architecture:** Good and extensible architecture
+2. ✅ **Documentation:** Complete documentation
+3. ✅ **Security:** Good baseline security
+4. ✅ **Testing Infrastructure:** Test infrastructure exists
+5. ✅ **CI/CD:** Active pipeline
 
-## ⚠️ نقاط ضعف
+## ⚠️ Weaknesses
 
-1. ⚠️ **Test Coverage:** پایین (30-38%)
-2. ⚠️ **Performance:** نیاز به بهینه‌سازی
-3. ⚠️ **Rate Limiting:** موجود نیست
-4. ⚠️ **Monitoring:** نیاز به بهبود
-5. ⚠️ **Frontend:** نیاز به features بیشتر
+1. ⚠️ **Test Coverage:** Low (30-38%)
+2. ⚠️ **Performance:** Needs optimization
+3. ⚠️ **Rate Limiting:** Does not exist
+4. ⚠️ **Monitoring:** Needs improvement
+5. ⚠️ **Frontend:** Needs more features
 
-## 📋 توصیه‌ها
+## 📋 Recommendations
 
-### فوری (این هفته)
-1. ✅ تکمیل readiness endpoint - **DONE**
-2. شروع افزایش test coverage
-3. اضافه کردن rate limiting
-4. بهبود error handling
+### Immediate (this week)
+1. ✅ Complete the readiness endpoint - **DONE**
+2. Start increasing test coverage
+3. Add rate limiting
+4. Improve error handling
 
-### کوتاه‌مدت (این ماه)
-1. بهبود performance
-2. اضافه کردن caching
-3. بهبود monitoring
-4. بهبود documentation
+### Short term (this month)
+1. Improve performance
+2. Add caching
+3. Improve monitoring
+4. Improve documentation
 
-### میان‌مدت (1-3 ماه)
+### Medium term (1-3 months)
 1. Real-time features
 2. Advanced analytics
-3. بهبود frontend
+3. Improve the frontend
 4. Advanced ML features
 
-## 🎯 نتیجه‌گیری
+## 🎯 Conclusion
 
-**وضعیت کلی:** ✅ **خوب**
+**Overall status:** ✅ **Good**
 
-برنامه توسعه جامع و کامل است. اولویت‌ها به درستی تعیین شده‌اند و timeline واقع‌بینانه است.
+The development plan is comprehensive and complete. The priorities have been set correctly and the timeline is realistic.
 
-**اولویت بعدی:** افزایش test coverage و اضافه کردن rate limiting
+**Next priority:** Increase test coverage and add rate limiting
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

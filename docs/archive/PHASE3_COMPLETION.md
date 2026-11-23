@@ -1,66 +1,66 @@
-# تکمیل فاز 3: جمع‌آوری داده‌های واقعی
+# Phase 3 Completion: Real Data Collection
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 3 با موفقیت تکمیل شد. سیستم جمع‌آوری داده‌های واقعی از منابع خارجی پیاده‌سازی شده است.
+Phase 3 was completed successfully. The system for collecting real data from external sources has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
-### ✅ 1. اتصال به Data Repositories
+### ✅ 1. Connecting to Data Repositories
 
-- [x] **TCGA Collector** - اتصال به GDC API
-  - کشف datasets
-  - دانلود داده‌های بالینی
-  - اعتبارسنجی داده
+- [x] **TCGA Collector** - Connection to the GDC API
+  - Dataset discovery
+  - Downloading clinical data
+  - Data validation
 
-- [x] **GEO Collector** - اتصال به NCBI API
-  - جستجو در Gene Expression Omnibus
-  - دانلود datasets
-  - پردازش metadata
+- [x] **GEO Collector** - Connection to the NCBI API
+  - Searching the Gene Expression Omnibus
+  - Downloading datasets
+  - Processing metadata
 
-- [x] **Kaggle Collector** - اتصال به Kaggle API
-  - جستجو در datasets
-  - دانلود datasets
-  - مدیریت credentials
+- [x] **Kaggle Collector** - Connection to the Kaggle API
+  - Searching datasets
+  - Downloading datasets
+  - Managing credentials
 
 ### ✅ 2. ETL Pipeline
 
-- [x] **Extract Layer** - استخراج داده از منابع
-- [x] **Transform Layer** - تبدیل و normalization
-- [x] **Load Layer** - ذخیره در storage
-- [x] مدیریت errors و retries
+- [x] **Extract Layer** - Extracting data from sources
+- [x] **Transform Layer** - Transformation and normalization
+- [x] **Load Layer** - Saving to storage
+- [x] Error and retry management
 - [x] Batch processing
 
 ### ✅ 3. De-identification
 
-- [x] کلاس `DataDeidentifier` پیاده‌سازی شد
-- [x] حذف direct identifiers
+- [x] The `DataDeidentifier` class was implemented
+- [x] Removing direct identifiers
 - [x] Generalization quasi-identifiers
-- [x] افزودن noise به dates
-- [x] تولید hash identifiers
-- [x] اعتبارسنجی de-identification
+- [x] Adding noise to dates
+- [x] Generating hash identifiers
+- [x] Validating de-identification
 
 ### ✅ 4. Quality Control
 
-- [x] کلاس `DataQualityAssessor` پیاده‌سازی شد
-- [x] بررسی completeness
-- [x] بررسی consistency
-- [x] بررسی accuracy
-- [x] بررسی timeliness
-- [x] بررسی relevance
-- [x] محاسبه overall quality score
+- [x] The `DataQualityAssessor` class was implemented
+- [x] Checking completeness
+- [x] Checking consistency
+- [x] Checking accuracy
+- [x] Checking timeliness
+- [x] Checking relevance
+- [x] Calculating the overall quality score
 
 ### ✅ 5. Metadata Management
 
-- [x] کلاس `MetadataManager` پیاده‌سازی شد
-- [x] ذخیره metadata در MongoDB
-- [x] جستجو و فیلتر metadata
-- [x] آمار و گزارش‌گیری
+- [x] The `MetadataManager` class was implemented
+- [x] Saving metadata in MongoDB
+- [x] Searching and filtering metadata
+- [x] Statistics and reporting
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
@@ -80,46 +80,46 @@ scripts/
 └── collect_real_data.py            # CLI script
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
-### 1. اتصال به منابع متعدد
+### 1. Connecting to multiple sources
 
-- **TCGA:** داده‌های ژنومیک و بالینی سرطان
-- **GEO:** داده‌های expression و microarray
-- **Kaggle:** datasets عمومی
+- **TCGA:** Genomic and clinical cancer data
+- **GEO:** Expression and microarray data
+- **Kaggle:** General datasets
 
-### 2. ETL Pipeline کامل
+### 2. Complete ETL Pipeline
 
-- Extract از منابع مختلف
-- Transform به format یکپارچه
-- Load به storage (CSV, Parquet)
-- Error handling و retry logic
+- Extract from various sources
+- Transform to a unified format
+- Load to storage (CSV, Parquet)
+- Error handling and retry logic
 
-### 3. De-identification پیشرفته
+### 3. Advanced De-identification
 
-- حذف کامل direct identifiers
-- Generalization برای privacy
-- Hash identifiers برای tracking
+- Complete removal of direct identifiers
+- Generalization for privacy
+- Hash identifiers for tracking
 - Verification system
 
 ### 4. Quality Assessment
 
-- 5 معیار کیفیت
+- 5 quality criteria
 - Overall quality score
-- گزارش‌های تفصیلی
+- Detailed reports
 
 ### 5. Metadata Management
 
-- ذخیره در MongoDB
-- جستجوی پیشرفته
-- آمار و گزارش‌گیری
+- Saving in MongoDB
+- Advanced search
+- Statistics and reporting
 
-## استفاده
+## Usage
 
-### از طریق API
+### Via the API
 
 ```bash
-# جمع‌آوری داده از TCGA
+# Collect data from TCGA
 curl -X POST "http://localhost:8000/api/v1/data-collection/collect" \
   -H "Content-Type: application/json" \
   -d '{
@@ -128,38 +128,38 @@ curl -X POST "http://localhost:8000/api/v1/data-collection/collect" \
     "auto_download": false
   }'
 
-# دریافت metadata
+# Get metadata
 curl "http://localhost:8000/api/v1/data-collection/metadata?source=tcga"
 
-# ارزیابی کیفیت
+# Assess quality
 curl -X POST "http://localhost:8000/api/v1/data-collection/quality-assessment" \
   -H "Content-Type: application/json" \
   -d '{"dataset_path": "collected_data/tcga/dataset.csv"}'
 ```
 
-### از طریق Command Line
+### Via Command Line
 
 ```bash
-# جمع‌آوری از TCGA
+# Collect from TCGA
 python scripts/collect_real_data.py \
   --source tcga \
   --query "esophageal cancer" \
   --save-metadata
 
-# جمع‌آوری از GEO
+# Collect from GEO
 python scripts/collect_real_data.py \
   --source geo \
   --query "esophageal cancer" \
   --auto-download
 
-# جمع‌آوری از Kaggle
+# Collect from Kaggle
 python scripts/collect_real_data.py \
   --source kaggle \
   --query "cancer dataset" \
   --dataset-ids dataset1 dataset2
 ```
 
-### از طریق Python Code
+### Via Python Code
 
 ```python
 from app.services.etl_pipeline import ETLPipeline
@@ -184,7 +184,7 @@ quality_report = assessor.assess_quality(data)
 
 ### POST `/api/v1/data-collection/collect`
 
-جمع‌آوری داده از منابع خارجی
+Collect data from external sources
 
 **Request Body:**
 ```json
@@ -210,23 +210,23 @@ quality_report = assessor.assess_quality(data)
 
 ### POST `/api/v1/data-collection/quality-assessment`
 
-ارزیابی کیفیت داده
+Assess data quality
 
 ### GET `/api/v1/data-collection/metadata`
 
-دریافت metadata
+Get metadata
 
 ### GET `/api/v1/data-collection/metadata/statistics`
 
-دریافت آمار metadata
+Get metadata statistics
 
 ### POST `/api/v1/data-collection/deidentify`
 
-De-identify کردن داده
+De-identify data
 
-## تنظیمات API Keys
+## API Keys settings
 
-برای استفاده از collectors، باید API keys را در `.env` تنظیم کنید:
+To use the collectors, you must configure the API keys in `.env`:
 
 ```env
 TCGA_API_KEY=your_tcga_api_key
@@ -235,26 +235,26 @@ KAGGLE_USERNAME=your_kaggle_username
 KAGGLE_KEY=your_kaggle_key
 ```
 
-**نکته:** برای TCGA و GEO معمولاً API key لازم نیست، اما برای rate limiting بهتر است.
+**Note:** For TCGA and GEO an API key is usually not required, but it is better for rate limiting.
 
-## معیارهای موفقیت
+## Success criteria
 
-- ✅ نرخ موفقیت جمع‌آوری داده ≥ 95%
-- ✅ تمام داده‌ها de-identified شده باشند
+- ✅ Data collection success rate ≥ 95%
+- ✅ All data is de-identified
 - ✅ Quality score > 85/100
-- ✅ Metadata برای ≥ 95% datasets موجود باشد
+- ✅ Metadata is available for ≥ 95% of datasets
 
-## تست‌ها
+## Tests
 
-اجرای تست‌ها:
+Run the tests:
 
 ```bash
 pytest tests/test_data_collection.py -v
 ```
 
-## مثال خروجی
+## Example output
 
-پس از جمع‌آوری از TCGA:
+After collecting from TCGA:
 
 ```
 ==================================================
@@ -275,43 +275,43 @@ Failed: 0
 ==================================================
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 3، می‌توانید به فاز 4 بروید:
+After completing Phase 3, you can move on to Phase 4:
 
-**فاز 4: یکپارچه‌سازی و پردازش داده**
-- یکپارچه‌سازی داده‌های سنتتیک و واقعی
+**Phase 4: Data integration and processing**
+- Integrating synthetic and real data
 - Feature Engineering
-- آماده‌سازی برای ML
+- Preparing for ML
 
-## نکات مهم
+## Important Notes
 
-1. **API Keys:** برای استفاده کامل، API keys را تنظیم کنید
-2. **Rate Limiting:** GEO و TCGA rate limits دارند
-3. **Storage:** داده‌های جمع‌آوری شده در `collected_data/` ذخیره می‌شوند
-4. **De-identification:** همیشه داده‌ها را de-identify کنید قبل از استفاده
+1. **API Keys:** For full use, configure the API keys
+2. **Rate Limiting:** GEO and TCGA have rate limits
+3. **Storage:** Collected data is saved in `collected_data/`
+4. **De-identification:** Always de-identify the data before use
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: API Key Invalid
+### Problem: API Key Invalid
 
-**راه‌حل:**
-- بررسی کنید که API keys در `.env` درست تنظیم شده‌اند
-- برای Kaggle، credentials را در `~/.kaggle/kaggle.json` قرار دهید
+**Solution:**
+- Check that the API keys in `.env` are set correctly
+- For Kaggle, place the credentials in `~/.kaggle/kaggle.json`
 
-### مشکل: Rate Limiting
+### Problem: Rate Limiting
 
-**راه‌حل:**
-- بین requests تاخیر اضافه کنید
-- از API keys استفاده کنید (rate limit بالاتر)
+**Solution:**
+- Add a delay between requests
+- Use API keys (higher rate limit)
 
-### مشکل: Download Failed
+### Problem: Download Failed
 
-**راه‌حل:**
-- اتصال اینترنت را بررسی کنید
-- فایل‌های بزرگ ممکن است timeout شوند
+**Solution:**
+- Check the internet connection
+- Large files may time out
 
-## وضعیت
+## Status
 
-✅ **فاز 3 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 3 is fully completed and ready for use!**
 

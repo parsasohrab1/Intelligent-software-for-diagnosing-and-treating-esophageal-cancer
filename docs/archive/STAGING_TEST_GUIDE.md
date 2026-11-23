@@ -1,16 +1,16 @@
-# راهنمای تست Staging Environment
+# Staging Environment Testing Guide
 
-## 🧪 تست Staging Environment
+## 🧪 Testing the Staging Environment
 
-### پیش‌نیازها
+### Prerequisites
 
-1. ✅ Docker Desktop در حال اجرا باشد
-2. ✅ فایل `.env.staging` موجود باشد
-3. ✅ Ports آزاد باشند (8001, 9091, 3002, 9002, 9003)
+1. ✅ Docker Desktop is running
+2. ✅ The `.env.staging` file exists
+3. ✅ Ports are free (8001, 9091, 3002, 9002, 9003)
 
-## 🚀 روش‌های تست
+## 🚀 Testing methods
 
-### روش 1: استفاده از Test Script (توصیه می‌شود)
+### Method 1: Using the Test Script (recommended)
 
 #### Windows PowerShell:
 
@@ -25,9 +25,9 @@ chmod +x scripts/test_staging.sh
 ./scripts/test_staging.sh
 ```
 
-### روش 2: تست دستی
+### Method 2: Manual testing
 
-#### 1. راه‌اندازی Services
+#### 1. Starting the Services
 
 ```bash
 # Start services
@@ -35,11 +35,11 @@ docker-compose -f docker-compose.staging.yml up -d
 
 # Wait for services
 timeout /t 30  # Windows
-# یا
+# or
 sleep 30  # Linux/Mac
 ```
 
-#### 2. بررسی وضعیت Services
+#### 2. Checking the Services status
 
 ```bash
 # Check service status
@@ -49,7 +49,7 @@ docker-compose -f docker-compose.staging.yml ps
 docker-compose -f docker-compose.staging.yml logs -f
 ```
 
-#### 3. تست Health Endpoint
+#### 3. Testing the Health Endpoint
 
 ```bash
 # Windows PowerShell
@@ -59,16 +59,16 @@ Invoke-WebRequest -Uri "http://localhost:8001/api/v1/health" -UseBasicParsing
 curl http://localhost:8001/api/v1/health
 ```
 
-#### 4. تست API Documentation
+#### 4. Testing the API Documentation
 
 ```bash
 # Open in browser
 start http://localhost:8001/docs  # Windows
-# یا
+# or
 open http://localhost:8001/docs  # Mac
 ```
 
-#### 5. تست Database Connections
+#### 5. Testing the Database Connections
 
 ```bash
 # PostgreSQL
@@ -81,35 +81,35 @@ docker-compose -f docker-compose.staging.yml exec mongodb mongosh --eval "db.adm
 docker-compose -f docker-compose.staging.yml exec redis redis-cli ping
 ```
 
-## ✅ Checklist تست
+## ✅ Testing Checklist
 
 ### Services
-- [ ] تمام services start شده‌اند
-- [ ] تمام services healthy هستند
-- [ ] هیچ service ای failed نشده
+- [ ] All services have started
+- [ ] All services are healthy
+- [ ] No service has failed
 
 ### API
-- [ ] Health endpoint پاسخ می‌دهد (200 OK)
-- [ ] API docs accessible است
-- [ ] OpenAPI schema accessible است
-- [ ] Root endpoint کار می‌کند
+- [ ] The health endpoint responds (200 OK)
+- [ ] API docs are accessible
+- [ ] The OpenAPI schema is accessible
+- [ ] The root endpoint works
 
 ### Databases
-- [ ] PostgreSQL ready است
-- [ ] MongoDB ready است
-- [ ] Redis ready است
+- [ ] PostgreSQL is ready
+- [ ] MongoDB is ready
+- [ ] Redis is ready
 
 ### Monitoring
-- [ ] Grafana accessible است (http://localhost:3002)
-- [ ] Prometheus accessible است (http://localhost:9091)
-- [ ] Metrics جمع‌آوری می‌شوند
+- [ ] Grafana is accessible (http://localhost:3002)
+- [ ] Prometheus is accessible (http://localhost:9091)
+- [ ] Metrics are being collected
 
 ### Storage
-- [ ] MinIO accessible است (http://localhost:9003)
+- [ ] MinIO is accessible (http://localhost:9003)
 
 ## 🔍 Troubleshooting
 
-### Services شروع نمی‌شوند
+### Services do not start
 
 ```bash
 # Check Docker
@@ -127,12 +127,12 @@ docker-compose -f docker-compose.staging.yml restart
 ```bash
 # Find process using port
 netstat -ano | findstr :8001  # Windows
-# یا
+# or
 lsof -i :8001  # Linux/Mac
 
 # Kill process
 taskkill /PID <PID> /F  # Windows
-# یا
+# or
 kill -9 <PID>  # Linux/Mac
 ```
 
@@ -185,15 +185,15 @@ inescape-grafana-staging      Up
 
 ## 🎯 Next Steps
 
-بعد از تست موفق:
+After a successful test:
 
-1. ✅ بررسی logs برای errors
-2. ✅ تست API endpoints مختلف
-3. ✅ بررسی monitoring dashboards
-4. ✅ تست database operations
-5. ✅ تست authentication
+1. ✅ Check the logs for errors
+2. ✅ Test various API endpoints
+3. ✅ Check the monitoring dashboards
+4. ✅ Test database operations
+5. ✅ Test authentication
 
 ---
 
-**برای تست سریع:** `.\scripts\test_staging.ps1` (Windows) یا `./scripts/test_staging.sh` (Linux/Mac)
+**For a quick test:** `.\scripts\test_staging.ps1` (Windows) or `./scripts/test_staging.sh` (Linux/Mac)
 

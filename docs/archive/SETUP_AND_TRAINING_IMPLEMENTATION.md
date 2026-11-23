@@ -1,116 +1,116 @@
-# خلاصه پیاده‌سازی راه‌اندازی و آموزش
+# Setup and Training Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
-### 1. Migration: ایجاد جداول دیتابیس ✅
+### 1. Migration: Creating the database tables ✅
 
-- ✅ به‌روزرسانی `alembic/env.py` برای import تمام مدل‌ها
-- ✅ Script برای ایجاد migration اولیه
-- ✅ Script برای اجرای migrations (Windows و Linux)
-- ✅ پشتیبانی از تمام جداول:
-  - Models اصلی (Patient, ClinicalData, etc.)
+- ✅ Updated `alembic/env.py` to import all models
+- ✅ Script for creating the initial migration
+- ✅ Script for running migrations (Windows and Linux)
+- ✅ Support for all tables:
+  - Core models (Patient, ClinicalData, etc.)
   - Compliance models (ValidationProtocol, Risk, etc.)
   - Training models (TrainingModule, TrainingEnrollment, etc.)
   - Security models (PatientConsent, etc.)
 
-**فایل‌ها:**
-- `alembic/env.py` (به‌روزرسانی شده)
+**Files:**
+- `alembic/env.py` (updated)
 - `scripts/create_initial_migration.py`
 - `scripts/run_migrations.sh`
 - `scripts/run_migrations.ps1`
 
-### 2. Initial Setup: وارد کردن داده‌های اولیه ✅
+### 2. Initial Setup: Importing the initial data ✅
 
-- ✅ Script برای seed داده‌های اولیه
-- ✅ ایجاد کاربران پیش‌فرض:
+- ✅ Script for seeding the initial data
+- ✅ Creating default users:
   - Admin
   - Physician
   - Radiologist
   - Nurse
   - Researcher
-- ✅ وارد کردن 50 بیمار نمونه
-- ✅ ایجاد داده‌های compliance اولیه
+- ✅ Importing 50 sample patients
+- ✅ Creating the initial compliance data
 
-**فایل‌ها:**
+**Files:**
 - `scripts/seed_initial_data.py`
 
-### 3. Training: آموزش تیم ✅
+### 3. Training: Training the team ✅
 
-- ✅ سیستم آموزش تیم
-- ✅ ماژول‌های آموزش
-- ✅ ثبت‌نام و پیشرفت
+- ✅ Team training system
+- ✅ Training modules
+- ✅ Enrollment and progress
 - ✅ API endpoints
-- ✅ Script برای ایجاد ماژول‌های اولیه
+- ✅ Script for creating the initial modules
 
-**فایل‌ها:**
+**Files:**
 - `app/services/training/training_system.py`
 - `app/api/v1/endpoints/training.py`
 - `scripts/create_initial_training_modules.py`
 
-### 4. Documentation: تکمیل مستندات کاربری ✅
+### 4. Documentation: Completing the user documentation ✅
 
-- ✅ راهنمای کاربری (`docs/USER_GUIDE.md`)
-- ✅ راهنمای مدیریت (`docs/ADMIN_GUIDE.md`)
-- ✅ راهنمای آموزش (`docs/TRAINING_GUIDE.md`)
-- ✅ راهنمای راه‌اندازی (`SETUP_COMPLETE.md`)
+- ✅ User guide (`docs/USER_GUIDE.md`)
+- ✅ Administration guide (`docs/ADMIN_GUIDE.md`)
+- ✅ Training guide (`docs/TRAINING_GUIDE.md`)
+- ✅ Setup guide (`SETUP_COMPLETE.md`)
 
-**فایل‌ها:**
+**Files:**
 - `docs/USER_GUIDE.md`
 - `docs/ADMIN_GUIDE.md`
 - `docs/TRAINING_GUIDE.md`
 - `SETUP_COMPLETE.md`
 - `README_SETUP_COMPLETE.md`
 
-## 📋 ویژگی‌های کلیدی
+## 📋 Key features
 
 ### Migration
-- پشتیبانی از تمام جداول
+- Support for all tables
 - Auto-generate migrations
 - Rollback support
 
 ### Initial Setup
-- کاربران پیش‌فرض
-- داده‌های نمونه
+- Default users
+- Sample data
 - Compliance data
 
 ### Training System
-- 7 ماژول آموزش
-- ردیابی پیشرفت
-- گواهینامه
+- 7 training modules
+- Progress tracking
+- Certificate
 - API endpoints
 
 ### Documentation
-- راهنمای کاربری کامل
-- راهنمای مدیریت
-- راهنمای آموزش
-- مستندات تخصصی
+- Complete user guide
+- Administration guide
+- Training guide
+- Specialized documentation
 
 ## 🔄 Workflow
 
-### راه‌اندازی کامل
+### Complete setup
 ```
-1. Migration → ایجاد جداول
-2. Seed Data → داده‌های اولیه
-3. Training Modules → ماژول‌های آموزش
-4. Documentation → مستندات
+1. Migration → Create the tables
+2. Seed Data → Initial data
+3. Training Modules → Training modules
+4. Documentation → Documentation
 ```
 
-### استفاده از سیستم آموزش
+### Using the training system
 ```
 User → Enroll → Study → Update Progress → Complete → Certificate
 ```
 
-## 📊 ماژول‌های آموزش
+## 📊 Training modules
 
-1. معرفی سیستم (30 دقیقه)
-2. مدیریت بیماران (45 دقیقه)
-3. تحلیل تصاویر (60 دقیقه)
-4. پشتیبانی از تصمیم‌گیری (45 دقیقه)
-5. راهنمای جراحی (60 دقیقه)
-6. امنیت (30 دقیقه)
-7. استفاده از API (90 دقیقه)
+1. System introduction (30 minutes)
+2. Patient management (45 minutes)
+3. Image analysis (60 minutes)
+4. Decision support (45 minutes)
+5. Surgical guidance (60 minutes)
+6. Security (30 minutes)
+7. Using the API (90 minutes)
 
-## 🔧 دستورات
+## 🔧 Commands
 
 ### Migration
 ```bash
@@ -131,15 +131,15 @@ python scripts/seed_initial_data.py
 python scripts/create_initial_training_modules.py
 ```
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های راه‌اندازی و آموزش با موفقیت پیاده‌سازی شدند.
+All setup and training systems were implemented successfully.
 
 **Migration**: ✅  
 **Initial Setup**: ✅  
 **Training System**: ✅  
 **Documentation**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

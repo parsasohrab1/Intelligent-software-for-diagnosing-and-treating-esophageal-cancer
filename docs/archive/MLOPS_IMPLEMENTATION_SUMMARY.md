@@ -1,167 +1,167 @@
-# خلاصه پیاده‌سازی ویژگی‌های MLOps و پردازش چندوجهی
+# MLOps and Multimodal Processing Features Implementation Summary
 
-## ✅ ویژگی‌های پیاده‌سازی شده
+## ✅ Implemented features
 
-### 1. Model Monitoring (نظارت بر مدل) ✅
+### 1. Model Monitoring ✅
 
-**فایل‌های ایجاد شده:**
-- `app/services/mlops/model_monitoring.py` - سرویس نظارت بر مدل
-- `app/services/mlops/__init__.py` - ماژول MLOps
+**Files created:**
+- `app/services/mlops/model_monitoring.py` - Model monitoring service
+- `app/services/mlops/__init__.py` - MLOps module
 
-**قابلیت‌ها:**
-- ✅ ردیابی Data Drift با استفاده از تست Kolmogorov-Smirnov
-- ✅ ردیابی Model Decay با مقایسه عملکرد فعلی با baseline
-- ✅ ذخیره‌سازی خودکار پیش‌بینی‌ها در MongoDB
-- ✅ هشدار خودکار در صورت تشخیص drift یا decay
-- ✅ API endpoints برای بررسی وضعیت نظارت
+**Capabilities:**
+- ✅ Tracking Data Drift using the Kolmogorov-Smirnov test
+- ✅ Tracking Model Decay by comparing current performance with the baseline
+- ✅ Automatic storage of predictions in MongoDB
+- ✅ Automatic alert when drift or decay is detected
+- ✅ API endpoints for checking the monitoring status
 
 **API Endpoints:**
-- `GET /api/v1/mlops/monitoring/{model_id}` - وضعیت نظارت برای یک مدل
-- `GET /api/v1/mlops/monitoring` - وضعیت نظارت برای همه مدل‌ها
-- `POST /api/v1/mlops/monitoring/{model_id}/record` - ثبت پیش‌بینی
+- `GET /api/v1/mlops/monitoring/{model_id}` - Monitoring status for a single model
+- `GET /api/v1/mlops/monitoring` - Monitoring status for all models
+- `POST /api/v1/mlops/monitoring/{model_id}/record` - Record a prediction
 
-**ادغام:**
-- ✅ ادغام خودکار با endpoint پیش‌بینی (`/api/v1/ml-models/predict`)
-- ✅ محاسبه و ذخیره baseline statistics هنگام آموزش مدل
+**Integration:**
+- ✅ Automatic integration with the prediction endpoint (`/api/v1/ml-models/predict`)
+- ✅ Computing and storing baseline statistics during model training
 
 ---
 
-### 2. Real-time Messaging (پیام‌رسانی بلادرنگ) ✅
+### 2. Real-time Messaging ✅
 
-**فایل‌های ایجاد شده:**
-- `app/services/messaging/message_queue.py` - سرویس پیام‌رسانی
-- `app/services/messaging/__init__.py` - ماژول messaging
+**Files created:**
+- `app/services/messaging/message_queue.py` - Messaging service
+- `app/services/messaging/__init__.py` - Messaging module
 
-**قابلیت‌ها:**
-- ✅ پشتیبانی از RabbitMQ
-- ✅ پشتیبانی از Kafka
-- ✅ Factory pattern برای انتخاب نوع queue
-- ✅ Persistent messages برای RabbitMQ
-- ✅ Consumer groups برای Kafka
-- ✅ API endpoints برای ارسال پیام
+**Capabilities:**
+- ✅ RabbitMQ support
+- ✅ Kafka support
+- ✅ Factory pattern for selecting the queue type
+- ✅ Persistent messages for RabbitMQ
+- ✅ Consumer groups for Kafka
+- ✅ API endpoints for sending messages
 
 **API Endpoints:**
-- `POST /api/v1/mlops/messaging/publish` - ارسال پیام
-- `GET /api/v1/mlops/messaging/status` - وضعیت اتصال
+- `POST /api/v1/mlops/messaging/publish` - Send a message
+- `GET /api/v1/mlops/messaging/status` - Connection status
 
-**تنظیمات:**
-- پشتیبانی از هر دو RabbitMQ و Kafka
-- قابل تنظیم از طریق environment variables
-- Auto-reconnect در صورت قطع اتصال
+**Settings:**
+- Support for both RabbitMQ and Kafka
+- Configurable via environment variables
+- Auto-reconnect on disconnection
 
 ---
 
 ### 3. A/B Testing Framework ✅
 
-**فایل‌های ایجاد شده:**
-- `app/services/mlops/ab_testing.py` - سرویس A/B Testing
+**Files created:**
+- `app/services/mlops/ab_testing.py` - A/B Testing service
 
-**قابلیت‌ها:**
-- ✅ ایجاد تست A/B با تقسیم ترافیک قابل تنظیم
-- ✅ انتخاب مدل بر اساس user_id (sticky assignment)
-- ✅ ثبت نتایج و محاسبه metrics
-- ✅ تست آماری significance (chi-square test)
-- ✅ توقف تست و انتخاب برنده
-- ✅ ذخیره‌سازی نتایج در MongoDB
+**Capabilities:**
+- ✅ Creating an A/B test with configurable traffic splitting
+- ✅ Selecting a model based on user_id (sticky assignment)
+- ✅ Recording results and computing metrics
+- ✅ Statistical significance test (chi-square test)
+- ✅ Stopping the test and selecting the winner
+- ✅ Storing results in MongoDB
 
 **API Endpoints:**
-- `POST /api/v1/mlops/ab-testing/create` - ایجاد تست A/B
-- `GET /api/v1/mlops/ab-testing` - لیست تست‌های فعال
-- `GET /api/v1/mlops/ab-testing/{test_id}` - نتایج تست
-- `POST /api/v1/mlops/ab-testing/{test_id}/select-model` - انتخاب مدل
-- `POST /api/v1/mlops/ab-testing/{test_id}/record` - ثبت نتیجه
-- `POST /api/v1/mlops/ab-testing/{test_id}/stop` - توقف تست
+- `POST /api/v1/mlops/ab-testing/create` - Create an A/B test
+- `GET /api/v1/mlops/ab-testing` - List of active tests
+- `GET /api/v1/mlops/ab-testing/{test_id}` - Test results
+- `POST /api/v1/mlops/ab-testing/{test_id}/select-model` - Select a model
+- `POST /api/v1/mlops/ab-testing/{test_id}/record` - Record a result
+- `POST /api/v1/mlops/ab-testing/{test_id}/stop` - Stop the test
 
-**ویژگی‌های پیشرفته:**
-- Consistent hashing برای sticky assignment
-- محاسبه خودکار accuracy و metrics
-- تست آماری significance
-- امکان ارتقای خودکار مدل برنده
+**Advanced features:**
+- Consistent hashing for sticky assignment
+- Automatic computation of accuracy and metrics
+- Statistical significance test
+- Ability to automatically promote the winning model
 
 ---
 
 ### 4. Multi-Modality Data Processing ✅
 
-**فایل‌های ایجاد شده:**
-- `app/services/data_processing/multi_modality.py` - پردازشگر چندوجهی
-- `app/services/data_processing/__init__.py` - ماژول data_processing
+**Files created:**
+- `app/services/data_processing/multi_modality.py` - Multimodal processor
+- `app/services/data_processing/__init__.py` - data_processing module
 
-**قابلیت‌ها:**
-- ✅ پردازش تصاویر DICOM
-- ✅ پردازش تصاویر NIfTI
-- ✅ پردازش تصاویر استاندارد (PNG, JPG, TIFF)
-- ✅ پردازش گزارش‌های متنی غیرساختاریافته
-- ✅ استخراج entities از متن (pathologies, anatomical structures)
-- ✅ استخراج measurements از متن
-- ✅ پردازش همزمان تصویر و متن
+**Capabilities:**
+- ✅ Processing DICOM images
+- ✅ Processing NIfTI images
+- ✅ Processing standard images (PNG, JPG, TIFF)
+- ✅ Processing unstructured text reports
+- ✅ Extracting entities from text (pathologies, anatomical structures)
+- ✅ Extracting measurements from text
+- ✅ Simultaneous processing of image and text
 
 **API Endpoints:**
-- `POST /api/v1/multi-modality/process-image` - پردازش تصویر
-- `POST /api/v1/multi-modality/process-text` - پردازش متن
-- `POST /api/v1/multi-modality/process-multi-modality` - پردازش همزمان
+- `POST /api/v1/multi-modality/process-image` - Process an image
+- `POST /api/v1/multi-modality/process-text` - Process text
+- `POST /api/v1/multi-modality/process-multi-modality` - Simultaneous processing
 
-**پشتیبانی از فرمت‌ها:**
+**Format support:**
 - DICOM (.dcm, .dicom)
 - NIfTI (.nii, .nii.gz)
 - PNG, JPG, JPEG, TIFF
-- متن خام و گزارش‌های بالینی
+- Raw text and clinical reports
 
 ---
 
-## 📝 تغییرات در فایل‌های موجود
+## 📝 Changes to existing files
 
 ### `app/core/config.py`
-- ✅ افزودن تنظیمات Message Queue (Kafka/RabbitMQ)
-- ✅ افزودن تنظیمات Model Monitoring
-- ✅ افزودن تنظیمات A/B Testing
-- ✅ افزودن تنظیمات Multi-Modality Processing
+- ✅ Added Message Queue settings (Kafka/RabbitMQ)
+- ✅ Added Model Monitoring settings
+- ✅ Added A/B Testing settings
+- ✅ Added Multi-Modality Processing settings
 
 ### `app/services/model_registry.py`
-- ✅ افزودن پارامتر `baseline_statistics` به `register_model()`
+- ✅ Added the `baseline_statistics` parameter to `register_model()`
 
 ### `app/api/v1/endpoints/ml_models.py`
-- ✅ ادغام Model Monitoring در endpoint پیش‌بینی
-- ✅ محاسبه و ذخیره baseline statistics هنگام آموزش
+- ✅ Integrated Model Monitoring into the prediction endpoint
+- ✅ Computing and storing baseline statistics during training
 
 ### `app/api/v1/router.py`
-- ✅ افزودن router برای MLOps endpoints
-- ✅ افزودن router برای Multi-Modality endpoints
+- ✅ Added a router for the MLOps endpoints
+- ✅ Added a router for the Multi-Modality endpoints
 
 ### `requirements.txt`
-- ✅ افزودن `pika==1.3.2` (RabbitMQ)
-- ✅ افزودن `kafka-python==2.0.2` (Kafka)
-- ✅ افزودن `pydicom==2.4.4` (DICOM processing)
-- ✅ افزودن `nibabel==5.2.1` (NIfTI processing)
-- ✅ افزودن `opencv-python==4.8.1.78` (Image processing)
-- ✅ افزودن `Pillow==10.1.0` (Image processing)
+- ✅ Added `pika==1.3.2` (RabbitMQ)
+- ✅ Added `kafka-python==2.0.2` (Kafka)
+- ✅ Added `pydicom==2.4.4` (DICOM processing)
+- ✅ Added `nibabel==5.2.1` (NIfTI processing)
+- ✅ Added `opencv-python==4.8.1.78` (Image processing)
+- ✅ Added `Pillow==10.1.0` (Image processing)
 
 ---
 
-## 📚 مستندات
+## 📚 Documentation
 
-### فایل‌های مستندات ایجاد شده:
-- `docs/MLOPS_FEATURES.md` - راهنمای کامل استفاده از ویژگی‌ها
+### Documentation files created:
+- `docs/MLOPS_FEATURES.md` - Complete guide to using the features
 
-**محتویات:**
-- راهنمای Model Monitoring
-- راهنمای Real-time Messaging
-- راهنمای A/B Testing
-- راهنمای Multi-Modality Processing
-- مثال‌های کد
-- راهنمای نصب و راه‌اندازی
-- عیب‌یابی
+**Contents:**
+- Model Monitoring guide
+- Real-time Messaging guide
+- A/B Testing guide
+- Multi-Modality Processing guide
+- Code examples
+- Installation and setup guide
+- Troubleshooting
 
 ---
 
-## 🚀 نحوه استفاده
+## 🚀 How to Use
 
-### 1. نصب وابستگی‌ها
+### 1. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. راه‌اندازی Message Queue
+### 2. Setting up the Message Queue
 
 **RabbitMQ:**
 ```bash
@@ -173,9 +173,9 @@ docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 docker-compose up -d kafka zookeeper
 ```
 
-### 3. تنظیم Environment Variables
+### 3. Setting the Environment Variables
 
-ایجاد فایل `.env`:
+Create the `.env` file:
 ```env
 MESSAGE_QUEUE_TYPE=rabbitmq
 RABBITMQ_HOST=localhost
@@ -185,7 +185,7 @@ MULTI_MODALITY_ENABLED=true
 AB_TESTING_ENABLED=true
 ```
 
-### 4. راه‌اندازی MongoDB
+### 4. Setting up MongoDB
 
 ```bash
 docker-compose up -d mongodb
@@ -193,15 +193,15 @@ docker-compose up -d mongodb
 
 ---
 
-## 🔍 تست کردن
+## 🔍 Testing
 
-### تست Model Monitoring
+### Testing Model Monitoring
 
 ```bash
-# دریافت وضعیت نظارت
+# Get the monitoring status
 curl http://localhost:8001/api/v1/mlops/monitoring
 
-# ثبت پیش‌بینی
+# Record a prediction
 curl -X POST http://localhost:8001/api/v1/mlops/monitoring/{model_id}/record \
   -H "Content-Type: application/json" \
   -d '{
@@ -211,10 +211,10 @@ curl -X POST http://localhost:8001/api/v1/mlops/monitoring/{model_id}/record \
   }'
 ```
 
-### تست A/B Testing
+### Testing A/B Testing
 
 ```bash
-# ایجاد تست A/B
+# Create an A/B test
 curl -X POST http://localhost:8001/api/v1/mlops/ab-testing/create \
   -H "Content-Type: application/json" \
   -d '{
@@ -224,14 +224,14 @@ curl -X POST http://localhost:8001/api/v1/mlops/ab-testing/create \
     "traffic_split": 0.5
   }'
 
-# دریافت نتایج
+# Get the results
 curl http://localhost:8001/api/v1/mlops/ab-testing/{test_id}
 ```
 
-### تست Multi-Modality
+### Testing Multi-Modality
 
 ```bash
-# پردازش تصویر
+# Process an image
 curl -X POST http://localhost:8001/api/v1/multi-modality/process-image \
   -F "file=@image.dcm" \
   -F "modality=CT" \
@@ -240,40 +240,40 @@ curl -X POST http://localhost:8001/api/v1/multi-modality/process-image \
 
 ---
 
-## 📊 آمار پیاده‌سازی
+## 📊 Implementation statistics
 
-- **فایل‌های جدید:** 8 فایل
-- **فایل‌های تغییر یافته:** 5 فایل
-- **API Endpoints جدید:** 15 endpoint
-- **خطوط کد اضافه شده:** ~2000 خط
-- **وابستگی‌های جدید:** 6 پکیج
+- **New files:** 8 files
+- **Changed files:** 5 files
+- **New API Endpoints:** 15 endpoints
+- **Lines of code added:** ~2000 lines
+- **New dependencies:** 6 packages
 
 ---
 
-## ✅ چک‌لیست تکمیل
+## ✅ Completion checklist
 
-- [x] Model Monitoring برای Data Drift
-- [x] Model Monitoring برای Model Decay
+- [x] Model Monitoring for Data Drift
+- [x] Model Monitoring for Model Decay
 - [x] Real-time Messaging (RabbitMQ)
 - [x] Real-time Messaging (Kafka)
 - [x] A/B Testing Framework
 - [x] Multi-Modality Image Processing (DICOM, NIfTI, Standard)
 - [x] Multi-Modality Text Processing
-- [x] API Endpoints برای همه ویژگی‌ها
-- [x] مستندات کامل
-- [x] ادغام با سیستم موجود
-- [x] تنظیمات قابل پیکربندی
+- [x] API Endpoints for all features
+- [x] Complete documentation
+- [x] Integration with the existing system
+- [x] Configurable settings
 
 ---
 
-## 🎯 نتیجه‌گیری
+## 🎯 Conclusion
 
-همه ویژگی‌های درخواستی با موفقیت پیاده‌سازی شدند:
+All requested features have been implemented successfully:
 
-1. ✅ **Model Monitoring**: سیستم کامل برای ردیابی Data Drift و Model Decay
-2. ✅ **Real-time Messaging**: پشتیبانی از Kafka و RabbitMQ برای پردازش بلادرنگ
-3. ✅ **A/B Testing**: فریمورک کامل برای تست و مقایسه مدل‌ها
-4. ✅ **Multi-Modality Processing**: پردازش تصاویر پزشکی و گزارش‌های متنی
+1. ✅ **Model Monitoring**: A complete system for tracking Data Drift and Model Decay
+2. ✅ **Real-time Messaging**: Support for Kafka and RabbitMQ for real-time processing
+3. ✅ **A/B Testing**: A complete framework for testing and comparing models
+4. ✅ **Multi-Modality Processing**: Processing of medical images and text reports
 
-همه ویژگی‌ها آماده استفاده در محیط production هستند و مستندات کامل برای استفاده و نگهداری ارائه شده است.
+All features are ready for use in the production environment, and complete documentation is provided for use and maintenance.
 

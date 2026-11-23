@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-پاک کردن داده‌های غیرضروری از دیتابیس
+Remove unnecessary data from the database
 Clear unnecessary data from database, keeping only essential data
 """
 import sys

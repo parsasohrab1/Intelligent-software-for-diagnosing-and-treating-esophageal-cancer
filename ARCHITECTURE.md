@@ -1,10 +1,10 @@
-# معماری سیستم INEsCape
+# INEsCape System Architecture
 
-## نمای کلی
+## Overview
 
-INEsCape یک پلتفرم میکروسرویس برای مدیریت و تحلیل داده‌های سرطان مری است که از معماری لایه‌ای استفاده می‌کند.
+INEsCape is a microservice platform for managing and analyzing esophageal cancer data, built on a layered architecture.
 
-## معماری لایه‌ای
+## Layered architecture
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -37,49 +37,49 @@ INEsCape یک پلتفرم میکروسرویس برای مدیریت و تحل�
 └─────────────────────────────────────────────────┘
 ```
 
-## میکروسرویس‌ها
+## Microservices
 
 ### 1. Data Generation Service
-- **مسئولیت:** تولید داده‌های سنتتیک
-- **تکنولوژی:** Python, FastAPI
-- **پورت:** 8001
+- **Responsibility:** Generating synthetic data
+- **Technology:** Python, FastAPI
+- **Port:** 8001
 
 ### 2. Data Collection Service
-- **مسئولیت:** جمع‌آوری داده‌های واقعی از منابع خارجی
-- **تکنولوژی:** Python, Celery, Redis
-- **پورت:** 8002
+- **Responsibility:** Collecting real data from external sources
+- **Technology:** Python, Celery, Redis
+- **Port:** 8002
 
 ### 3. ML Training Service
-- **مسئولیت:** آموزش مدل‌های یادگیری ماشین
-- **تکنولوژی:** Python, TensorFlow/PyTorch
-- **پورت:** 8003
+- **Responsibility:** Training machine learning models
+- **Technology:** Python, TensorFlow/PyTorch
+- **Port:** 8003
 
 ### 4. CDS Service
-- **مسئولیت:** سیستم پشتیبانی تصمیم‌گیری بالینی
-- **تکنولوژی:** Python, FastAPI
-- **پورت:** 8004
+- **Responsibility:** Clinical decision support system
+- **Technology:** Python, FastAPI
+- **Port:** 8004
 
 ### 5. API Gateway
-- **مسئولیت:** مسیریابی، احراز هویت، rate limiting
-- **تکنولوژی:** FastAPI
-- **پورت:** 8000
+- **Responsibility:** Routing, authentication, rate limiting
+- **Technology:** FastAPI
+- **Port:** 8000
 
-## پایگاه داده‌ها
+## Databases
 
 ### PostgreSQL
-- **استفاده:** داده‌های ساختاریافته (patients, clinical data, etc.)
-- **Schema:** Relational database با foreign keys
+- **Usage:** Structured data (patients, clinical data, etc.)
+- **Schema:** Relational database with foreign keys
 
 ### MongoDB
-- **استفاده:** Metadata، logs، unstructured data
+- **Usage:** Metadata, logs, unstructured data
 - **Collections:** dataset_metadata, audit_logs, etc.
 
 ### Redis
-- **استفاده:** Caching، session management، task queues
+- **Usage:** Caching, session management, task queues
 - **Data Types:** Strings, Hashes, Lists, Sets
 
 ### MinIO/S3
-- **استفاده:** ذخیره فایل‌های بزرگ (images, models, datasets)
+- **Usage:** Storing large files (images, models, datasets)
 - **Buckets:** images, models, datasets
 
 ## API Contracts

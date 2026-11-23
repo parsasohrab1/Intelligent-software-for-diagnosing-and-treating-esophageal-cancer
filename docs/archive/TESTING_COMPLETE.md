@@ -1,17 +1,17 @@
 # ✅ Testing Complete - INEsCape
 
-## 🎉 نتایج نهایی
+## 🎉 Final results
 
-**تاریخ:** 2024-12-19  
-**وضعیت:** ✅ تمام Unit Tests پاس شدند
+**Date:** 2024-12-19
+**Status:** ✅ All Unit Tests passed
 
-### 📊 خلاصه
+### 📊 Summary
 
-- ✅ **17 تست پاس شده**
-- ✅ **0 تست fail شده**
-- ⏱️ **زمان اجرا:** ~0.6 ثانیه
+- ✅ **17 tests passed**
+- ✅ **0 tests failed**
+- ⏱️ **Run time:** ~0.6 seconds
 
-## ✅ تست‌های موفق
+## ✅ Successful tests
 
 ### Health Endpoints (2 tests)
 - ✅ Root endpoint
@@ -40,7 +40,7 @@
 
 - **Current:** 30-38%
 - **Target:** 80%
-- **Status:** نیاز به بهبود (اما unit tests کامل هستند)
+- **Status:** Needs improvement (but the unit tests are complete)
 
 ### High Coverage Modules
 - `synthetic_data_generator.py`: 90%
@@ -48,9 +48,9 @@
 - `config.py`: 95%
 - Models: 100%
 
-## 🧪 دستورات تست
+## 🧪 Test commands
 
-### تست‌های Unit (بدون نیاز به Services)
+### Unit tests (no Services required)
 
 ```bash
 # Run all unit tests
@@ -60,7 +60,7 @@ pytest tests/test_health.py tests/test_synthetic_data.py tests/usability/ -v --n
 pytest tests/test_health.py tests/test_synthetic_data.py tests/usability/ -v --no-cov -q
 ```
 
-### تست‌های کامل (نیاز به Services)
+### Full tests (Services required)
 
 ```bash
 # 1. Start Docker services
@@ -76,7 +76,7 @@ pytest -v
 pytest --cov=app --cov-report=html
 ```
 
-## 📝 فایل‌های تست
+## 📝 Test files
 
 ### ✅ Passing Tests
 - `tests/test_health.py` - Health endpoints
@@ -89,32 +89,32 @@ pytest --cov=app --cov-report=html
 - `tests/performance/test_performance.py` - Performance tests
 - `tests/security/test_security.py` - Security tests
 
-## 🎯 توصیه‌ها
+## 🎯 Recommendations
 
-### برای تست کامل:
-1. Docker Desktop را راه‌اندازی کنید
-2. Services را start کنید: `docker-compose up -d`
-3. تمام تست‌ها را اجرا کنید: `pytest -v`
+### For a full test:
+1. Start Docker Desktop
+2. Start the Services: `docker-compose up -d`
+3. Run all the tests: `pytest -v`
 
-### برای بهبود Coverage:
-1. تست‌های بیشتری برای CDS services
-2. تست‌های بیشتری برای ML models
-3. Mock کردن dependencies برای integration tests
+### To improve Coverage:
+1. More tests for the CDS services
+2. More tests for the ML models
+3. Mock dependencies for integration tests
 
-## 📚 مستندات
+## 📚 Documentation
 
-- [TESTING_GUIDE.md](TESTING_GUIDE.md) - راهنمای کامل testing
-- [TEST_REPORT.md](TEST_REPORT.md) - گزارش تفصیلی تست
-- [TESTING_SUMMARY.md](TESTING_SUMMARY.md) - خلاصه تست‌ها
+- [TESTING_GUIDE.md](TESTING_GUIDE.md) - Complete testing guide
+- [TEST_REPORT.md](TEST_REPORT.md) - Detailed test report
+- [TESTING_SUMMARY.md](TESTING_SUMMARY.md) - Test summary
 
-## ✅ نتیجه‌گیری
+## ✅ Conclusion
 
-**وضعیت Unit Tests:** ✅ **PASSING**  
-**وضعیت Integration Tests:** ⚠️ نیاز به Docker services  
-**Coverage:** 30% (نیاز به بهبود)
+**Unit Tests status:** ✅ **PASSING**
+**Integration Tests status:** ⚠️ Requires Docker services
+**Coverage:** 30% (needs improvement)
 
 ---
 
-**✅ Unit tests کامل و پاس شده!**  
-**⚠️ برای تست کامل، Docker services را راه‌اندازی کنید.**
+**✅ Unit tests are complete and passing!**
+**⚠️ For full testing, start the Docker services.**
 
