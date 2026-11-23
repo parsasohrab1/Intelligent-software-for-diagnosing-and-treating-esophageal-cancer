@@ -1,77 +1,77 @@
-# ارزیابی بلوغ فناوری (TRL) — INEsCape
+# Technology Readiness Level (TRL) Assessment — INEsCape
 
-> آخرین به‌روزرسانی: 2026-10-07 · مبنا: شواهد قابل بازتولید در مخزن (نه ادعا).
-> TRL یک شاخص **آمادگی فناوری** است، نه وضعیت رگولاتوری؛ هیچ‌یک از این ارزیابی‌ها به‌معنی تأیید FDA/CE/وزارت بهداشت نیست.
+> Last updated: 2026-10-07 · Basis: reproducible evidence in the repository (not claims).
+> TRL is an indicator of **technology readiness**, not regulatory status; none of these assessments implies FDA/CE/Ministry of Health approval.
 
-## ۱. نتیجهٔ خلاصه
+## 1. Summary result
 
-| دامنه | TRL | وضعیت |
+| Domain | TRL | Status |
 |---|---|---|
-| **ماژول پیش‌آگهی بالینی (`cox_v2`)** | **5** (تعریف تطبیق‌یافته برای نرم‌افزار؛ retrospective) | معیارها برقرارند — با محدودیت‌های بخش ۴ |
-| امتیاز پیش‌آگهی قدیمی (`PrognosticScorer`) | ≤ 4 | در اعتبارسنجی واقعی **رد شد**؛ جایگزین شد |
-| ریسک ابتلا (`RiskPredictor`) | 3–4 | با داده‌های case-only قابل اعتبارسنجی نیست |
-| توصیهٔ درمان (`TreatmentRecommender`) | 3–4 | قاعده‌محور؛ بدون داده «درمان ← پیامد» |
-| تصویربرداری / MRI / جراحی / GAN / XAI | 3–4 | فقط داده مصنوعی یا بدون برچسب بالینی واقعی |
-| **کل محصول** | **4** | TRL محصول = کمترین TRL میان اجزای حیاتی |
+| **Clinical prognostic module (`cox_v2`)** | **5** (adapted definition for software; retrospective) | Criteria met — with the limitations in section 4 |
+| Old prognostic score (`PrognosticScorer`) | ≤ 4 | **Rejected** in real validation; replaced |
+| Disease risk (`RiskPredictor`) | 3–4 | Cannot be validated with case-only data |
+| Treatment recommendation (`TreatmentRecommender`) | 3–4 | Rule-based; no "treatment → outcome" data |
+| Imaging / MRI / surgery / GAN / XAI | 3–4 | Synthetic data only or without real clinical labels |
+| **Whole product** | **4** | Product TRL = the lowest TRL among the critical components |
 
-> **بنابراین «محصول به TRL 5 رسیده» ادعای صحیحی نیست؛ «ماژول پیش‌آگهی به TRL 5 رسیده» صحیح است.**
-> مسیر رساندن کل محصول به 5 در بخش ۵ آمده است.
+> **Therefore "the product has reached TRL 5" is not a correct claim; "the prognostic module has reached TRL 5" is correct.**
+> The path to bringing the whole product to 5 is given in section 5.
 
-## ۲. تعریف به‌کار رفته
+## 2. Definition used
 
-TRL 5 = «فناوری/مؤلفه در **محیط مرتبط** اعتبارسنجی شده است» (مقیاس NASA/ISO 16290).
-برای یک مؤلفهٔ نرم‌افزاری-پزشکی این را چنین تعبیر کرده‌ایم (هر سه شرط لازم‌اند):
+TRL 5 = "the technology/component has been validated in a **relevant environment**" (NASA/ISO 16290 scale).
+For a medical-software component we have interpreted this as follows (all three conditions are required):
 
-1. **داده‌ٔ نمایندهٔ واقعی** به‌جای داده مصنوعی؛ با پروتکل از پیش‌ثبت‌شده و اعتبارسنجی **برون‌نمونه‌ای/مستقل**.
-2. **مؤلفه در سطح رابط محصول** (API واقعی) با ورودی‌های واقعی آزموده شده باشد، نه فقط تابع داخلی.
-3. **بازتولیدپذیری**: نسخهٔ داده، hash، کد و آستانه‌ها ثبت و اجرای مجدد ممکن باشد.
+1. **Representative real data** instead of synthetic data; with a pre-registered protocol and **out-of-sample/independent** validation.
+2. **The component was tested at the product interface level** (the real API) with real inputs, not just the internal function.
+3. **Reproducibility**: the data version, hashes, code, and thresholds are recorded and a re-run is possible.
 
-## ۳. شواهد (ماژول پیش‌آگهی)
+## 3. Evidence (prognostic module)
 
-| شرط | شاهد | وضعیت |
+| Condition | Evidence | Status |
 |---|---|---|
-| داده واقعی، چند کوهورت مستقل | TCGA-ESCA (GDC DR 46.0, n=184)، GSE53624 (n=119)، ICGC-ESCC (n=88) — 391 بیمار، 190 مرگ | ✅ |
-| پروتکل از پیش‌ثبت‌شده | [v1](validation/VALIDATION_PROTOCOL.md) و [v2](validation/VALIDATION_PROTOCOL_v2.md) قبل از هر اجرا commit شدند؛ amendmentها تاریخ‌دارند | ✅ |
-| اعتبارسنجی برون‌نمونه‌ای | leave-one-cohort-out: مدل هرگز کوهورت آزمون را ندیده | ✅ |
-| عملکرد | C-index تجمیعی **0.616** [0.572–0.659]؛ هر کوهورت ≥ 0.588؛ AUC(3y) 0.659؛ log-rank p < 1e-6؛ خطای کالیبراسیون ۱ ساله 0.018 | ✅ 8/8 معیار |
-| شکست‌ها صادقانه ثبت شده | مدل v1 در 5/7 معیار رد شد ([گزارش v1](validation/REAL_DATA_VALIDATION_REPORT.md)) و در محصول تنزل داده شد | ✅ |
-| آزمون سطح API | 391 بیمار واقعی از طریق routerهای واقعی `cds`/`real_data`: 0 خطا، 0 ناسازگاری ([گزارش](validation/API_REPLAY_REPORT.md)) | ✅ (سطح router) |
-| بازتولیدپذیری | hash خام داده، نسخهٔ GDC، seedهای ثابت، `scripts/run_real_data_validation_v2.py`؛ بازاجرا bit-for-bit یکسان | ✅ |
-| گیت انتشار در کد | `scripts/export_validated_model.py` در صورت FAIL مدل را export نمی‌کند | ✅ |
-| تست خودکار | 23+ تست بدون شبکه: گرادیان تحلیلی، بازیابی HR معلوم، مقادیر KM/log-rank دستی | ✅ |
+| Real data, multiple independent cohorts | TCGA-ESCA (GDC DR 46.0, n=184), GSE53624 (n=119), ICGC-ESCC (n=88) — 391 patients, 190 deaths | ✅ |
+| Pre-registered protocol | [v1](validation/VALIDATION_PROTOCOL.md) and [v2](validation/VALIDATION_PROTOCOL_v2.md) were committed before any run; amendments are dated | ✅ |
+| Out-of-sample validation | leave-one-cohort-out: the model never saw the test cohort | ✅ |
+| Performance | Pooled C-index **0.616** [0.572–0.659]; every cohort ≥ 0.588; AUC(3y) 0.659; log-rank p < 1e-6; 1-year calibration error 0.018 | ✅ 8/8 criteria |
+| Failures honestly recorded | The v1 model failed 5/7 criteria ([v1 report](validation/REAL_DATA_VALIDATION_REPORT.md)) and was demoted in the product | ✅ |
+| API-level test | 391 real patients through the real `cds`/`real_data` routers: 0 errors, 0 inconsistencies ([report](validation/API_REPLAY_REPORT.md)) | ✅ (router level) |
+| Reproducibility | raw data hash, GDC version, fixed seeds, `scripts/run_real_data_validation_v2.py`; a re-run is bit-for-bit identical | ✅ |
+| Release gate in code | `scripts/export_validated_model.py` does not export the model on FAIL | ✅ |
+| Automated tests | 23+ network-free tests: analytic gradient, recovery of a known HR, manual KM/log-rank values | ✅ |
 
-## ۴. محدودیت‌ها و ادعاهای **غیرمجاز**
+## 4. Limitations and **prohibited** claims
 
-* **برتری بر مرحله‌بندی AJCC اثبات نشده است.** تحلیل post-hoc: ΔC = +0.017 با CI 95٪ [−0.024, +0.056]. مدل «کمتر از آن نیست» (A8) ولی «بهتر از آن» اثبات نشده. ارزش افزودهٔ مدل فعلاً سن/جنس/هیستولوژی و خروجی احتمالاتی (بقای ۱ و ۳ ساله) است، نه تمایز بهتر.
-* تمایز **متوسط** است (C ≈ 0.62)؛ برای تصمیم‌گیری مستقل بالینی کافی نیست.
-* بقای ۵ ساله **اعتبارسنجی نشد** (کالیبراسیون بین کوهورت‌ها ناهمگن) و عمداً در API نیست.
-* هیستولوژی EAC فقط n=89 و C-index 0.565 — عملکرد اختصاصی EAC تثبیت نشده.
-* کوهورت‌ها retrospective، عمدتاً ESCC جراحی‌شده/چینی و TCGA؛ نمایندهٔ همهٔ جمعیت‌ها (از جمله ایران) نیستند. **اعتبارسنجی روی بیماران محل استفاده الزامی است** (خصوصاً کالیبراسیون).
-* ویژگی‌ها فقط baseline (بدون ECOG، درمان، بیومارکر).
-* «محیط مرتبط» در اینجا = داده‌های واقعی + سطح API؛ **نه** یک سایت بالینی واقعی. آزمون روی TestClient است (بدون Docker/DB/میدلور کامل).
-* اعتبارسنجی retrospective روی داده عمومی **تأیید رگولاتوری نیست**؛ مسیر SaMD (IEC 62304، ISO 14971، ارزیابی بالینی) جداگانه لازم است.
+* **Superiority over AJCC staging has not been proven.** Post-hoc analysis: ΔC = +0.017 with 95% CI [−0.024, +0.056]. The model is "not worse than it" (A8) but "better than it" has not been proven. The current added value of the model is age/sex/histology and a probabilistic output (1- and 3-year survival), not better discrimination.
+* Discrimination is **moderate** (C ≈ 0.62); it is not sufficient for independent clinical decision-making.
+* 5-year survival was **not validated** (calibration is heterogeneous across cohorts) and is deliberately not in the API.
+* EAC histology has only n=89 and a C-index of 0.565 — EAC-specific performance has not been established.
+* The cohorts are retrospective, mainly surgically treated ESCC from China, and TCGA; they are not representative of all populations (including Iran). **Validation on patients at the site of use is required** (especially calibration).
+* The features are baseline only (no ECOG, treatment, or biomarkers).
+* "Relevant environment" here = real data + API level; **not** an actual clinical site. The test runs on TestClient (without Docker/DB/the full middleware).
+* Retrospective validation on public data is **not regulatory approval**; a separate SaMD pathway (IEC 62304, ISO 14971, clinical evaluation) is required.
 
-## ۵. مسیر رساندن کل محصول به TRL 5
+## 5. Path to bringing the whole product to TRL 5
 
-| ماژول | آنچه لازم است | منبع داده پیشنهادی (به [کاتالوگ](../app/services/real_data/catalog.py) مراجعه شود) |
+| Module | What is required | Suggested data source (see the [catalog](../app/services/real_data/catalog.py)) |
 |---|---|---|
-| ریسک ابتلا | کوهورت case–control یا جمعیتی با پیامد «ابتلا» + پروتکل از پیش‌ثبت‌شده | درخواست برای UK Biobank / BEST consortium (نیازمند قرارداد)؛ GEO case–control برای مدل بیان ژن |
-| توصیهٔ درمان | داده «درمان ← بقا» با تعدیل مخدوش‌کننده؛ ارزیابی توافق با پنل بالینی | SEER (نیاز به data-use agreement)، NCDB (درخواست نهادی) |
-| تصویربرداری | داده تصویری واقعی با برچسب: اندوسکوپی و CT/MRI | HyperKvasir/EndoVis (Barrett)، TCIA-ESCA CT (n=16، فقط smoke test)؛ **RARE25 غیرتجاری است** |
-| یکپارچگی سیستم | اجرای کل stack (Docker + DB + میدلورها) با replay واقعی؛ تست بار | نیازمند نصب کامل وابستگی‌ها (در محیط فعلی ممکن نشد) |
+| Disease risk | A case–control or population cohort with the "disease onset" outcome + a pre-registered protocol | Application to UK Biobank / BEST consortium (requires an agreement); GEO case–control for a gene-expression model |
+| Treatment recommendation | "Treatment → survival" data with confounder adjustment; agreement evaluation with a clinical panel | SEER (requires a data-use agreement), NCDB (institutional application) |
+| Imaging | Real labeled image data: endoscopy and CT/MRI | HyperKvasir/EndoVis (Barrett), TCIA-ESCA CT (n=16, smoke test only); **RARE25 is non-commercial** |
+| System integration | Running the whole stack (Docker + DB + middleware) with real replay; load testing | Requires a full installation of the dependencies (not possible in the current environment) |
 
-## ۶. گام‌های بعد از TRL 5 (به‌سوی 6)
+## 6. Steps after TRL 5 (toward 6)
 
-1. ارزیابی **shadow/silent-mode** در یک مرکز درمانی با تأیید IRB (بدون اثر بر تصمیم بالینی) و بازکالیبراسیون محلی.
-2. کنترل تغییر مدل (قفل نسخه، Predetermined Change Control Plan)، ردیابی نیازمندی‌ها، IEC 62304 / ISO 14971.
-3. افزودن کوهورت‌های جدید (SEER، سایت‌های محلی) و اجرای مجدد پروتکل با amendment — نه تنظیم آستانه‌ها.
+1. **Shadow/silent-mode** evaluation at a treatment center with IRB approval (without affecting clinical decisions) and local recalibration.
+2. Model change control (version lock, Predetermined Change Control Plan), requirements traceability, IEC 62304 / ISO 14971.
+3. Adding new cohorts (SEER, local sites) and re-running the protocol with an amendment — not tuning the thresholds.
 
-## ۷. بازتولید
+## 7. Reproduction
 
 ```bash
-python scripts/run_real_data_validation.py        # v1 (مدل قدیمی؛ انتظار: FAIL)
-python scripts/run_real_data_validation_v2.py     # v2 (مدل Cox؛ انتظار: PASS)
-python scripts/export_validated_model.py          # فقط در صورت PASS
+python scripts/run_real_data_validation.py        # v1 (old model; expected: FAIL)
+python scripts/run_real_data_validation_v2.py     # v2 (Cox model; expected: PASS)
+python scripts/export_validated_model.py          # only on PASS
 python scripts/replay_real_patients_through_api.py --report
 pytest --noconftest --no-cov tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_real_data_api.py
 ```

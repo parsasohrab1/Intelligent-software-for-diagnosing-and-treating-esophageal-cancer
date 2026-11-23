@@ -1,89 +1,89 @@
-# پروتکل اعتبارسنجی با داده‌های واقعی (Pre-specified Validation Protocol)
+# Real-Data Validation Protocol (Pre-specified Validation Protocol)
 
-> **این سند قبل از اجرای هرگونه اعتبارسنجی روی داده‌های واقعی نوشته و commit شده است.**
-> معیارهای پذیرش پس از دیدن نتایج تغییر نکرده‌اند. هر تغییری در آینده باید به‌صورت
-> amendment تاریخ‌دار در انتهای همین سند ثبت شود، نه با ویرایش بدنهٔ اصلی.
+> **This document was written and committed before any validation on real data was run.**
+> The acceptance criteria have not been changed after seeing the results. Any future change must be recorded as a
+> dated amendment at the end of this document, not by editing the main body.
 
-## ۱. هدف
+## 1. Objective
 
-سنجیدن اینکه **`PrognosticScorer`** (امتیاز پیش‌آگهی بالینی محصول، `app/services/cds/prognostic_scorer.py`)
-روی بیماران واقعی سرطان مری، بقای کلی (Overall Survival) را به‌درستی رتبه‌بندی و کالیبره می‌کند یا نه.
+To measure whether **`PrognosticScorer`** (the product's clinical prognostic score, `app/services/cds/prognostic_scorer.py`)
+correctly ranks and calibrates overall survival (OS) in real esophageal cancer patients.
 
-مدل **rule-based** است (وزن‌ها دستی‌اند و روی هیچ‌یک از کوهورت‌های زیر آموزش ندیده)؛ بنابراین
-همهٔ کوهورت‌های زیر برای آن «اعتبارسنجی خارجی» محسوب می‌شوند و data-leakage آموزشی وجود ندارد.
+The model is **rule-based** (the weights are manual and it was not trained on any of the cohorts below); therefore
+all the cohorts below count as "external validation" for it and there is no training data leakage.
 
-## ۲. کوهورت‌های واقعی
+## 2. Real cohorts
 
-| شناسه | منبع | n | نقش | دسترسی |
+| ID | Source | n | Role | Access |
 |---|---|---|---|---|
-| `TCGA-ESCA` | NCI GDC API (`/cases`) | ~185 | کوهورت اصلی (EAC + ESCC، آمریکا/اروپا/آسیا) | باز (open-access clinical) |
-| `GSE53624` | NCBI GEO series matrix | 119 | خارجی ۱ — ESCC چین | باز |
-| `ICGC-ESCC` | cBioPortal `escc_icgc` | 88 | خارجی ۲ — ESCC چین (Nature 2014) | باز |
+| `TCGA-ESCA` | NCI GDC API (`/cases`) | ~185 | Main cohort (EAC + ESCC, US/Europe/Asia) | Open (open-access clinical) |
+| `GSE53624` | NCBI GEO series matrix | 119 | External 1 — ESCC, China | Open |
+| `ICGC-ESCC` | cBioPortal `escc_icgc` | 88 | External 2 — ESCC, China (Nature 2014) | Open |
 
-استخراج بالینی دقیقاً از همان منابع بالا و با رکورد snapshot/hash انجام می‌شود (نسخهٔ GDC در گزارش ثبت می‌شود).
+Clinical extraction is done exactly from the sources above with a snapshot/hash record (the GDC version is recorded in the report).
 
-## ۳. نقطهٔ پایانی (Endpoint)
+## 3. Endpoint
 
-* **اولیه:** بقای کلی (OS) از زمان تشخیص تا مرگ؛ سانسور در آخرین follow-up.
-* ویژگی‌های ورودی مدل فقط **پایه‌ای (baseline) و قبل از درمان** هستند (سن، TNM پاتولوژیک).
-  متغیرهای پس‌از‌درمان (مثل `disease_response`) عمداً به مدل داده **نمی‌شوند** (جلوگیری از leakage).
+* **Primary:** overall survival (OS) from diagnosis to death; censored at the last follow-up.
+* The model's input features are **baseline, pre-treatment** only (age, pathological TNM).
+  Post-treatment variables (such as `disease_response`) are deliberately **not** given to the model (to prevent leakage).
 
-## ۴. معیارهای ورود/خروج
+## 4. Inclusion/exclusion criteria
 
-* ورود: بیمار با تشخیص اولیهٔ سرطان مری/اتصال معده‌ای‌مروی و زمان پیگیری > 0.
-* خروج (با ثبت تعداد در گزارش، به‌صورت CONSORT-style): زمان پیگیری نامعتبر/صفر/منفی؛ فقدان وضعیت حیات.
-* **هیچ بیماری به‌خاطر نتیجهٔ مدل حذف نمی‌شود.** بیماران با TNM ناقص حذف نمی‌شوند؛ مدل همان‌طور که
-  در محصول رفتار می‌کند (مرحلهٔ پیش‌فرض) ارزیابی می‌شود و تحلیل زیرگروه «TNM کامل» جداگانه گزارش می‌شود.
+* Inclusion: a patient with a primary diagnosis of esophageal/gastroesophageal-junction cancer and follow-up time > 0.
+* Exclusion (with counts recorded in the report, CONSORT-style): invalid/zero/negative follow-up time; missing vital status.
+* **No patient is excluded because of the model's result.** Patients with incomplete TNM are not excluded; the model is evaluated as it
+  behaves in the product (default stage) and the "complete TNM" subgroup analysis is reported separately.
 
-## ۵. معیارهای ارزیابی
+## 5. Evaluation metrics
 
-1. **تمایز (Discrimination):** Harrell's C-index با فاصلهٔ اطمینان ۹۵٪ از bootstrap (۲۰۰۰ تکرار، seed ثابت = 20260507).
-2. **AUC وابسته به زمان** در ۱ و ۳ سال (cumulative/dynamic، با حذف سانسورشدگان قبل از t).
-3. **جداسازی گروه‌های ریسک:** Kaplan–Meier برای دسته‌های «Favorable/Moderate/Poor» خروجی خود مدل + آزمون log-rank.
-4. **کالیبراسیون:** مقایسهٔ بقای ۱ ساله و ۳ ساله پیش‌بینی‌شدهٔ مدل با Kaplan–Meier مشاهده‌شده
-   (calibration-in-the-large) و نمودار decile/tertile.
-5. **Baselines برای مقایسه:** (الف) فقط مرحلهٔ AJCC ترتیبی، (ب) فقط سن، (ج) تصادفی (permutation).
+1. **Discrimination:** Harrell's C-index with a 95% confidence interval from the bootstrap (2000 repetitions, fixed seed = 20260507).
+2. **Time-dependent AUC** at 1 and 3 years (cumulative/dynamic, excluding those censored before t).
+3. **Risk group separation:** Kaplan–Meier for the model's own "Favorable/Moderate/Poor" categories + the log-rank test.
+4. **Calibration:** comparing the model's predicted 1-year and 3-year survival with the observed Kaplan–Meier
+   (calibration-in-the-large) and a decile/tertile plot.
+5. **Baselines for comparison:** (a) ordinal AJCC stage only, (b) age only, (c) random (permutation).
 
-## ۶. معیارهای پذیرش از پیش‌تعیین‌شده
+## 6. Pre-specified acceptance criteria
 
-مدل برای ادعای **«اعتبارسنجی‌شده در داده واقعی» (retrospective analytical validation)** فقط وقتی پذیرفته می‌شود که
-**همهٔ** شروط زیر روی **کوهورت تجمیعی** برقرار باشند:
+The model is accepted for the claim of **"validated on real data" (retrospective analytical validation)** only if
+**all** the following conditions hold on the **pooled cohort**:
 
-| # | معیار | آستانه |
+| # | Criterion | Threshold |
 |---|---|---|
-| A1 | C-index (تجمیعی) | ≥ 0.60 |
-| A2 | کران پایین CI 95٪ برای C-index | > 0.50 |
-| A3 | C-index در **هر** کوهورت جدا | ≥ 0.55 (تعمیم‌پذیری؛ عدم وابستگی به یک کوهورت) |
-| A4 | AUC(3 سال) تجمیعی | ≥ 0.60 |
-| A5 | آزمون log-rank بین سه گروه ریسک | p < 0.05 |
-| A6 | خطای مطلق کالیبراسیون بقای ۱ ساله (|پیش‌بینی − KM|) — به Amendment 1 مراجعه شود | ≤ 0.15 |
-| A7 | عدم بدتر بودن از baseline «فقط سن» | C-index مدل ≥ C-index سن |
+| A1 | C-index (pooled) | ≥ 0.60 |
+| A2 | Lower bound of the 95% CI for the C-index | > 0.50 |
+| A3 | C-index in **each** cohort separately | ≥ 0.55 (generalizability; no dependence on a single cohort) |
+| A4 | Pooled AUC(3 years) | ≥ 0.60 |
+| A5 | Log-rank test between the three risk groups | p < 0.05 |
+| A6 | Absolute error of 1-year survival calibration (|prediction − KM|) — see Amendment 1 | ≤ 0.15 |
+| A7 | Not worse than the "age only" baseline | Model C-index ≥ age C-index |
 
-اگر هر معیار نقض شود، گزارش باید **صریحاً «رد» (FAIL)** را ثبت کند و محصول نباید بر آن اساس
-ادعای اعتبارسنجی کند؛ نتیجه برای بهبود مدل و اجرای مجدد پروتکل (با کوهورت‌های جدید) استفاده می‌شود.
+If any criterion is violated, the report must **explicitly record "FAIL"** and the product must not
+claim validation on that basis; the result is used to improve the model and re-run the protocol (with new cohorts).
 
-## ۷. محدودیت‌های ذاتی این پروتکل (از ابتدا اعلام می‌شود)
+## 7. Inherent limitations of this protocol (declared from the outset)
 
-* retrospective و روی داده‌های عمومی است؛ جایگزین مطالعهٔ بالینی prospective یا تأیید رگولاتوری نیست.
-* TCGA از نظر مرحله‌بندی ترکیبی از AJCC 6/7 است؛ GSE53624 و ICGC-ESCC فقط ESCC‌اند.
-* `RiskPredictor` (ریسک ابتلا) با داده‌های **فقط-بیمار** (case-only) قابل اعتبارسنجی نیست؛ نیازمند
-  کوهورت case–control یا جمعیتی است و در این پروتکل ادعایی دربارهٔ آن نمی‌شود.
-* اعتبارسنجی «در محیط مرتبط» (staging با ورودی واقعی از طریق API کامل) جداگانه در `docs/TRL_ASSESSMENT.md` ارزیابی می‌شود.
+* It is retrospective and on public data; it is not a substitute for a prospective clinical study or regulatory approval.
+* TCGA staging is a mix of AJCC 6/7; GSE53624 and ICGC-ESCC are ESCC only.
+* `RiskPredictor` (disease risk) cannot be validated with **patient-only** (case-only) data; it requires a
+  case–control or population cohort, and this protocol makes no claim about it.
+* Validation "in a relevant environment" (staging with real input through the full API) is assessed separately in `docs/TRL_ASSESSMENT.md`.
 
 ## Amendments
 
-### Amendment 1 — 2026-10-07 (قبل از اجرای هر اعتبارسنجی روی داده)
+### Amendment 1 — 2026-10-07 (before any validation on the data was run)
 
-هنگام نوشتن کد معلوم شد `PrognosticScorer` فقط بقای **۱ ساله و ۵ ساله** (و median) را خروجی می‌دهد، نه ۳ ساله.
-بنابراین معیار **A6** از «کالیبراسیون ۳ ساله» به **«کالیبراسیون ۱ ساله بر پایهٔ خروجی خود محصول»** تغییر می‌کند:
+While writing the code it became clear that `PrognosticScorer` outputs only **1-year and 5-year** survival (and the median), not 3-year.
+Therefore criterion **A6** is changed from "3-year calibration" to **"1-year calibration based on the product's own output"**:
 
-* A6 (اصلاح‌شده): |میانگین `1_year_survival_rate` پیش‌بینی‌شدهٔ مدل − بقای ۱ ساله Kaplan–Meier مشاهده‌شده| ≤ 0.15 روی کوهورت تجمیعی.
-* کالیبراسیون ۵ ساله صرفاً **اطلاع‌رسانی** گزارش می‌شود (پیگیری کوتاه در بخشی از کوهورت‌ها).
-* هیچ یک از آستانه‌های دیگر تغییر نکرد. این amendment پیش از مشاهدهٔ هر نتیجه ثبت شده است.
+* A6 (amended): |mean predicted `1_year_survival_rate` of the model − observed Kaplan–Meier 1-year survival| ≤ 0.15 on the pooled cohort.
+* 5-year calibration is reported for **information only** (short follow-up in some cohorts).
+* None of the other thresholds changed. This amendment was recorded before any result was seen.
 
-### Amendment 2 — 2026-10-07 (قبل از اجرای هر اعتبارسنجی روی داده)
+### Amendment 2 — 2026-10-07 (before any validation on the data was run)
 
-تعریف «کوهورت تجمیعی» برای C-index و AUC روشن می‌شود: چون خطر پایهٔ سه کوهورت متفاوت است،
-مقایسهٔ بیماران **بین** کوهورت‌ها بی‌معنی است. بنابراین مقدار تجمیعی با **C-index طبقه‌بندی‌شده (stratified)**
-محاسبه می‌شود: فقط جفت‌های هم‌کوهورت مقایسه می‌شوند و bootstrap نیز درون هر کوهورت نمونه‌برداری می‌کند.
-مقدار naive (مقایسهٔ آزاد بین کوهورت‌ها) فقط به‌عنوان تحلیل حساسیت گزارش می‌شود. آستانه‌ها بدون تغییر.
+The definition of the "pooled cohort" for the C-index and AUC is clarified: because the baseline hazard of the three cohorts is different,
+comparing patients **between** cohorts is meaningless. Therefore the pooled value is computed with a **stratified C-index**:
+only same-cohort pairs are compared, and the bootstrap also samples within each cohort.
+The naive value (unstratified comparison across cohorts) is reported only as a sensitivity analysis. Thresholds are unchanged.

@@ -302,12 +302,12 @@ To contribute to the project:
 - Exporting the model to ONNX/TensorRT format is mentioned only in the documentation as a future step and has not yet been implemented.
 - A full accessibility audit according to the WCAG standard has not been performed; only a targeted check on a few pages has been done.
 
-### اعتبارسنجی با داده‌های واقعی و بلوغ فناوری (TRL)
+### Validation with real data and technology readiness level (TRL)
 
-- **ماژول پیش‌آگهی (`/cds/prognostic-score-v2`)** روی ۳۹۱ بیمار واقعی (TCGA-ESCA، GSE53624، ICGC-ESCC) با پروتکل از پیش‌ثبت‌شده و طرح leave-one-cohort-out اعتبارسنجی شد: C-index تجمیعی **۰٫۶۱۶**؛ هر ۸ معیار پذیرش برقرار. جزئیات: [`docs/validation/`](docs/validation/REAL_DATA_VALIDATION_REPORT_v2.md).
-- امتیاز قدیمی rule-based (`/cds/prognostic-score`) در همان اعتبارسنجی **رد شد** (C-index ۰٫۵۵۰؛ مرحله‌بندی AJCC به‌تنهایی ۰٫۵۹۹) و دیگر نباید استفاده شود.
-- برتری مدل جدید بر مرحله‌بندی AJCC **اثبات نشده**؛ بقای ۵ ساله اعتبارسنجی نشد؛ اعتبارسنجی retrospective است و جایگزین مطالعهٔ prospective یا تأیید رگولاتوری نیست.
-- **TRL:** ماژول پیش‌آگهی = ۵ (تعریف تطبیق‌یافته)، **کل محصول = ۴** (ریسک ابتلا، توصیهٔ درمان و تصویربرداری هنوز داده واقعی ندارند). ارزیابی کامل: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). فهرست منابع داده واقعی: `GET /api/v1/real-data/catalog`.
+- **The prognostic module (`/cds/prognostic-score-v2`)** was validated on 391 real patients (TCGA-ESCA, GSE53624, ICGC-ESCC) with a pre-registered protocol and a leave-one-cohort-out design: pooled C-index **0.616**; all 8 acceptance criteria are met. Details: [`docs/validation/`](docs/validation/REAL_DATA_VALIDATION_REPORT_v2.md).
+- The old rule-based score (`/cds/prognostic-score`) was **rejected** in the same validation (C-index 0.550; AJCC staging alone 0.599) and should no longer be used.
+- Superiority of the new model over AJCC staging is **not proven**; 5-year survival was not validated; the validation is retrospective and is not a substitute for a prospective study or regulatory approval.
+- **TRL:** prognostic module = 5 (adapted definition), **whole product = 4** (disease risk, treatment recommendation, and imaging still have no real data). Full assessment: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). List of real data sources: `GET /api/v1/real-data/catalog`.
 
 ## 📝 License
 

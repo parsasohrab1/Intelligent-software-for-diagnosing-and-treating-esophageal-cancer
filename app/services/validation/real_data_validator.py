@@ -213,16 +213,16 @@ def _f(x, nd=3):
 
 def render_markdown(
     r: Dict,
-    title: str = "گزارش اعتبارسنجی با داده‌های واقعی — `PrognosticScorer`",
+    title: str = "Real-data validation report — `PrognosticScorer`",
     protocol_file: str = "VALIDATION_PROTOCOL.md",
 ) -> str:
     p, v = r["pooled_stratified"], r["verdict"]
     L = []
     L.append(f"# {title}\n")
-    L.append(f"> تولید خودکار: `{r['generated_at']}` — پروتکل: [`{protocol_file}`]({protocol_file})"
-             f" (commit `{r.get('protocol_commit') or 'n/a'}`). اعداد زیر مستقیماً از اجرای اسکریپت اعتبارسنجی (`scripts/run_real_data_validation*.py`) آمده‌اند.\n")
-    L.append(f"## نتیجهٔ کلی: {'✅ PASS — همهٔ معیارهای از پیش‌تعیین‌شده برقرار است' if v['all_passed'] else '❌ FAIL — حداقل یک معیار از پیش‌تعیین‌شده برقرار نیست'}\n")
-    L.append("| معیار | شرح | مقدار | نتیجه |\n|---|---|---|---|")
+    L.append(f"> Auto-generated: `{r['generated_at']}` — protocol: [`{protocol_file}`]({protocol_file})"
+             f" (commit `{r.get('protocol_commit') or 'n/a'}`). The numbers below come directly from running the validation script (`scripts/run_real_data_validation*.py`).\n")
+    L.append(f"## Overall result: {'✅ PASS — all pre-specified criteria are met' if v['all_passed'] else '❌ FAIL — at least one pre-specified criterion is not met'}\n")
+    L.append("| Criterion | Description | Value | Result |\n|---|---|---|---|")
     for k, c in v["checks"].items():
         val = c["value"]
         if isinstance(val, dict):
@@ -230,52 +230,52 @@ def render_markdown(
         else:
             val = _f(val, 4 if k == "A5" else 3)
         L.append(f"| {k} | {c['desc']} | {val} | {'✅' if c['pass'] else '❌'} |")
-    L.append("\n## داده‌ها و منشأ (Provenance)\n")
-    L.append("| کوهورت | منبع | نسخه/انتشار | SHA-256 (خام) |\n|---|---|---|---|")
+    L.append("\n## Data and Provenance\n")
+    L.append("| Cohort | Source | Version/Release | SHA-256 (raw) |\n|---|---|---|---|")
     for name, pv in r["provenance"].items():
         L.append(f"| {name} | {pv['source']} | {pv.get('data_release') or 'n/a'} | `{pv['raw_sha256'][:16]}…` |")
-    L.append("\n### جریان شرکت‌کنندگان (CONSORT-style)\n")
-    L.append("| کوهورت | در منبع | حذف: زمان نامعتبر | حذف: وضعیت حیات ناموجود | واجد شرایط | مرگ |\n|---|---|---|---|---|---|")
+    L.append("\n### Participant flow (CONSORT-style)\n")
+    L.append("| Cohort | In source | Excluded: invalid time | Excluded: vital status missing | Eligible | Deaths |\n|---|---|---|---|---|---|")
     for name, f in r["participant_flow"].items():
         L.append(f"| {name} | {f['n_source']} | {f['excluded_invalid_follow_up_time']} | {f['excluded_missing_vital_status']} | {f['n_eligible']} | {f['n_events']} |")
 
     def block(title, a):
-        out = [f"\n## {title}\n", f"n = **{a['n']}**، مرگ = **{a['events']}**، median follow-up (reverse KM) = **{_f(a['median_follow_up_months'],1)} ماه**\n"]
+        out = [f"\n## {title}\n", f"n = **{a['n']}**, deaths = **{a['events']}**, median follow-up (reverse KM) = **{_f(a['median_follow_up_months'],1)} months**\n"]
         m = a["model"]
         ci = m.get("ci95", {})
-        out.append("| شاخص | مدل محصول | فقط مرحلهٔ AJCC | فقط سن |\n|---|---|---|---|")
+        out.append("| Metric | Product model | AJCC stage only | Age only |\n|---|---|---|---|")
         out.append(f"| C-index | **{_f(m['c_index'])}** [{_f(ci.get('lower'))}, {_f(ci.get('upper'))}] | {_f(a['baseline_stage_only']['c_index'])} | {_f(a['baseline_age_only']['c_index'])} |")
         out.append(f"\nAUC(1y) = {_f(a['auc_1y']['auc'])} (cases={a['auc_1y']['n_cases']}, controls={a['auc_1y']['n_controls']}) · "
                    f"AUC(3y) = {_f(a['auc_3y']['auc'])} (cases={a['auc_3y']['n_cases']}, controls={a['auc_3y']['n_controls']}) · "
-                   f"log-rank p = {_f(a['logrank']['p_value'],4)} · تعداد مقادیر متمایز امتیاز = {a['n_distinct_risk_scores']}")
+                   f"log-rank p = {_f(a['logrank']['p_value'],4)} · number of distinct score values = {a['n_distinct_risk_scores']}")
         if "permutation_p_c_index" in a:
             out.append(f" · permutation p (C-index) = {_f(a['permutation_p_c_index'],4)}")
         cal = a["calibration"]
-        out.append(f"\n\nکالیبراسیون: بقای ۱ ساله KM = {_f(cal['km_survival_1y'])} در برابر میانگین پیش‌بینی مدل = {_f(cal['mean_pred_survival_1y'])} "
-                   f"(|خطا| = {_f(cal['abs_error_1y'])})"
-                   + (f" · ۳ ساله (اطلاعاتی): KM = {_f(cal['km_survival_3y'])}، مدل = {_f(cal['mean_pred_survival_3y'])}" if "km_survival_3y" in cal else "")
-                   + f" · ۵ ساله (صرفاً اطلاعاتی): KM = {_f(cal['km_survival_5y'])}، مدل = {_f(cal['mean_pred_survival_5y'])}\n")
+        out.append(f"\n\nCalibration: 1-year KM survival = {_f(cal['km_survival_1y'])} vs. mean model prediction = {_f(cal['mean_pred_survival_1y'])} "
+                   f"(|error| = {_f(cal['abs_error_1y'])})"
+                   + (f" · 3-year (informational): KM = {_f(cal['km_survival_3y'])}, model = {_f(cal['mean_pred_survival_3y'])}" if "km_survival_3y" in cal else "")
+                   + f" · 5-year (informational only): KM = {_f(cal['km_survival_5y'])}, model = {_f(cal['mean_pred_survival_5y'])}\n")
         if a["risk_groups"]:
-            out.append("| گروه ریسک مدل | n | مرگ | بقای ۱ ساله KM | بقای ۳ ساله KM |\n|---|---|---|---|---|")
+            out.append("| Model risk group | n | Deaths | KM 1-year survival | KM 3-year survival |\n|---|---|---|---|---|")
             for g in a["risk_groups"]:
                 out.append(f"| {g['category']} | {g['n']} | {g['events']} | {_f(g['km_survival_1y'])} | {_f(g['km_survival_3y'])} |")
         return "\n".join(out)
 
-    L.append(block("تحلیل اصلی: کوهورت تجمیعی (stratified)", p))
+    L.append(block("Main analysis: pooled cohort (stratified)", p))
     for name, a in r["per_cohort"].items():
-        L.append(block(f"کوهورت: {name}", a))
+        L.append(block(f"Cohort: {name}", a))
     s = r["sensitivity"]
-    L.append(f"\n## تحلیل‌های حساسیت\n\n* C-index «naive» (مقایسهٔ آزاد بین کوهورت‌ها): **{_f(s['naive_pooled_c_index'])}**")
+    L.append(f"\n## Sensitivity analyses\n\n* 'naive' C-index (unstratified comparison across cohorts): **{_f(s['naive_pooled_c_index'])}**")
     if s["complete_tnm_subset"]:
         c = s["complete_tnm_subset"]
-        L.append(f"* زیرمجموعهٔ TNM کامل (n={c['n']}): C-index = **{_f(c['model']['c_index'])}** [{_f(c['model']['ci95']['lower'])}, {_f(c['model']['ci95']['upper'])}]")
+        L.append(f"* Complete-TNM subset (n={c['n']}): C-index = **{_f(c['model']['c_index'])}** [{_f(c['model']['ci95']['lower'])}, {_f(c['model']['ci95']['upper'])}]")
     for h, a in s["by_histology"].items():
-        L.append(f"* هیستولوژی {h} (n={a['n']}): C-index = **{_f(a['model']['c_index'])}**، فقط-مرحله = {_f(a['baseline_stage_only']['c_index'])}، فقط-سن = {_f(a['baseline_age_only']['c_index'])}")
-    L.append("\n## محدودیت‌ها\n\n"
-             "* retrospective و روی داده‌های عمومی؛ جایگزین مطالعهٔ prospective یا تأیید رگولاتوری نیست.\n"
-             "* مرحله‌بندی TCGA ترکیبی از ویرایش‌های مختلف AJCC است؛ GSE53624 و ICGC-ESCC فقط ESCC‌اند؛ برای GSE53624 فرض شده M0 (فقط مراحل I–III گزارش شده).\n"
-             "* AUC وابسته به زمان بدون وزن‌دهی IPCW است. امتیاز مدل گسسته است (تعداد مقادیر متمایز آن کم است) و tie‌ها C-index را به ۰٫۵ نزدیک می‌کنند.\n"
-             "* `RiskPredictor` (ریسک ابتلا) با داده‌های case-only قابل اعتبارسنجی نیست و در این گزارش ادعایی دربارهٔ آن نمی‌شود.\n")
+        L.append(f"* {h} histology (n={a['n']}): C-index = **{_f(a['model']['c_index'])}**, stage-only = {_f(a['baseline_stage_only']['c_index'])}, age-only = {_f(a['baseline_age_only']['c_index'])}")
+    L.append("\n## Limitations\n\n"
+             "* Retrospective and on public data; not a substitute for a prospective study or regulatory approval.\n"
+             "* TCGA staging is a mix of different AJCC editions; GSE53624 and ICGC-ESCC are ESCC only; for GSE53624 M0 was assumed (only stages I–III reported).\n"
+             "* Time-dependent AUC is computed without IPCW weighting. The model score is discrete (it has few distinct values) and ties push the C-index toward 0.5.\n"
+             "* `RiskPredictor` (disease risk) cannot be validated with case-only data, and this report makes no claim about it.\n")
     return "\n".join(L)
 
 

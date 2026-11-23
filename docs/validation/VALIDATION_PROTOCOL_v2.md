@@ -1,75 +1,75 @@
-# پروتکل اعتبارسنجی v2 — مدل داده‌محور Cox (Pre-registered)
+# Validation Protocol v2 — Data-driven Cox Model (Pre-registered)
 
-> **این سند قبل از آموزش یا ارزیابی هر مدلی نوشته و commit شده است.**
-> زمینه: v1 (`PrognosticScorer` rule-based) در ۵ از ۷ معیار شکست خورد
-> ([گزارش v1](REAL_DATA_VALIDATION_REPORT.md)). این پروتکل یک **مدل جدید** را با **همان آستانه‌ها** (بدون تخفیف)
-> و فقط یک معیار اضافه (A8) ارزیابی می‌کند. پس از دیدن نتیجه هیچ بخشی از این سند تغییر نمی‌کند؛
-> اجرا **فقط یک بار** انجام می‌شود و نتیجه — چه PASS چه FAIL — ثبت می‌شود.
+> **This document was written and committed before any model was trained or evaluated.**
+> Context: v1 (rule-based `PrognosticScorer`) failed 5 of 7 criteria
+> ([v1 report](REAL_DATA_VALIDATION_REPORT.md)). This protocol evaluates a **new model** with the **same thresholds** (no relaxation)
+> and only one additional criterion (A8). After seeing the result, no part of this document changes;
+> the run is performed **only once** and the result — PASS or FAIL — is recorded.
 
-## ۱. مدل
+## 1. Model
 
-**Ridge-penalised Cox proportional-hazards** (احتمال جزئی Breslow، بهینه‌سازی L-BFGS) با ویژگی‌های baseline ثابت و **از پیش‌تعیین‌شده**
-(هیچ انتخاب ویژگی داده‌محور وجود ندارد):
+**Ridge-penalised Cox proportional-hazards** (Breslow partial likelihood, L-BFGS optimization) with fixed, **pre-specified** baseline features
+(there is no data-driven feature selection):
 
-| ویژگی | کدگذاری |
+| Feature | Coding |
 |---|---|
-| `age` | سال، استانداردسازی با میانگین/انحراف معیار آموزش |
-| `male` | ۱ اگر مرد |
-| `t_ord` | T1–T4 → ۱–۴ (ناموجود: میانهٔ آموزش) |
-| `n_ord` | N0–N3 → ۰–۳ (ناموجود: میانهٔ آموزش) |
-| `m1` | ۱ اگر M1 (ناموجود: ۰) |
-| `eac` | ۱ اگر آدنوکارسینوم (در مقابل SCC) |
-| `tnm_missing` | ۱ اگر هر یک از T/N/M ناموجود باشد |
+| `age` | years, standardized with the training mean/standard deviation |
+| `male` | 1 if male |
+| `t_ord` | T1–T4 → 1–4 (missing: training median) |
+| `n_ord` | N0–N3 → 0–3 (missing: training median) |
+| `m1` | 1 if M1 (missing: 0) |
+| `eac` | 1 if adenocarcinoma (vs. SCC) |
+| `tnm_missing` | 1 if any of T/N/M is missing |
 
-* جریمهٔ ridge λ از شبکهٔ `{0.1, 1, 10, 100}` با **۵-fold CV تکرارشده (۳ تکرار، seed=20260507) فقط روی داده‌های آموزش** انتخاب می‌شود (بیشینهٔ میانگین C-index).
-* بقای پیش‌بینی‌شده: `S(t|x) = exp(-H0(t)·exp(η))` با H0 برآورد Breslow روی داده‌های آموزش، برای t = ۱، ۳ و ۵ سال.
-* **گروه‌های ریسک:** برش‌های tertile از *linear predictor* داده‌های آموزش (Low/Intermediate/High)؛ همان برش‌ها روی داده‌های آزمون اعمال می‌شوند.
+* The ridge penalty λ is chosen from the grid `{0.1, 1, 10, 100}` with **repeated 5-fold CV (3 repetitions, seed=20260507) on the training data only** (maximum mean C-index).
+* Predicted survival: `S(t|x) = exp(-H0(t)·exp(η))` with H0 the Breslow estimate on the training data, for t = 1, 3 and 5 years.
+* **Risk groups:** tertile cut points of the *linear predictor* on the training data (Low/Intermediate/High); the same cut points are applied to the test data.
 
-## ۲. طرح اعتبارسنجی: Internal–External Leave-One-Cohort-Out (LOCO)
+## 2. Validation design: Internal–External Leave-One-Cohort-Out (LOCO)
 
-سه کوهورت واقعی (TCGA-ESCA، GSE53624، ICGC-ESCC؛ همان منابع و معیارهای ورود v1). برای هر کوهورت h:
-مدل با دو کوهورت دیگر آموزش (و λ با CV داخلی همان دو) می‌بیند و روی **h که هرگز ندیده** پیش‌بینی می‌کند.
-همهٔ معیارها روی این پیش‌بینی‌های out-of-sample محاسبه می‌شوند. مدل نهایی قابل‌انتشار روی هر سه کوهورت برازش می‌شود؛
-برآورد عملکرد آن همان نتایج LOCO است.
+Three real cohorts (TCGA-ESCA, GSE53624, ICGC-ESCC; the same sources and inclusion criteria as v1). For each cohort h:
+the model is trained on the other two cohorts (and λ with the internal CV of those two) and predicts on **h, which it has never seen**.
+All the criteria are computed on these out-of-sample predictions. The final publishable model is fit on all three cohorts;
+its performance estimate is the same LOCO results.
 
-## ۳. معیارهای پذیرش (آستانه‌ها = v1، به‌علاوهٔ A8)
+## 3. Acceptance criteria (thresholds = v1, plus A8)
 
-محاسبهٔ C-index/AUC روی پیش‌بینی‌های LOCO و به‌صورت stratified طبق Amendment 2 پروتکل v1.
+The C-index/AUC are computed on the LOCO predictions and stratified per Amendment 2 of the v1 protocol.
 
-| # | معیار | آستانه |
+| # | Criterion | Threshold |
 |---|---|---|
-| A1 | C-index تجمیعی (stratified) | ≥ 0.60 |
-| A2 | کران پایین CI 95٪ (bootstrap 2000، seed=20260507) | > 0.50 |
-| A3 | C-index در **هر** کوهورت نگه‌داشته‌شده | ≥ 0.55 |
-| A4 | AUC(3 سال) تجمیعی | ≥ 0.60 |
-| A5 | log-rank بین سه گروه ریسک (tertile) | p < 0.05 |
-| A6 | |میانگین S(1y) پیش‌بینی‌شده − KM مشاهده‌شده| تجمیعی | ≤ 0.15 |
-| A7 | C-index مدل ≥ baseline «فقط سن» | — |
-| **A8** | C-index مدل ≥ baseline «فقط مرحلهٔ AJCC» − 0.01 (مدل نباید از ساده‌ترین مرجع بالینی بدتر باشد) | — |
+| A1 | Pooled C-index (stratified) | ≥ 0.60 |
+| A2 | Lower bound of the 95% CI (bootstrap 2000, seed=20260507) | > 0.50 |
+| A3 | C-index in **each** held-out cohort | ≥ 0.55 |
+| A4 | Pooled AUC(3 years) | ≥ 0.60 |
+| A5 | Log-rank between the three risk groups (tertile) | p < 0.05 |
+| A6 | Pooled |mean predicted S(1y) − observed KM| | ≤ 0.15 |
+| A7 | Model C-index ≥ "age only" baseline | — |
+| **A8** | Model C-index ≥ "AJCC stage only" baseline − 0.01 (the model must not be worse than the simplest clinical reference) | — |
 
-کالیبراسیون ۳ ساله و ۵ ساله به‌عنوان اطلاعات تکمیلی گزارش می‌شود (بدون آستانه).
+3-year and 5-year calibration are reported as supplementary information (no threshold).
 
-## ۴. تحلیل‌های ثانویه (بدون آستانه)
+## 4. Secondary analyses (no threshold)
 
-C-index به تفکیک هیستولوژی (EAC/ESCC)، زیرمجموعهٔ TNM کامل، و ضرایب مدل نهایی (hazard ratio با بازهٔ اطمینان bootstrap).
+C-index by histology (EAC/ESCC), the complete-TNM subset, and the final model coefficients (hazard ratio with a bootstrap confidence interval).
 
-## ۵. قاعدهٔ تصمیم
+## 5. Decision rule
 
-* همهٔ A1–A8 برقرار → مدل «اعتبارسنجی retrospective روی داده واقعی» محسوب می‌شود و برای ادغام در محصول (به‌عنوان گزینهٔ جدید `cox_v2`) مجاز است.
-* هر معیار نقض شود → FAIL گزارش می‌شود، مدل در محصول فعال **نمی‌شود**، و هیچ ادعای اعتبارسنجی مطرح نمی‌گردد.
+* All of A1–A8 hold → the model counts as "retrospectively validated on real data" and is permitted for integration into the product (as the new `cox_v2` option).
+* If any criterion is violated → FAIL is reported, the model is **not** activated in the product, and no validation claim is made.
 
-## ۶. محدودیت‌ها
+## 6. Limitations
 
-retrospective و عمومی؛ ویژگی‌های بالینی محدود به baseline موجود (بدون ECOG، درمان، بیومارکر)؛ طول پیگیری TCGA کوتاه است؛ جایگزین مطالعهٔ prospective یا تأیید رگولاتوری نیست.
+Retrospective and public; clinical features limited to the available baseline (no ECOG, treatment, or biomarkers); TCGA follow-up length is short; not a substitute for a prospective study or regulatory approval.
 
 ## Amendments
 
-### Amendment 1 — 2026-10-07 (**پس از** اجرای اولیهٔ v2؛ فقط گزارش‌دهی)
+### Amendment 1 — 2026-10-07 (**after** the initial v2 run; reporting only)
 
-پس از اجرای واحد v2 (هر ۸ معیار PASS) دو تغییر **فقط در گزارش‌دهی** اعمال شد، بدون هیچ تغییری در تحلیل اصلی، آستانه‌ها یا مدل:
+After the single v2 run (all 8 criteria PASS), two changes were made **to reporting only**, with no change to the main analysis, thresholds, or model:
 
-1. نمایش کالیبراسیون ۳ ساله (که از قبل محاسبه می‌شد ولی رندر نشده بود).
-2. افزودن یک تحلیل **اکتشافی post-hoc** (برچسب‌خورده، از پیش ثبت نشده): bootstrap زوجی تفاوت C-index مدل با مراجع «فقط مرحله» و «فقط سن».
+1. Display of 3-year calibration (which was already computed but not rendered).
+2. Addition of an **exploratory post-hoc** analysis (labeled, not pre-registered): a paired bootstrap of the difference in C-index between the model and the "stage only" and "age only" references.
 
-بازاجرا تأیید کرد که همهٔ اعداد تحلیل اصلی (C-index، AUC، کالیبراسیون، log-rank، verdict) **bit-for-bit یکسان** بازتولید می‌شوند (seedهای ثابت).
-یافتهٔ post-hoc: ΔC نسبت به فقط-مرحله = +0.017 با CI 95٪ شامل صفر → برتری بر مرحله‌بندی AJCC اثبات نشده است؛ معیار A8 فقط «عدم بدتر بودن» را می‌سنجید.
+A re-run confirmed that all the main-analysis numbers (C-index, AUC, calibration, log-rank, verdict) are reproduced **bit-for-bit identically** (fixed seeds).
+Post-hoc finding: ΔC vs. stage-only = +0.017 with a 95% CI that includes zero → superiority over AJCC staging has not been proven; criterion A8 measured only "not being worse".
