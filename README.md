@@ -6,6 +6,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> Requirements: [SRS](docs/SRS.md) · [BRS](docs/BRS.md) · [TRL](docs/TRL_ASSESSMENT.md) · Article: [docs/ARTICLE.md](docs/ARTICLE.md)
+
 ## 📋 Table of Contents
 
 - [Introduction](#-introduction)
