@@ -1,100 +1,100 @@
-# خلاصه پیاده‌سازی امنیت داده - HIPAA/GDPR Compliance
+# Data Security Implementation Summary - HIPAA/GDPR Compliance
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
-### 1. تقویت سیستم رمزگذاری
-- ✅ پیاده‌سازی AES-256 encryption (HIPAA compliant)
-- ✅ رمزگذاری در سطح فیلد برای داده‌های PHI
-- ✅ پشتیبانی از Fernet و AES-256
-- ✅ Hash کردن شناسه‌ها برای anonymization
-- ✅ Data masking برای نمایش داده
+### 1. Strengthening the encryption system
+- ✅ Implemented AES-256 encryption (HIPAA compliant)
+- ✅ Field-level encryption for PHI data
+- ✅ Support for Fernet and AES-256
+- ✅ Hashing identifiers for anonymization
+- ✅ Data masking for data display
 
-**فایل‌ها:**
-- `app/core/security/encryption.py` - سیستم رمزگذاری پیشرفته
+**Files:**
+- `app/core/security/encryption.py` - Advanced encryption system
 
-### 2. کنترل دسترسی (RBAC)
-- ✅ پیاده‌سازی Role-Based Access Control
+### 2. Access control (RBAC)
+- ✅ Implemented Role-Based Access Control
 - ✅ Permission-based access control
-- ✅ Dependency injection برای FastAPI endpoints
-- ✅ بررسی دسترسی خودکار در تمام endpointهای بیمار
+- ✅ Dependency injection for FastAPI endpoints
+- ✅ Automatic access checks in all patient endpoints
 
-**فایل‌ها:**
-- `app/core/security/rbac.py` - سیستم RBAC
-- `app/core/security/dependencies.py` - Dependencies برای FastAPI
+**Files:**
+- `app/core/security/rbac.py` - RBAC system
+- `app/core/security/dependencies.py` - Dependencies for FastAPI
 
-### 3. مدیریت رضایت (Consent Management)
-- ✅ مدل PatientConsent برای ذخیره رضایت‌ها
-- ✅ انواع مختلف رضایت (DATA_PROCESSING, RESEARCH, etc.)
-- ✅ مدیریت وضعیت رضایت (GRANTED, WITHDRAWN, EXPIRED)
-- ✅ API endpoints برای مدیریت رضایت
+### 3. Consent Management
+- ✅ PatientConsent model for storing consents
+- ✅ Various types of consent (DATA_PROCESSING, RESEARCH, etc.)
+- ✅ Consent status management (GRANTED, WITHDRAWN, EXPIRED)
+- ✅ API endpoints for consent management
 
-**فایل‌ها:**
-- `app/core/security/consent_manager.py` - سیستم مدیریت رضایت
+**Files:**
+- `app/core/security/consent_manager.py` - Consent management system
 - `app/api/v1/endpoints/consent.py` - API endpoints
 
-### 4. Data Masking و Anonymization
-- ✅ Masking بر اساس نقش کاربر
-- ✅ سطوح مختلف masking (NONE, PARTIAL, FULL, AGGREGATE)
-- ✅ Anonymization برای datasetها
-- ✅ Hash کردن patient_id برای de-identification
+### 4. Data Masking and Anonymization
+- ✅ Masking based on the user's role
+- ✅ Various masking levels (NONE, PARTIAL, FULL, AGGREGATE)
+- ✅ Anonymization for datasets
+- ✅ Hashing patient_id for de-identification
 
-**فایل‌ها:**
-- `app/core/security/data_masking.py` - سیستم masking و anonymization
+**Files:**
+- `app/core/security/data_masking.py` - Masking and anonymization system
 
-### 5. لاگ‌های حسابرسی
-- ✅ لاگ تمام دسترسی‌ها به داده‌های PHI
-- ✅ لاگ اقدامات کاربران
-- ✅ لاگ رویدادهای امنیتی
-- ✅ تشخیص فعالیت‌های مشکوک
-- ✅ Alert system برای رویدادهای با شدت بالا
+### 5. Audit logs
+- ✅ Logging all accesses to PHI data
+- ✅ Logging user actions
+- ✅ Logging security events
+- ✅ Detecting suspicious activity
+- ✅ Alert system for high-severity events
 
-**فایل‌ها:**
-- `app/core/security/audit_logger.py` - سیستم لاگ‌های حسابرسی (قبلاً موجود بود)
+**Files:**
+- `app/core/security/audit_logger.py` - Audit logging system (already existed)
 
-### 6. سیاست‌های نگهداری و حذف داده
-- ✅ پیاده‌سازی HIPAA 7-year retention policy
+### 6. Data retention and deletion policies
+- ✅ Implemented the HIPAA 7-year retention policy
 - ✅ GDPR Right to be Forgotten
-- ✅ حذف کامل داده‌های بیمار
-- ✅ گزینه anonymization به جای حذف
-- ✅ پاکسازی خودکار داده‌های منقضی شده
+- ✅ Complete deletion of patient data
+- ✅ Anonymization option instead of deletion
+- ✅ Automatic cleanup of expired data
 
-**فایل‌ها:**
-- `app/core/security/data_retention.py` - سیستم retention و deletion
+**Files:**
+- `app/core/security/data_retention.py` - Retention and deletion system
 - `app/api/v1/endpoints/data_privacy.py` - API endpoints
 
-### 7. به‌روزرسانی Endpointهای بیمار
-- ✅ افزودن کنترل دسترسی به تمام endpointهای بیمار
-- ✅ اعمال data masking بر اساس نقش
-- ✅ بررسی رضایت قبل از دسترسی
-- ✅ لاگ تمام دسترسی‌ها
+### 7. Updating the patient endpoints
+- ✅ Added access control to all patient endpoints
+- ✅ Applied data masking based on role
+- ✅ Checking consent before access
+- ✅ Logging all accesses
 
-**فایل‌ها:**
-- `app/api/v1/endpoints/patients.py` - به‌روزرسانی شده
+**Files:**
+- `app/api/v1/endpoints/patients.py` - Updated
 
-## 📋 API Endpoints جدید
+## 📋 New API Endpoints
 
 ### Consent Management
-- `POST /api/v1/consent/grant` - اعطای رضایت
-- `POST /api/v1/consent/withdraw` - پس‌گیری رضایت
-- `GET /api/v1/consent/check/{patient_id}` - بررسی رضایت
-- `GET /api/v1/consent/patient/{patient_id}` - دریافت رضایت‌های بیمار
-- `POST /api/v1/consent/expire-old` - منقضی کردن رضایت‌های قدیمی
+- `POST /api/v1/consent/grant` - Grant consent
+- `POST /api/v1/consent/withdraw` - Withdraw consent
+- `GET /api/v1/consent/check/{patient_id}` - Check consent
+- `GET /api/v1/consent/patient/{patient_id}` - Get a patient's consents
+- `POST /api/v1/consent/expire-old` - Expire old consents
 
 ### Data Privacy
-- `POST /api/v1/data-privacy/delete-patient-data` - حذف داده‌های بیمار (GDPR)
-- `POST /api/v1/data-privacy/cleanup-expired-data` - پاکسازی داده‌های منقضی شده
-- `GET /api/v1/data-privacy/retention-policy` - دریافت سیاست نگهداری
+- `POST /api/v1/data-privacy/delete-patient-data` - Delete patient data (GDPR)
+- `POST /api/v1/data-privacy/cleanup-expired-data` - Clean up expired data
+- `GET /api/v1/data-privacy/retention-policy` - Get the retention policy
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
-### متغیرهای محیطی مورد نیاز
+### Required environment variables
 ```bash
 ENCRYPTION_KEY=<32-byte-key-for-AES-256>
 HASH_SALT=<salt-for-hashing>
 SECRET_KEY=<jwt-secret-key>
 ```
 
-### تنظیمات جدید در config.py
+### New settings in config.py
 ```python
 USE_AES256_ENCRYPTION: bool = True
 DATA_RETENTION_DAYS: int = 2555  # 7 years
@@ -103,55 +103,55 @@ REQUIRE_CONSENT_FOR_ACCESS: bool = True
 HASH_SALT: str = os.getenv("HASH_SALT", "...")
 ```
 
-## 📊 انطباق با استانداردها
+## 📊 Compliance with standards
 
 ### HIPAA Compliance ✅
-- ✅ رمزگذاری داده‌های PHI (AES-256)
-- ✅ کنترل دسترسی (RBAC)
-- ✅ لاگ‌های حسابرسی کامل
-- ✅ نگهداری داده به مدت 7 سال
-- ✅ مدیریت رضایت
+- ✅ Encryption of PHI data (AES-256)
+- ✅ Access control (RBAC)
+- ✅ Complete audit logs
+- ✅ Data retention for 7 years
+- ✅ Consent management
 
 ### GDPR Compliance ✅
-- ✅ Right to be Forgotten (حذف کامل داده)
-- ✅ Data Minimization (masking بر اساس نیاز)
-- ✅ Consent Management (مدیریت رضایت)
-- ✅ Privacy by Design (امنیت در طراحی)
-- ✅ Data Portability (قابلیت انتقال داده)
+- ✅ Right to be Forgotten (complete data deletion)
+- ✅ Data Minimization (masking as needed)
+- ✅ Consent Management
+- ✅ Privacy by Design (security by design)
+- ✅ Data Portability
 
-## 🚀 مراحل بعدی
+## 🚀 Next steps
 
-### برای Production:
-1. **Key Management**: استفاده از Key Management Service (KMS)
-2. **TLS/SSL**: اطمینان از استفاده از HTTPS در تمام ارتباطات
-3. **Database Encryption**: رمزگذاری پایگاه داده در سطح storage
-4. **Backup Encryption**: رمزگذاری بکاپ‌ها
-5. **Monitoring**: نظارت مداوم بر دسترسی‌ها و رویدادهای امنیتی
-6. **Penetration Testing**: تست نفوذ برای شناسایی آسیب‌پذیری‌ها
-7. **Security Training**: آموزش تیم در مورد امنیت داده
+### For Production:
+1. **Key Management**: Use a Key Management Service (KMS)
+2. **TLS/SSL**: Ensure HTTPS is used in all communications
+3. **Database Encryption**: Encrypt the database at the storage level
+4. **Backup Encryption**: Encrypt backups
+5. **Monitoring**: Continuously monitor accesses and security events
+6. **Penetration Testing**: Penetration testing to identify vulnerabilities
+7. **Security Training**: Train the team on data security
 
 ### Migration:
-برای استفاده از این ویژگی‌ها، نیاز به:
-1. ایجاد جدول `patient_consents` در دیتابیس
-2. تنظیم متغیرهای محیطی برای کلیدهای رمزگذاری
-3. به‌روزرسانی endpointهای موجود برای استفاده از security dependencies
+To use these features, you need to:
+1. Create the `patient_consents` table in the database
+2. Set the environment variables for the encryption keys
+3. Update the existing endpoints to use the security dependencies
 
-## 📚 مستندات
+## 📚 Documentation
 
-مستندات کامل در فایل `docs/DATA_SECURITY.md` موجود است.
+Complete documentation is available in the `docs/DATA_SECURITY.md` file.
 
-## ⚠️ نکات مهم
+## ⚠️ Important Notes
 
-1. **کلیدهای رمزگذاری**: هرگز کلیدهای رمزگذاری را در کد hardcode نکنید. از متغیرهای محیطی استفاده کنید.
-2. **تست**: قبل از استفاده در production، تمام ویژگی‌های امنیتی را تست کنید.
-3. **Backup**: قبل از حذف داده‌ها، از بکاپ اطمینان حاصل کنید.
-4. **Monitoring**: لاگ‌های امنیتی را به صورت منظم بررسی کنید.
-5. **Updates**: سیستم را به‌روز نگه دارید و از آخرین patchهای امنیتی استفاده کنید.
+1. **Encryption keys**: Never hardcode encryption keys in the code. Use environment variables.
+2. **Testing**: Test all security features before use in production.
+3. **Backup**: Make sure you have a backup before deleting data.
+4. **Monitoring**: Review the security logs regularly.
+5. **Updates**: Keep the system up to date and use the latest security patches.
 
-## 📝 مثال استفاده
+## 📝 Usage example
 
 ```python
-# در endpoint
+# In the endpoint
 from app.core.security.dependencies import (
     require_permission,
     check_patient_access,
@@ -165,16 +165,16 @@ async def get_patient(
     current_user: User = Depends(require_permission(Permission.READ_DEIDENTIFIED)),
     db: Session = Depends(get_db)
 ):
-    # بررسی دسترسی و لاگ
+    # Check access and log
     patient = check_patient_access(patient_id, current_user, db)
     
-    # دریافت داده با masking
+    # Get data with masking
     masked_data = get_masked_patient_data(patient, current_user, db)
     
     return masked_data
 ```
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام ویژگی‌های امنیتی با موفقیت پیاده‌سازی شدند و سیستم آماده استفاده است. برای استفاده در production، نیاز به تنظیمات اضافی و تست‌های امنیتی است.
+All security features were implemented successfully and the system is ready for use. For production use, additional configuration and security testing are required.
 

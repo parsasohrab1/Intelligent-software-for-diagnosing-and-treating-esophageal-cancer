@@ -1,29 +1,29 @@
-# راهنمای راه‌اندازی Backend
+# Backend Startup Guide
 
-## مشکل
-Dashboard داده‌ها را نمایش نمی‌دهد چون Backend در حال اجرا نیست.
+## Problem
+The Dashboard does not display data because the Backend is not running.
 
-## راه‌حل
+## Solution
 
-### 1. راه‌اندازی Backend
+### 1. Starting the Backend
 
-در یک ترمینال PowerShell، دستور زیر را اجرا کنید:
+In a PowerShell terminal, run the following command:
 
 ```powershell
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
-یا:
+Or:
 
 ```powershell
 python scripts/run_server.py
 ```
 
-**نکته:** اگر از `scripts/run_server.py` استفاده می‌کنید، باید پورت را در `app/core/config.py` به 8001 تغییر دهید یا مستقیماً با uvicorn اجرا کنید.
+**Note:** If you use `scripts/run_server.py`, you must change the port to 8001 in `app/core/config.py` or run directly with uvicorn.
 
-### 2. بررسی وضعیت Backend
+### 2. Checking the Backend status
 
-پس از راه‌اندازی، باید پیام زیر را ببینید:
+After starting, you should see the following message:
 ```
 INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
 INFO:     Started reloader process
@@ -32,42 +32,42 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
 
-### 3. تست Backend
+### 3. Testing the Backend
 
-در ترمینال دیگر، دستور زیر را اجرا کنید:
+In another terminal, run the following command:
 
 ```powershell
 python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print('Status:', r.status_code); print('Count:', len(r.json()) if r.status_code == 200 else 0)"
 ```
 
-باید `Status: 200` و `Count: 50` را ببینید.
+You should see `Status: 200` and `Count: 50`.
 
 ### 4. Restart Frontend
 
-اگر Frontend در حال اجرا است، آن را متوقف کنید (Ctrl+C) و دوباره اجرا کنید:
+If the Frontend is running, stop it (Ctrl+C) and run it again:
 
 ```powershell
 cd frontend
 npm run dev
 ```
 
-### 5. بررسی Dashboard
+### 5. Checking the Dashboard
 
-به http://localhost:3000 بروید و Dashboard را بررسی کنید.
+Go to http://localhost:3000 and check the Dashboard.
 
-## مشکلات احتمالی
+## Possible problems
 
-### Backend راه‌اندازی نمی‌شود
-- بررسی کنید که PostgreSQL در حال اجرا است: `docker-compose ps`
-- بررسی کنید که پورت 8001 آزاد است
-- لاگ‌های خطا را بررسی کنید
+### The Backend does not start
+- Check that PostgreSQL is running: `docker-compose ps`
+- Check that port 8001 is free
+- Check the error logs
 
-### خطای 500 از API
-- بررسی کنید که Redis/MongoDB در دسترس نیستند (این OK است، cache غیرفعال می‌شود)
-- بررسی کنید که PostgreSQL در حال اجرا است
+### 500 error from the API
+- Check whether Redis/MongoDB are unavailable (this is OK, the cache is disabled)
+- Check that PostgreSQL is running
 
-### Frontend داده نمی‌گیرد
-- Console مرورگر را باز کنید (F12) و خطاها را بررسی کنید
-- بررسی کنید که Backend روی پورت 8001 در حال اجرا است
-- بررسی کنید که `frontend/vite.config.ts` و `frontend/src/services/api.ts` به پورت 8001 اشاره می‌کنند
+### The Frontend does not receive data
+- Open the browser console (F12) and check the errors
+- Check that the Backend is running on port 8001
+- Check that `frontend/vite.config.ts` and `frontend/src/services/api.ts` point to port 8001
 

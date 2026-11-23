@@ -1,58 +1,58 @@
-# راهنمای رفع مشکل: داده در تب‌ها نیست
+# Troubleshooting Guide: No Data in the Tabs
 
-## مشکل
+## Problem
 
-تمام تب‌ها در sidebar داده ندارند:
+All tabs in the sidebar have no data:
 - Dashboard has no data
 - Patients has no data
 - Data generation has no data
 - ML model has no data
 - MRI report has no data
 
-## علل
+## Causes
 
-1. **Backend در حال اجرا نیست**
-2. **Docker services (PostgreSQL) در حال اجرا نیستند**
-3. **Database خالی است (هیچ داده‌ای تولید نشده)**
-4. **Frontend نمی‌تواند به Backend متصل شود**
+1. **The Backend is not running**
+2. **Docker services (PostgreSQL) are not running**
+3. **The Database is empty (no data has been generated)**
+4. **The Frontend cannot connect to the Backend**
 
-## راه‌حل گام به گام
+## Step-by-step solution
 
-### Step 1: راه‌اندازی Docker Services
+### Step 1: Start the Docker Services
 
 ```powershell
-# بررسی Docker
+# Check Docker
 docker ps
 
-# راه‌اندازی Docker services
+# Start the Docker services
 docker-compose up -d
 
-# بررسی وضعیت
+# Check the status
 docker ps
 ```
 
-**نکته:** باید PostgreSQL container در حال اجرا باشد.
+**Note:** The PostgreSQL container must be running.
 
-### Step 2: راه‌اندازی Backend
+### Step 2: Start the Backend
 
 ```powershell
-# در یک Terminal جدید
+# In a new Terminal
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-**یا از script:**
+**Or from the script:**
 ```powershell
 .\scripts\start_backend.ps1
 ```
 
-**بررسی:**
+**Check:**
 ```powershell
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 ```
 
-### Step 3: تولید داده
+### Step 3: Generate data
 
-#### Option A: استفاده از API (پیشنهادی)
+#### Option A: Using the API (recommended)
 
 ```powershell
 $body = @{
@@ -69,133 +69,133 @@ Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/synthetic-data/generate" `
   -TimeoutSec 300
 ```
 
-#### Option B: استفاده از Script
+#### Option B: Using the Script
 
 ```powershell
 .\scripts\generate_all_data.ps1
 ```
 
-#### Option C: استفاده از Frontend
+#### Option C: Using the Frontend
 
-1. به صفحه **Data Generation** بروید: http://localhost:3000/data-generation
-2. تعداد patients را وارد کنید (مثلاً 100)
-3. Cancer ratio را تنظیم کنید (مثلاً 0.4)
-4. **مهم:** تیک **Save to Database** را بزنید
-5. روی **Generate Data** کلیک کنید
+1. Go to the **Data Generation** page: http://localhost:3000/data-generation
+2. Enter the number of patients (for example 100)
+3. Set the Cancer ratio (for example 0.4)
+4. **Important:** Check **Save to Database**
+5. Click **Generate Data**
 
-### Step 4: بررسی داده‌های تولید شده
+### Step 4: Check the generated data
 
 ```powershell
-# بررسی Patients
+# Check Patients
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/patients"
 
-# بررسی MRI Images
+# Check MRI Images
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri"
 
-# بررسی MRI Reports
+# Check MRI Reports
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/imaging/mri/reports"
 ```
 
 ### Step 5: Refresh Frontend
 
 1. **Hard Refresh:** `Ctrl + F5`
-2. یا Browser را ببندید و دوباره باز کنید
-3. یا Frontend را restart کنید
+2. Or close the Browser and reopen it
+3. Or restart the Frontend
 
-## استفاده از Script یکپارچه
+## Using the integrated Script
 
 ```powershell
 .\scripts\start_all.ps1
 ```
 
-این script:
-- Docker services را راه‌اندازی می‌کند
-- Backend را راه‌اندازی می‌کند
-- Frontend را راه‌اندازی می‌کند
+This script:
+- Starts the Docker services
+- Starts the Backend
+- Starts the Frontend
 
-**اما داده را تولید نمی‌کند!** باید بعد از راه‌اندازی، داده را تولید کنید.
+**But it does not generate data!** You must generate the data after startup.
 
 ## Checklist
 
-قبل از بررسی Frontend، مطمئن شوید:
+Before checking the Frontend, make sure:
 
-- [ ] Docker services در حال اجرا هستند (`docker ps`)
-- [ ] Backend در حال اجرا است (پورت 8001)
-- [ ] Frontend در حال اجرا است (پورت 3000)
-- [ ] داده در database وجود دارد
-- [ ] API endpoints کار می‌کنند
-- [ ] Frontend `.env` صحیح است (`VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1`)
+- [ ] The Docker services are running (`docker ps`)
+- [ ] The Backend is running (port 8001)
+- [ ] The Frontend is running (port 3000)
+- [ ] Data exists in the database
+- [ ] The API endpoints work
+- [ ] Frontend `.env` is correct (`VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1`)
 
 ## Troubleshooting
 
-### مشکل 1: Backend شروع نمی‌شود
+### Problem 1: The Backend does not start
 
-**علل:**
-- Docker services در حال اجرا نیستند
-- پورت 8001 در حال استفاده است
-- Dependencies نصب نشده‌اند
+**Causes:**
+- The Docker services are not running
+- Port 8001 is in use
+- Dependencies are not installed
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. بررسی Docker
+# 1. Check Docker
 docker ps
 
-# 2. راه‌اندازی Docker
+# 2. Start Docker
 docker-compose up -d
 
-# 3. بررسی پورت
+# 3. Check the port
 netstat -ano | findstr :8001
 
-# 4. راه‌اندازی Backend
+# 4. Start the Backend
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-### مشکل 2: داده تولید نمی‌شود
+### Problem 2: Data is not generated
 
-**علل:**
-- Backend در حال اجرا نیست
+**Causes:**
+- The Backend is not running
 - Database connection error
-- API endpoint مشکل دارد
+- The API endpoint has a problem
 
-**راه‌حل:**
+**Solution:**
 ```powershell
-# 1. بررسی Backend
+# 1. Check the Backend
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/health"
 
-# 2. بررسی Database
+# 2. Check the Database
 docker ps | Select-String postgres
 
-# 3. تولید داده با API
+# 3. Generate data with the API
 $body = @{ n_patients = 100; cancer_ratio = 0.4; save_to_db = $true } | ConvertTo-Json
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/synthetic-data/generate" -Method POST -ContentType "application/json" -Body $body
 ```
 
-### مشکل 3: Frontend داده نمی‌بیند
+### Problem 3: The Frontend does not see data
 
-**علل:**
-- API URL اشتباه است
+**Causes:**
+- The API URL is wrong
 - CORS issue
 - Browser cache
 
-**راه‌حل:**
-1. بررسی `frontend/.env`:
+**Solution:**
+1. Check `frontend/.env`:
    ```
    VITE_API_BASE_URL=http://127.0.0.1:8001/api/v1
    ```
 
-2. Frontend را restart کنید
+2. Restart the Frontend
 
-3. Browser cache را پاک کنید:
+3. Clear the Browser cache:
    - `Ctrl + Shift + Delete`
-   - یا Hard Refresh: `Ctrl + F5`
+   - Or Hard Refresh: `Ctrl + F5`
 
-4. Browser DevTools (F12) را بررسی کنید:
-   - Console tab: خطاها
+4. Check Browser DevTools (F12):
+   - Console tab: Errors
    - Network tab: API requests
 
-## دستورات سریع
+## Quick commands
 
-### راه‌اندازی کامل (3 Terminal)
+### Full startup (3 Terminals)
 
 **Terminal 1 - Docker:**
 ```powershell
@@ -213,42 +213,42 @@ cd frontend
 npm run dev
 ```
 
-**Terminal 4 - تولید داده:**
+**Terminal 4 - Generate data:**
 ```powershell
 $body = @{ n_patients = 100; cancer_ratio = 0.4; save_to_db = $true } | ConvertTo-Json
 Invoke-WebRequest -Uri "http://127.0.0.1:8001/api/v1/synthetic-data/generate" -Method POST -ContentType "application/json" -Body $body
 ```
 
-## بعد از تولید داده
+## After generating data
 
 1. **Dashboard:** http://localhost:3000/dashboard
-   - باید تعداد patients نمایش داده شود
+   - The number of patients should be displayed
 
 2. **Patients:** http://localhost:3000/patients
-   - باید لیست patients نمایش داده شود
+   - The list of patients should be displayed
 
 3. **Data Generation:** http://localhost:3000/data-generation
-   - می‌توانید داده بیشتر تولید کنید
+   - You can generate more data
 
 4. **ML Models:** http://localhost:3000/ml-models
-   - اگر model train کرده‌اید، نمایش داده می‌شود
+   - If you have trained a model, it is displayed
 
 5. **MRI Report:** http://localhost:3000/mri
-   - باید MRI images و reports نمایش داده شوند
+   - MRI images and reports should be displayed
 
-## نکات مهم
+## Important Notes
 
-1. **همیشه ابتدا Docker را راه‌اندازی کنید**
-2. **سپس Backend را راه‌اندازی کنید**
-3. **بعد داده تولید کنید**
-4. **در آخر Frontend را refresh کنید**
+1. **Always start Docker first**
+2. **Then start the Backend**
+3. **Then generate data**
+4. **Finally refresh the Frontend**
 
-5. **مهم:** در Data Generation page، حتماً **Save to Database** را فعال کنید!
+5. **Important:** On the Data Generation page, be sure to enable **Save to Database**!
 
-## اگر هنوز کار نمی‌کند
+## If it still does not work
 
-1. تمام logs را بررسی کنید
-2. Browser DevTools را بررسی کنید
-3. API endpoints را مستقیماً تست کنید
-4. Database را مستقیماً بررسی کنید
+1. Check all the logs
+2. Check Browser DevTools
+3. Test the API endpoints directly
+4. Check the Database directly
 

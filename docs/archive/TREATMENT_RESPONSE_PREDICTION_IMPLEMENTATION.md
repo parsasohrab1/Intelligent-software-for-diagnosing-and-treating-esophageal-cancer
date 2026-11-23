@@ -1,65 +1,65 @@
-# خلاصه پیاده‌سازی پیش‌بینی پاسخ به درمان
+# Treatment Response Prediction Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Radiomics Feature Extraction ✅
-- ✅ استخراج ویژگی‌های رادیومیکس از تصاویر
+- ✅ Extracting radiomics features from images
 - ✅ First-Order Features (Mean, Std, Variance, Skewness, Kurtosis, Entropy)
 - ✅ Shape Features (Area, Perimeter, Compactness, Sphericity)
 - ✅ Texture Features (GLCM-based: Contrast, Homogeneity, Energy, Correlation)
 - ✅ Wavelet Features
 - ✅ Gradient Features
 
-**فایل‌ها:**
+**Files:**
 - `app/services/radiomics/radiomics_extractor.py`
 
 ### 2. Treatment Response Predictor ✅
-- ✅ ترکیب بیومارکرها و رادیومیکس
-- ✅ پیش‌بینی با مدل ML یا rule-based
-- ✅ محاسبه سهم هر عامل
-- ✅ شناسایی عوامل کلیدی
-- ✅ تولید توصیه‌های بالینی
-- ✅ دسته‌بندی پاسخ (High, Moderate, Low)
+- ✅ Combining biomarkers and radiomics
+- ✅ Prediction with an ML or rule-based model
+- ✅ Calculating the contribution of each factor
+- ✅ Identifying key factors
+- ✅ Generating clinical recommendations
+- ✅ Response classification (High, Moderate, Low)
 
-**فایل‌ها:**
+**Files:**
 - `app/services/treatment_response/treatment_response_predictor.py`
 
 ### 3. API Endpoints ✅
-- ✅ `POST /api/v1/treatment-response/predict` - پیش‌بینی پاسخ درمانی
-- ✅ `POST /api/v1/treatment-response/predict-with-image` - پیش‌بینی با تصویر
-- ✅ `GET /api/v1/treatment-response/patient/{patient_id}/history` - تاریخچه
+- ✅ `POST /api/v1/treatment-response/predict` - Predict treatment response
+- ✅ `POST /api/v1/treatment-response/predict-with-image` - Prediction with an image
+- ✅ `GET /api/v1/treatment-response/patient/{patient_id}/history` - History
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/treatment_response.py`
 
-## 📋 ویژگی‌های کلیدی
+## 📋 Key features
 
-### بیومارکرها
-- PD-L1 status و percentage
+### Biomarkers
+- PD-L1 status and percentage
 - MSI status
 - HER2 status
 - Mutations (TP53, PIK3CA, KRAS, etc.)
 - Copy Number Variations
 - Gene Expression
 
-### رادیومیکس
+### Radiomics
 - First-Order Statistics
 - Texture Analysis (GLCM)
 - Shape Features
 - Wavelet Transform
 - Gradient Features
 
-### پیش‌بینی
-- احتمال پاسخ (0-1)
-- دسته‌بندی (High/Moderate/Low)
+### Prediction
+- Response probability (0-1)
+- Classification (High/Moderate/Low)
 - Confidence score
-- سهم هر عامل
-- عوامل کلیدی
-- توصیه‌های بالینی
+- Contribution of each factor
+- Key factors
+- Clinical recommendations
 
 ## 🔄 Workflow
 
-### پیش‌بینی پاسخ درمانی
+### Predicting treatment response
 ```
 Patient Data → Biomarkers + Radiomics → Feature Engineering
     ↓
@@ -68,7 +68,7 @@ ML Model / Rule-Based → Response Probability
 Contribution Analysis → Key Factors → Recommendation
 ```
 
-### استخراج رادیومیکس
+### Extracting radiomics
 ```
 Medical Image → Preprocessing → Feature Extraction
     ↓
@@ -77,7 +77,7 @@ First-Order + Shape + Texture + Wavelet + Gradient
 Radiomics Features
 ```
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -105,7 +105,7 @@ Radiomics Features
 }
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### Thresholds
 ```python
@@ -114,14 +114,14 @@ TREATMENT_RESPONSE_MODERATE_THRESHOLD: float = 0.4  # 40-70% = Moderate
 # <40% = Low
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/TREATMENT_RESPONSE_PREDICTION.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Complete guide**: `docs/TREATMENT_RESPONSE_PREDICTION.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های پیش‌بینی پاسخ درمانی با موفقیت پیاده‌سازی شدند و آماده استفاده برای پیش‌بینی پاسخ بیماران به درمان نئوادجوانت هستند.
+All treatment response prediction systems were implemented successfully and are ready for use in predicting patients' response to neoadjuvant treatment.
 
 **Radiomics Extraction**: ✅  
 **Biomarker Integration**: ✅  
@@ -129,6 +129,6 @@ TREATMENT_RESPONSE_MODERATE_THRESHOLD: float = 0.4  # 40-70% = Moderate
 **ML Model Support**: ✅  
 **Clinical Recommendations**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

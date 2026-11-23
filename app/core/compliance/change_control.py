@@ -1,6 +1,6 @@
 """
 Change Control System
-سیستم کنترل تغییرات برای مدیریت تغییرات نرم‌افزار
+Change control system for managing software changes
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,37 +12,37 @@ from app.core.database import Base
 
 
 class ChangeType(str, Enum):
-    """انواع تغییر"""
-    BUG_FIX = "bug_fix"  # رفع باگ
-    FEATURE_ADDITION = "feature_addition"  # افزودن ویژگی
-    ENHANCEMENT = "enhancement"  # بهبود
-    SECURITY_PATCH = "security_patch"  # وصله امنیتی
-    PERFORMANCE_IMPROVEMENT = "performance_improvement"  # بهبود عملکرد
-    REGULATORY_UPDATE = "regulatory_update"  # به‌روزرسانی نظارتی
-    DOCUMENTATION_UPDATE = "documentation_update"  # به‌روزرسانی مستندات
+    """Change types"""
+    BUG_FIX = "bug_fix"  # bug fix
+    FEATURE_ADDITION = "feature_addition"  # feature addition
+    ENHANCEMENT = "enhancement"  # enhancement
+    SECURITY_PATCH = "security_patch"  # security patch
+    PERFORMANCE_IMPROVEMENT = "performance_improvement"  # performance improvement
+    REGULATORY_UPDATE = "regulatory_update"  # regulatory update
+    DOCUMENTATION_UPDATE = "documentation_update"  # documentation update
 
 
 class ChangePriority(str, Enum):
-    """اولویت تغییر"""
-    CRITICAL = "critical"  # بحرانی
-    HIGH = "high"  # بالا
-    MEDIUM = "medium"  # متوسط
-    LOW = "low"  # پایین
+    """Change priority"""
+    CRITICAL = "critical"  # critical
+    HIGH = "high"  # high
+    MEDIUM = "medium"  # medium
+    LOW = "low"  # low
 
 
 class ChangeStatus(str, Enum):
-    """وضعیت تغییر"""
-    REQUESTED = "requested"  # درخواست شده
-    APPROVED = "approved"  # تایید شده
-    IN_PROGRESS = "in_progress"  # در حال انجام
-    TESTING = "testing"  # در حال تست
-    COMPLETED = "completed"  # تکمیل شده
-    REJECTED = "rejected"  # رد شده
-    CANCELLED = "cancelled"  # لغو شده
+    """Change status"""
+    REQUESTED = "requested"  # requested
+    APPROVED = "approved"  # approved
+    IN_PROGRESS = "in_progress"  # in progress
+    TESTING = "testing"  # in testing
+    COMPLETED = "completed"  # completed
+    REJECTED = "rejected"  # rejected
+    CANCELLED = "cancelled"  # cancelled
 
 
 class ChangeRequest(Base):
-    """درخواست تغییر"""
+    """Change request"""
     __tablename__ = "change_requests"
 
     change_id = Column(String(50), primary_key=True)
@@ -51,10 +51,10 @@ class ChangeRequest(Base):
     priority = Column(SQLEnum(ChangePriority), nullable=False)
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
-    reason = Column(Text, nullable=True)  # دلیل تغییر
-    impact_assessment = Column(Text, nullable=True)  # ارزیابی تاثیر
-    affected_components = Column(Text, nullable=True)  # اجزای تحت تاثیر
-    risk_assessment = Column(Text, nullable=True)  # ارزیابی ریسک
+    reason = Column(Text, nullable=True)  # reason for change
+    impact_assessment = Column(Text, nullable=True)  # impact assessment
+    affected_components = Column(Text, nullable=True)  # affected components
+    risk_assessment = Column(Text, nullable=True)  # risk assessment
     status = Column(SQLEnum(ChangeStatus), nullable=False, default=ChangeStatus.REQUESTED)
     requested_by = Column(String(100), nullable=True)
     requested_date = Column(Date, nullable=False, default=date.today)
@@ -63,8 +63,8 @@ class ChangeRequest(Base):
     implementation_date = Column(Date, nullable=True)
     testing_date = Column(Date, nullable=True)
     completed_date = Column(Date, nullable=True)
-    version_from = Column(String(20), nullable=True)  # نسخه قبل
-    version_to = Column(String(20), nullable=True)  # نسخه بعد
+    version_from = Column(String(20), nullable=True)  # previous version
+    version_to = Column(String(20), nullable=True)  # next version
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
@@ -75,17 +75,17 @@ class ChangeRequest(Base):
 
 
 class ChangeApproval(Base):
-    """تایید تغییر"""
+    """Change approval"""
     __tablename__ = "change_approvals"
 
     approval_id = Column(String(50), primary_key=True)
     change_id = Column(String(50), ForeignKey("change_requests.change_id"), nullable=False)
-    approver_role = Column(String(50), nullable=False)  # نقش تاییدکننده (QA, Regulatory, etc.)
+    approver_role = Column(String(50), nullable=False)  # approver role (QA, Regulatory, etc.)
     approver_name = Column(String(100), nullable=False)
     approval_status = Column(String(20), nullable=False)  # approved, rejected, conditional
     approval_date = Column(Date, nullable=False, default=date.today)
     comments = Column(Text, nullable=True)
-    conditions = Column(Text, nullable=True)  # شرایط تایید
+    conditions = Column(Text, nullable=True)  # approval conditions
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     # Relationships
@@ -93,7 +93,7 @@ class ChangeApproval(Base):
 
 
 class ChangeTestResult(Base):
-    """نتیجه تست تغییر"""
+    """Change test result"""
     __tablename__ = "change_test_results"
 
     test_result_id = Column(String(50), primary_key=True)
@@ -111,7 +111,7 @@ class ChangeTestResult(Base):
 
 
 class DeviceHistoryRecord(Base):
-    """سابقه دستگاه (DHR)"""
+    """Device history record (DHR)"""
     __tablename__ = "device_history_records"
 
     dhr_id = Column(String(50), primary_key=True)
@@ -119,19 +119,19 @@ class DeviceHistoryRecord(Base):
     software_version = Column(String(20), nullable=False)
     release_date = Column(Date, nullable=False)
     manufacturing_date = Column(Date, nullable=True)
-    configuration = Column(Text, nullable=True)  # پیکربندی
-    test_results = Column(Text, nullable=True)  # نتایج تست
-    quality_checks = Column(Text, nullable=True)  # بررسی‌های کیفیت
-    release_approval = Column(String(100), nullable=True)  # تایید انتشار
+    configuration = Column(Text, nullable=True)  # configuration
+    test_results = Column(Text, nullable=True)  # test results
+    quality_checks = Column(Text, nullable=True)  # quality checks
+    release_approval = Column(String(100), nullable=True)  # release approval
     release_approval_date = Column(Date, nullable=True)
-    distribution_info = Column(Text, nullable=True)  # اطلاعات توزیع
+    distribution_info = Column(Text, nullable=True)  # distribution information
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
 class ChangeControl:
-    """سیستم کنترل تغییرات"""
+    """Change control system"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -145,7 +145,7 @@ class ChangeControl:
         description: Optional[str] = None,
         requested_by: Optional[str] = None
     ) -> ChangeRequest:
-        """ایجاد درخواست تغییر"""
+        """Create a change request"""
         change_id = f"CHG_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         change = ChangeRequest(
@@ -173,7 +173,7 @@ class ChangeControl:
         approval_status: str = "approved",
         comments: Optional[str] = None
     ) -> ChangeApproval:
-        """تایید تغییر"""
+        """Approve a change"""
         approval_id = f"APR_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         approval = ChangeApproval(
@@ -210,7 +210,7 @@ class ChangeControl:
         tested_by: Optional[str] = None,
         test_results: Optional[str] = None
     ) -> ChangeTestResult:
-        """ثبت نتیجه تست"""
+        """Record a test result"""
         test_result_id = f"TST_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         test_result = ChangeTestResult(
@@ -249,7 +249,7 @@ class ChangeControl:
         release_date: date,
         configuration: Optional[str] = None
     ) -> DeviceHistoryRecord:
-        """ایجاد سابقه دستگاه"""
+        """Create a device history record"""
         dhr_id = f"DHR_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         dhr = DeviceHistoryRecord(
@@ -267,7 +267,7 @@ class ChangeControl:
         return dhr
 
     def get_change_summary(self) -> Dict:
-        """خلاصه تغییرات"""
+        """Change summary"""
         all_changes = self.db.query(ChangeRequest).all()
         
         summary = {

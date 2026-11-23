@@ -1,6 +1,6 @@
 """
 Explainable AI Service
-سرویس توضیح‌پذیری برای مدل‌های ML
+Explainability service for ML models
 """
 import logging
 from typing import Dict, Optional, List, Any, Union
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 class ExplainableAIService:
-    """سرویس Explainable AI برای توضیح تصمیم‌گیری مدل"""
+    """Explainable AI service to explain the model's decision-making"""
 
     def __init__(self):
         self.registry = ModelRegistry()
@@ -28,17 +28,17 @@ class ExplainableAIService:
         layer_name: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        توضیح پیش‌بینی برای تصویر
+        Explain the prediction for an image
         
         Args:
-            model_id: شناسه مدل
-            image: تصویر ورودی
-            method: روش توضیح‌پذیری
-            target_class: کلاس هدف (اگر None، از کلاس پیش‌بینی شده استفاده می‌شود)
-            layer_name: نام لایه برای Grad-CAM
+            model_id: model ID
+            image: input image
+            method: explainability method
+            target_class: target class (if None, the predicted class is used)
+            layer_name: layer name for Grad-CAM
             
         Returns:
-            توضیحات شامل saliency map و اطلاعات مرتبط
+            Explanations including the saliency map and related information
         """
         try:
             # Load model
@@ -111,15 +111,15 @@ class ExplainableAIService:
         method: SaliencyMethod = SaliencyMethod.GRAD_CAM
     ) -> List[Dict[str, Any]]:
         """
-        توضیح پیش‌بینی‌ها برای چند تصویر
+        Explain predictions for multiple images
         
         Args:
-            model_id: شناسه مدل
-            images: لیست تصاویر
-            method: روش توضیح‌پذیری
+            model_id: model ID
+            images: list of images
+            method: explainability method
             
         Returns:
-            لیست توضیحات
+            List of explanations
         """
         results = []
         for i, image in enumerate(images):
@@ -140,15 +140,15 @@ class ExplainableAIService:
         methods: List[SaliencyMethod]
     ) -> Dict[str, Any]:
         """
-        مقایسه توضیحات با روش‌های مختلف
+        Compare explanations using different methods
         
         Args:
-            model_id: شناسه مدل
-            image: تصویر ورودی
-            methods: لیست روش‌های توضیح‌پذیری
+            model_id: model ID
+            image: input image
+            methods: list of explainability methods
             
         Returns:
-            مقایسه توضیحات
+            Comparison of explanations
         """
         explanations = {}
         
@@ -168,7 +168,7 @@ class ExplainableAIService:
         }
 
     def _load_model(self, model_info: Dict) -> Optional[Any]:
-        """بارگذاری مدل"""
+        """Load the model"""
         try:
             model_path = model_info.get("model_path")
             model_type = model_info.get("model_type")
@@ -209,7 +209,7 @@ class ExplainableAIService:
             return None
 
     def _get_prediction_info(self, model: Any, image: np.ndarray) -> Dict:
-        """دریافت اطلاعات پیش‌بینی"""
+        """Get prediction information"""
         try:
             # Preprocess image
             if hasattr(model, 'predict'):
@@ -241,7 +241,7 @@ class ExplainableAIService:
             }
 
     def _preprocess_for_model(self, model: Any, image: np.ndarray) -> np.ndarray:
-        """پیش‌پردازش تصویر برای مدل"""
+        """Preprocess the image for the model"""
         import cv2
         
         # Resize if needed
@@ -255,7 +255,7 @@ class ExplainableAIService:
         return np.expand_dims(image, axis=0)
 
     def _extract_regions_of_interest(self, saliency_map: Optional[List]) -> List[Dict]:
-        """استخراج مناطق مورد علاقه از saliency map"""
+        """Extract regions of interest from the saliency map"""
         if saliency_map is None:
             return []
         
@@ -293,7 +293,7 @@ class ExplainableAIService:
         saliency_map: Optional[List],
         threshold: float = 0.5
     ) -> List[Dict]:
-        """شناسایی مناطق با اطمینان بالا"""
+        """Identify high-confidence regions"""
         if saliency_map is None:
             return []
         
@@ -326,7 +326,7 @@ class ExplainableAIService:
             return []
 
     def _compare_saliency_maps(self, explanations: Dict[str, Dict]) -> Dict:
-        """مقایسه saliency maps مختلف"""
+        """Compare different saliency maps"""
         try:
             # Extract saliency maps
             maps = {}

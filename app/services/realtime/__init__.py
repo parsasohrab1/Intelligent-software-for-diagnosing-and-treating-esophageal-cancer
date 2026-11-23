@@ -1,6 +1,6 @@
 """
 Real-Time Processing Module
-ماژول پردازش بلادرنگ برای استفاده در اتاق آندوسکوپی
+Real-time processing module for use in the endoscopy room
 """
 from app.services.realtime.video_processor import (
     VideoFrameProcessor,

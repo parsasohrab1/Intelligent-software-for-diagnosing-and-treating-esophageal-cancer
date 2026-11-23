@@ -1,106 +1,106 @@
-# راهنمای سریع: تولید داده بیماران
+# Quick Guide: Generating Patient Data
 
-## ⚠️ مشکل: "هیچ بیماری یافت نشد"
+## ⚠️ Problem: "No patients found"
 
-برای نمایش بیماران در لیست، باید داده تولید کنید.
+To show patients in the list, you need to generate data.
 
-## 🚀 راه‌حل سریع
+## 🚀 Quick solution
 
-### مرحله 1: Docker Desktop را باز کنید
+### Step 1: Open Docker Desktop
 
-1. **Docker Desktop را اجرا کنید:**
-   - از Start Menu: `Docker Desktop` را جستجو کنید
-   - یا از system tray (کنار ساعت) روی آیکون Docker کلیک کنید
+1. **Launch Docker Desktop:**
+   - From the Start Menu: search for `Docker Desktop`
+   - Or click the Docker icon in the system tray (next to the clock)
 
-2. **منتظر بمانید:**
-   - Docker Desktop باید کاملاً راه‌اندازی شود
-   - آیکون Docker در system tray باید سبز شود
-   - این ممکن است 1-2 دقیقه طول بکشد
+2. **Wait:**
+   - Docker Desktop must finish starting up completely
+   - The Docker icon in the system tray should turn green
+   - This may take 1-2 minutes
 
-### مرحله 2: PostgreSQL را راه‌اندازی کنید
+### Step 2: Start PostgreSQL
 
-در PowerShell یا Terminal:
+In PowerShell or Terminal:
 
 ```powershell
 docker-compose up -d postgres
 ```
 
-**⏱️ صبر کنید:** 30 ثانیه تا PostgreSQL کاملاً آماده شود
+**⏱️ Wait:** 30 seconds until PostgreSQL is fully ready
 
-### مرحله 3: دیتابیس را Initialize کنید
+### Step 3: Initialize the database
 
 ```powershell
 python scripts/init_database.py
 ```
 
-این دستور جداول دیتابیس را ایجاد می‌کند.
+This command creates the database tables.
 
-### مرحله 4: داده تولید کنید
+### Step 4: Generate data
 
 ```powershell
 python scripts/generate_and_display_mri_data.py
 ```
 
-این اسکریپت:
-- ✅ 50 بیمار تولید می‌کند
-- ✅ 40% از بیماران سرطان دارند (20 بیمار)
-- ✅ 60% از بیماران عادی هستند (30 بیمار)
-- ✅ شامل داده‌های MRI می‌شود
-- ✅ همه داده‌ها را در دیتابیس ذخیره می‌کند
+This script:
+- ✅ Generates 50 patients
+- ✅ 40% of the patients have cancer (20 patients)
+- ✅ 60% of the patients are normal (30 patients)
+- ✅ Includes MRI data
+- ✅ Saves all the data in the database
 
-## ✅ نتیجه
+## ✅ Result
 
-پس از انجام این مراحل:
-- صفحه **Patients** لیست 50 بیمار را نمایش می‌دهد
-- **Dashboard** آمار بیماران را نمایش می‌دهد
-- می‌توانید بیماران را جستجو و مشاهده کنید
+After completing these steps:
+- The **Patients** page shows a list of 50 patients
+- The **Dashboard** shows patient statistics
+- You can search and view patients
 
-## 🔍 بررسی داده‌ها
+## 🔍 Checking the data
 
-برای بررسی اینکه داده تولید شده:
+To check that the data has been generated:
 
 ```powershell
-# بررسی تعداد بیماران
-python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print(f'تعداد بیماران: {len(r.json())}')"
+# Check the number of patients
+python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print(f'Number of patients: {len(r.json())}')"
 ```
 
-یا مستقیماً در Frontend:
-- به صفحه **Patients** بروید
-- لیست بیماران باید نمایش داده شود
+Or directly in the Frontend:
+- Go to the **Patients** page
+- The list of patients should be displayed
 
-## ❌ مشکلات رایج
+## ❌ Common problems
 
-### خطا: "Docker Desktop is not running"
-**راه‌حل:** Docker Desktop را باز کنید و منتظر بمانید تا راه‌اندازی شود.
+### Error: "Docker Desktop is not running"
+**Solution:** Open Docker Desktop and wait for it to start.
 
-### خطا: "Connection refused" در PostgreSQL
-**راه‌حل:** 
-1. بررسی کنید Docker Desktop در حال اجرا است
-2. `docker-compose up -d postgres` را دوباره اجرا کنید
-3. 30 ثانیه صبر کنید
+### Error: "Connection refused" in PostgreSQL
+**Solution:**
+1. Check that Docker Desktop is running
+2. Run `docker-compose up -d postgres` again
+3. Wait 30 seconds
 
-### خطا: "Table does not exist"
-**راه‌حل:** 
+### Error: "Table does not exist"
+**Solution:**
 ```powershell
 python scripts/init_database.py
 ```
 
-## 📝 دستورات کامل (کپی-پیست)
+## 📝 Full commands (copy-paste)
 
 ```powershell
-# 1. راه‌اندازی PostgreSQL
+# 1. Start PostgreSQL
 docker-compose up -d postgres
 
-# 2. صبر کنید (30 ثانیه)
+# 2. Wait (30 seconds)
 Start-Sleep -Seconds 30
 
-# 3. Initialize دیتابیس
+# 3. Initialize the database
 python scripts/init_database.py
 
-# 4. تولید داده
+# 4. Generate data
 python scripts/generate_and_display_mri_data.py
 ```
 
-## 🎯 نکته مهم
+## 🎯 Important note
 
-**Docker Desktop باید همیشه در حال اجرا باشد** تا PostgreSQL کار کند. اگر Docker Desktop را ببندید، PostgreSQL هم متوقف می‌شود و داده‌ها در دسترس نخواهند بود.
+**Docker Desktop must always be running** for PostgreSQL to work. If you close Docker Desktop, PostgreSQL stops too and the data will not be available.

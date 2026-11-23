@@ -1,6 +1,6 @@
 """
 Edge Computing Support
-پشتیبانی از Edge Computing برای پردازش در لبه
+Edge Computing support for processing at the edge
 """
 import os
 import logging
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 class EdgeDeviceType(str, Enum):
-    """انواع دستگاه‌های Edge"""
+    """Edge device types"""
     NVIDIA_JETSON = "nvidia_jetson"
     INTEL_NUC = "intel_nuc"
     RASPBERRY_PI = "raspberry_pi"
@@ -23,7 +23,7 @@ class EdgeDeviceType(str, Enum):
 
 
 class EdgeComputingManager:
-    """مدیریت Edge Computing"""
+    """Edge Computing management"""
 
     def __init__(self):
         self.device_type = self._detect_edge_device()
@@ -31,7 +31,7 @@ class EdgeComputingManager:
         logger.info(f"Edge device detected: {self.device_type.value}")
 
     def _detect_edge_device(self) -> EdgeDeviceType:
-        """تشخیص نوع دستگاه Edge"""
+        """Detect the Edge device type"""
         # Check for NVIDIA Jetson
         if os.path.exists("/etc/nv_tegra_release"):
             return EdgeDeviceType.NVIDIA_JETSON
@@ -58,7 +58,7 @@ class EdgeComputingManager:
         return EdgeDeviceType.UNKNOWN
 
     def _get_optimization_config(self) -> Dict:
-        """دریافت تنظیمات بهینه‌سازی برای دستگاه"""
+        """Get the optimization settings for the device"""
         configs = {
             EdgeDeviceType.NVIDIA_JETSON: {
                 "use_tensorrt": True,
@@ -107,14 +107,14 @@ class EdgeComputingManager:
 
     def optimize_model_for_edge(self, model: Any, model_format: str = "tensorflow") -> Optional[Any]:
         """
-        بهینه‌سازی مدل برای Edge Computing
+        Optimize the model for Edge Computing
         
         Args:
-            model: مدل ML
-            model_format: فرمت مدل (tensorflow, pytorch, onnx)
+            model: ML model
+            model_format: model format (tensorflow, pytorch, onnx)
             
         Returns:
-            مدل بهینه‌سازی شده
+            Optimized model
         """
         config = self.optimization_config
         
@@ -140,7 +140,7 @@ class EdgeComputingManager:
         return model
 
     def _optimize_with_tensorrt(self, model: Any, model_format: str) -> Optional[Any]:
-        """بهینه‌سازی با TensorRT (NVIDIA Jetson)"""
+        """Optimize with TensorRT (NVIDIA Jetson)"""
         try:
             import tensorrt as trt
             # TensorRT optimization logic
@@ -152,7 +152,7 @@ class EdgeComputingManager:
             return None
 
     def _optimize_with_edgetpu(self, model: Any, model_format: str) -> Optional[Any]:
-        """بهینه‌سازی با Edge TPU (Google Coral)"""
+        """Optimize with Edge TPU (Google Coral)"""
         try:
             # Edge TPU optimization logic
             logger.info("Optimizing model for Edge TPU")
@@ -163,7 +163,7 @@ class EdgeComputingManager:
             return None
 
     def _optimize_with_tflite(self, model: Any, model_format: str) -> Optional[Any]:
-        """بهینه‌سازی با TensorFlow Lite"""
+        """Optimize with TensorFlow Lite"""
         try:
             import tensorflow as tf
             
@@ -182,7 +182,7 @@ class EdgeComputingManager:
         return None
 
     def _optimize_with_metal(self, model: Any, model_format: str) -> Optional[Any]:
-        """بهینه‌سازی با Metal (Apple Silicon)"""
+        """Optimize with Metal (Apple Silicon)"""
         try:
             import tensorflow as tf
             # Metal optimization for Apple Silicon
@@ -194,7 +194,7 @@ class EdgeComputingManager:
             return None
 
     def _optimize_with_openvino(self, model: Any, model_format: str) -> Optional[Any]:
-        """بهینه‌سازی با OpenVINO (Intel)"""
+        """Optimize with OpenVINO (Intel)"""
         try:
             from openvino import runtime as ov
             # OpenVINO optimization logic
@@ -206,7 +206,7 @@ class EdgeComputingManager:
             return None
 
     def get_device_info(self) -> Dict:
-        """دریافت اطلاعات دستگاه"""
+        """Get device information"""
         return {
             "device_type": self.device_type.value,
             "platform": platform.platform(),

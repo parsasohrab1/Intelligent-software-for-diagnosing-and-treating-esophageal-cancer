@@ -1,85 +1,85 @@
-# پیشنهادات به‌روزرسانی و چک‌لیست فایل‌ها
+# Update Suggestions and File Checklist
 
-این سند نتیجهٔ بررسی کامل کدبیس برای هماهنگی فایل‌ها و پیشنهادات به‌روزرسانی است.
+This document is the result of a full codebase review for file consistency and update suggestions.
 
 ---
 
-## ۱. وضعیت فعلی و اصلاحات انجام‌شده
+## 1. Current status and corrections made
 
-### ۱.۱ Cache Warming Service (`app/services/cache_warming_service.py`)
+### 1.1 Cache Warming Service (`app/services/cache_warming_service.py`)
 
-| مورد | وضعیت قبل | اصلاح |
+| Item | Status before | Correction |
 |------|-----------|--------|
-| `_load_dashboard_stats` | استفاده از `Patient.id` و `ImagingStudy` | مدل Patient فقط `patient_id` (PK) دارد؛ مدل تصویربرداری `ImagingData` است نه `ImagingStudy`. به `func.count(Patient.patient_id)` و `func.count(ImagingData.image_id)` تغییر داده شد. |
-| `_load_patients_list` | استفاده از `p.id` و `first_name`/`last_name` | مدل Patient فیلد `id` و نام جداگانه ندارد. به `p.patient_id` و نمایش `"Patient {patient_id}"` و وضعیت بر اساس `has_cancer` تغییر داده شد. |
-| `_load_synthetic_stats` | استفاده از `SyntheticDataGenerator` و `get_statistics` | کلاس واقعی `EsophagealCancerSyntheticData` است و متد `get_statistics` ندارد. با کوئری مستقیم روی Patient و ImagingData و برگرداندن آمار جایگزین شد. |
-| `_load_health_metrics` | استفاده از `HealthChecker` و `get_quick_status` | کلاس واقعی `HealthCheckService` است و متد `get_quick_status` وجود ندارد. به `HealthCheckService().get_readiness()` تغییر داده شد. |
+| `_load_dashboard_stats` | Used `Patient.id` and `ImagingStudy` | The Patient model has only `patient_id` (PK); the imaging model is `ImagingData`, not `ImagingStudy`. Changed to `func.count(Patient.patient_id)` and `func.count(ImagingData.image_id)`. |
+| `_load_patients_list` | Used `p.id` and `first_name`/`last_name` | The Patient model has no `id` field and no separate name. Changed to `p.patient_id`, displaying `"Patient {patient_id}"` and the status based on `has_cancer`. |
+| `_load_synthetic_stats` | Used `SyntheticDataGenerator` and `get_statistics` | The actual class is `EsophagealCancerSyntheticData` and it has no `get_statistics` method. Replaced with a direct query on Patient and ImagingData that returns the statistics. |
+| `_load_health_metrics` | Used `HealthChecker` and `get_quick_status` | The actual class is `HealthCheckService` and the `get_quick_status` method does not exist. Changed to `HealthCheckService().get_readiness()`. |
 
-### ۱.۲ Database Indexes (`app/core/database_indexes.py`)
+### 1.2 Database Indexes (`app/core/database_indexes.py`)
 
-- **Import اضافی:** `inspect` از sqlalchemy استفاده نمی‌شد → حذف شد.
-- **فراخوانی در startup:** ماژول فقط توابع ایجاد ایندکس را تعریف می‌کرد و در startup صدا زده نمی‌شد → در `app/main.py` داخل lifespan تابع `initialize_indexes()` فراخوانی شد.
+- **Extra import:** `inspect` from sqlalchemy was unused → removed.
+- **Call at startup:** The module only defined the index creation functions and was not called at startup → the `initialize_indexes()` function is now called in `app/main.py` inside the lifespan.
 
-### ۱.۳ Main (`app/main.py`)
+### 1.3 Main (`app/main.py`)
 
-- در رویداد startup، بعد از `init_db()` فراخوانی `initialize_indexes()` اضافه شد تا ایندکس‌های استراتژیک (از جمله partial indexes در PostgreSQL) پس از ایجاد جداول ساخته شوند.
+- In the startup event, after `init_db()`, a call to `initialize_indexes()` was added so that the strategic indexes (including partial indexes in PostgreSQL) are built after the tables are created.
 
 ---
 
-## ۲. چک‌لیست فایل‌های مرتبط با قابلیت‌های اضافه‌شده
+## 2. Checklist of files related to the added capabilities
 
-| فایل | نقش | وضعیت |
+| File | Role | Status |
 |------|-----|--------|
-| `app/core/config.py` | تنظیمات Cache و Cache Warming | ✅ تنظیمات CACHE_* و CACHE_TTL_* وجود دارد |
-| `app/core/advanced_cache.py` | کش چندسطحی (L1/L2)، فشرده‌سازی، دکوراتور `ml_cached` | ✅ پیاده‌سازی کامل |
-| `app/core/cache.py` | کش قدیمی فقط Redis | ✅ برای سازگاری با عقب ماندگی نگه داشته شده؛ endpointها هنوز از CacheManager استفاده می‌کنند |
-| `app/core/redis_client.py` | اتصال Redis | ✅ بدون تغییر |
-| `app/core/database_indexes.py` | ایندکس استراتژیک، partial indexes، گزارش سلامت | ✅ اصلاح import و فراخوانی از main |
-| `app/services/cache_warming_service.py` | گرم کردن کش برای endpointهای پرتردد | ✅ اصلاح مدل‌ها و سرویس سلامت و آمار |
-| `app/main.py` | Startup: init_db، initialize_indexes، cache warming | ✅ فراخوانی initialize_indexes و cache warming اضافه شده |
-| `app/models/patient.py` | ایندکس روی has_cancer، created_at، age، و غیره | ✅ `__table_args__` با Indexها |
-| `app/models/imaging_data.py` | ایندکس روی patient_id، modality، date | ✅ `__table_args__` با Indexها |
-| `app/models/clinical_data.py` | ایندکس روی patient_id، TNM، tumor_location | ✅ `__table_args__` با Indexها |
-| `app/models/treatment_data.py` | ایندکس روی patient_id، response، survival، dates | ✅ `__table_args__` با Indexها |
-| `app/models/genomic_data.py` | ایندکس روی patient_id، pdl1، msi، platform | ✅ `__table_args__` با Indexها (به‌روزرسانی شده) |
+| `app/core/config.py` | Cache and Cache Warming settings | ✅ The CACHE_* and CACHE_TTL_* settings exist |
+| `app/core/advanced_cache.py` | Multi-level cache (L1/L2), compression, the `ml_cached` decorator | ✅ Fully implemented |
+| `app/core/cache.py` | Old Redis-only cache | ✅ Kept for backward compatibility; endpoints still use CacheManager |
+| `app/core/redis_client.py` | Redis connection | ✅ Unchanged |
+| `app/core/database_indexes.py` | Strategic indexes, partial indexes, health report | ✅ Import fixed and called from main |
+| `app/services/cache_warming_service.py` | Warming the cache for high-traffic endpoints | ✅ Models, health service and statistics fixed |
+| `app/main.py` | Startup: init_db, initialize_indexes, cache warming | ✅ initialize_indexes and cache warming calls added |
+| `app/models/patient.py` | Indexes on has_cancer, created_at, age, etc. | ✅ `__table_args__` with Indexes |
+| `app/models/imaging_data.py` | Indexes on patient_id, modality, date | ✅ `__table_args__` with Indexes |
+| `app/models/clinical_data.py` | Indexes on patient_id, TNM, tumor_location | ✅ `__table_args__` with Indexes |
+| `app/models/treatment_data.py` | Indexes on patient_id, response, survival, dates | ✅ `__table_args__` with Indexes |
+| `app/models/genomic_data.py` | Indexes on patient_id, pdl1, msi, platform | ✅ `__table_args__` with Indexes (updated) |
 
 ---
 
-## ۳. پیشنهادات به‌روزرسانی بعدی
+## 3. Next update suggestions
 
-### ۳.۱ یکپارچه‌سازی کش در API
+### 3.1 Cache integration in the API
 
-- **وضعیت:** endpointهای `patients`، `ml_models`، `synthetic_data` از `app.core.cache.CacheManager` (فقط Redis) استفاده می‌کنند.
-- **پیشنهاد:** برای endpointهای پرتردد (مثلاً dashboard، لیست بیماران، لیست مدل‌ها) استفاده از `app.core.advanced_cache.get_cache_manager()` (کش چندسطحی + فشرده‌سازی) در نظر گرفته شود.
-- **فایل‌ها:** `app/api/v1/endpoints/patients.py`, `app/api/v1/endpoints/ml_models.py`, `app/api/v1/endpoints/synthetic_data.py`.
+- **Status:** The `patients`, `ml_models` and `synthetic_data` endpoints use `app.core.cache.CacheManager` (Redis only).
+- **Suggestion:** For high-traffic endpoints (for example dashboard, patient list, model list), consider using `app.core.advanced_cache.get_cache_manager()` (multi-level cache + compression).
+- **Files:** `app/api/v1/endpoints/patients.py`, `app/api/v1/endpoints/ml_models.py`, `app/api/v1/endpoints/synthetic_data.py`.
 
-### ۳.۲ ایندکس در سطح مدل برای treatment و genomic
+### 3.2 Model-level indexes for treatment and genomic
 
-- **وضعیت:** ایندکس‌های `treatment_data` و `genomic_data` در مدل‌ها با `__table_args__` تعریف شده‌اند (treatment_data از قبل، genomic_data در این به‌روزرسانی اضافه شد). ماژول `app.core.database_indexes` همچنان برای partial indexes (مثلاً `ix_treatment_complications` با `WHERE treatment_complications = true`) و ایندکس‌های اضافی در PostgreSQL، و برای `create_all_indexes` / گزارش سلامت ایندکس مفید است.
+- **Status:** The `treatment_data` and `genomic_data` indexes are defined in the models with `__table_args__` (treatment_data previously, genomic_data added in this update). The `app.core.database_indexes` module is still useful for partial indexes (for example `ix_treatment_complications` with `WHERE treatment_complications = true`) and additional indexes in PostgreSQL, and for `create_all_indexes` / the index health report.
 
-### ۳.۳ Read Replicas
+### 3.3 Read Replicas
 
-- **وضعیت:** پیاده‌سازی شده. در `app/core/config.py` تنظیم اختیاری `DATABASE_READ_REPLICA_URL` اضافه شده؛ در `app/core/database.py` موتور و session جدا برای خواندن (`read_engine`, `SessionLocalRead`, `get_read_db`) تعریف شده و در صورت تنظیم replica، کوئری‌های فقط-خواندنی از آن استفاده می‌کنند.
-- **استفاده:** در production با تنظیم env مثلاً `DATABASE_READ_REPLICA_URL=postgresql://user:pass@replica-host:5432/db` داشبورد، آمار، گزارش‌ها و لیست‌های فقط-خواندنی از replica استفاده می‌کنند. در صورت عدم تنظیم، همان primary استفاده می‌شود.
+- **Status:** Implemented. The optional `DATABASE_READ_REPLICA_URL` setting was added in `app/core/config.py`; a separate engine and session for reading (`read_engine`, `SessionLocalRead`, `get_read_db`) are defined in `app/core/database.py`, and when a replica is configured, read-only queries use it.
+- **Usage:** In production, by setting the env, for example `DATABASE_READ_REPLICA_URL=postgresql://user:pass@replica-host:5432/db`, the dashboard, statistics, reports and read-only lists use the replica. If it is not set, the primary is used.
 
-### ۳.۴ API برای وضعیت کش و ایندکس
+### 3.4 API for cache and index status
 
-- **وضعیت:** پیاده‌سازی شده. در `app/api/v1/endpoints/admin.py` دو endpoint تعریف شده‌اند:
-  - **GET /api/v1/admin/cache/stats** — آمار کش چندسطحی (L1، L2، فشرده‌سازی و نسبت hit).
-  - **GET /api/v1/admin/database/index-health** — گزارش سلامت ایندکس (`get_index_health_report`: وضعیت ایندکس‌های استراتژیک، پوشش، و در PostgreSQL تحلیل استفاده).
+- **Status:** Implemented. Two endpoints are defined in `app/api/v1/endpoints/admin.py`:
+  - **GET /api/v1/admin/cache/stats** — Multi-level cache statistics (L1, L2, compression and hit ratio).
+  - **GET /api/v1/admin/database/index-health** — Index health report (`get_index_health_report`: status of the strategic indexes, coverage, and, in PostgreSQL, usage analysis).
 
-### ۳.۵ تست‌ها
+### 3.5 Tests
 
-- **وضعیت:** پیاده‌سازی شده.
-  - **`tests/test_cache_warming_service.py`:** تست واحد برای `CacheWarmingService` با mock برای DB و Redis (ثبت warmerها، `warm_startup`، `get_warming_status`، `get_cache_stats`، `_load_cds_services`، غیرفعال بودن با `CACHE_WARMING_ENABLED=False`).
-  - **`tests/test_database_indexes.py`:** تست برای `create_all_indexes` با SQLite در حافظه، `create_index_sql`، `get_database_type`، و ساختار `get_index_health_report`.
+- **Status:** Implemented.
+  - **`tests/test_cache_warming_service.py`:** Unit test for `CacheWarmingService` with mocks for the DB and Redis (registering warmers, `warm_startup`, `get_warming_status`, `get_cache_stats`, `_load_cds_services`, being disabled with `CACHE_WARMING_ENABLED=False`).
+  - **`tests/test_database_indexes.py`:** Tests for `create_all_indexes` with in-memory SQLite, `create_index_sql`, `get_database_type`, and the structure of `get_index_health_report`.
 
 ---
 
-## ۴. خلاصه اصلاحات اعمال‌شده در این به‌روزرسانی
+## 4. Summary of corrections applied in this update
 
-1. **cache_warming_service.py:** اصلاح ارجاع به مدل‌ها و سرویس‌ها (Patient/ImagingData، patient_id، HealthCheckService، آمار synthetic با کوئری مستقیم).
-2. **database_indexes.py:** حذف import استفاده‌نشده `inspect`.
-3. **main.py:** فراخوانی `initialize_indexes()` در lifespan هنگام startup.
+1. **cache_warming_service.py:** Fixed references to models and services (Patient/ImagingData, patient_id, HealthCheckService, synthetic statistics with a direct query).
+2. **database_indexes.py:** Removed the unused `inspect` import.
+3. **main.py:** Call to `initialize_indexes()` in the lifespan at startup.
 
-با این تغییرات، گرم کردن کش و ایجاد ایندکس‌های استراتژیک با مدل‌ها و سرویس‌های فعلی سازگار شده و در راه‌اندازی اپلیکیشن اجرا می‌شوند.
+With these changes, cache warming and the creation of strategic indexes are compatible with the current models and services and run on application startup.

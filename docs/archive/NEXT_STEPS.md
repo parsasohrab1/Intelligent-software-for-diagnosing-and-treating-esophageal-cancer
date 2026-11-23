@@ -1,70 +1,70 @@
-# مراحل بعدی توسعه - INEsCape
+# Next Development Steps - INEsCape
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
-### 1. تکمیل TODO Item
-- ✅ Readiness endpoint تکمیل شد
-- ✅ Database connectivity checks اضافه شد
-- ✅ Health checks برای PostgreSQL, MongoDB, Redis
+### 1. Complete the TODO Item
+- ✅ The Readiness endpoint was completed
+- ✅ Database connectivity checks were added
+- ✅ Health checks for PostgreSQL, MongoDB, Redis
 
-### 2. مستندات توسعه
-- ✅ `CONTINUOUS_DEVELOPMENT_PLAN.md` - برنامه توسعه مداوم
-- ✅ `DEVELOPMENT_ROADMAP.md` - نقشه راه توسعه
-- ✅ `NEXT_STEPS.md` - این فایل
+### 2. Development documentation
+- ✅ `CONTINUOUS_DEVELOPMENT_PLAN.md` - Continuous development plan
+- ✅ `DEVELOPMENT_ROADMAP.md` - Development roadmap
+- ✅ `NEXT_STEPS.md` - This file
 
-## 🎯 اولویت‌های بعدی
+## 🎯 Next priorities
 
-### فوری (این هفته)
+### Immediate (this week)
 
-1. **تست Readiness Endpoint**
+1. **Test the Readiness Endpoint**
    ```bash
-   # بعد از راه‌اندازی services
+   # After starting the services
    curl http://localhost:8000/ready
    ```
 
-2. **افزایش Test Coverage**
-   - هدف: 50% → 80%
-   - فایل: `tests/`
-   - زمان: 2-3 روز
+2. **Increase Test Coverage**
+   - Goal: 50% → 80%
+   - File: `tests/`
+   - Time: 2-3 days
 
-3. **بهبود Error Handling**
-   - اضافه کردن custom exceptions
-   - بهبود error messages
-   - فایل: `app/core/exceptions.py`
+3. **Improve Error Handling**
+   - Add custom exceptions
+   - Improve error messages
+   - File: `app/core/exceptions.py`
 
-### کوتاه‌مدت (این ماه)
+### Short term (this month)
 
-1. **اضافه کردن Rate Limiting**
-   - جلوگیری از abuse
-   - فایل: `app/middleware/rate_limiter.py`
-   - زمان: 1 روز
+1. **Add Rate Limiting**
+   - Prevent abuse
+   - File: `app/middleware/rate_limiter.py`
+   - Time: 1 day
 
-2. **بهبود Performance**
-   - اضافه کردن caching
-   - بهینه‌سازی queries
-   - زمان: 3-5 روز
+2. **Improve Performance**
+   - Add caching
+   - Optimize queries
+   - Time: 3-5 days
 
-3. **بهبود Security**
-   - اضافه کردن security headers
-   - بهبود input validation
-   - زمان: 2-3 روز
+3. **Improve Security**
+   - Add security headers
+   - Improve input validation
+   - Time: 2-3 days
 
-### میان‌مدت (1-3 ماه)
+### Medium term (1-3 months)
 
 1. **Real-time Features**
    - WebSocket support
    - Real-time notifications
-   - زمان: 1-2 هفته
+   - Time: 1-2 weeks
 
 2. **Advanced Analytics**
    - Time-series analysis
    - Predictive dashboard
-   - زمان: 2-3 هفته
+   - Time: 2-3 weeks
 
-3. **بهبود Frontend**
-   - اضافه کردن charts
-   - بهبود UX
-   - زمان: 2-3 هفته
+3. **Improve the Frontend**
+   - Add charts
+   - Improve UX
+   - Time: 2-3 weeks
 
 ## 📋 Task List
 
@@ -88,27 +88,27 @@
 - [ ] Mobile app
 - [ ] Multi-tenant support
 
-## 🛠️ دستورات مفید
+## 🛠️ Useful commands
 
-### تست Readiness Endpoint
+### Test the Readiness Endpoint
 ```bash
-# بعد از راه‌اندازی services
+# After starting the services
 curl http://localhost:8000/ready
 ```
 
-### اجرای Tests
+### Running Tests
 ```bash
-# تمام tests
+# All tests
 pytest -v
 
-# با coverage
+# With coverage
 pytest --cov=app --cov-report=html
 
-# فقط unit tests
+# Unit tests only
 pytest -m unit
 ```
 
-### بررسی Code Quality
+### Checking Code Quality
 ```bash
 # Linting
 flake8 app/
@@ -120,13 +120,13 @@ black app/
 mypy app/
 ```
 
-## 📚 منابع
+## 📚 Resources
 
-- [CONTINUOUS_DEVELOPMENT_PLAN.md](CONTINUOUS_DEVELOPMENT_PLAN.md) - برنامه کامل
-- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) - نقشه راه
-- [TESTING_GUIDE.md](TESTING_GUIDE.md) - راهنمای تست
+- [CONTINUOUS_DEVELOPMENT_PLAN.md](CONTINUOUS_DEVELOPMENT_PLAN.md) - Complete plan
+- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) - Roadmap
+- [TESTING_GUIDE.md](TESTING_GUIDE.md) - Testing guide
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

@@ -1,6 +1,6 @@
 """
 Saliency Maps and Heatmaps for Explainable AI
-نقشه‌های برجستگی برای توضیح تصمیم‌گیری مدل
+Saliency maps for explaining the model's decision-making
 """
 import logging
 import numpy as np
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class SaliencyMethod(str, Enum):
-    """روش‌های تولید Saliency Map"""
+    """Saliency Map generation methods"""
     GRAD_CAM = "grad_cam"  # Gradient-weighted Class Activation Mapping
     GRAD_CAM_PLUS_PLUS = "grad_cam_plus_plus"
     LIME = "lime"  # Local Interpretable Model-agnostic Explanations
@@ -24,7 +24,7 @@ class SaliencyMethod(str, Enum):
 
 
 class SaliencyMapGenerator:
-    """تولید نقشه‌های برجستگی برای تصاویر"""
+    """Generate saliency maps for images"""
 
     def __init__(self, method: SaliencyMethod = SaliencyMethod.GRAD_CAM):
         self.method = method
@@ -37,16 +37,16 @@ class SaliencyMapGenerator:
         layer_name: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        تولید نقشه برجستگی
+        Generate a saliency map
         
         Args:
-            model: مدل ML (TensorFlow/Keras یا PyTorch)
-            image: تصویر ورودی
-            target_class: کلاس هدف (اگر None، از کلاس پیش‌بینی شده استفاده می‌شود)
-            layer_name: نام لایه برای Grad-CAM (اگر None، آخرین لایه convolutional استفاده می‌شود)
+            model: ML model (TensorFlow/Keras or PyTorch)
+            image: input image
+            target_class: target class (if None, the predicted class is used)
+            layer_name: layer name for Grad-CAM (if None, the last convolutional layer is used)
             
         Returns:
-            نقشه برجستگی و اطلاعات مرتبط
+            Saliency map and related information
         """
         try:
             if self.method == SaliencyMethod.GRAD_CAM:
@@ -78,7 +78,7 @@ class SaliencyMapGenerator:
         target_class: Optional[int] = None,
         layer_name: Optional[str] = None
     ) -> Dict[str, Any]:
-        """تولید Grad-CAM"""
+        """Generate Grad-CAM"""
         try:
             # Detect framework
             is_tensorflow = self._is_tensorflow_model(model)
@@ -101,7 +101,7 @@ class SaliencyMapGenerator:
         target_class: Optional[int],
         layer_name: Optional[str]
     ) -> Dict[str, Any]:
-        """Grad-CAM برای TensorFlow/Keras"""
+        """Grad-CAM for TensorFlow/Keras"""
         try:
             import tensorflow as tf
             from tensorflow import keras
@@ -185,7 +185,7 @@ class SaliencyMapGenerator:
         target_class: Optional[int],
         layer_name: Optional[str]
     ) -> Dict[str, Any]:
-        """Grad-CAM برای PyTorch"""
+        """Grad-CAM for PyTorch"""
         try:
             import torch
             import torch.nn.functional as F
@@ -295,7 +295,7 @@ class SaliencyMapGenerator:
         image: np.ndarray,
         target_class: Optional[int]
     ) -> Dict[str, Any]:
-        """تولید LIME explanation"""
+        """Generate a LIME explanation"""
         try:
             from lime import lime_image
             from skimage.segmentation import mark_boundaries
@@ -366,7 +366,7 @@ class SaliencyMapGenerator:
         image: np.ndarray,
         target_class: Optional[int]
     ) -> Dict[str, Any]:
-        """تولید SHAP explanation"""
+        """Generate a SHAP explanation"""
         try:
             import shap
             
@@ -426,7 +426,7 @@ class SaliencyMapGenerator:
         target_class: Optional[int],
         layer_name: Optional[str]
     ) -> Dict[str, Any]:
-        """تولید Grad-CAM++"""
+        """Generate Grad-CAM++"""
         # Similar to Grad-CAM but with improved weighting
         # Implementation would be similar to Grad-CAM with modified gradient computation
         return self._generate_grad_cam(model, image, target_class, layer_name)
@@ -437,7 +437,7 @@ class SaliencyMapGenerator:
         image: np.ndarray,
         target_class: Optional[int]
     ) -> Dict[str, Any]:
-        """تولید Integrated Gradients"""
+        """Generate Integrated Gradients"""
         # Implementation for integrated gradients
         # This would compute gradients along a path from baseline to input
         return {
@@ -452,7 +452,7 @@ class SaliencyMapGenerator:
         image: np.ndarray,
         target_class: Optional[int]
     ) -> Dict[str, Any]:
-        """تولید Occlusion-based saliency"""
+        """Generate Occlusion-based saliency"""
         # Implementation for occlusion sensitivity
         return {
             "success": False,
@@ -461,7 +461,7 @@ class SaliencyMapGenerator:
         }
 
     def _is_tensorflow_model(self, model: Any) -> bool:
-        """بررسی اینکه آیا مدل TensorFlow/Keras است"""
+        """Check whether the model is TensorFlow/Keras"""
         try:
             import tensorflow as tf
             from tensorflow import keras
@@ -470,7 +470,7 @@ class SaliencyMapGenerator:
             return False
 
     def _is_pytorch_model(self, model: Any) -> bool:
-        """بررسی اینکه آیا مدل PyTorch است"""
+        """Check whether the model is PyTorch"""
         try:
             import torch
             return isinstance(model, torch.nn.Module)
@@ -478,7 +478,7 @@ class SaliencyMapGenerator:
             return False
 
     def _preprocess_image_tf(self, image: np.ndarray) -> np.ndarray:
-        """پیش‌پردازش تصویر برای TensorFlow"""
+        """Preprocess the image for TensorFlow"""
         # Resize if needed
         if image.shape[:2] != (224, 224):
             image = cv2.resize(image, (224, 224))
@@ -490,7 +490,7 @@ class SaliencyMapGenerator:
         return np.expand_dims(image, axis=0)
 
     def _preprocess_image_torch(self, image: np.ndarray) -> np.ndarray:
-        """پیش‌پردازش تصویر برای PyTorch"""
+        """Preprocess the image for PyTorch"""
         import torch
         
         # Resize if needed
@@ -514,7 +514,7 @@ class SaliencyMapGenerator:
         return image
 
     def _preprocess_image_for_model(self, image: np.ndarray, model: Any) -> np.ndarray:
-        """پیش‌پردازش تصویر بر اساس نوع مدل"""
+        """Preprocess the image based on the model type"""
         if self._is_tensorflow_model(model):
             return self._preprocess_image_tf(image)
         elif self._is_pytorch_model(model):

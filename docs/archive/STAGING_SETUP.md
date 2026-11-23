@@ -1,25 +1,25 @@
-# راه‌اندازی محیط Staging - INEsCape
+# Staging Environment Setup - INEsCape
 
-## 🎯 هدف
+## 🎯 Purpose
 
-محیط Staging برای تست نهایی قبل از deployment به production استفاده می‌شود.
+The Staging environment is used for final testing before deployment to production.
 
-## 📋 پیش‌نیازها
+## 📋 Prerequisites
 
 - Docker Desktop
 - Docker Compose
 - Python 3.10+
-- دسترسی به اینترنت (برای دانلود images)
+- Internet access (to download images)
 
-## 🚀 راه‌اندازی سریع
+## 🚀 Quick Start
 
 ### Windows PowerShell:
 
 ```powershell
-# 1. کپی .env.staging
+# 1. Copy .env.staging
 Copy-Item .env.staging .env.staging.local
 
-# 2. ویرایش .env.staging.local و تغییر passwords
+# 2. Edit .env.staging.local and change the passwords
 
 # 3. Deploy
 .\scripts\deploy_staging.ps1
@@ -28,24 +28,24 @@ Copy-Item .env.staging .env.staging.local
 ### Linux/Mac:
 
 ```bash
-# 1. کپی .env.staging
+# 1. Copy .env.staging
 cp .env.staging .env.staging.local
 
-# 2. ویرایش .env.staging.local و تغییر passwords
+# 2. Edit .env.staging.local and change the passwords
 
 # 3. Deploy
 chmod +x scripts/deploy_staging.sh
 ./scripts/deploy_staging.sh
 ```
 
-## ⚙️ تنظیمات
+## ⚙️ Settings
 
-### فایل .env.staging
+### The .env.staging file
 
-فایل `.env.staging` را ویرایش کنید و مقادیر زیر را تغییر دهید:
+Edit the `.env.staging` file and change the following values:
 
 ```env
-# Security - مهم: این مقادیر را تغییر دهید!
+# Security - Important: Change these values!
 STAGING_SECRET_KEY=your-strong-secret-key-here
 STAGING_ENCRYPTION_KEY=your-encryption-key-here
 
@@ -58,7 +58,7 @@ STAGING_REDIS_PASSWORD=strong-password-here
 STAGING_GRAFANA_PASSWORD=admin-password-here
 ```
 
-## 🔧 دستورات
+## 🔧 Commands
 
 ### Start Staging
 
@@ -149,28 +149,28 @@ docker-compose -f docker-compose.staging.yml exec app python scripts/load_test.p
 
 ### Grafana
 
-1. باز کردن http://localhost:3002
-2. Login با:
+1. Open http://localhost:3002
+2. Login with:
    - Username: `admin`
-   - Password: (از .env.staging)
+   - Password: (from .env.staging)
 
 ### Prometheus
 
-1. باز کردن http://localhost:9091
+1. Open http://localhost:9091
 2. Query metrics:
    - `up` - Service status
    - `http_requests_total` - Request count
 
 ## 🔒 Security Checklist
 
-- [ ] تغییر `STAGING_SECRET_KEY`
-- [ ] تغییر `STAGING_ENCRYPTION_KEY`
-- [ ] تغییر database passwords
-- [ ] تغییر Redis password
-- [ ] تغییر Grafana password
-- [ ] بررسی CORS settings
-- [ ] بررسی firewall rules
-- [ ] Enable SSL/TLS (برای production)
+- [ ] Change `STAGING_SECRET_KEY`
+- [ ] Change `STAGING_ENCRYPTION_KEY`
+- [ ] Change the database passwords
+- [ ] Change the Redis password
+- [ ] Change the Grafana password
+- [ ] Check the CORS settings
+- [ ] Check the firewall rules
+- [ ] Enable SSL/TLS (for production)
 
 ## 🐛 Troubleshooting
 
@@ -199,17 +199,17 @@ docker-compose -f docker-compose.staging.yml exec mongodb mongosh --eval "db.adm
 
 ### Port conflicts
 
-اگر port‌ها در حال استفاده هستند، در `.env.staging` تغییر دهید:
-- `API_PORT=8002` (و در docker-compose.staging.yml)
+If the ports are in use, change them in `.env.staging`:
+- `API_PORT=8002` (and in docker-compose.staging.yml)
 - `PROMETHEUS_PORT=9092`
 - `GRAFANA_PORT=3003`
 
 ## 📝 Notes
 
-- Staging environment از database جداگانه استفاده می‌کند
-- Ports متفاوت از development و production
-- Logs در `./logs/staging` ذخیره می‌شوند
-- Data در `./data/staging` ذخیره می‌شود
+- The Staging environment uses a separate database
+- Ports are different from development and production
+- Logs are saved in `./logs/staging`
+- Data is saved in `./data/staging`
 
 ## 🔗 Resources
 
@@ -219,5 +219,5 @@ docker-compose -f docker-compose.staging.yml exec mongodb mongosh --eval "db.adm
 
 ---
 
-**برای راه‌اندازی:** `.\scripts\deploy_staging.ps1` (Windows) یا `./scripts/deploy_staging.sh` (Linux/Mac)
+**To set up:** `.\scripts\deploy_staging.ps1` (Windows) or `./scripts/deploy_staging.sh` (Linux/Mac)
 

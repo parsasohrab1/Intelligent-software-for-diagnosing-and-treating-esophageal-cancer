@@ -52,7 +52,7 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
             "age",
             "error",
             "Patient age is required for risk prediction.",
-            "سن بیمار برای پیش‌بینی ریسک الزامی است.",
+            "Patient age is required for risk prediction.",
         )
     else:
         age = patient_data.get("age")
@@ -64,7 +64,7 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
                     "age",
                     "error",
                     f"Age ({age_num}) is outside the valid clinical range (18–120).",
-                    f"سن ({age_num}) خارج از بازه معتبر بالینی (۱۸–۱۲۰) است.",
+                    f"Age ({age_num}) is outside the valid clinical range (18–120).",
                 )
         except (TypeError, ValueError):
             missing_required.append("age")
@@ -73,7 +73,7 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
                 "age",
                 "error",
                 "Patient age must be a valid number.",
-                "سن بیمار باید یک عدد معتبر باشد.",
+                "Patient age must be a valid number.",
             )
 
     if _is_absent(patient_data, "gender"):
@@ -83,7 +83,7 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
             "gender",
             "error",
             "Patient gender is required for risk prediction.",
-            "جنسیت بیمار برای پیش‌بینی ریسک الزامی است.",
+            "Patient sex is required for risk prediction.",
         )
     elif str(patient_data.get("gender", "")).strip() not in {"Male", "Female", "M", "F"}:
         _add_warning(
@@ -91,33 +91,33 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
             "gender",
             "warning",
             "Gender should be Male or Female for accurate risk stratification.",
-            "جنسیت باید Male یا Female باشد تا طبقه‌بندی ریسک دقیق‌تر شود.",
+            "Sex must be Male or Female for a more accurate risk classification.",
         )
 
     recommended_fields = {
         "bmi": (
             "BMI is missing; obesity risk factor will use a default value.",
-            "شاخص توده بدنی (BMI) وارد نشده؛ عامل چاقی با مقدار پیش‌فرض محاسبه می‌شود.",
+            "Body mass index (BMI) was not entered; the obesity factor is calculated with the default value.",
         ),
         "smoking": (
             "Smoking status not documented; assumed non-smoker.",
-            "وضعیت سیگار مستند نشده؛ فرض بر غیرسیگاری است.",
+            "Smoking status is not documented; a non-smoker is assumed.",
         ),
         "alcohol": (
             "Alcohol use not documented; assumed no alcohol use.",
-            "مصرف الکل مستند نشده؛ فرض بر عدم مصرف است.",
+            "Alcohol use is not documented; no use is assumed.",
         ),
         "gerd": (
             "GERD history not documented; may underestimate reflux-related risk.",
-            "سابقه GERD مستند نشده؛ ممکن است ریسک مرتبط با ریفلاکس کم‌برآورد شود.",
+            "GERD history is not documented; reflux-related risk may be underestimated.",
         ),
         "barretts_esophagus": (
             "Barrett's esophagus status not documented.",
-            "وضعیت مری بارت مستند نشده است.",
+            "Barrett's esophagus status is not documented.",
         ),
         "family_history": (
             "Family history of cancer not documented.",
-            "سابقه خانوادگی سرطان مستند نشده است.",
+            "Family history of cancer is not documented.",
         ),
     }
 
@@ -134,7 +134,7 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
                         "bmi",
                         "warning",
                         f"BMI ({bmi}) appears invalid; verify before relying on results.",
-                        f"BMI ({bmi}) نامعتبر به نظر می‌رسد؛ قبل از اتکا به نتیجه بررسی کنید.",
+                        f"BMI ({bmi}) appears invalid; check it before relying on the result.",
                     )
             except (TypeError, ValueError):
                 missing_recommended.append("bmi")
@@ -173,7 +173,7 @@ def validate_cancer_data(cancer_data: Optional[Dict[str, Any]]) -> Dict[str, Any
                     "field": "cancer_data",
                     "severity": "error",
                     "message": "Tumor staging data is required for treatment recommendations.",
-                    "message_fa": "داده‌های staging تومور برای پیشنهاد درمان الزامی است.",
+                    "message_fa": "Tumor staging data is required for treatment recommendation.",
                 }
             ],
             "clinical_guidance": (
@@ -195,7 +195,7 @@ def validate_cancer_data(cancer_data: Optional[Dict[str, Any]]) -> Dict[str, Any
                 field,
                 "error",
                 f"{label} is required for accurate treatment staging.",
-                f"{label} برای staging دقیق درمان الزامی است.",
+                f"{label} is required for accurate treatment staging.",
             )
         elif _is_unknown(cancer_data.get(field)):
             missing_required.append(field)
@@ -204,29 +204,29 @@ def validate_cancer_data(cancer_data: Optional[Dict[str, Any]]) -> Dict[str, Any
                 field,
                 "error",
                 f"{label} is marked as unknown; staging must be confirmed.",
-                f"{label} نامشخص است؛ staging باید تأیید شود.",
+                f"{label} is unknown; staging must be confirmed.",
             )
 
     recommended = {
         "histological_grade": (
             "Histological grade not provided; prognosis estimates may be less accurate.",
-            "Grade هیستولوژیک وارد نشده؛ برآورد پیش‌آگهی ممکن است کم‌دقت باشد.",
+            "Histologic grade was not entered; the prognosis estimate may be imprecise.",
         ),
         "histology": (
             "Histology type not provided (e.g. adenocarcinoma vs squamous).",
-            "نوع هیستولوژی (مثلاً آدنوکارسینوم) وارد نشده است.",
+            "Histology type (e.g., adenocarcinoma) was not entered.",
         ),
         "tumor_length_cm": (
             "Tumor length not documented.",
-            "طول تومور مستند نشده است.",
+            "Tumor length is not documented.",
         ),
         "pdl1_status": (
             "PD-L1 status unknown; immunotherapy options may not be fully evaluated.",
-            "وضعیت PD-L1 نامشخص است؛ گزینه‌های ایمونوتراپی ممکن است کامل ارزیابی نشوند.",
+            "PD-L1 status is unknown; immunotherapy options may not be fully evaluated.",
         ),
         "tumor_location": (
             "Tumor location not specified.",
-            "محل تومور مشخص نشده است.",
+            "Tumor location is not specified.",
         ),
     }
 

@@ -1,12 +1,12 @@
-# راهنمای کامل راه‌اندازی سیستم
+# Complete System Setup Guide
 
-این سند شامل تمام مراحل راه‌اندازی سیستم است.
+This document contains all the steps for setting up the system.
 
-## ✅ مراحل راه‌اندازی
+## ✅ Setup steps
 
-### 1. Migration: ایجاد جداول دیتابیس ✅
+### 1. Migration: Creating the database tables ✅
 
-#### روش 1: استفاده از Script
+#### Method 1: Using the Script
 
 **Windows (PowerShell):**
 ```powershell
@@ -19,43 +19,43 @@ chmod +x scripts/run_migrations.sh
 ./scripts/run_migrations.sh
 ```
 
-#### روش 2: دستی
+#### Method 2: Manually
 
 ```bash
-# ایجاد migration اولیه
+# Create the initial migration
 alembic revision --autogenerate -m "Initial migration: Create all tables"
 
-# اعمال migrations
+# Apply migrations
 alembic upgrade head
 ```
 
-#### بررسی
+#### Checking
 
 ```bash
-# بررسی وضعیت migrations
+# Check the migration status
 alembic current
 
-# مشاهده تاریخچه
+# View the history
 alembic history
 ```
 
 ---
 
-### 2. Initial Setup: وارد کردن داده‌های اولیه ✅
+### 2. Initial Setup: Importing the initial data ✅
 
-#### اجرای Script
+#### Running the Script
 
 ```bash
 python scripts/seed_initial_data.py
 ```
 
-این script:
-- ✅ ایجاد جداول (اگر وجود نداشته باشند)
-- ✅ ایجاد کاربران اولیه (admin, doctor, radiologist, nurse, researcher)
-- ✅ وارد کردن 50 بیمار نمونه
-- ✅ ایجاد داده‌های compliance اولیه
+This script:
+- ✅ Creates the tables (if they do not exist)
+- ✅ Creates the initial users (admin, doctor, radiologist, nurse, researcher)
+- ✅ Imports 50 sample patients
+- ✅ Creates the initial compliance data
 
-#### کاربران پیش‌فرض
+#### Default users
 
 | Username | Password | Role |
 |----------|----------|------|
@@ -65,45 +65,45 @@ python scripts/seed_initial_data.py
 | nurse1 | nurse123 | Nurse |
 | researcher1 | research123 | Researcher |
 
-⚠️ **مهم:** در production حتماً رمزهای عبور را تغییر دهید!
+⚠️ **Important:** Be sure to change the passwords in production!
 
 ---
 
-### 3. Training: آموزش تیم ✅
+### 3. Training: Training the team ✅
 
-#### ایجاد ماژول‌های آموزش
+#### Creating the training modules
 
 ```bash
 python scripts/create_initial_training_modules.py
 ```
 
-این script ماژول‌های زیر را ایجاد می‌کند:
-1. معرفی سیستم (30 دقیقه)
-2. مدیریت بیماران (45 دقیقه)
-3. تحلیل تصاویر پزشکی (60 دقیقه)
-4. پشتیبانی از تصمیم‌گیری بالینی (45 دقیقه)
-5. راهنمای جراحی Real-Time (60 دقیقه)
-6. امنیت و حریم خصوصی (30 دقیقه)
-7. استفاده از API (90 دقیقه)
+This script creates the following modules:
+1. System introduction (30 minutes)
+2. Patient management (45 minutes)
+3. Medical image analysis (60 minutes)
+4. Clinical decision support (45 minutes)
+5. Real-Time surgical guidance (60 minutes)
+6. Security and privacy (30 minutes)
+7. Using the API (90 minutes)
 
-#### استفاده از سیستم آموزش
+#### Using the training system
 
 **API Endpoints:**
-- `GET /api/v1/training/modules` - لیست ماژول‌ها
-- `POST /api/v1/training/enroll` - ثبت‌نام در ماژول
-- `GET /api/v1/training/progress` - پیشرفت کاربر
-- `POST /api/v1/training/update-progress` - به‌روزرسانی پیشرفت
-- `POST /api/v1/training/complete` - تکمیل آموزش
+- `GET /api/v1/training/modules` - List the modules
+- `POST /api/v1/training/enroll` - Enroll in a module
+- `GET /api/v1/training/progress` - User progress
+- `POST /api/v1/training/update-progress` - Update progress
+- `POST /api/v1/training/complete` - Complete training
 
-**مثال استفاده:**
+**Usage example:**
 ```python
-# ثبت‌نام در ماژول
+# Enroll in a module
 POST /api/v1/training/enroll
 {
   "module_id": "TRAIN_system_overview_20241219_120000"
 }
 
-# به‌روزرسانی پیشرفت
+# Update progress
 POST /api/v1/training/update-progress
 {
   "enrollment_id": "ENR_user123_...",
@@ -114,50 +114,50 @@ POST /api/v1/training/update-progress
 
 ---
 
-### 4. Documentation: تکمیل مستندات کاربری ✅
+### 4. Documentation: Completing the user documentation ✅
 
-#### مستندات موجود
+#### Available documentation
 
-1. **راهنمای کاربری** (`docs/USER_GUIDE.md`)
-   - شروع کار
-   - مدیریت بیماران
-   - تحلیل تصاویر
-   - استفاده از CDS
-   - راهنمای جراحی
+1. **User guide** (`docs/USER_GUIDE.md`)
+   - Getting started
+   - Patient management
+   - Image analysis
+   - Using the CDS
+   - Surgical guidance
 
-2. **راهنمای مدیریت** (`docs/ADMIN_GUIDE.md`)
-   - نصب و راه‌اندازی
-   - مدیریت دیتابیس
+2. **Administration guide** (`docs/ADMIN_GUIDE.md`)
+   - Installation and setup
+   - Database management
    - Migration
-   - پیکربندی
+   - Configuration
 
-3. **راهنمای آموزش** (`docs/TRAINING_GUIDE.md`)
-   - ماژول‌های آموزش
-   - برنامه آموزشی
-   - آزمون‌ها
+3. **Training guide** (`docs/TRAINING_GUIDE.md`)
+   - Training modules
+   - Training program
+   - Exams
 
-4. **مستندات API** (`/docs`)
-   - Swagger UI در `/docs`
-   - ReDoc در `/redoc`
+4. **API documentation** (`/docs`)
+   - Swagger UI at `/docs`
+   - ReDoc at `/redoc`
 
-#### مستندات تخصصی
+#### Specialized documentation
 
-- `docs/DATA_SECURITY.md` - امنیت داده
-- `docs/REGULATORY_COMPLIANCE.md` - انطباق نظارتی
-- `docs/REALTIME_PROCESSING.md` - پردازش Real-Time
+- `docs/DATA_SECURITY.md` - Data security
+- `docs/REGULATORY_COMPLIANCE.md` - Regulatory compliance
+- `docs/REALTIME_PROCESSING.md` - Real-Time processing
 - `docs/MLOPS_CICD_PIPELINE.md` - MLOps
-- `docs/CLINICAL_INTEGRATION.md` - یکپارچه‌سازی بالینی
+- `docs/CLINICAL_INTEGRATION.md` - Clinical integration
 - `docs/EXPLAINABLE_AI.md` - Explainable AI
-- `docs/TREATMENT_RESPONSE_PREDICTION.md` - پیش‌بینی پاسخ درمانی
-- `docs/SURGICAL_GUIDANCE.md` - راهنمای جراحی
-- `docs/MULTIMODAL_FUSION.md` - ادغام چندوجهی
+- `docs/TREATMENT_RESPONSE_PREDICTION.md` - Treatment response prediction
+- `docs/SURGICAL_GUIDANCE.md` - Surgical guidance
+- `docs/MULTIMODAL_FUSION.md` - Multimodal fusion
 - `docs/FEW_SHOT_LEARNING.md` - Few-Shot Learning
 
 ---
 
-## 🚀 راه‌اندازی سریع
+## 🚀 Quick Start
 
-### تمام مراحل در یک دستور
+### All steps in one command
 
 **Windows:**
 ```powershell
@@ -191,25 +191,25 @@ uvicorn app.main:app --reload
 
 ---
 
-## ✅ بررسی راه‌اندازی
+## ✅ Verifying the setup
 
-### 1. بررسی دیتابیس
+### 1. Checking the database
 
 ```bash
-# اتصال به دیتابیس
+# Connect to the database
 psql -U username -d inescape_db
 
-# بررسی جداول
+# Check the tables
 \dt
 
-# بررسی کاربران
+# Check the users
 SELECT username, role FROM users;
 
-# بررسی بیماران
+# Check the patients
 SELECT COUNT(*) FROM patients;
 ```
 
-### 2. بررسی API
+### 2. Checking the API
 
 ```bash
 # Health check
@@ -219,64 +219,64 @@ curl http://localhost:8000/api/v1/health
 open http://localhost:8000/docs
 ```
 
-### 3. بررسی آموزش
+### 3. Checking the training
 
 ```bash
-# لیست ماژول‌ها
+# List the modules
 curl -X GET "http://localhost:8000/api/v1/training/modules" \
   -H "Authorization: Bearer <token>"
 ```
 
 ---
 
-## 📋 Checklist راه‌اندازی
+## 📋 Setup Checklist
 
-- [ ] نصب dependencies (`pip install -r requirements.txt`)
-- [ ] پیکربندی `.env`
-- [ ] اجرای migrations (`alembic upgrade head`)
-- [ ] Seed داده‌های اولیه (`python scripts/seed_initial_data.py`)
-- [ ] ایجاد ماژول‌های آموزش (`python scripts/create_initial_training_modules.py`)
-- [ ] تغییر رمزهای عبور پیش‌فرض
-- [ ] بررسی Health Check
-- [ ] بررسی API Documentation
-- [ ] تست ورود با کاربران مختلف
-- [ ] بررسی دسترسی‌ها
-
----
-
-## 🆘 عیب‌یابی
-
-### مشکل: Migration اجرا نمی‌شود
-
-**راه‌حل:**
-1. بررسی اتصال دیتابیس در `.env`
-2. بررسی وجود Alembic: `pip install alembic`
-3. بررسی فایل `alembic.ini`
-
-### مشکل: داده‌های اولیه وارد نمی‌شوند
-
-**راه‌حل:**
-1. بررسی لاگ‌ها
-2. بررسی اتصال دیتابیس
-3. اجرای دستی: `python scripts/seed_initial_data.py`
-
-### مشکل: ماژول‌های آموزش ایجاد نمی‌شوند
-
-**راه‌حل:**
-1. بررسی جداول `training_modules` و `training_enrollments`
-2. اجرای دستی: `python scripts/create_initial_training_modules.py`
+- [ ] Install dependencies (`pip install -r requirements.txt`)
+- [ ] Configure `.env`
+- [ ] Run migrations (`alembic upgrade head`)
+- [ ] Seed the initial data (`python scripts/seed_initial_data.py`)
+- [ ] Create the training modules (`python scripts/create_initial_training_modules.py`)
+- [ ] Change the default passwords
+- [ ] Check the Health Check
+- [ ] Check the API Documentation
+- [ ] Test login with various users
+- [ ] Check the permissions
 
 ---
 
-## 📞 پشتیبانی
+## 🆘 Troubleshooting
 
-برای مشکلات و سوالات:
-- بررسی مستندات
-- بررسی لاگ‌ها
-- تماس با تیم توسعه
+### Problem: Migration does not run
+
+**Solution:**
+1. Check the database connection in `.env`
+2. Check that Alembic exists: `pip install alembic`
+3. Check the `alembic.ini` file
+
+### Problem: The initial data is not imported
+
+**Solution:**
+1. Check the logs
+2. Check the database connection
+3. Run manually: `python scripts/seed_initial_data.py`
+
+### Problem: The training modules are not created
+
+**Solution:**
+1. Check the `training_modules` and `training_enrollments` tables
+2. Run manually: `python scripts/create_initial_training_modules.py`
 
 ---
 
-**تاریخ ایجاد:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+## 📞 Support
+
+For problems and questions:
+- Check the documentation
+- Check the logs
+- Contact the development team
+
+---
+
+**Creation date:** 2024-12-19
+**Status:** ✅ Completed
 

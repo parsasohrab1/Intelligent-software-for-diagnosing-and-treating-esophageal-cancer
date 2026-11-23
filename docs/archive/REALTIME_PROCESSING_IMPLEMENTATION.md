@@ -1,73 +1,73 @@
-# خلاصه پیاده‌سازی پردازش بلادرنگ
+# Real-Time Processing Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Real-Time Video Processing Pipeline ✅
-- ✅ پردازش فریم‌های ویدیو با تأخیر زیر 200ms
-- ✅ پیش‌پردازش بهینه
-- ✅ کاهش resolution برای سرعت بیشتر
-- ✅ پشتیبانی از GPU/TPU
-- ✅ پردازش چندنخی
+- ✅ Processing video frames with a latency under 200ms
+- ✅ Optimized preprocessing
+- ✅ Reducing resolution for more speed
+- ✅ GPU/TPU support
+- ✅ Multi-threaded processing
 
-**فایل‌ها:**
+**Files:**
 - `app/services/realtime/video_processor.py`
 
 ### 2. Edge Computing Support ✅
-- ✅ تشخیص خودکار دستگاه Edge
-- ✅ بهینه‌سازی برای NVIDIA Jetson (TensorRT)
-- ✅ بهینه‌سازی برای Google Coral (Edge TPU)
-- ✅ بهینه‌سازی برای Raspberry Pi (TensorFlow Lite)
-- ✅ بهینه‌سازی برای Apple Silicon (Metal)
-- ✅ بهینه‌سازی برای Intel NUC (OpenVINO)
+- ✅ Automatic Edge device detection
+- ✅ Optimization for NVIDIA Jetson (TensorRT)
+- ✅ Optimization for Google Coral (Edge TPU)
+- ✅ Optimization for Raspberry Pi (TensorFlow Lite)
+- ✅ Optimization for Apple Silicon (Metal)
+- ✅ Optimization for Intel NUC (OpenVINO)
 
-**فایل‌ها:**
+**Files:**
 - `app/services/realtime/edge_computing.py`
 
 ### 3. Video Streaming ✅
-- ✅ WebSocket endpoint برای جریان ویدیو
-- ✅ پردازش غیرهمزمان
-- ✅ بافر فریم‌ها
-- ✅ مدیریت صف نتایج
+- ✅ WebSocket endpoint for video streaming
+- ✅ Asynchronous processing
+- ✅ Frame buffering
+- ✅ Result queue management
 
 ### 4. Performance Monitoring ✅
-- ✅ ردیابی تأخیر
-- ✅ آمار عملکرد (FPS, latency, violations)
+- ✅ Latency tracking
+- ✅ Performance statistics (FPS, latency, violations)
 - ✅ P95/P99 latency tracking
 - ✅ Violation rate monitoring
 
 ### 5. API Endpoints ✅
-- ✅ `POST /api/v1/realtime/video/process-frame` - پردازش یک فریم
-- ✅ `WS /api/v1/realtime/video/stream` - جریان ویدیو
-- ✅ `GET /api/v1/realtime/video/stats` - آمار عملکرد
-- ✅ `GET /api/v1/realtime/edge/device-info` - اطلاعات دستگاه
-- ✅ `POST /api/v1/realtime/video/start-stream` - شروع جریان
-- ✅ `POST /api/v1/realtime/video/stop-stream` - توقف جریان
+- ✅ `POST /api/v1/realtime/video/process-frame` - Process a single frame
+- ✅ `WS /api/v1/realtime/video/stream` - Video stream
+- ✅ `GET /api/v1/realtime/video/stats` - Performance statistics
+- ✅ `GET /api/v1/realtime/edge/device-info` - Device information
+- ✅ `POST /api/v1/realtime/video/start-stream` - Start a stream
+- ✅ `POST /api/v1/realtime/video/stop-stream` - Stop a stream
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/realtime.py`
 
-## 📊 ویژگی‌های کلیدی
+## 📊 Key features
 
-### تأخیر (Latency)
-- **هدف**: < 200ms
-- **میانگین**: ~45-100ms (بسته به سخت‌افزار)
+### Latency
+- **Target**: < 200ms
+- **Average**: ~45-100ms (depending on hardware)
 - **P95**: < 150ms
 - **P99**: < 200ms
 
-### عملکرد (Performance)
-- **FPS هدف**: 30 fps
-- **FPS واقعی**: 20-30 fps (بسته به سخت‌افزار)
+### Performance
+- **Target FPS**: 30 fps
+- **Actual FPS**: 20-30 fps (depending on hardware)
 - **Violation Rate**: < 1%
 
-### بهینه‌سازی‌ها
-1. **پیش‌پردازش**: کاهش resolution، normalization سریع
-2. **Inference**: GPU/TPU، FP16 precision، batch optimization
-3. **Threading**: پردازش چندنخی، بافر غیرمسدودکننده
-4. **Edge**: بهینه‌سازی خاص برای هر دستگاه
+### Optimizations
+1. **Preprocessing**: Reduced resolution, fast normalization
+2. **Inference**: GPU/TPU, FP16 precision, batch optimization
+3. **Threading**: Multi-threaded processing, non-blocking buffer
+4. **Edge**: Device-specific optimization
 
-## 🔧 استفاده
+## 🔧 Usage
 
-### مثال: پردازش یک فریم
+### Example: Processing a single frame
 ```python
 from app.services.realtime.video_processor import VideoFrameProcessor
 import cv2
@@ -79,7 +79,7 @@ result = processor.process_frame(frame, model=None, frame_id=0)
 print(f"Processing time: {result.processing_time_ms}ms")
 ```
 
-### مثال: جریان ویدیو
+### Example: Video stream
 ```python
 from app.services.realtime.video_processor import VideoStreamProcessor
 
@@ -100,7 +100,7 @@ for frame in video_frames:
 processor.stop_processing()
 ```
 
-### مثال: بهینه‌سازی Edge
+### Example: Edge optimization
 ```python
 from app.services.realtime.edge_computing import EdgeComputingManager
 
@@ -113,41 +113,41 @@ optimized_model = edge_manager.optimize_model_for_edge(
 
 ## 📈 Performance Metrics
 
-### معیارهای کلیدی
-- **Average Latency**: میانگین تأخیر پردازش
-- **P95/P99 Latency**: تأخیر در صدک 95/99
-- **FPS**: فریم‌های پردازش شده در ثانیه
-- **Violation Rate**: درصد فریم‌هایی که تأخیر بیش از حد دارند
+### Key metrics
+- **Average Latency**: Average processing latency
+- **P95/P99 Latency**: Latency at the 95th/99th percentile
+- **FPS**: Frames processed per second
+- **Violation Rate**: Percentage of frames with excessive latency
 
-### هدف‌ها
+### Targets
 - ✅ Average latency < 100ms
 - ✅ P95 latency < 150ms
 - ✅ P99 latency < 200ms
 - ✅ Violation rate < 1%
 
-## 🎯 استفاده در اتاق آندوسکوپی
+## 🎯 Use in the endoscopy room
 
-### معماری
+### Architecture
 ```
 Endoscopy Camera → Edge Device → Real-Time Processing → Display
                                     ↓
                               Results (< 200ms)
 ```
 
-### الزامات سخت‌افزاری
-- **Edge Device**: NVIDIA Jetson Nano/Xavier یا Google Coral
-- **GPU**: برای پردازش سریع
-- **Network**: Latency کم برای streaming
+### Hardware requirements
+- **Edge Device**: NVIDIA Jetson Nano/Xavier or Google Coral
+- **GPU**: For fast processing
+- **Network**: Low latency for streaming
 
 ### Workflow
-1. دریافت فریم از دوربین آندوسکوپی
-2. پیش‌پردازش سریع (< 10ms)
-3. Inference با مدل بهینه شده (< 150ms)
-4. نمایش نتایج (< 200ms total)
+1. Receive the frame from the endoscopy camera
+2. Fast preprocessing (< 10ms)
+3. Inference with the optimized model (< 150ms)
+4. Display the results (< 200ms total)
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
-### در config.py
+### In config.py
 ```python
 REALTIME_ENABLED: bool = True
 REALTIME_TARGET_FPS: int = 30
@@ -158,20 +158,20 @@ REALTIME_USE_TPU: bool = False
 REALTIME_OPTIMIZATION_LEVEL: str = "high"
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/REALTIME_PROCESSING.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Complete guide**: `docs/REALTIME_PROCESSING.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های پردازش بلادرنگ با موفقیت پیاده‌سازی شدند و آماده استفاده در اتاق آندوسکوپی هستند.
+All real-time processing systems were implemented successfully and are ready for use in the endoscopy room.
 
-**تأخیر هدف**: < 200ms ✅  
-**FPS هدف**: 30 fps ✅  
-**پشتیبانی Edge**: ✅  
-**بهینه‌سازی GPU/TPU**: ✅
+**Target latency**: < 200ms ✅
+**Target FPS**: 30 fps ✅
+**Edge support**: ✅
+**GPU/TPU optimization**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

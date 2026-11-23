@@ -1,22 +1,22 @@
-# ⚡ راه‌اندازی سریع Staging
+# ⚡ Staging Quick Setup
 
-## 🚀 در 3 مرحله
+## 🚀 In 3 steps
 
-### مرحله 1: تنظیم Environment Variables
+### Step 1: Configure Environment Variables
 
 ```powershell
 # Windows
 Copy-Item .env.staging .env.staging.local
-# سپس .env.staging.local را ویرایش کنید و passwords را تغییر دهید
+# Then edit .env.staging.local and change the passwords
 ```
 
 ```bash
 # Linux/Mac
 cp .env.staging .env.staging.local
-# سپس .env.staging.local را ویرایش کنید
+# Then edit .env.staging.local
 ```
 
-### مرحله 2: Deploy
+### Step 2: Deploy
 
 **Windows:**
 ```powershell
@@ -29,15 +29,15 @@ chmod +x scripts/deploy_staging.sh
 ./scripts/deploy_staging.sh
 ```
 
-### مرحله 3: بررسی
+### Step 3: Check
 
-باز کردن در browser:
+Open in the browser:
 - **API:** http://localhost:8001/api/v1/health
 - **API Docs:** http://localhost:8001/docs
 - **Grafana:** http://localhost:3002
 - **Prometheus:** http://localhost:9091
 
-## ✅ بررسی سریع
+## ✅ Quick check
 
 ```bash
 # Check services
@@ -50,7 +50,7 @@ docker-compose -f docker-compose.staging.yml logs -f app
 curl http://localhost:8001/api/v1/health
 ```
 
-## 🔧 دستورات مفید
+## 🔧 Useful commands
 
 ```bash
 # Start
@@ -66,14 +66,14 @@ docker-compose -f docker-compose.staging.yml restart
 docker-compose -f docker-compose.staging.yml logs -f
 ```
 
-## ⚠️ نکات مهم
+## ⚠️ Important Notes
 
-1. **Passwords را تغییر دهید!**
-2. **Secret keys را تغییر دهید!**
-3. **Ports را بررسی کنید** (8001, 9091, 3002)
-4. **Docker Desktop باید در حال اجرا باشد**
+1. **Change the passwords!**
+2. **Change the secret keys!**
+3. **Check the ports** (8001, 9091, 3002)
+4. **Docker Desktop must be running**
 
 ---
 
-**برای اطلاعات بیشتر:** [STAGING_SETUP.md](STAGING_SETUP.md)
+**For more information:** [STAGING_SETUP.md](STAGING_SETUP.md)
 

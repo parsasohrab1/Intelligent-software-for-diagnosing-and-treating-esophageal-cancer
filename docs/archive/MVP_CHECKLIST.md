@@ -1,65 +1,65 @@
-# ✅ چک‌لیست MVP
+# ✅ MVP Checklist
 
-## پیش از شروع
+## Before you start
 
-- [ ] Docker نصب شده
-- [ ] Python 3.11+ نصب شده
-- [ ] Git repository clone شده
-- [ ] Dependencies نصب شده (`pip install -r requirements.txt`)
+- [ ] Docker is installed
+- [ ] Python 3.11+ is installed
+- [ ] The Git repository is cloned
+- [ ] Dependencies are installed (`pip install -r requirements.txt`)
 
-## راه‌اندازی
+## Setup
 
-- [ ] Docker services شروع شده (`docker-compose up -d`)
-- [ ] Services healthy هستند (`python scripts/check_services.py`)
-- [ ] Database initialized شده (`python scripts/init_database.py`)
-- [ ] Admin user ایجاد شده (`python scripts/create_admin_user.py`)
-- [ ] Server در حال اجرا است (`python scripts/run_server.py`)
+- [ ] The Docker services are started (`docker-compose up -d`)
+- [ ] The Services are healthy (`python scripts/check_services.py`)
+- [ ] The Database is initialized (`python scripts/init_database.py`)
+- [ ] The Admin user is created (`python scripts/create_admin_user.py`)
+- [ ] The Server is running (`python scripts/run_server.py`)
 
-## تست قابلیت‌ها
+## Testing the features
 
-### تولید داده
+### Data generation
 - [ ] Health check passing (`curl http://localhost:8000/api/v1/health`)
-- [ ] Synthetic data generation کار می‌کند
-- [ ] Data validation موفق است
+- [ ] Synthetic data generation works
+- [ ] Data validation succeeds
 
 ### ML Models
-- [ ] Model training کار می‌کند
-- [ ] Model evaluation موفق است
-- [ ] Model registry کار می‌کند
+- [ ] Model training works
+- [ ] Model evaluation succeeds
+- [ ] The Model registry works
 
 ### CDS
-- [ ] Risk prediction کار می‌کند
-- [ ] Treatment recommendations تولید می‌شود
-- [ ] Prognostic scoring محاسبه می‌شود
+- [ ] Risk prediction works
+- [ ] Treatment recommendations are generated
+- [ ] Prognostic scoring is calculated
 
-### امنیت
-- [ ] Authentication کار می‌کند
-- [ ] RBAC اعمال می‌شود
-- [ ] Audit logging فعال است
+### Security
+- [ ] Authentication works
+- [ ] RBAC is applied
+- [ ] Audit logging is active
 
-### Frontend (اختیاری)
-- [ ] Frontend نصب شده
-- [ ] Frontend در حال اجرا است
-- [ ] Dashboard قابل دسترسی است
+### Frontend (optional)
+- [ ] The Frontend is installed
+- [ ] The Frontend is running
+- [ ] The Dashboard is accessible
 
-## تست‌ها
+## Tests
 
 - [ ] Unit tests passing (`pytest tests/ -m unit`)
 - [ ] Integration tests passing (`pytest tests/ -m integration`)
 - [ ] Health checks passing
 
-## مستندات
+## Documentation
 
-- [ ] README.md خوانده شده
-- [ ] API documentation بررسی شده
-- [ ] User manual بررسی شده
+- [ ] README.md has been read
+- [ ] The API documentation has been reviewed
+- [ ] The User manual has been reviewed
 
-## آماده برای استفاده
+## Ready for use
 
-- [ ] تمام چک‌لیست‌ها کامل شده
-- [ ] System healthy است
-- [ ] Documentation بررسی شده
+- [ ] All checklists are complete
+- [ ] The System is healthy
+- [ ] The Documentation has been reviewed
 
 ---
 
-**وضعیت:** ⬜ در حال انجام | ✅ تکمیل شده | ❌ مشکل دارد
+**Status:** ⬜ In progress | ✅ Completed | ❌ Has a problem

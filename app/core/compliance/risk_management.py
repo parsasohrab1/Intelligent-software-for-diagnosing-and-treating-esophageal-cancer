@@ -1,6 +1,6 @@
 """
 Risk Management System
-سیستم مدیریت ریسک برای انطباق با ISO 14971
+Risk management system for compliance with ISO 14971
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,47 +12,47 @@ from app.core.database import Base
 
 
 class RiskCategory(str, Enum):
-    """دسته‌بندی ریسک"""
-    CLINICAL = "clinical"  # ریسک بالینی
-    TECHNICAL = "technical"  # ریسک فنی
-    SOFTWARE = "software"  # ریسک نرم‌افزاری
-    DATA = "data"  # ریسک داده
-    SECURITY = "security"  # ریسک امنیتی
-    REGULATORY = "regulatory"  # ریسک نظارتی
-    BUSINESS = "business"  # ریسک کسب‌وکار
+    """Risk category"""
+    CLINICAL = "clinical"  # clinical risk
+    TECHNICAL = "technical"  # technical risk
+    SOFTWARE = "software"  # software risk
+    DATA = "data"  # data risk
+    SECURITY = "security"  # security risk
+    REGULATORY = "regulatory"  # regulatory risk
+    BUSINESS = "business"  # business risk
 
 
 class SeverityLevel(str, Enum):
-    """سطح شدت"""
-    CATASTROPHIC = "catastrophic"  # فاجعه‌بار
-    CRITICAL = "critical"  # بحرانی
-    SERIOUS = "serious"  # جدی
-    MODERATE = "moderate"  # متوسط
-    MINOR = "minor"  # جزئی
-    NEGLIGIBLE = "negligible"  # ناچیز
+    """Severity level"""
+    CATASTROPHIC = "catastrophic"  # catastrophic
+    CRITICAL = "critical"  # critical
+    SERIOUS = "serious"  # serious
+    MODERATE = "moderate"  # moderate
+    MINOR = "minor"  # minor
+    NEGLIGIBLE = "negligible"  # negligible
 
 
 class ProbabilityLevel(str, Enum):
-    """سطح احتمال"""
-    FREQUENT = "frequent"  # مکرر (>1%)
-    PROBABLE = "probable"  # محتمل (0.1-1%)
-    OCCASIONAL = "occasional"  # گاه‌به‌گاه (0.01-0.1%)
-    REMOTE = "remote"  # دور از انتظار (0.001-0.01%)
-    IMPROBABLE = "improbable"  # غیرمحتمل (<0.001%)
+    """Probability level"""
+    FREQUENT = "frequent"  # frequent (>1%)
+    PROBABLE = "probable"  # probable (0.1-1%)
+    OCCASIONAL = "occasional"  # occasional (0.01-0.1%)
+    REMOTE = "remote"  # remote (0.001-0.01%)
+    IMPROBABLE = "improbable"  # improbable (<0.001%)
 
 
 class RiskStatus(str, Enum):
-    """وضعیت ریسک"""
-    IDENTIFIED = "identified"  # شناسایی شده
-    ANALYZED = "analyzed"  # تحلیل شده
-    EVALUATED = "evaluated"  # ارزیابی شده
-    MITIGATED = "mitigated"  # کاهش یافته
-    ACCEPTED = "accepted"  # پذیرفته شده
-    CLOSED = "closed"  # بسته شده
+    """Risk status"""
+    IDENTIFIED = "identified"  # identified
+    ANALYZED = "analyzed"  # analyzed
+    EVALUATED = "evaluated"  # evaluated
+    MITIGATED = "mitigated"  # mitigated
+    ACCEPTED = "accepted"  # accepted
+    CLOSED = "closed"  # closed
 
 
 class Risk(Base):
-    """ریسک"""
+    """Risk"""
     __tablename__ = "risks"
 
     risk_id = Column(String(50), primary_key=True)
@@ -60,20 +60,20 @@ class Risk(Base):
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
     category = Column(SQLEnum(RiskCategory), nullable=False)
-    hazard = Column(Text, nullable=True)  # خطر
-    hazardous_situation = Column(Text, nullable=True)  # وضعیت خطرناک
-    harm = Column(Text, nullable=True)  # آسیب
+    hazard = Column(Text, nullable=True)  # hazard
+    hazardous_situation = Column(Text, nullable=True)  # hazardous situation
+    harm = Column(Text, nullable=True)  # harm
     severity = Column(SQLEnum(SeverityLevel), nullable=False)
     probability = Column(SQLEnum(ProbabilityLevel), nullable=False)
-    risk_score = Column(Float, nullable=True)  # امتیاز ریسک (Severity × Probability)
-    initial_risk_level = Column(String(20), nullable=True)  # سطح اولیه ریسک
-    residual_risk_level = Column(String(20), nullable=True)  # سطح باقیمانده ریسک
+    risk_score = Column(Float, nullable=True)  # risk score (Severity × Probability)
+    initial_risk_level = Column(String(20), nullable=True)  # initial risk level
+    residual_risk_level = Column(String(20), nullable=True)  # residual risk level
     status = Column(SQLEnum(RiskStatus), nullable=False, default=RiskStatus.IDENTIFIED)
     identified_date = Column(Date, nullable=False, default=date.today)
     identified_by = Column(String(100), nullable=True)
-    mitigation_measures = Column(Text, nullable=True)  # اقدامات کاهش
-    mitigation_effectiveness = Column(Text, nullable=True)  # اثربخشی کاهش
-    residual_risk_acceptable = Column(Boolean, nullable=True)  # آیا ریسک باقیمانده قابل قبول است؟
+    mitigation_measures = Column(Text, nullable=True)  # mitigation measures
+    mitigation_effectiveness = Column(Text, nullable=True)  # mitigation effectiveness
+    residual_risk_acceptable = Column(Boolean, nullable=True)  # is the residual risk acceptable?
     accepted_by = Column(String(100), nullable=True)
     acceptance_date = Column(Date, nullable=True)
     closed_date = Column(Date, nullable=True)
@@ -85,7 +85,7 @@ class Risk(Base):
 
 
 class RiskControl(Base):
-    """کنترل ریسک"""
+    """Risk control"""
     __tablename__ = "risk_controls"
 
     control_id = Column(String(50), primary_key=True)
@@ -106,7 +106,7 @@ class RiskControl(Base):
 
 
 class RiskManagement:
-    """سیستم مدیریت ریسک"""
+    """Risk management system"""
 
     # Risk Matrix: Severity × Probability = Risk Score
     SEVERITY_WEIGHTS = {
@@ -130,21 +130,21 @@ class RiskManagement:
         self.db = db
 
     def calculate_risk_score(self, severity: SeverityLevel, probability: ProbabilityLevel) -> float:
-        """محاسبه امتیاز ریسک"""
+        """Calculate the risk score"""
         severity_weight = self.SEVERITY_WEIGHTS.get(severity, 1)
         probability_weight = self.PROBABILITY_WEIGHTS.get(probability, 1)
         return severity_weight * probability_weight
 
     def get_risk_level(self, risk_score: float) -> str:
-        """تعیین سطح ریسک"""
+        """Determine the risk level"""
         if risk_score >= 20:
-            return "Intolerable"  # غیرقابل تحمل
+            return "Intolerable"  # intolerable
         elif risk_score >= 12:
-            return "High"  # بالا
+            return "High"  # high
         elif risk_score >= 6:
-            return "Medium"  # متوسط
+            return "Medium"  # medium
         else:
-            return "Low"  # پایین
+            return "Low"  # low
 
     def create_risk(
         self,
@@ -155,7 +155,7 @@ class RiskManagement:
         probability: ProbabilityLevel,
         description: Optional[str] = None
     ) -> Risk:
-        """ایجاد ریسک"""
+        """Create a risk"""
         risk_id = f"RISK_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         risk_score = self.calculate_risk_score(severity, probability)
@@ -186,7 +186,7 @@ class RiskManagement:
         control_type: str,
         control_description: Optional[str] = None
     ) -> RiskControl:
-        """افزودن کنترل ریسک"""
+        """Add a risk control"""
         control_id = f"CTRL_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         control = RiskControl(
@@ -209,7 +209,7 @@ class RiskManagement:
         new_severity: Optional[SeverityLevel] = None,
         new_probability: Optional[ProbabilityLevel] = None
     ) -> Risk:
-        """کاهش ریسک"""
+        """Mitigate a risk"""
         risk = self.db.query(Risk).filter(Risk.risk_id == risk_id).first()
         
         if not risk:
@@ -234,7 +234,7 @@ class RiskManagement:
         return risk
 
     def get_risk_summary(self) -> Dict:
-        """خلاصه ریسک‌ها"""
+        """Risk summary"""
         all_risks = self.db.query(Risk).all()
         
         summary = {

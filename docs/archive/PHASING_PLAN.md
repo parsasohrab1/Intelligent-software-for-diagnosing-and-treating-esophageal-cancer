@@ -1,444 +1,444 @@
-# برنامه فازبندی اجرای پروژه INEsCape
-## پلتفرم یکپارچه نانوترانوستیک برای مدیریت سرطان مری
+# INEsCape Project Execution Phasing Plan
+## Integrated Nanotheranostic Platform for Esophageal Cancer Management
 
-**تاریخ تهیه:** 2024-12-19  
-**نسخه:** 1.0
-
----
-
-## فهرست مطالب
-1. [مقدمه](#مقدمه)
-2. [فاز 1: زیرساخت و پایه‌گذاری](#فاز-1-زیرساخت-و-پایه‌گذاری)
-3. [فاز 2: تولید داده‌های سنتتیک](#فاز-2-تولید-داده‌های-سنتتیک)
-4. [فاز 3: جمع‌آوری داده‌های واقعی](#فاز-3-جمع‌آوری-داده‌های-واقعی)
-5. [فاز 4: یکپارچه‌سازی و پردازش داده](#فاز-4-یکپارچه‌سازی-و-پردازش-داده)
-6. [فاز 5: مدل‌های یادگیری ماشین](#فاز-5-مدل‌های-یادگیری-ماشین)
-6. [فاز 6: سیستم پشتیبانی تصمیم‌گیری بالینی](#فاز-6-سیستم-پشتیبانی-تصمیم‌گیری-بالینی)
-7. [فاز 7: رابط کاربری و داشبورد](#فاز-7-رابط-کاربری-و-داشبورد)
-8. [فاز 8: امنیت و اخلاقیات](#فاز-8-امنیت-و-اخلاقیات)
-9. [فاز 9: استقرار و بهینه‌سازی](#فاز-9-استقرار-و-بهینه‌سازی)
-10. [فاز 10: تست و پذیرش نهایی](#فاز-10-تست-و-پذیرش-نهایی)
+**Preparation date:** 2024-12-19
+**Version:** 1.0
 
 ---
 
-## مقدمه
-
-این سند برنامه فازبندی اجرای پروژه INEsCape را ارائه می‌دهد. پروژه به 10 فاز اصلی تقسیم شده است که هر فاز شامل وظایف مشخص، خروجی‌های قابل تحویل، و معیارهای موفقیت است.
-
-### اصول فازبندی
-- **وابستگی منطقی:** هر فاز بر اساس خروجی‌های فازهای قبلی بنا می‌شود
-- **قابلیت تحویل:** هر فاز خروجی‌های قابل استفاده و تست دارد
-- **ریسک‌زدایی:** فازهای پرریسک زودتر اجرا می‌شوند
-- **تکرارپذیری:** امکان بازگشت و بهبود در فازهای بعدی
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Phase 1: Infrastructure and Foundation](#phase-1-infrastructure-and-foundation)
+3. [Phase 2: Synthetic Data Generation](#phase-2-synthetic-data-generation)
+4. [Phase 3: Real Data Collection](#phase-3-real-data-collection)
+5. [Phase 4: Data Integration and Processing](#phase-4-data-integration-and-processing)
+6. [Phase 5: Machine Learning Models](#phase-5-machine-learning-models)
+6. [Phase 6: Clinical Decision Support System](#phase-6-clinical-decision-support-system)
+7. [Phase 7: User Interface and Dashboard](#phase-7-user-interface-and-dashboard)
+8. [Phase 8: Security and Ethics](#phase-8-security-and-ethics)
+9. [Phase 9: Deployment and Optimization](#phase-9-deployment-and-optimization)
+10. [Phase 10: Final Testing and Acceptance](#phase-10-final-testing-and-acceptance)
 
 ---
 
-## فاز 1: زیرساخت و پایه‌گذاری
-**مدت زمان تخمینی:** 4-6 هفته  
-**اولویت:** بحرانی
+## Introduction
 
-### اهداف
-- راه‌اندازی محیط توسعه
-- طراحی و پیاده‌سازی معماری پایه
-- راه‌اندازی پایگاه داده‌ها
-- تنظیم CI/CD
+This document presents the phasing plan for executing the INEsCape project. The project is divided into 10 main phases, each including specific tasks, deliverables, and success criteria.
 
-### وظایف
+### Phasing principles
+- **Logical dependency:** Each phase builds on the outputs of the previous phases
+- **Deliverability:** Each phase has usable, testable outputs
+- **Risk reduction:** High-risk phases are executed earlier
+- **Iterability:** It is possible to go back and improve in later phases
 
-#### 1.1 راه‌اندازی محیط توسعه
-- [ ] نصب و پیکربندی Python 3.9+ و محیط مجازی
-- [ ] راه‌اندازی Git repository و branching strategy
-- [ ] تنظیم Docker و Docker Compose برای محیط توسعه
-- [ ] پیکربندی IDE و ابزارهای توسعه (VS Code, PyCharm)
-- [ ] راه‌اندازی linting و formatting (black, flake8, mypy)
+---
 
-#### 1.2 طراحی معماری
-- [ ] طراحی معماری میکروسرویس
-- [ ] تعریف API contracts و interfaces
-- [ ] طراحی schema پایگاه داده
-- [ ] طراحی pipeline داده
-- [ ] مستندسازی معماری
+## Phase 1: Infrastructure and Foundation
+**Estimated duration:** 4-6 weeks
+**Priority:** Critical
 
-#### 1.3 راه‌اندازی پایگاه داده
-- [ ] نصب و پیکربندی PostgreSQL 14+
-- [ ] نصب و پیکربندی MongoDB 6+
-- [ ] نصب و پیکربندی Redis 7+
-- [ ] ایجاد schema اولیه (tables, indexes)
-- [ ] راه‌اندازی migration system (Alembic)
-- [ ] پیاده‌سازی backup و recovery اولیه
+### Goals
+- Set up the development environment
+- Design and implement the basic architecture
+- Set up the databases
+- Configure CI/CD
 
-#### 1.4 زیرساخت Cloud
-- [ ] انتخاب و راه‌اندازی cloud provider (AWS/GCP/Azure)
-- [ ] راه‌اندازی Kubernetes cluster (یا ECS/EKS)
-- [ ] پیکربندی object storage (S3/MinIO)
-- [ ] راه‌اندازی monitoring اولیه (Prometheus, Grafana)
-- [ ] تنظیم logging (ELK stack یا CloudWatch)
+### Tasks
+
+#### 1.1 Development environment setup
+- [ ] Install and configure Python 3.9+ and a virtual environment
+- [ ] Set up the Git repository and branching strategy
+- [ ] Configure Docker and Docker Compose for the development environment
+- [ ] Configure the IDE and development tools (VS Code, PyCharm)
+- [ ] Set up linting and formatting (black, flake8, mypy)
+
+#### 1.2 Architecture design
+- [ ] Design the microservice architecture
+- [ ] Define API contracts and interfaces
+- [ ] Design the database schema
+- [ ] Design the data pipeline
+- [ ] Document the architecture
+
+#### 1.3 Database setup
+- [ ] Install and configure PostgreSQL 14+
+- [ ] Install and configure MongoDB 6+
+- [ ] Install and configure Redis 7+
+- [ ] Create the initial schema (tables, indexes)
+- [ ] Set up the migration system (Alembic)
+- [ ] Implement initial backup and recovery
+
+#### 1.4 Cloud infrastructure
+- [ ] Select and set up a cloud provider (AWS/GCP/Azure)
+- [ ] Set up a Kubernetes cluster (or ECS/EKS)
+- [ ] Configure object storage (S3/MinIO)
+- [ ] Set up initial monitoring (Prometheus, Grafana)
+- [ ] Configure logging (ELK stack or CloudWatch)
 
 #### 1.5 CI/CD Pipeline
-- [ ] راه‌اندازی GitLab CI/GitHub Actions
-- [ ] پیکربندی automated testing
-- [ ] تنظیم automated deployment
-- [ ] راه‌اندازی staging environment
+- [ ] Set up GitLab CI/GitHub Actions
+- [ ] Configure automated testing
+- [ ] Configure automated deployment
+- [ ] Set up a staging environment
 
-### خروجی‌های قابل تحویل
-- ✅ محیط توسعه کاملاً عملیاتی
-- ✅ معماری سیستم مستند شده
-- ✅ پایگاه داده‌ها راه‌اندازی شده
-- ✅ CI/CD pipeline فعال
-- ✅ Docker images برای سرویس‌های پایه
+### Deliverables
+- ✅ A fully operational development environment
+- ✅ The system architecture documented
+- ✅ The databases set up
+- ✅ The CI/CD pipeline active
+- ✅ Docker images for the base services
 
-### معیارهای موفقیت
-- تمام تست‌های واحد پاس شوند
-- Docker containers بدون خطا اجرا شوند
-- پایگاه داده‌ها قابل دسترسی باشند
-- CI/CD pipeline موفقیت‌آمیز اجرا شود
+### Success criteria
+- All unit tests pass
+- The Docker containers run without errors
+- The databases are accessible
+- The CI/CD pipeline runs successfully
 
 ---
 
-## فاز 2: تولید داده‌های سنتتیک
-**مدت زمان تخمینی:** 3-4 هفته  
-**اولویت:** بالا  
-**وابستگی:** فاز 1
+## Phase 2: Synthetic Data Generation
+**Estimated duration:** 3-4 weeks
+**Priority:** High
+**Dependency:** Phase 1
 
-### اهداف
-- پیاده‌سازی موتور تولید داده سنتتیک
-- تولید داده‌های اولیه برای توسعه
-- اعتبارسنجی کیفیت داده‌های تولید شده
+### Goals
+- Implement the synthetic data generation engine
+- Generate initial data for development
+- Validate the quality of the generated data
 
-### وظایف
+### Tasks
 
-#### 2.1 پیاده‌سازی Generator
-- [ ] پیاده‌سازی کلاس `EsophagealCancerSyntheticData`
-- [ ] تولید داده‌های دموگرافیک
-- [ ] تولید داده‌های بالینی (symptoms, staging, biomarkers)
-- [ ] تولید داده‌های آزمایشگاهی
-- [ ] تولید داده‌های ژنومیک (mutations, CNV, expression)
-- [ ] تولید داده‌های تصویربرداری (reports)
-- [ ] تولید داده‌های درمان و پیامدها
-- [ ] تولید داده‌های کیفیت زندگی
+#### 2.1 Implementing the Generator
+- [ ] Implement the `EsophagealCancerSyntheticData` class
+- [ ] Generate demographic data
+- [ ] Generate clinical data (symptoms, staging, biomarkers)
+- [ ] Generate laboratory data
+- [ ] Generate genomic data (mutations, CNV, expression)
+- [ ] Generate imaging data (reports)
+- [ ] Generate treatment and outcome data
+- [ ] Generate quality of life data
 
-#### 2.2 اعتبارسنجی داده
-- [ ] پیاده‌سازی `DataValidator`
-- [ ] تست‌های آماری (Kolmogorov-Smirnov)
-- [ ] مقایسه با داده‌های واقعی (TCGA, SEER)
-- [ ] بررسی توزیع‌های دموگرافیک
-- [ ] اعتبارسنجی نرخ‌های موتاسیون (COSMIC)
+#### 2.2 Data validation
+- [ ] Implement `DataValidator`
+- [ ] Statistical tests (Kolmogorov-Smirnov)
+- [ ] Comparison with real data (TCGA, SEER)
+- [ ] Check demographic distributions
+- [ ] Validate mutation rates (COSMIC)
 
-#### 2.3 API و سرویس
-- [ ] ایجاد FastAPI service برای data generation
-- [ ] پیاده‌سازی endpoints برای تولید داده
-- [ ] پیاده‌سازی batch processing
-- [ ] مدیریت queue برای تولید داده‌های بزرگ
+#### 2.3 API and service
+- [ ] Create a FastAPI service for data generation
+- [ ] Implement endpoints for data generation
+- [ ] Implement batch processing
+- [ ] Manage a queue for generating large data
 - [ ] API documentation (Swagger/OpenAPI)
 
-#### 2.4 ذخیره‌سازی و مدیریت
-- [ ] ذخیره داده‌های تولید شده در PostgreSQL
-- [ ] ذخیره metadata در MongoDB
-- [ ] ایجاد versioning برای datasets
-- [ ] پیاده‌سازی export به CSV/JSON/Parquet
+#### 2.4 Storage and management
+- [ ] Save the generated data in PostgreSQL
+- [ ] Save metadata in MongoDB
+- [ ] Create versioning for datasets
+- [ ] Implement export to CSV/JSON/Parquet
 
-### خروجی‌های قابل تحویل
-- ✅ سرویس تولید داده سنتتیک عملیاتی
-- ✅ 1000 نمونه داده سنتتیک تولید شده
-- ✅ گزارش اعتبارسنجی داده
+### Deliverables
+- ✅ An operational synthetic data generation service
+- ✅ 1000 synthetic data samples generated
+- ✅ Data validation report
 - ✅ API documentation
-- ✅ تست‌های واحد و integration
+- ✅ Unit and integration tests
 
-### معیارهای موفقیت
-- داده‌های تولید شده از نظر آماری معتبر باشند (p > 0.05)
-- نرخ‌های سرطان مطابق با SEER باشد (±10%)
-- API response time < 2 ثانیه
-- Coverage تست > 80%
+### Success criteria
+- The generated data is statistically valid (p > 0.05)
+- Cancer rates are consistent with SEER (±10%)
+- API response time < 2 seconds
+- Test coverage > 80%
 
 ---
 
-## فاز 3: جمع‌آوری داده‌های واقعی
-**مدت زمان تخمینی:** 4-5 هفته  
-**اولویت:** بالا  
-**وابستگی:** فاز 1
+## Phase 3: Real Data Collection
+**Estimated duration:** 4-5 weeks
+**Priority:** High
+**Dependency:** Phase 1
 
-### اهداف
-- اتصال به repositories عمومی
-- جمع‌آوری و پردازش داده‌های واقعی
-- De-identification داده‌ها
+### Goals
+- Connect to public repositories
+- Collect and process real data
+- De-identify the data
 
-### وظایف
+### Tasks
 
-#### 3.1 اتصال به Data Repositories
-- [ ] پیاده‌سازی اتصال به TCGA (GDC API)
-- [ ] پیاده‌سازی اتصال به GEO (NCBI API)
-- [ ] پیاده‌سازی اتصال به Kaggle API
-- [ ] پیاده‌سازی web scraping برای منابع دیگر
-- [ ] مدیریت authentication و API keys
+#### 3.1 Connecting to Data Repositories
+- [ ] Implement the connection to TCGA (GDC API)
+- [ ] Implement the connection to GEO (NCBI API)
+- [ ] Implement the connection to the Kaggle API
+- [ ] Implement web scraping for other sources
+- [ ] Manage authentication and API keys
 
 #### 3.2 ETL Pipeline
-- [ ] پیاده‌سازی Extract layer
-- [ ] پیاده‌سازی Transform layer (normalization)
-- [ ] پیاده‌سازی Load layer
-- [ ] مدیریت errors و retries
-- [ ] Monitoring و alerting
+- [ ] Implement the Extract layer
+- [ ] Implement the Transform layer (normalization)
+- [ ] Implement the Load layer
+- [ ] Manage errors and retries
+- [ ] Monitoring and alerting
 
 #### 3.3 De-identification
-- [ ] پیاده‌سازی `DataDeidentifier`
-- [ ] حذف direct identifiers
+- [ ] Implement `DataDeidentifier`
+- [ ] Remove direct identifiers
 - [ ] Generalization quasi-identifiers
-- [ ] افزودن noise به dates
-- [ ] تولید hash identifiers
-- [ ] اعتبارسنجی de-identification
+- [ ] Add noise to dates
+- [ ] Generate hash identifiers
+- [ ] Validate de-identification
 
 #### 3.4 Quality Control
-- [ ] بررسی completeness داده
-- [ ] بررسی consistency
-- [ ] بررسی accuracy
-- [ ] تولید quality reports
-- [ ] Flagging داده‌های مشکوک
+- [ ] Check data completeness
+- [ ] Check consistency
+- [ ] Check accuracy
+- [ ] Generate quality reports
+- [ ] Flag suspicious data
 
 #### 3.5 Metadata Management
-- [ ] استخراج metadata از datasets
-- [ ] ذخیره metadata در MongoDB
-- [ ] ایجاد catalog system
-- [ ] جستجو و فیلتر metadata
+- [ ] Extract metadata from datasets
+- [ ] Save metadata in MongoDB
+- [ ] Create a catalog system
+- [ ] Search and filter metadata
 
-### خروجی‌های قابل تحویل
-- ✅ ETL pipeline عملیاتی
-- ✅ داده‌های واقعی از TCGA/GEO جمع‌آوری شده
-- ✅ داده‌ها de-identified شده
+### Deliverables
+- ✅ An operational ETL pipeline
+- ✅ Real data collected from TCGA/GEO
+- ✅ The data de-identified
 - ✅ Quality reports
 - ✅ Metadata catalog
 
-### معیارهای موفقیت
-- نرخ موفقیت جمع‌آوری داده ≥ 95%
-- تمام داده‌ها de-identified شده باشند
+### Success criteria
+- Data collection success rate ≥ 95%
+- All data is de-identified
 - Quality score > 85/100
-- Metadata برای ≥ 95% datasets موجود باشد
+- Metadata is available for ≥ 95% of datasets
 
 ---
 
-## فاز 4: یکپارچه‌سازی و پردازش داده
-**مدت زمان تخمینی:** 3-4 هفته  
-**اولویت:** بالا  
-**وابستگی:** فاز 2، فاز 3
+## Phase 4: Data Integration and Processing
+**Estimated duration:** 3-4 weeks
+**Priority:** High
+**Dependency:** Phase 2, Phase 3
 
-### اهداف
-- یکپارچه‌سازی داده‌های سنتتیک و واقعی
+### Goals
+- Integrate synthetic and real data
 - Feature engineering
-- آماده‌سازی داده برای ML
+- Prepare the data for ML
 
-### وظایف
+### Tasks
 
 #### 4.1 Hybrid Data Integration
-- [ ] پیاده‌سازی statistical matching
-- [ ] پیاده‌سازی data fusion algorithms
-- [ ] محاسبه quality metrics برای hybrid datasets
-- [ ] Bias detection و correction
-- [ ] Cross-validation بین synthetic و real data
+- [ ] Implement statistical matching
+- [ ] Implement data fusion algorithms
+- [ ] Calculate quality metrics for hybrid datasets
+- [ ] Bias detection and correction
+- [ ] Cross-validation between synthetic and real data
 
 #### 4.2 Feature Engineering
-- [ ] استخراج features از multi-modal data
-- [ ] ایجاد derived features
-- [ ] Normalization و standardization
+- [ ] Extract features from multi-modal data
+- [ ] Create derived features
+- [ ] Normalization and standardization
 - [ ] Handling missing values
 - [ ] Feature selection
 
 #### 4.3 Data Augmentation
-- [ ] پیاده‌سازی augmentation با synthetic data
-- [ ] SMOTE و variants
-- [ ] Image augmentation (اگر applicable)
+- [ ] Implement augmentation with synthetic data
+- [ ] SMOTE and variants
+- [ ] Image augmentation (if applicable)
 - [ ] Validation augmentation effectiveness
 
 #### 4.4 Data Warehouse
-- [ ] طراحی schema برای data warehouse
-- [ ] پیاده‌سازی ETL به warehouse
-- [ ] ایجاد fact و dimension tables
-- [ ] راه‌اندازی OLAP queries
+- [ ] Design the schema for the data warehouse
+- [ ] Implement ETL to the warehouse
+- [ ] Create fact and dimension tables
+- [ ] Set up OLAP queries
 
-### خروجی‌های قابل تحویل
-- ✅ Hybrid datasets یکپارچه شده
+### Deliverables
+- ✅ Integrated hybrid datasets
 - ✅ Feature engineering pipeline
-- ✅ Data warehouse عملیاتی
+- ✅ An operational data warehouse
 - ✅ Augmented datasets
 - ✅ Documentation
 
-### معیارهای موفقیت
-- Correlation ≥ 0.8 بین synthetic و real data
-- Feature extraction < 30 دقیقه per dataset
-- Augmentation بهبود performance ≥ 5%
-- Data warehouse queries < 5 ثانیه
+### Success criteria
+- Correlation ≥ 0.8 between synthetic and real data
+- Feature extraction < 30 minutes per dataset
+- Augmentation improves performance ≥ 5%
+- Data warehouse queries < 5 seconds
 
 ---
 
-## فاز 5: مدل‌های یادگیری ماشین
-**مدت زمان تخمینی:** 6-8 هفته  
-**اولویت:** بالا  
-**وابستگی:** فاز 4
+## Phase 5: Machine Learning Models
+**Estimated duration:** 6-8 weeks
+**Priority:** High
+**Dependency:** Phase 4
 
-### اهداف
-- آموزش مدل‌های ML
+### Goals
+- Train ML models
 - Transfer learning
 - Model validation
 - Explainable AI
 
-### وظایف
+### Tasks
 
 #### 5.1 Model Development
-- [ ] انتخاب و پیاده‌سازی baseline models
+- [ ] Select and implement baseline models
   - [ ] Logistic Regression
   - [ ] Random Forest
   - [ ] XGBoost/LightGBM
   - [ ] Neural Networks (TensorFlow/PyTorch)
-- [ ] آموزش روی synthetic data
-- [ ] Transfer learning به real data
+- [ ] Train on synthetic data
+- [ ] Transfer learning to real data
 - [ ] Hyperparameter optimization
 - [ ] Cross-validation
 
 #### 5.2 Model Training Pipeline
-- [ ] پیاده‌سازی MLflow یا مشابه
+- [ ] Implement MLflow or similar
 - [ ] Experiment tracking
 - [ ] Model versioning
 - [ ] Automated training workflows
-- [ ] Distributed training (اگر نیاز)
+- [ ] Distributed training (if needed)
 
 #### 5.3 Model Validation
-- [ ] Hold-out validation روی real data
+- [ ] Hold-out validation on real data
 - [ ] Performance metrics (AUC, accuracy, F1)
 - [ ] Confusion matrices
 - [ ] ROC curves
 - [ ] Comparison synthetic vs real performance
 
 #### 5.4 Explainable AI
-- [ ] پیاده‌سازی SHAP values
+- [ ] Implement SHAP values
 - [ ] Feature importance analysis
 - [ ] LIME integration
 - [ ] Model interpretability reports
 
 #### 5.5 Model Serving
-- [ ] پیاده‌سازی model serving endpoint
-- [ ] REST API برای predictions
+- [ ] Implement the model serving endpoint
+- [ ] REST API for predictions
 - [ ] Batch prediction service
 - [ ] Model caching
 - [ ] Performance monitoring
 
-### خروجی‌های قابل تحویل
-- ✅ مدل‌های آموزش دیده (multiple algorithms)
+### Deliverables
+- ✅ Trained models (multiple algorithms)
 - ✅ Model serving API
 - ✅ Performance reports
 - ✅ Explainability reports
 - ✅ Model registry
 
-### معیارهای موفقیت
-- AUC ≥ 0.85 روی validation data
-- Performance drop < 10% در transfer learning
+### Success criteria
+- AUC ≥ 0.85 on validation data
+- Performance drop < 10% in transfer learning
 - Inference latency < 100ms
-- Feature importance scores برای تمام predictions
+- Feature importance scores for all predictions
 
 ---
 
-## فاز 6: سیستم پشتیبانی تصمیم‌گیری بالینی
-**مدت زمان تخمینی:** 4-5 هفته  
-**اولویت:** بالا  
-**وابستگی:** فاز 5
+## Phase 6: Clinical Decision Support System
+**Estimated duration:** 4-5 weeks
+**Priority:** High
+**Dependency:** Phase 5
 
-### اهداف
-- پیاده‌سازی CDS system
+### Goals
+- Implement the CDS system
 - Risk prediction
 - Treatment recommendations
 - Clinical trial matching
 
-### وظایف
+### Tasks
 
 #### 6.1 Risk Prediction
-- [ ] پیاده‌سازی risk prediction models
-- [ ] Integration با patient data
-- [ ] تولید risk scores
+- [ ] Implement risk prediction models
+- [ ] Integration with patient data
+- [ ] Generate risk scores
 - [ ] Visualization risk factors
 
 #### 6.2 Treatment Recommendation
-- [ ] پیاده‌سازی recommendation engine
-- [ ] Integration با NCCN guidelines
+- [ ] Implement the recommendation engine
+- [ ] Integration with NCCN guidelines
 - [ ] Personalized recommendations
 - [ ] Evidence-based suggestions
 
 #### 6.3 Prognostic Scoring
-- [ ] پیاده‌سازی prognostic models
+- [ ] Implement prognostic models
 - [ ] Survival prediction
 - [ ] Outcome prediction
 - [ ] Correlation validation (r ≥ 0.7)
 
 #### 6.4 Nanosystem Design Suggestions
-- [ ] Integration با nanotechnology data
+- [ ] Integration with nanotechnology data
 - [ ] Design recommendations
-- [ ] Validation توسط domain experts
+- [ ] Validation by domain experts
 
 #### 6.5 Clinical Trial Matching
-- [ ] پیاده‌سازی trial matching algorithm
-- [ ] Integration با clinicaltrials.gov
+- [ ] Implement the trial matching algorithm
+- [ ] Integration with clinicaltrials.gov
 - [ ] Match accuracy ≥ 90%
 
 #### 6.6 Real-time Monitoring
-- [ ] پیاده‌سازی alert system
-- [ ] Real-time monitoring (< 5 ثانیه)
+- [ ] Implement the alert system
+- [ ] Real-time monitoring (< 5 seconds)
 - [ ] Notification system
 
-### خروجی‌های قابل تحویل
+### Deliverables
 - ✅ CDS API endpoints
 - ✅ Risk prediction service
 - ✅ Treatment recommendation engine
 - ✅ Clinical trial matcher
 - ✅ Alert system
 
-### معیارهای موفقیت
+### Success criteria
 - Risk prediction AUC ≥ 0.85
-- Recommendations align با NCCN guidelines
+- Recommendations align with NCCN guidelines
 - Prognostic scores correlate (r ≥ 0.7)
-- Alert generation < 5 ثانیه
+- Alert generation < 5 seconds
 
 ---
 
-## فاز 7: رابط کاربری و داشبورد
-**مدت زمان تخمینی:** 5-6 هفته  
-**اولویت:** متوسط  
-**وابستگی:** فاز 5، فاز 6
+## Phase 7: User Interface and Dashboard
+**Estimated duration:** 5-6 weeks
+**Priority:** Medium
+**Dependency:** Phase 5, Phase 6
 
-### اهداف
-- توسعه Web Dashboard
-- رابط کاربری برای کاربران مختلف
+### Goals
+- Develop the Web Dashboard
+- User interface for various users
 - Visualization tools
 
-### وظایف
+### Tasks
 
 #### 7.1 Frontend Development
-- [ ] راه‌اندازی React 18 project
-- [ ] پیکربندی TypeScript
-- [ ] راه‌اندازی Material-UI یا مشابه
-- [ ] Routing و navigation
+- [ ] Set up the React 18 project
+- [ ] Configure TypeScript
+- [ ] Set up Material-UI or similar
+- [ ] Routing and navigation
 - [ ] State management (Redux/Zustand)
 
 #### 7.2 Dashboard Components
-- [ ] Dashboard اصلی
+- [ ] Main Dashboard
 - [ ] Data visualization (D3.js, Plotly)
-- [ ] Charts و graphs
-- [ ] Tables و data grids
-- [ ] Filters و search
+- [ ] Charts and graphs
+- [ ] Tables and data grids
+- [ ] Filters and search
 
 #### 7.3 User Interfaces
-- [ ] رابط Data Scientist
+- [ ] Data Scientist interface
   - [ ] Model training interface
   - [ ] Data exploration tools
   - [ ] Experiment tracking
-- [ ] رابط Clinical Researcher
+- [ ] Clinical Researcher interface
   - [ ] Clinical data viewer
   - [ ] Analysis tools
-- [ ] رابط Medical Oncologist
+- [ ] Medical Oncologist interface
   - [ ] Patient data viewer
   - [ ] CDS interface
   - [ ] Treatment planning
-- [ ] رابط System Administrator
+- [ ] System Administrator interface
   - [ ] User management
   - [ ] System monitoring
   - [ ] Configuration
 
 #### 7.4 API Integration
-- [ ] اتصال به backend APIs
+- [ ] Connect to the backend APIs
 - [ ] Error handling
 - [ ] Loading states
 - [ ] Caching strategies
@@ -448,37 +448,37 @@
 - [ ] Tablet optimization
 - [ ] Accessibility (WCAG 2.1 AA)
 
-### خروجی‌های قابل تحویل
-- ✅ Web Dashboard عملیاتی
-- ✅ Interfaces برای تمام user types
+### Deliverables
+- ✅ An operational Web Dashboard
+- ✅ Interfaces for all user types
 - ✅ Visualization components
 - ✅ Responsive design
 - ✅ User documentation
 
-### معیارهای موفقیت
+### Success criteria
 - User satisfaction > 4.5/5
-- Training time < 4 ساعت
-- Error rate < 5% برای trained users
+- Training time < 4 hours
+- Error rate < 5% for trained users
 - WCAG 2.1 AA compliance
-- Response time < 2 ثانیه
+- Response time < 2 seconds
 
 ---
 
-## فاز 8: امنیت و اخلاقیات
-**مدت زمان تخمینی:** 3-4 هفته  
-**اولویت:** بحرانی  
-**وابستگی:** فاز 1 (می‌تواند موازی اجرا شود)
+## Phase 8: Security and Ethics
+**Estimated duration:** 3-4 weeks
+**Priority:** Critical
+**Dependency:** Phase 1 (can run in parallel)
 
-### اهداف
-- پیاده‌سازی امنیت کامل
+### Goals
+- Implement complete security
 - RBAC
 - Audit logging
 - Ethical guidelines
 
-### وظایف
+### Tasks
 
 #### 8.1 Authentication & Authorization
-- [ ] پیاده‌سازی JWT authentication
+- [ ] Implement JWT authentication
 - [ ] Multi-factor authentication (MFA)
 - [ ] Role-based access control (RBAC)
 - [ ] Permission management
@@ -491,61 +491,61 @@
 - [ ] Secure data transfer (VPN)
 
 #### 8.3 Audit Logging
-- [ ] پیاده‌سازی `AuditLogger`
-- [ ] Logging تمام data accesses
+- [ ] Implement `AuditLogger`
+- [ ] Log all data accesses
 - [ ] Immutable audit trails
 - [ ] Suspicious activity detection
 - [ ] Alert system
 
 #### 8.4 Ethical Guidelines
-- [ ] پیاده‌سازی `EthicalGuidelines`
+- [ ] Implement `EthicalGuidelines`
 - [ ] Informed consent simulation
 - [ ] Ethics approval tracking
 - [ ] Data usage restrictions
 - [ ] Compliance monitoring
 
 #### 8.5 Compliance
-- [ ] HIPAA compliance (اگر applicable)
+- [ ] HIPAA compliance (if applicable)
 - [ ] GDPR compliance
 - [ ] IRB/ethics committee approval
 - [ ] Privacy impact assessment
 - [ ] Security audit
 
-### خروجی‌های قابل تحویل
+### Deliverables
 - ✅ Authentication system
 - ✅ RBAC implementation
 - ✅ Audit logging system
 - ✅ Encryption implementation
 - ✅ Compliance documentation
 
-### معیارهای موفقیت
+### Success criteria
 - Access violations < 0.1%
 - 100% data accesses logged
-- AES-256 encryption برای تمام sensitive data
+- AES-256 encryption for all sensitive data
 - Security audit passed
 - Compliance requirements met
 
 ---
 
-## فاز 9: استقرار و بهینه‌سازی
-**مدت زمان تخمینی:** 3-4 هفته  
-**اولویت:** متوسط  
-**وابستگی:** فاز 7، فاز 8
+## Phase 9: Deployment and Optimization
+**Estimated duration:** 3-4 weeks
+**Priority:** Medium
+**Dependency:** Phase 7, Phase 8
 
-### اهداف
+### Goals
 - Production deployment
 - Performance optimization
 - Scalability testing
-- Monitoring و observability
+- Monitoring and observability
 
-### وظایف
+### Tasks
 
 #### 9.1 Production Deployment
 - [ ] Kubernetes deployment configurations
-- [ ] Service mesh (Istio/Linkerd) - اختیاری
+- [ ] Service mesh (Istio/Linkerd) - optional
 - [ ] Load balancing
 - [ ] Auto-scaling configuration
-- [ ] Health checks و probes
+- [ ] Health checks and probes
 
 #### 9.2 Performance Optimization
 - [ ] Database query optimization
@@ -572,37 +572,37 @@
 - [ ] Automated backup system
 - [ ] Recovery procedures
 - [ ] Disaster recovery plan
-- [ ] RTO < 4 ساعت
-- [ ] RPO < 15 دقیقه
+- [ ] RTO < 4 hours
+- [ ] RPO < 15 minutes
 
-### خروجی‌های قابل تحویل
+### Deliverables
 - ✅ Production environment
 - ✅ Monitoring dashboards
 - ✅ Performance reports
 - ✅ Scalability test results
 - ✅ Backup/recovery procedures
 
-### معیارهای موفقیت
+### Success criteria
 - System availability 99.9%
-- Response time < 2 ثانیه برای 95% queries
+- Response time < 2 seconds for 95% of queries
 - Support 100 concurrent users
-- MTBF > 720 ساعت
-- MTTR < 1 ساعت
+- MTBF > 720 hours
+- MTTR < 1 hour
 
 ---
 
-## فاز 10: تست و پذیرش نهایی
-**مدت زمان تخمینی:** 2-3 هفته  
-**اولویت:** بحرانی  
-**وابستگی:** تمام فازهای قبلی
+## Phase 10: Final Testing and Acceptance
+**Estimated duration:** 2-3 weeks
+**Priority:** Critical
+**Dependency:** All previous phases
 
-### اهداف
-- تست جامع سیستم
+### Goals
+- Comprehensive system testing
 - User acceptance testing
-- Documentation نهایی
+- Final documentation
 - Go-live preparation
 
-### وظایف
+### Tasks
 
 #### 10.1 Testing
 - [ ] Unit tests (coverage > 80%)
@@ -613,11 +613,11 @@
 - [ ] Usability tests
 
 #### 10.2 User Acceptance Testing
-- [ ] UAT با Data Scientists
-- [ ] UAT با Clinical Researchers
-- [ ] UAT با Medical Oncologists
-- [ ] UAT با System Administrators
-- [ ] جمع‌آوری feedback
+- [ ] UAT with Data Scientists
+- [ ] UAT with Clinical Researchers
+- [ ] UAT with Medical Oncologists
+- [ ] UAT with System Administrators
+- [ ] Collect feedback
 - [ ] Bug fixes
 
 #### 10.3 Documentation
@@ -641,109 +641,109 @@
 - [ ] Rollback plan
 - [ ] Support team preparation
 
-### خروجی‌های قابل تحویل
+### Deliverables
 - ✅ Test reports
 - ✅ UAT sign-off
 - ✅ Complete documentation
 - ✅ Training materials
 - ✅ Production-ready system
 
-### معیارهای موفقیت
-- تمام tests passed
-- UAT approval از تمام stakeholders
-- Documentation کامل
+### Success criteria
+- All tests passed
+- UAT approval from all stakeholders
+- Complete documentation
 - Training completed
 - System ready for production
 
 ---
 
-## جدول زمانی کلی
+## Overall timeline
 
-| فاز | مدت زمان | وابستگی | اولویت |
+| Phase | Duration | Dependency | Priority |
 |-----|---------|---------|--------|
-| فاز 1: زیرساخت | 4-6 هفته | - | بحرانی |
-| فاز 2: داده سنتتیک | 3-4 هفته | فاز 1 | بالا |
-| فاز 3: داده واقعی | 4-5 هفته | فاز 1 | بالا |
-| فاز 4: یکپارچه‌سازی | 3-4 هفته | فاز 2, 3 | بالا |
-| فاز 5: ML Models | 6-8 هفته | فاز 4 | بالا |
-| فاز 6: CDS System | 4-5 هفته | فاز 5 | بالا |
-| فاز 7: UI/Dashboard | 5-6 هفته | فاز 5, 6 | متوسط |
-| فاز 8: امنیت | 3-4 هفته | فاز 1 | بحرانی |
-| فاز 9: استقرار | 3-4 هفته | فاز 7, 8 | متوسط |
-| فاز 10: تست | 2-3 هفته | همه | بحرانی |
+| Phase 1: Infrastructure | 4-6 weeks | - | Critical |
+| Phase 2: Synthetic data | 3-4 weeks | Phase 1 | High |
+| Phase 3: Real data | 4-5 weeks | Phase 1 | High |
+| Phase 4: Integration | 3-4 weeks | Phase 2, 3 | High |
+| Phase 5: ML Models | 6-8 weeks | Phase 4 | High |
+| Phase 6: CDS System | 4-5 weeks | Phase 5 | High |
+| Phase 7: UI/Dashboard | 5-6 weeks | Phase 5, 6 | Medium |
+| Phase 8: Security | 3-4 weeks | Phase 1 | Critical |
+| Phase 9: Deployment | 3-4 weeks | Phase 7, 8 | Medium |
+| Phase 10: Testing | 2-3 weeks | All | Critical |
 
-**کل مدت زمان تخمینی:** 37-49 هفته (حدود 9-12 ماه)
+**Total estimated duration:** 37-49 weeks (about 9-12 months)
 
 ---
 
-## مدیریت ریسک
+## Risk management
 
-### ریسک‌های اصلی
+### Main risks
 
-1. **ریسک داده:**
-   - عدم دسترسی به داده‌های واقعی کافی
-   - کیفیت پایین داده‌ها
-   - **Mitigation:** استفاده از synthetic data، multiple data sources
+1. **Data risk:**
+   - Lack of access to sufficient real data
+   - Low data quality
+   - **Mitigation:** Use synthetic data, multiple data sources
 
-2. **ریسک فنی:**
-   - پیچیدگی integration
+2. **Technical risk:**
+   - Integration complexity
    - Performance issues
-   - **Mitigation:** Prototyping، load testing زودهنگام
+   - **Mitigation:** Prototyping, early load testing
 
-3. **ریسک امنیتی:**
+3. **Security risk:**
    - Data breaches
    - Compliance issues
-   - **Mitigation:** Security audits، compliance reviews
+   - **Mitigation:** Security audits, compliance reviews
 
-4. **ریسک زمان:**
-   - تاخیر در فازها
-   - **Mitigation:** Buffer time، parallel work streams
+4. **Schedule risk:**
+   - Delays in phases
+   - **Mitigation:** Buffer time, parallel work streams
 
 ---
 
-## منابع مورد نیاز
+## Required resources
 
-### تیم
-- **Backend Developers:** 2-3 نفر
-- **Frontend Developers:** 1-2 نفر
-- **Data Scientists:** 2 نفر
-- **DevOps Engineer:** 1 نفر
-- **QA Engineer:** 1 نفر
-- **Project Manager:** 1 نفر
-- **Domain Expert (Medical):** 1 نفر (part-time)
+### Team
+- **Backend Developers:** 2-3 people
+- **Frontend Developers:** 1-2 people
+- **Data Scientists:** 2 people
+- **DevOps Engineer:** 1 person
+- **QA Engineer:** 1 person
+- **Project Manager:** 1 person
+- **Domain Expert (Medical):** 1 person (part-time)
 
-### تکنولوژی
+### Technology
 - Cloud infrastructure (AWS/GCP/Azure)
-- Development tools و licenses
-- Monitoring و logging tools
+- Development tools and licenses
+- Monitoring and logging tools
 - Security tools
 
 ---
 
-## معیارهای موفقیت کلی پروژه
+## Overall project success criteria
 
-- ✅ تمام functional requirements پیاده‌سازی شده
-- ✅ Performance requirements برآورده شده
-- ✅ Security requirements برآورده شده
+- ✅ All functional requirements implemented
+- ✅ Performance requirements met
+- ✅ Security requirements met
 - ✅ User acceptance testing passed
-- ✅ Documentation کامل
-- ✅ System در production عملیاتی است
+- ✅ Complete documentation
+- ✅ The system is operational in production
 - ✅ 99.9% uptime
 - ✅ User satisfaction > 4.5/5
 
 ---
 
-## نکات مهم
+## Important Notes
 
-1. **Iterative Development:** برخی فازها می‌توانند به صورت iterative اجرا شوند
-2. **Parallel Work:** فاز 3 و 8 می‌توانند موازی با فازهای دیگر اجرا شوند
-3. **Early Testing:** تست‌ها باید از ابتدا نوشته شوند
-4. **Documentation:** مستندسازی باید همزمان با توسعه انجام شود
-5. **Stakeholder Engagement:** ارتباط مداوم با stakeholders در تمام فازها
+1. **Iterative Development:** Some phases can be executed iteratively
+2. **Parallel Work:** Phases 3 and 8 can run in parallel with other phases
+3. **Early Testing:** Tests should be written from the start
+4. **Documentation:** Documentation should be done concurrently with development
+5. **Stakeholder Engagement:** Continuous communication with stakeholders in all phases
 
 ---
 
-**نسخه:** 1.0  
-**آخرین به‌روزرسانی:** 2024-12-19  
-**وضعیت:** Draft
+**Version:** 1.0
+**Last updated:** 2024-12-19
+**Status:** Draft
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-بازیابی داده‌های ذخیره شده
+Restore the saved data
 Restore saved data from snapshot file
 """
 import sys

@@ -1,187 +1,187 @@
-# راهنمای آموزش تیم
+# Team Training Guide
 
-این راهنمای جامع برای آموزش تیم استفاده از سیستم است.
+This comprehensive guide is for training the team to use the system.
 
-## ماژول‌های آموزش
+## Training modules
 
-### 1. معرفی سیستم (30 دقیقه)
+### 1. System introduction (30 minutes)
 
-**هدف:** آشنایی کلی با سیستم
+**Goal:** General familiarity with the system
 
-**محتوا:**
-- معرفی سیستم
-- ویژگی‌های اصلی
-- نقشه سیستم
-- دسترسی‌ها
+**Content:**
+- System introduction
+- Main features
+- System map
+- Access rights
 
-**پس از تکمیل:**
-- درک کلی از سیستم
-- آشنایی با رابط کاربری
-
----
-
-### 2. مدیریت بیماران (45 دقیقه)
-
-**هدف:** یادگیری مدیریت اطلاعات بیماران
-
-**محتوا:**
-- افزودن بیمار جدید
-- مشاهده اطلاعات
-- افزودن داده‌های بالینی
-- مدیریت رضایت‌نامه‌ها
-
-**تمرین:**
-- افزودن 3 بیمار نمونه
-- افزودن داده‌های بالینی
+**After completion:**
+- General understanding of the system
+- Familiarity with the user interface
 
 ---
 
-### 3. تحلیل تصاویر پزشکی (60 دقیقه)
+### 2. Patient management (45 minutes)
 
-**هدف:** یادگیری استفاده از سیستم تحلیل تصاویر
+**Goal:** Learn to manage patient information
 
-**محتوا:**
-- آپلود تصاویر
-- تحلیل خودکار
-- تفسیر نتایج
-- استفاده از Explainable AI
+**Content:**
+- Adding a new patient
+- Viewing information
+- Adding clinical data
+- Managing consent forms
 
-**تمرین:**
-- آپلود و تحلیل 5 تصویر
-- تفسیر Heatmaps
-
----
-
-### 4. پشتیبانی از تصمیم‌گیری بالینی (45 دقیقه)
-
-**هدف:** یادگیری استفاده از سیستم CDS
-
-**محتوا:**
-- پیش‌بینی ریسک
-- توصیه‌های درمانی
-- پیش‌بینی پاسخ به درمان
-- تفسیر نتایج
-
-**تمرین:**
-- اجرای پیش‌بینی برای 3 بیمار
-- بررسی توصیه‌ها
+**Exercise:**
+- Add 3 sample patients
+- Add clinical data
 
 ---
 
-### 5. راهنمای جراحی Real-Time (60 دقیقه)
+### 3. Medical image analysis (60 minutes)
 
-**هدف:** یادگیری استفاده از سیستم راهنمای جراحی
+**Goal:** Learn to use the image analysis system
 
-**محتوا:**
-- اتصال به endoscope
-- تفسیر Overlay
-- استفاده از حاشیه امن
-- نکات ایمنی
+**Content:**
+- Uploading images
+- Automatic analysis
+- Interpreting results
+- Using Explainable AI
 
-**تمرین:**
-- شبیه‌سازی استفاده در عمل
-- تفسیر نتایج
-
----
-
-### 6. امنیت و حریم خصوصی (30 دقیقه)
-
-**هدف:** آشنایی با اصول امنیت
-
-**محتوا:**
-- کنترل دسترسی
-- رمزگذاری
-- مدیریت رضایت‌نامه
-- انطباق با استانداردها
+**Exercise:**
+- Upload and analyze 5 images
+- Interpret Heatmaps
 
 ---
 
-### 7. استفاده از API (90 دقیقه)
+### 4. Clinical decision support (45 minutes)
 
-**هدف:** آموزش برای توسعه‌دهندگان
+**Goal:** Learn to use the CDS system
 
-**محتوا:**
-- احراز هویت
-- Endpoints اصلی
-- مثال‌های کد
-- یکپارچه‌سازی
+**Content:**
+- Risk prediction
+- Treatment recommendations
+- Treatment response prediction
+- Interpreting results
 
----
-
-## نحوه استفاده از سیستم آموزش
-
-### ثبت‌نام در ماژول
-
-1. رفتن به "آموزش" → "ماژول‌ها"
-2. انتخاب ماژول
-3. کلیک روی "ثبت‌نام"
-
-### تکمیل آموزش
-
-1. مطالعه محتوا
-2. انجام تمرین‌ها
-3. به‌روزرسانی پیشرفت
-4. تکمیل آزمون (در صورت وجود)
-
-### دریافت گواهینامه
-
-پس از تکمیل ماژول و گذراندن آزمون، گواهینامه صادر می‌شود.
+**Exercise:**
+- Run predictions for 3 patients
+- Review the recommendations
 
 ---
 
-## برنامه آموزشی پیشنهادی
+### 5. Real-Time surgical guidance (60 minutes)
 
-### برای پزشکان
+**Goal:** Learn to use the surgical guidance system
 
-1. معرفی سیستم
-2. مدیریت بیماران
-3. تحلیل تصاویر
-4. پشتیبانی از تصمیم‌گیری بالینی
-5. امنیت و حریم خصوصی
+**Content:**
+- Connecting to the endoscope
+- Interpreting the Overlay
+- Using the safe margin
+- Safety tips
 
-### برای رادیولوژیست‌ها
+**Exercise:**
+- Simulate use during surgery
+- Interpret results
 
-1. معرفی سیستم
-2. تحلیل تصاویر (تأکید بیشتر)
+---
+
+### 6. Security and privacy (30 minutes)
+
+**Goal:** Familiarity with security principles
+
+**Content:**
+- Access control
+- Encryption
+- Consent management
+- Compliance with standards
+
+---
+
+### 7. Using the API (90 minutes)
+
+**Goal:** Training for developers
+
+**Content:**
+- Authentication
+- Main endpoints
+- Code examples
+- Integration
+
+---
+
+## How to use the training system
+
+### Enrolling in a module
+
+1. Go to "Training" → "Modules"
+2. Select a module
+3. Click "Enroll"
+
+### Completing training
+
+1. Study the content
+2. Do the exercises
+3. Update progress
+4. Complete the quiz (if any)
+
+### Getting a certificate
+
+After completing the module and passing the quiz, a certificate is issued.
+
+---
+
+## Suggested training plan
+
+### For physicians
+
+1. System introduction
+2. Patient management
+3. Image analysis
+4. Clinical decision support
+5. Security and privacy
+
+### For radiologists
+
+1. System introduction
+2. Image analysis (more emphasis)
 3. Explainable AI
-4. امنیت و حریم خصوصی
+4. Security and privacy
 
-### برای پرستاران
+### For nurses
 
-1. معرفی سیستم
-2. مدیریت بیماران
-3. امنیت و حریم خصوصی
+1. System introduction
+2. Patient management
+3. Security and privacy
 
-### برای توسعه‌دهندگان
+### For developers
 
-1. معرفی سیستم
-2. استفاده از API
-3. یکپارچه‌سازی
-4. امنیت
-
----
-
-## آزمون‌ها
-
-هر ماژول شامل آزمون است که باید با نمره حداقل 70% پاس شود.
-
-### نکات آزمون
-
-- زمان محدود
-- امکان تکرار
-- نمایش پاسخ‌های صحیح پس از آزمون
+1. System introduction
+2. Using the API
+3. Integration
+4. Security
 
 ---
 
-## پشتیبانی
+## Quizzes
 
-برای سوالات و مشکلات:
-- استفاده از سیستم آموزش
-- تماس با تیم IT
-- مراجعه به مستندات
+Each module includes a quiz that must be passed with a score of at least 70%.
+
+### Quiz notes
+
+- Limited time
+- Retakes are possible
+- Correct answers are shown after the quiz
 
 ---
 
-**نسخه:** 1.0  
-**تاریخ به‌روزرسانی:** 2024-12-19
+## Support
+
+For questions and issues:
+- Use the training system
+- Contact the IT team
+- Refer to the documentation
+
+---
+
+**Version:** 1.0
+**Last updated:** 2024-12-19
 

@@ -1,6 +1,6 @@
 """
 Training System for Team Education
-سیستم آموزش تیم
+Team training system
 """
 import logging
 from typing import Dict, List, Optional, Any
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 
 class TrainingStatus(str, Enum):
-    """وضعیت آموزش"""
+    """Training status"""
     NOT_STARTED = "not_started"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
@@ -26,7 +26,7 @@ class TrainingStatus(str, Enum):
 
 
 class TrainingType(str, Enum):
-    """نوع آموزش"""
+    """Training type"""
     SYSTEM_OVERVIEW = "system_overview"
     PATIENT_MANAGEMENT = "patient_management"
     IMAGING_ANALYSIS = "imaging_analysis"
@@ -38,20 +38,20 @@ class TrainingType(str, Enum):
 
 
 class TrainingModule(Base):
-    """ماژول آموزش"""
+    """Training module"""
     __tablename__ = "training_modules"
     
     module_id = Column(String(50), primary_key=True)
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
     training_type = Column(String(50), nullable=False)
-    content = Column(Text, nullable=True)  # محتوای آموزش
+    content = Column(Text, nullable=True)  # training content
     video_url = Column(String(500), nullable=True)
     documentation_url = Column(String(500), nullable=True)
     duration_minutes = Column(Integer, nullable=True)
     difficulty_level = Column(String(20), nullable=True)  # beginner, intermediate, advanced
-    prerequisites = Column(JSON, nullable=True)  # لیست module_id های پیش‌نیاز
-    order = Column(Integer, nullable=True)  # ترتیب نمایش
+    prerequisites = Column(JSON, nullable=True)  # list of prerequisite module_ids
+    order = Column(Integer, nullable=True)  # display order
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
@@ -61,7 +61,7 @@ class TrainingModule(Base):
 
 
 class TrainingEnrollment(Base):
-    """ثبت‌نام در آموزش"""
+    """Training enrollment"""
     __tablename__ = "training_enrollments"
     
     enrollment_id = Column(String(50), primary_key=True)
@@ -71,7 +71,7 @@ class TrainingEnrollment(Base):
     progress_percentage = Column(Integer, default=0)
     started_at = Column(DateTime(timezone=True), nullable=True)
     completed_at = Column(DateTime(timezone=True), nullable=True)
-    score = Column(Integer, nullable=True)  # نمره آزمون (0-100)
+    score = Column(Integer, nullable=True)  # exam score (0-100)
     certificate_issued = Column(Boolean, default=False)
     certificate_url = Column(String(500), nullable=True)
     notes = Column(Text, nullable=True)
@@ -84,21 +84,21 @@ class TrainingEnrollment(Base):
 
 
 class TrainingQuiz(Base):
-    """آزمون آموزش"""
+    """Training quiz"""
     __tablename__ = "training_quizzes"
     
     quiz_id = Column(String(50), primary_key=True)
     module_id = Column(String(50), ForeignKey("training_modules.module_id"), nullable=False)
     question = Column(Text, nullable=False)
-    options = Column(JSON, nullable=False)  # گزینه‌های پاسخ
-    correct_answer = Column(Integer, nullable=False)  # شاخص پاسخ صحیح
+    options = Column(JSON, nullable=False)  # answer options
+    correct_answer = Column(Integer, nullable=False)  # index of the correct answer
     explanation = Column(Text, nullable=True)
     order = Column(Integer, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
 class TrainingSystem:
-    """سیستم آموزش تیم"""
+    """Team training system"""
     
     def __init__(self, db: Session):
         self.db = db
@@ -115,7 +115,7 @@ class TrainingSystem:
         difficulty_level: str = "beginner",
         prerequisites: Optional[List[str]] = None
     ) -> TrainingModule:
-        """ایجاد ماژول آموزش"""
+        """Create a training module"""
         module_id = f"TRAIN_{training_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         module = TrainingModule(
@@ -144,7 +144,7 @@ class TrainingSystem:
         user_id: str,
         module_id: str
     ) -> TrainingEnrollment:
-        """ثبت‌نام کاربر در ماژول"""
+        """Enroll a user in a module"""
         # Check if already enrolled
         existing = self.db.query(TrainingEnrollment).filter(
             TrainingEnrollment.user_id == user_id,
@@ -176,7 +176,7 @@ class TrainingSystem:
         progress_percentage: int,
         status: Optional[TrainingStatus] = None
     ):
-        """به‌روزرسانی پیشرفت"""
+        """Update progress"""
         enrollment = self.db.query(TrainingEnrollment).filter(
             TrainingEnrollment.enrollment_id == enrollment_id
         ).first()
@@ -206,7 +206,7 @@ class TrainingSystem:
         enrollment_id: str,
         score: Optional[int] = None
     ) -> TrainingEnrollment:
-        """تکمیل آموزش"""
+        """Complete training"""
         enrollment = self.db.query(TrainingEnrollment).filter(
             TrainingEnrollment.enrollment_id == enrollment_id
         ).first()
@@ -227,7 +227,7 @@ class TrainingSystem:
         return enrollment
     
     def get_user_progress(self, user_id: str) -> Dict[str, Any]:
-        """دریافت پیشرفت کاربر"""
+        """Get a user's progress"""
         enrollments = self.db.query(TrainingEnrollment).filter(
             TrainingEnrollment.user_id == user_id
         ).all()
@@ -255,7 +255,7 @@ class TrainingSystem:
         }
     
     def get_available_modules(self, user_id: Optional[str] = None) -> List[Dict[str, Any]]:
-        """دریافت ماژول‌های موجود"""
+        """Get the available modules"""
         modules = self.db.query(TrainingModule).filter(
             TrainingModule.is_active == True
         ).order_by(TrainingModule.order).all()

@@ -1,24 +1,24 @@
-# راهنمای راه‌اندازی پروژه INEsCape
+# INEsCape Project Setup Guide
 
-این راهنما برای راه‌اندازی محیط توسعه پروژه INEsCape است.
+This guide is for setting up the development environment of the INEsCape project.
 
-## پیش‌نیازها
+## Prerequisites
 
-- Python 3.9 یا بالاتر
-- Docker و Docker Compose
+- Python 3.9 or higher
+- Docker and Docker Compose
 - Git
-- (اختیاری) Node.js 18+ برای frontend
+- (Optional) Node.js 18+ for the frontend
 
-## نصب و راه‌اندازی
+## Installation and Setup
 
-### 1. کلون کردن پروژه
+### 1. Clone the project
 
 ```bash
 git clone <repository-url>
 cd Intelligent-software-for-diagnosing-and-treating-esophageal-cancer
 ```
 
-### 2. ایجاد محیط مجازی Python
+### 2. Create a Python virtual environment
 
 ```bash
 # Windows
@@ -30,7 +30,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. نصب وابستگی‌ها
+### 3. Install the dependencies
 
 ```bash
 pip install --upgrade pip
@@ -38,54 +38,54 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
-### 4. تنظیم متغیرهای محیطی
+### 4. Configure the environment variables
 
 ```bash
 cp .env.example .env
-# فایل .env را ویرایش کنید و مقادیر مناسب را تنظیم کنید
+# Edit the .env file and set the appropriate values
 ```
 
-### 5. راه‌اندازی سرویس‌های پایگاه داده با Docker
+### 5. Start the database services with Docker
 
 ```bash
 docker-compose up -d
 ```
 
-این دستور سرویس‌های زیر را راه‌اندازی می‌کند:
-- PostgreSQL (پورت 5432)
-- MongoDB (پورت 27017)
-- Redis (پورت 6379)
-- MinIO (پورت 9000, 9001)
-- Prometheus (پورت 9090)
-- Grafana (پورت 3000)
+This command starts the following services:
+- PostgreSQL (port 5432)
+- MongoDB (port 27017)
+- Redis (port 6379)
+- MinIO (ports 9000, 9001)
+- Prometheus (port 9090)
+- Grafana (port 3000)
 
-### 6. بررسی وضعیت سرویس‌ها
+### 6. Check the status of the services
 
 ```bash
 docker-compose ps
 ```
 
-### 7. راه‌اندازی پایگاه داده
+### 7. Set up the database
 
 ```bash
-# اجرای migrations
+# Run migrations
 alembic upgrade head
 
-# یا استفاده از اسکریپت
+# Or use the script
 python scripts/init_database.py
 ```
 
-### 8. راه‌اندازی سرویس API
+### 8. Start the API service
 
 ```bash
 # Development mode
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-# یا با استفاده از script
+# Or using the script
 python scripts/run_server.py
 ```
 
-### 9. دسترسی به سرویس‌ها
+### 9. Accessing the services
 
 - **API Documentation:** http://localhost:8000/docs
 - **API Health Check:** http://localhost:8000/health
@@ -93,51 +93,51 @@ python scripts/run_server.py
 - **MinIO Console:** http://localhost:9001 (minioadmin/minioadmin)
 - **Prometheus:** http://localhost:9090
 
-## ساختار پروژه
+## Project Structure
 
 ```
 .
-├── app/                    # کد اصلی اپلیکیشن
+├── app/                    # Main application code
 │   ├── api/               # API endpoints
-│   ├── core/              # تنظیمات و utilities
+│   ├── core/              # Settings and utilities
 │   ├── models/            # Database models
 │   ├── schemas/           # Pydantic schemas
 │   ├── services/          # Business logic
 │   └── main.py            # FastAPI app
-├── scripts/               # اسکریپت‌های کمکی
-├── tests/                 # تست‌ها
-├── monitoring/            # تنظیمات monitoring
+├── scripts/               # Helper scripts
+├── tests/                 # Tests
+├── monitoring/            # Monitoring settings
 ├── alembic/               # Database migrations
 ├── docker-compose.yml     # Docker services
 ├── requirements.txt       # Python dependencies
-└── README_SETUP.md        # این فایل
+└── README_SETUP.md        # This file
 ```
 
-## دستورات مفید
+## Useful Commands
 
 ### Database Migrations
 
 ```bash
-# ایجاد migration جدید
+# Create a new migration
 alembic revision --autogenerate -m "description"
 
-# اعمال migrations
+# Apply migrations
 alembic upgrade head
 
-# بازگشت به migration قبلی
+# Roll back to the previous migration
 alembic downgrade -1
 ```
 
 ### Testing
 
 ```bash
-# اجرای تمام تست‌ها
+# Run all tests
 pytest
 
-# با coverage
+# With coverage
 pytest --cov=app --cov-report=html
 
-# تست‌های خاص
+# Specific tests
 pytest tests/test_specific.py
 ```
 
@@ -160,62 +160,62 @@ isort app/
 ### Docker Commands
 
 ```bash
-# مشاهده لاگ‌ها
+# View logs
 docker-compose logs -f
 
-# توقف سرویس‌ها
+# Stop the services
 docker-compose down
 
-# توقف و حذف volumes
+# Stop and remove volumes
 docker-compose down -v
 
-# بازسازی containers
+# Rebuild the containers
 docker-compose up -d --build
 ```
 
-## عیب‌یابی
+## Troubleshooting
 
-### مشکل اتصال به پایگاه داده
+### Database connection problem
 
-1. بررسی کنید که Docker containers در حال اجرا هستند:
+1. Check that the Docker containers are running:
    ```bash
    docker-compose ps
    ```
 
-2. بررسی لاگ‌های PostgreSQL:
+2. Check the PostgreSQL logs:
    ```bash
    docker-compose logs postgres
    ```
 
-3. تست اتصال:
+3. Test the connection:
    ```bash
    python scripts/test_db_connection.py
    ```
 
-### مشکل پورت در حال استفاده
+### Port already in use
 
-اگر پورتی در حال استفاده است، می‌توانید در `docker-compose.yml` پورت را تغییر دهید.
+If a port is in use, you can change the port in `docker-compose.yml`.
 
-### مشکل نصب وابستگی‌ها
+### Dependency installation problem
 
 ```bash
-# به‌روزرسانی pip
+# Update pip
 pip install --upgrade pip setuptools wheel
 
-# نصب مجدد
+# Reinstall
 pip install -r requirements.txt --no-cache-dir
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از راه‌اندازی موفق:
+After a successful setup:
 
-1. بررسی کنید که تمام سرویس‌ها در حال اجرا هستند
-2. API documentation را در http://localhost:8000/docs بررسی کنید
-3. تست‌های اولیه را اجرا کنید
-4. به فاز 2 (تولید داده سنتتیک) بروید
+1. Check that all the services are running
+2. Check the API documentation at http://localhost:8000/docs
+3. Run the initial tests
+4. Move on to Phase 2 (synthetic data generation)
 
-## پشتیبانی
+## Support
 
-در صورت بروز مشکل، لطفاً issue در repository ایجاد کنید.
+If a problem occurs, please create an issue in the repository.
 

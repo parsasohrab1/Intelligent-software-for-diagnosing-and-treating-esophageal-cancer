@@ -1,13 +1,13 @@
-# تکمیل فاز 9: استقرار و بهینه‌سازی
+# Phase 9 Completion: Deployment and Optimization
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 9 با موفقیت تکمیل شد. سیستم کامل استقرار و بهینه‌سازی برای production آماده شده است.
+Phase 9 was completed successfully. The complete deployment and optimization system has been prepared for production.
 
-## کارهای انجام شده
+## Work completed
 
 ### ✅ 1. Production Deployment
 
@@ -21,7 +21,7 @@
 
 ### ✅ 2. Performance Optimization
 
-- [x] کلاس `CacheManager` برای Redis caching
+- [x] The `CacheManager` class for Redis caching
 - [x] Query optimization utilities
 - [x] Batch processing utilities
 - [x] Connection pooling
@@ -51,7 +51,7 @@
 - [x] Troubleshooting guide
 - [x] Backup and restore procedures
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 .
@@ -70,38 +70,38 @@
 └── DEPLOYMENT.md               # Deployment guide
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
 ### 1. Production Deployment
 
-- **Multi-stage Docker build:** بهینه‌سازی image size
-- **Health checks:** برای تمام services
+- **Multi-stage Docker build:** Optimizing image size
+- **Health checks:** For all services
 - **Auto-restart:** restart policies
-- **Volume management:** برای persistent data
-- **Network isolation:** جدا کردن network
+- **Volume management:** For persistent data
+- **Network isolation:** Separating the network
 
 ### 2. Performance Optimization
 
-- **Redis Caching:** برای کاهش database load
-- **Query Optimization:** بهینه‌سازی queries
-- **Batch Processing:** پردازش batch برای datasets بزرگ
-- **Connection Pooling:** مدیریت connections
+- **Redis Caching:** To reduce database load
+- **Query Optimization:** Optimizing queries
+- **Batch Processing:** Batch processing for large datasets
+- **Connection Pooling:** Managing connections
 
 ### 3. Scalability
 
-- **Horizontal Scaling:** با Docker Compose و Kubernetes
-- **Load Balancing:** با Nginx
-- **Resource Limits:** برای containers
-- **Auto-scaling:** با Kubernetes HPA
+- **Horizontal Scaling:** With Docker Compose and Kubernetes
+- **Load Balancing:** With Nginx
+- **Resource Limits:** For containers
+- **Auto-scaling:** With Kubernetes HPA
 
 ### 4. Monitoring
 
 - **Prometheus:** Metrics collection
 - **Grafana:** Visualization
-- **Health Checks:** برای monitoring
+- **Health Checks:** For monitoring
 - **Logging:** Centralized logging
 
-## استفاده
+## Usage
 
 ### Production Deployment
 
@@ -156,13 +156,13 @@ kubectl get pods
 kubectl get services
 ```
 
-## معیارهای موفقیت
+## Success criteria
 
-- ✅ Response time < 200ms برای 95% requests
+- ✅ Response time < 200ms for 95% of requests
 - ✅ Uptime > 99.9%
-- ✅ Support برای 1000+ concurrent users
-- ✅ Auto-scaling فعال
-- ✅ Monitoring و alerting فعال
+- ✅ Support for 1000+ concurrent users
+- ✅ Auto-scaling enabled
+- ✅ Monitoring and alerting enabled
 
 ## Performance Benchmarks
 
@@ -250,49 +250,49 @@ docker-compose -f docker-compose.prod.yml restart
 docker-compose -f docker-compose.prod.yml restart app
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 9، پروژه آماده production است:
+After completing Phase 9, the project is ready for production:
 
-**مراحل نهایی:**
+**Final steps:**
 - Final testing
 - User acceptance testing
 - Production deployment
 - Monitoring setup
 - Documentation review
 
-## نکات مهم
+## Important Notes
 
-1. **Environment Variables:** حتماً تمام secrets را در `.env.prod` تنظیم کنید
-2. **SSL Certificates:** برای production از SSL استفاده کنید
-3. **Monitoring:** Prometheus و Grafana را تنظیم کنید
-4. **Backups:** Backup strategy را اجرا کنید
-5. **Scaling:** بر اساس load، scaling را تنظیم کنید
+1. **Environment Variables:** Be sure to set all the secrets in `.env.prod`
+2. **SSL Certificates:** Use SSL for production
+3. **Monitoring:** Configure Prometheus and Grafana
+4. **Backups:** Implement the backup strategy
+5. **Scaling:** Configure scaling based on load
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: High Memory Usage
+### Problem: High Memory Usage
 
-**راه‌حل:**
-- Worker count را کاهش دهید
-- Cache size را محدود کنید
-- Database connection pool را تنظیم کنید
+**Solution:**
+- Reduce the worker count
+- Limit the cache size
+- Configure the database connection pool
 
-### مشکل: Slow Response Times
+### Problem: Slow Response Times
 
-**راه‌حل:**
-- Caching را فعال کنید
-- Database indexes را بررسی کنید
-- Query optimization انجام دهید
+**Solution:**
+- Enable caching
+- Check the database indexes
+- Perform query optimization
 
-### مشکل: Service Unavailable
+### Problem: Service Unavailable
 
-**راه‌حل:**
-- Health checks را بررسی کنید
-- Logs را چک کنید
-- Resource limits را بررسی کنید
+**Solution:**
+- Check the health checks
+- Check the logs
+- Check the resource limits
 
-## وضعیت
+## Status
 
-✅ **فاز 9 به طور کامل تکمیل شد و آماده production deployment است!**
+✅ **Phase 9 is fully completed and ready for production deployment!**
 

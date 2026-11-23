@@ -1,6 +1,6 @@
 """
 Explainable AI API Endpoints
-API برای توضیح‌پذیری و Saliency Maps
+API for explainability and Saliency Maps
 """
 import logging
 from typing import Dict, Optional, List
@@ -52,9 +52,9 @@ async def explain_image_prediction(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    توضیح پیش‌بینی برای یک تصویر
+    Explain the prediction for an image
     
-    تولید Saliency Map/Heatmap برای نشان دادن مناطقی که مدل بر اساس آن‌ها تصمیم گرفته است
+    Generate a Saliency Map/Heatmap to show the regions on which the model based its decision
     """
     try:
         # Read image
@@ -109,7 +109,7 @@ async def explain_batch_predictions(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    توضیح پیش‌بینی‌ها برای چند تصویر
+    Explain predictions for multiple images
     """
     try:
         # Read images
@@ -163,7 +163,7 @@ async def compare_explanation_methods(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    مقایسه توضیحات با روش‌های مختلف
+    Compare explanations using different methods
     """
     try:
         # Read image
@@ -210,7 +210,7 @@ async def compare_explanation_methods(
 async def get_available_methods(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت لیست روش‌های توضیح‌پذیری موجود"""
+    """Get the list of available explainability methods"""
     return {
         "methods": [
             {
@@ -223,7 +223,7 @@ async def get_available_methods(
 
 
 def _get_method_description(method: SaliencyMethod) -> str:
-    """دریافت توضیحات روش"""
+    """Get a method's explanation"""
     descriptions = {
         SaliencyMethod.GRAD_CAM: "Gradient-weighted Class Activation Mapping - Visualizes important regions using gradients",
         SaliencyMethod.GRAD_CAM_PLUS_PLUS: "Improved version of Grad-CAM with better localization",

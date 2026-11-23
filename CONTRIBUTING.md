@@ -1,36 +1,36 @@
-# راهنمای مشارکت (Contributing)
+# Contributing Guide
 
-## چرا این سند لازم است
+## Why this document is needed
 
-بررسی تاریخچهٔ این مخزن (تا ۲۰۲۶-۰۸-۱۱) چند الگو را نشان داد که این سند برای اصلاح آن‌ها نوشته شده:
+A review of this repository's history (up to 2026-08-11) revealed several patterns that this document is written to correct:
 
-- تنها **یک مشارکت‌کننده** در کل تاریخچه دیده می‌شود.
-- تعداد کامیت‌ها (۴۱ عدد) نسبت به حجم کد (۱۵۰+ فایل) کم است — یعنی تغییرات معمولاً در دسته‌های بزرگ و یک‌جا commit شده‌اند، نه در گام‌های کوچک و قابل‌بازبینی.
-- در یک بازهٔ زمانی، حجم زیادی از تغییرات (بازآرایی مستندات + چند اصلاح بک‌اند/فرانت‌اند) روی working tree باقی مانده و هرگز commit نشده بود.
+- Only **one contributor** appears in the entire history.
+- The number of commits (41) is small relative to the amount of code (150+ files) — that is, changes were usually committed in large batches, not in small, reviewable steps.
+- For a period, a large volume of changes (a documentation reorganization plus several backend/frontend fixes) stayed in the working tree and was never committed.
 
-این‌ها یک ریسک واقعی برای پروژه هستند: اگر تنها فردی که تاریخچهٔ کامل تصمیم‌ها و دلایل تغییرات را در ذهن دارد در دسترس نباشد (bus factor پایین)، بازسازی سیر منطقی تغییرات از روی چند کامیت بزرگ عملاً غیرممکن است.
+These are a real risk for the project: if the only person who holds the full history of decisions and the reasons for changes is unavailable (low bus factor), reconstructing the logical course of changes from a few large commits is practically impossible.
 
-**این سند نمی‌تواند تاریخچهٔ گذشته را اصلاح کند** — فقط رویه‌ای برای کاهش این ریسک از این پس پیشنهاد می‌دهد.
+**This document cannot fix the past history** — it only proposes a practice for reducing this risk going forward.
 
-## قوانین کامیت
+## Commit rules
 
-1. **کامیت‌های کوچک و متمرکز.** هر کامیت باید یک تغییر منطقی و مستقل را نشان دهد (مثلاً «افزودن اعتبارسنجی ورودی CDS» جدا از «اصلاح باگ rate limiter»)، نه ده‌ها فایل نامرتبط در یک کامیت.
-2. **پیام کامیت باید «چرا» را توضیح دهد، نه فقط «چه».** به‌جای `fix bug`، بنویسید چرا آن باگ رخ می‌داد و چه چیزی را اصلاح می‌کند.
-3. **commit کردن را عقب نیندازید.** تغییرات ناتمام روی working tree، در صورت از دست رفتن دسترسی به محیط توسعه (کرش سیستم، تعویض دستگاه)، به‌سادگی از بین می‌روند. اگر کاری کامل نیست، به‌جای نگه‌داشتن آن روی دیسک، آن را به‌صورت WIP (`git commit -m "wip: ..."`) روی یک branch جداگانه commit کنید.
-4. **قبل از هر commit، خروجی `git status` و `git diff` را مرور کنید** تا مطمئن شوید فایل حساس (`.env*` با مقدار واقعی، کلید/رمز) یا فایل ناخواسته (مثلاً artifact ساخت) در آن نیست.
+1. **Small, focused commits.** Each commit should represent one logical, independent change (for example, "add CDS input validation" separate from "fix rate limiter bug"), not dozens of unrelated files in one commit.
+2. **The commit message should explain the "why", not just the "what".** Instead of `fix bug`, write why that bug occurred and what it fixes.
+3. **Do not postpone committing.** Unfinished changes in the working tree are easily lost if access to the development environment is lost (system crash, switching machines). If work is not complete, instead of keeping it on disk, commit it as WIP (`git commit -m "wip: ..."`) on a separate branch.
+4. **Before every commit, review the output of `git status` and `git diff`** to make sure no sensitive file (`.env*` with real values, keys/passwords) or unwanted file (for example, a build artifact) is included.
 
-## بررسی کد (Code Review)
+## Code Review
 
-در حال حاضر با یک مشارکت‌کننده، بررسی همتا (peer review) عملاً امکان‌پذیر نبوده است. اگر نفر دوم به پروژه اضافه شود:
+Currently, with a single contributor, peer review has practically not been possible. If a second person is added to the project:
 
-- هر Pull Request باید پیش از merge حداقل یک تأیید (approval) از فرد دیگر بگیرد.
-- برای تغییرات روی مسیرهای بالینی حساس (`app/services/cds/`, `app/services/ml_models/`, هر چیزی که مستقیماً روی توصیهٔ تشخیص/درمان اثر می‌گذارد) تأیید باید شامل بررسی صریح «آیا این تغییر می‌تواند خروجی بالینی را نادرست کند؟» باشد.
+- Every Pull Request must receive at least one approval from another person before merging.
+- For changes to clinically sensitive paths (`app/services/cds/`, `app/services/ml_models/`, anything that directly affects diagnosis/treatment recommendations), the approval must include an explicit check of "could this change make the clinical output incorrect?".
 
-## مالکیت بخش‌های کد (تا اضافه‌شدن نفر دوم)
+## Code ownership (until a second person is added)
 
-فایل [`CODEOWNERS`](.github/CODEOWNERS) در حال حاضر کل مخزن را به تنها نگه‌دارندهٔ شناخته‌شده (`@parsasohrab1`, بر اساس remote مخزن) نسبت می‌دهد. با اضافه‌شدن مشارکت‌کنندگان جدید، این فایل باید به‌روزرسانی شود تا مالکیت بخش‌های مختلف (بک‌اند/فرانت‌اند/MLOps/زیرساخت) میان چند نفر توزیع شود — این خودش بخشی از کاهش bus factor است.
+The [`CODEOWNERS`](.github/CODEOWNERS) file currently assigns the entire repository to the only known maintainer (`@parsasohrab1`, based on the repository remote). As new contributors are added, this file should be updated so that ownership of the different areas (backend/frontend/MLOps/infrastructure) is distributed among several people — this itself is part of reducing the bus factor.
 
-## قبل از باز کردن Pull Request
+## Before opening a Pull Request
 
-- `python -m pytest` را روی بک‌اند و `npm run build` / `npx tsc --noEmit` را روی فرانت‌اند اجرا کنید (یا حداقل py_compile روی فایل‌های تغییریافته، اگر نصب کامل وابستگی‌های ML در دسترس نیست).
-- اگر ادعایی دربارهٔ وضعیت پروژه تغییر می‌کند (مثلاً درصد پوشش تست)، فقط `README.md` را به‌روزرسانی کنید، نه اسناد `docs/archive/` (که تاریخی و بایگانی‌شده هستند — به [`docs/archive/README.md`](docs/archive/README.md) مراجعه کنید).
+- Run `python -m pytest` on the backend and `npm run build` / `npx tsc --noEmit` on the frontend (or at least py_compile on the changed files, if a full installation of the ML dependencies is not available).
+- If a claim about the project's status changes (for example, test coverage percentage), update only `README.md`, not the `docs/archive/` documents (which are historical and archived — see [`docs/archive/README.md`](docs/archive/README.md)).

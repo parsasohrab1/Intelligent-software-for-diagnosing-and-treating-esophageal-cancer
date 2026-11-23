@@ -1,67 +1,67 @@
-# دستورات اجرای مراحل 1-4
+# Commands for Running Steps 1-4
 
-## ⚠️ مرحله 1: Docker Desktop (نیاز به شما)
+## ⚠️ Step 1: Docker Desktop (requires you)
 
-**شما باید Docker Desktop را باز کنید:**
+**You must open Docker Desktop:**
 
-1. از Start Menu: `Docker Desktop` را جستجو و اجرا کنید
-2. یا از system tray (کنار ساعت) روی آیکون Docker کلیک کنید
-3. منتظر بمانید تا کاملاً راه‌اندازی شود (آیکون سبز شود)
-   - این ممکن است 1-2 دقیقه طول بکشد
+1. From the Start Menu: search for and launch `Docker Desktop`
+2. Or click the Docker icon in the system tray (next to the clock)
+3. Wait until it is fully started (the icon turns green)
+   - This may take 1-2 minutes
 
-## ✅ پس از راه‌اندازی Docker Desktop
+## ✅ After Docker Desktop starts
 
-این دستورات را در PowerShell اجرا کنید:
+Run these commands in PowerShell:
 
-### مرحله 2: راه‌اندازی PostgreSQL
+### Step 2: Start PostgreSQL
 ```powershell
 docker-compose up -d postgres
 ```
 
-**⏱️ صبر کنید:** 30 ثانیه تا PostgreSQL کاملاً آماده شود
+**⏱️ Wait:** 30 seconds until PostgreSQL is fully ready
 
-### مرحله 3: Initialize دیتابیس
+### Step 3: Initialize the database
 ```powershell
 python scripts/init_database.py
 ```
 
-### مرحله 4: تولید داده
+### Step 4: Generate data
 ```powershell
 python scripts/generate_and_display_mri_data.py
 ```
 
-## 📋 دستورات کامل (کپی-پیست)
+## 📋 Complete commands (copy-paste)
 
 ```powershell
-# مرحله 2: راه‌اندازی PostgreSQL
+# Step 2: Start PostgreSQL
 docker-compose up -d postgres
 
-# صبر کنید (30 ثانیه)
+# Wait (30 seconds)
 Start-Sleep -Seconds 30
 
-# مرحله 3: Initialize دیتابیس
+# Step 3: Initialize the database
 python scripts/init_database.py
 
-# مرحله 4: تولید داده
+# Step 4: Generate data
 python scripts/generate_and_display_mri_data.py
 ```
 
-## ✅ بررسی نتیجه
+## ✅ Checking the result
 
-پس از اجرای دستورات، بررسی کنید:
+After running the commands, check:
 
 ```powershell
-python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print(f'تعداد بیماران: {len(r.json())}')"
+python -c "import requests; r = requests.get('http://localhost:8001/api/v1/patients/'); print(f'Number of patients: {len(r.json())}')"
 ```
 
-یا در Frontend:
-- به صفحه **Dashboard** بروید و Hard Refresh کنید (Ctrl+F5)
-- مقادیر باید به‌روزرسانی شوند
+Or in the Frontend:
+- Go to the **Dashboard** page and Hard Refresh (Ctrl+F5)
+- The values should update
 
-## 🎯 نتیجه نهایی
+## 🎯 Final result
 
-پس از انجام این مراحل:
-- ✅ 50 بیمار در دیتابیس ذخیره می‌شود
-- ✅ Dashboard آمار بیماران را نمایش می‌دهد
-- ✅ صفحه Patients لیست بیماران را نمایش می‌دهد
+After completing these steps:
+- ✅ 50 patients are stored in the database
+- ✅ The Dashboard displays patient statistics
+- ✅ The Patients page displays the list of patients
 

@@ -1,18 +1,18 @@
-# امنیت داده (Data Security) - HIPAA/GDPR Compliance
+# Data Security - HIPAA/GDPR Compliance
 
-این سند راهنمای پیاده‌سازی امنیت داده برای سیستم تشخیص و درمان سرطان مری است که با استانداردهای HIPAA (آمریکا) و GDPR (اروپا) سازگار است.
+This document is a guide to implementing data security for the esophageal cancer diagnosis and treatment system, compatible with the HIPAA (US) and GDPR (Europe) standards.
 
-## ویژگی‌های امنیتی پیاده‌سازی شده
+## Implemented security features
 
-### 1. رمزگذاری (Encryption)
+### 1. Encryption
 
-#### رمزگذاری در حالت استراحت (Encryption at Rest)
-- **AES-256**: استفاده از الگوریتم AES-256-CBC برای رمزگذاری داده‌های حساس
-- **رمزگذاری در سطح فیلد**: فیلدهای PHI (Protected Health Information) به صورت جداگانه رمزگذاری می‌شوند
-- **مدیریت کلید**: کلیدهای رمزگذاری از طریق متغیرهای محیطی مدیریت می‌شوند
+#### Encryption at Rest
+- **AES-256**: The AES-256-CBC algorithm is used to encrypt sensitive data
+- **Field-level encryption**: PHI (Protected Health Information) fields are encrypted individually
+- **Key management**: Encryption keys are managed through environment variables
 
-#### فیلدهای حساس (PHI Fields)
-فیلدهای زیر به صورت خودکار رمزگذاری می‌شوند:
+#### Sensitive fields (PHI Fields)
+The following fields are encrypted automatically:
 - `patient_id`
 - `name`, `first_name`, `last_name`
 - `email`
@@ -25,96 +25,96 @@
 - `national_id`
 - `passport_number`
 
-### 2. کنترل دسترسی (Access Control)
+### 2. Access Control
 
 #### Role-Based Access Control (RBAC)
-سیستم از کنترل دسترسی مبتنی بر نقش استفاده می‌کند:
+The system uses role-based access control:
 
-**نقش‌های کاربری:**
-- `DATA_SCIENTIST`: دسترسی به داده‌های سنتتیک و غیرشناسایی شده
-- `CLINICAL_RESEARCHER`: دسترسی به داده‌های غیرشناسایی شده و سنتتیک
-- `MEDICAL_ONCOLOGIST`: دسترسی کامل به داده‌های بیمار (با رضایت)
-- `DATA_ENGINEER`: دسترسی کامل به داده‌ها
-- `SYSTEM_ADMINISTRATOR`: دسترسی کامل + مدیریت کاربران
-- `ETHICS_COMMITTEE`: دسترسی به لاگ‌های حسابرسی و متادیتا
+**User roles:**
+- `DATA_SCIENTIST`: Access to synthetic and de-identified data
+- `CLINICAL_RESEARCHER`: Access to de-identified and synthetic data
+- `MEDICAL_ONCOLOGIST`: Full access to patient data (with consent)
+- `DATA_ENGINEER`: Full access to data
+- `SYSTEM_ADMINISTRATOR`: Full access + user management
+- `ETHICS_COMMITTEE`: Access to audit logs and metadata
 
 #### Permission-Based Access
-هر endpoint نیاز به permission خاص دارد:
-- `READ_DEIDENTIFIED`: خواندن داده‌های غیرشناسایی شده
-- `READ_ALL`: خواندن تمام داده‌ها
-- `WRITE_ALL`: نوشتن/ویرایش داده‌ها
-- `READ_AUDIT_LOGS`: خواندن لاگ‌های حسابرسی
+Each endpoint requires a specific permission:
+- `READ_DEIDENTIFIED`: Read de-identified data
+- `READ_ALL`: Read all data
+- `WRITE_ALL`: Write/edit data
+- `READ_AUDIT_LOGS`: Read audit logs
 
-### 3. Data Masking و Anonymization
+### 3. Data Masking and Anonymization
 
-#### سطوح Masking
-- **NONE**: بدون masking (دسترسی کامل)
-- **PARTIAL**: masking جزئی (نمایش 4 کاراکتر آخر)
-- **FULL**: masking کامل
-- **AGGREGATE**: فقط آمارهای تجمیعی
+#### Masking levels
+- **NONE**: No masking (full access)
+- **PARTIAL**: Partial masking (shows the last 4 characters)
+- **FULL**: Full masking
+- **AGGREGATE**: Aggregate statistics only
 
-#### Masking بر اساس نقش
-- `DATA_SCIENTIST`: Partial masking برای patient_id، Full masking برای اطلاعات شخصی
-- `CLINICAL_RESEARCHER`: Partial masking برای patient_id و name
-- `MEDICAL_ONCOLOGIST`: بدون masking (با رضایت)
-- `SYSTEM_ADMINISTRATOR`: بدون masking
+#### Role-based masking
+- `DATA_SCIENTIST`: Partial masking for patient_id, full masking for personal information
+- `CLINICAL_RESEARCHER`: Partial masking for patient_id and name
+- `MEDICAL_ONCOLOGIST`: No masking (with consent)
+- `SYSTEM_ADMINISTRATOR`: No masking
 
-### 4. مدیریت رضایت (Consent Management)
+### 4. Consent Management
 
-#### انواع رضایت
-- `DATA_PROCESSING`: پردازش داده
-- `DATA_SHARING`: اشتراک‌گذاری داده
-- `RESEARCH`: استفاده در تحقیقات
-- `MARKETING`: استفاده در بازاریابی
-- `THIRD_PARTY`: اشتراک با طرف‌های سوم
+#### Consent types
+- `DATA_PROCESSING`: Data processing
+- `DATA_SHARING`: Data sharing
+- `RESEARCH`: Use in research
+- `MARKETING`: Use in marketing
+- `THIRD_PARTY`: Sharing with third parties
 
-#### وضعیت‌های رضایت
-- `GRANTED`: اعطا شده
-- `DENIED`: رد شده
-- `WITHDRAWN`: پس گرفته شده
-- `EXPIRED`: منقضی شده
-- `PENDING`: در انتظار
+#### Consent statuses
+- `GRANTED`: Granted
+- `DENIED`: Denied
+- `WITHDRAWN`: Withdrawn
+- `EXPIRED`: Expired
+- `PENDING`: Pending
 
-### 5. لاگ‌های حسابرسی (Audit Logging)
+### 5. Audit Logging
 
-تمام دسترسی‌ها به داده‌های PHI لاگ می‌شوند:
-- **Data Access Logging**: تمام دسترسی‌ها به داده‌های بیمار
-- **User Action Logging**: تمام اقدامات کاربران
-- **Security Event Logging**: رویدادهای امنیتی
-- **Suspicious Activity Detection**: تشخیص فعالیت‌های مشکوک
+All access to PHI data is logged:
+- **Data Access Logging**: All access to patient data
+- **User Action Logging**: All user actions
+- **Security Event Logging**: Security events
+- **Suspicious Activity Detection**: Detection of suspicious activity
 
-### 6. سیاست‌های نگهداری و حذف داده (Data Retention & Deletion)
+### 6. Data Retention & Deletion Policies
 
 #### HIPAA Compliance
-- **دوره نگهداری**: 7 سال (2555 روز)
-- **حذف خودکار**: داده‌های منقضی شده به صورت خودکار حذف می‌شوند
+- **Retention period**: 7 years (2555 days)
+- **Automatic deletion**: Expired data is deleted automatically
 
 #### GDPR Compliance
-- **Right to be Forgotten**: بیماران می‌توانند درخواست حذف کامل داده‌های خود را بدهند
-- **حذف فوری**: حذف داده‌ها بلافاصله انجام می‌شود
-- **گزینه Anonymization**: به جای حذف، می‌توان داده‌ها را anonymize کرد
+- **Right to be Forgotten**: Patients can request complete deletion of their data
+- **Immediate deletion**: Data is deleted immediately
+- **Anonymization option**: Instead of deleting, the data can be anonymized
 
 ## API Endpoints
 
 ### Consent Management
-- `POST /api/v1/consent/grant`: اعطای رضایت
-- `POST /api/v1/consent/withdraw`: پس‌گیری رضایت
-- `GET /api/v1/consent/check/{patient_id}`: بررسی رضایت
-- `GET /api/v1/consent/patient/{patient_id}`: دریافت تمام رضایت‌های یک بیمار
+- `POST /api/v1/consent/grant`: Grant consent
+- `POST /api/v1/consent/withdraw`: Withdraw consent
+- `GET /api/v1/consent/check/{patient_id}`: Check consent
+- `GET /api/v1/consent/patient/{patient_id}`: Get all of a patient's consents
 
 ### Data Privacy
-- `POST /api/v1/data-privacy/delete-patient-data`: حذف داده‌های بیمار (GDPR)
-- `POST /api/v1/data-privacy/cleanup-expired-data`: پاکسازی داده‌های منقضی شده
-- `GET /api/v1/data-privacy/retention-policy`: دریافت سیاست نگهداری داده
+- `POST /api/v1/data-privacy/delete-patient-data`: Delete patient data (GDPR)
+- `POST /api/v1/data-privacy/cleanup-expired-data`: Clean up expired data
+- `GET /api/v1/data-privacy/retention-policy`: Get the data retention policy
 
 ### Patient Data (Protected)
-- `GET /api/v1/patients/`: لیست بیماران (با masking)
-- `GET /api/v1/patients/{patient_id}`: اطلاعات بیمار (با masking و کنترل دسترسی)
-- `POST /api/v1/patients/`: ایجاد بیمار جدید (نیاز به WRITE_ALL permission)
+- `GET /api/v1/patients/`: List patients (with masking)
+- `GET /api/v1/patients/{patient_id}`: Patient information (with masking and access control)
+- `POST /api/v1/patients/`: Create a new patient (requires the WRITE_ALL permission)
 
-## تنظیمات (Configuration)
+## Configuration
 
-### متغیرهای محیطی
+### Environment variables
 ```bash
 # Encryption
 ENCRYPTION_KEY=<32-byte-key-for-AES-256>
@@ -124,7 +124,7 @@ HASH_SALT=<salt-for-hashing>
 SECRET_KEY=<jwt-secret-key>
 ```
 
-### تنظیمات در config.py
+### Settings in config.py
 ```python
 USE_AES256_ENCRYPTION: bool = True
 DATA_RETENTION_DAYS: int = 2555  # 7 years
@@ -132,20 +132,20 @@ ENABLE_DATA_MASKING: bool = True
 REQUIRE_CONSENT_FOR_ACCESS: bool = True
 ```
 
-## استفاده در کد
+## Usage in code
 
-### مثال: استفاده از Data Masking
+### Example: Using Data Masking
 ```python
 from app.core.security.dependencies import get_masked_patient_data
 from app.core.security.dependencies import check_patient_access
 
-# در endpoint
+# In the endpoint
 patient = check_patient_access(patient_id, current_user, db)
 masked_data = get_masked_patient_data(patient, current_user, db)
 return masked_data
 ```
 
-### مثال: بررسی رضایت
+### Example: Checking consent
 ```python
 from app.core.security.consent_manager import ConsentManager, ConsentType
 
@@ -156,7 +156,7 @@ has_consent = consent_manager.check_consent(
 )
 ```
 
-### مثال: رمزگذاری داده
+### Example: Encrypting data
 ```python
 from app.core.security.encryption import DataEncryption
 
@@ -164,22 +164,22 @@ encryption = DataEncryption(use_aes256=True)
 encrypted_data = encryption.encrypt_dict(patient_data)
 ```
 
-## بهترین روش‌ها (Best Practices)
+## Best Practices
 
-1. **همیشه از dependencies استفاده کنید**: از `require_permission` و `check_patient_access` استفاده کنید
-2. **لاگ تمام دسترسی‌ها**: تمام دسترسی‌ها به صورت خودکار لاگ می‌شوند
-3. **بررسی رضایت**: قبل از دسترسی به داده، رضایت را بررسی کنید
-4. **استفاده از masking**: داده‌ها را بر اساس نقش کاربر mask کنید
-5. **مدیریت کلید**: کلیدهای رمزگذاری را در متغیرهای محیطی نگهداری کنید
+1. **Always use dependencies**: Use `require_permission` and `check_patient_access`
+2. **Log all access**: All access is logged automatically
+3. **Check consent**: Check consent before accessing data
+4. **Use masking**: Mask data based on the user's role
+5. **Key management**: Keep encryption keys in environment variables
 
-## انطباق با استانداردها
+## Compliance with standards
 
 ### HIPAA (Health Insurance Portability and Accountability Act)
-- ✅ رمزگذاری داده‌های PHI
-- ✅ کنترل دسترسی
-- ✅ لاگ‌های حسابرسی
-- ✅ نگهداری داده به مدت 7 سال
-- ✅ مدیریت رضایت
+- ✅ Encryption of PHI data
+- ✅ Access control
+- ✅ Audit logs
+- ✅ Data retention for 7 years
+- ✅ Consent management
 
 ### GDPR (General Data Protection Regulation)
 - ✅ Right to be Forgotten
@@ -188,11 +188,11 @@ encrypted_data = encryption.encrypt_dict(patient_data)
 - ✅ Data Portability
 - ✅ Privacy by Design
 
-## امنیت در Production
+## Security in Production
 
-1. **کلیدهای رمزگذاری**: از یک Key Management Service (KMS) استفاده کنید
-2. **TLS/SSL**: تمام ارتباطات باید از HTTPS استفاده کنند
-3. **Rate Limiting**: محدودیت نرخ درخواست برای جلوگیری از حملات
-4. **Monitoring**: نظارت مداوم بر دسترسی‌ها و رویدادهای امنیتی
-5. **Backup Encryption**: بکاپ‌ها نیز باید رمزگذاری شوند
+1. **Encryption keys**: Use a Key Management Service (KMS)
+2. **TLS/SSL**: All communications must use HTTPS
+3. **Rate Limiting**: Request rate limiting to prevent attacks
+4. **Monitoring**: Continuous monitoring of access and security events
+5. **Backup Encryption**: Backups must also be encrypted
 

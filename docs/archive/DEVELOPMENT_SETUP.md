@@ -1,19 +1,19 @@
-# راهنمای راه‌اندازی محیط Development
+# Development Environment Setup Guide
 
-## 🚀 راه‌اندازی سریع
+## 🚀 Quick Start
 
-### گام 1: راه‌اندازی Docker Desktop
+### Step 1: Start Docker Desktop
 
 **Windows:**
-1. Docker Desktop را باز کنید
-2. منتظر بمانید تا Docker engine شروع شود
-3. بررسی کنید که Docker در حال اجرا است
+1. Open Docker Desktop
+2. Wait until the Docker engine starts
+3. Check that Docker is running
 
 ```bash
 docker ps
 ```
 
-### گام 2: راه‌اندازی Services
+### Step 2: Start the Services
 
 ```bash
 # Start all services
@@ -26,7 +26,7 @@ docker-compose ps
 docker-compose logs -f
 ```
 
-### گام 3: Setup Development Environment
+### Step 3: Set Up the Development Environment
 
 ```bash
 # Install Python dependencies
@@ -45,7 +45,7 @@ python scripts/create_admin_user.py \
   --password admin123
 ```
 
-### گام 4: Start Development Server
+### Step 4: Start the Development Server
 
 ```bash
 # Option 1: Using script
@@ -58,7 +58,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 --log-level debug
 ```
 
-### گام 5: Start Frontend (Optional)
+### Step 5: Start the Frontend (Optional)
 
 ```bash
 cd frontend
@@ -70,7 +70,7 @@ npm run dev
 
 ### Hot Reload
 
-Server با `--reload` flag به صورت خودکار reload می‌شود وقتی فایل‌ها تغییر می‌کنند.
+The server automatically reloads when files change, thanks to the `--reload` flag.
 
 ### API Documentation
 

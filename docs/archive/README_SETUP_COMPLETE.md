@@ -1,10 +1,10 @@
-# راهنمای کامل راه‌اندازی سیستم
+# Complete System Setup Guide
 
-این راهنمای جامع برای راه‌اندازی کامل سیستم است.
+This comprehensive guide is for the complete setup of the system.
 
-## 🚀 راه‌اندازی سریع
+## 🚀 Quick Start
 
-### تمام مراحل در یک دستور
+### All steps in one command
 
 **Windows PowerShell:**
 ```powershell
@@ -39,17 +39,17 @@ uvicorn app.main:app --reload
 
 ---
 
-## 📋 مراحل تفصیلی
+## 📋 Detailed steps
 
-### 1. Migration: ایجاد جداول دیتابیس
+### 1. Migration: Creating the database tables
 
-#### پیش‌نیازها
-- PostgreSQL یا SQLite
-- Alembic نصب شده: `pip install alembic`
+#### Prerequisites
+- PostgreSQL or SQLite
+- Alembic installed: `pip install alembic`
 
-#### اجرا
+#### Running
 
-**روش 1: استفاده از Script**
+**Method 1: Using the Script**
 ```bash
 # Windows
 .\scripts\run_migrations.ps1
@@ -58,125 +58,125 @@ uvicorn app.main:app --reload
 ./scripts/run_migrations.sh
 ```
 
-**روش 2: دستی**
+**Method 2: Manually**
 ```bash
-# ایجاد migration اولیه
+# Create the initial migration
 alembic revision --autogenerate -m "Initial migration: Create all tables"
 
-# اعمال migrations
+# Apply migrations
 alembic upgrade head
 ```
 
-#### بررسی
+#### Checking
 ```bash
-# وضعیت فعلی
+# Current status
 alembic current
 
-# تاریخچه
+# History
 alembic history
 ```
 
 ---
 
-### 2. Initial Setup: وارد کردن داده‌های اولیه
+### 2. Initial Setup: Importing the initial data
 
-#### اجرا
+#### Running
 ```bash
 python scripts/seed_initial_data.py
 ```
 
-#### چه چیزی ایجاد می‌شود؟
+#### What is created?
 
-**کاربران:**
+**Users:**
 - `admin` / `admin123` (Admin)
 - `doctor1` / `doctor123` (Physician)
 - `radiologist1` / `radio123` (Radiologist)
 - `nurse1` / `nurse123` (Nurse)
 - `researcher1` / `research123` (Researcher)
 
-**داده‌ها:**
-- 50 بیمار نمونه
-- داده‌های بالینی
-- نتایج آزمایش
-- تصاویر پزشکی
-- داده‌های compliance
+**Data:**
+- 50 sample patients
+- Clinical data
+- Lab results
+- Medical images
+- Compliance data
 
-⚠️ **مهم:** در production حتماً رمزهای عبور را تغییر دهید!
+⚠️ **Important:** Be sure to change the passwords in production!
 
 ---
 
-### 3. Training: آموزش تیم
+### 3. Training: Training the team
 
-#### ایجاد ماژول‌های آموزش
+#### Creating the training modules
 ```bash
 python scripts/create_initial_training_modules.py
 ```
 
-#### ماژول‌های ایجاد شده
+#### Modules created
 
-1. **معرفی سیستم** (30 دقیقه)
-   - آشنایی کلی با سیستم
-   - ویژگی‌های اصلی
+1. **System introduction** (30 minutes)
+   - General familiarization with the system
+   - Main features
 
-2. **مدیریت بیماران** (45 دقیقه)
-   - افزودن و مدیریت بیماران
-   - داده‌های بالینی
+2. **Patient management** (45 minutes)
+   - Adding and managing patients
+   - Clinical data
 
-3. **تحلیل تصاویر پزشکی** (60 دقیقه)
-   - آپلود و تحلیل تصاویر
+3. **Medical image analysis** (60 minutes)
+   - Uploading and analyzing images
    - Explainable AI
 
-4. **پشتیبانی از تصمیم‌گیری بالینی** (45 دقیقه)
-   - پیش‌بینی ریسک
-   - توصیه‌های درمانی
+4. **Clinical decision support** (45 minutes)
+   - Risk prediction
+   - Treatment recommendations
 
-5. **راهنمای جراحی Real-Time** (60 دقیقه)
-   - استفاده در حین عمل
-   - تفسیر نتایج
+5. **Real-Time surgical guidance** (60 minutes)
+   - Use during surgery
+   - Interpreting results
 
-6. **امنیت و حریم خصوصی** (30 دقیقه)
-   - اصول امنیت
-   - انطباق با استانداردها
+6. **Security and privacy** (30 minutes)
+   - Security principles
+   - Compliance with standards
 
-7. **استفاده از API** (90 دقیقه)
-   - برای توسعه‌دهندگان
-   - یکپارچه‌سازی
+7. **Using the API** (90 minutes)
+   - For developers
+   - Integration
 
-#### استفاده از API
+#### Using the API
 
 ```bash
-# لیست ماژول‌ها
+# List the modules
 GET /api/v1/training/modules
 
-# ثبت‌نام
+# Enrollment
 POST /api/v1/training/enroll
 {
   "module_id": "TRAIN_system_overview_..."
 }
 
-# پیشرفت
+# Progress
 GET /api/v1/training/progress
 ```
 
 ---
 
-### 4. Documentation: تکمیل مستندات کاربری
+### 4. Documentation: Completing the user documentation
 
-#### مستندات موجود
+#### Available documentation
 
-**برای کاربران:**
-- `docs/USER_GUIDE.md` - راهنمای کاربری کامل
-- `docs/TRAINING_GUIDE.md` - راهنمای آموزش
+**For users:**
+- `docs/USER_GUIDE.md` - Complete user guide
+- `docs/TRAINING_GUIDE.md` - Training guide
 
-**برای مدیران:**
-- `docs/ADMIN_GUIDE.md` - راهنمای مدیریت
-- `SETUP_COMPLETE.md` - راهنمای راه‌اندازی
+**For administrators:**
+- `docs/ADMIN_GUIDE.md` - Administration guide
+- `SETUP_COMPLETE.md` - Setup guide
 
-**برای توسعه‌دهندگان:**
+**For developers:**
 - `/docs` - Swagger UI
 - `/redoc` - ReDoc
 
-**مستندات تخصصی:**
+**Specialized documentation:**
 - `docs/DATA_SECURITY.md`
 - `docs/REGULATORY_COMPLIANCE.md`
 - `docs/REALTIME_PROCESSING.md`
@@ -190,35 +190,35 @@ GET /api/v1/training/progress
 
 ---
 
-## ✅ Checklist راه‌اندازی
+## ✅ Setup Checklist
 
-- [ ] نصب dependencies
-- [ ] پیکربندی `.env`
-- [ ] اجرای migrations
-- [ ] Seed داده‌های اولیه
-- [ ] ایجاد ماژول‌های آموزش
-- [ ] تغییر رمزهای عبور
-- [ ] بررسی Health Check
-- [ ] بررسی API Documentation
-- [ ] تست ورود
-- [ ] بررسی دسترسی‌ها
+- [ ] Install dependencies
+- [ ] Configure `.env`
+- [ ] Run migrations
+- [ ] Seed the initial data
+- [ ] Create the training modules
+- [ ] Change the passwords
+- [ ] Check the Health Check
+- [ ] Check the API Documentation
+- [ ] Test login
+- [ ] Check the permissions
 
 ---
 
-## 🔍 بررسی راه‌اندازی
+## 🔍 Verifying the setup
 
-### 1. بررسی دیتابیس
+### 1. Checking the database
 ```bash
 psql -U username -d inescape_db -c "SELECT COUNT(*) FROM users;"
 psql -U username -d inescape_db -c "SELECT COUNT(*) FROM patients;"
 ```
 
-### 2. بررسی API
+### 2. Checking the API
 ```bash
 curl http://localhost:8000/api/v1/health
 ```
 
-### 3. بررسی آموزش
+### 3. Checking the training
 ```bash
 curl -X GET "http://localhost:8000/api/v1/training/modules" \
   -H "Authorization: Bearer <token>"
@@ -226,15 +226,15 @@ curl -X GET "http://localhost:8000/api/v1/training/modules" \
 
 ---
 
-## 📞 پشتیبانی
+## 📞 Support
 
-برای مشکلات:
-1. بررسی مستندات
-2. بررسی لاگ‌ها
-3. تماس با تیم توسعه
+For problems:
+1. Check the documentation
+2. Check the logs
+3. Contact the development team
 
 ---
 
-**تاریخ:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Date:** 2024-12-19
+**Status:** ✅ Completed
 

@@ -1,36 +1,36 @@
-# راهنمای ویژگی‌های MLOps و پردازش چندوجهی
+# Guide to MLOps and Multimodal Processing Features
 
-این سند راهنمای استفاده از ویژگی‌های جدید MLOps و پردازش چندوجهی است که به سیستم اضافه شده‌اند.
+This document is a guide to using the new MLOps and multimodal processing features that have been added to the system.
 
-## فهرست مطالب
+## Table of Contents
 
-1. [Model Monitoring (نظارت بر مدل)](#model-monitoring)
-2. [Real-time Messaging (پیام‌رسانی بلادرنگ)](#real-time-messaging)
+1. [Model Monitoring](#model-monitoring)
+2. [Real-time Messaging](#real-time-messaging)
 3. [A/B Testing Framework](#ab-testing-framework)
 4. [Multi-Modality Data Processing](#multi-modality-data-processing)
 
 ---
 
-## Model Monitoring (نظارت بر مدل)
+## Model Monitoring
 
-### بررسی Data Drift و Model Decay
+### Checking Data Drift and Model Decay
 
-سیستم نظارت بر مدل به صورت خودکار تغییرات در توزیع داده‌ها (Data Drift) و کاهش عملکرد مدل (Model Decay) را ردیابی می‌کند.
+The model monitoring system automatically tracks changes in the data distribution (Data Drift) and the decline in model performance (Model Decay).
 
-### تنظیمات
+### Settings
 
-در فایل `app/core/config.py`:
+In the file `app/core/config.py`:
 
 ```python
 MODEL_MONITORING_ENABLED: bool = True
-DATA_DRIFT_THRESHOLD: float = 0.1  # آستانه برای تشخیص drift
-MODEL_DECAY_THRESHOLD: float = 0.05  # آستانه برای تشخیص کاهش عملکرد
-MONITORING_WINDOW_SIZE: int = 1000  # تعداد پیش‌بینی‌ها برای نظارت
+DATA_DRIFT_THRESHOLD: float = 0.1  # threshold for detecting drift
+MODEL_DECAY_THRESHOLD: float = 0.05  # threshold for detecting performance decline
+MONITORING_WINDOW_SIZE: int = 1000  # number of predictions for monitoring
 ```
 
 ### API Endpoints
 
-#### دریافت وضعیت نظارت برای یک مدل
+#### Getting the monitoring status for a single model
 
 ```http
 GET /api/v1/mlops/monitoring/{model_id}
@@ -55,13 +55,13 @@ GET /api/v1/mlops/monitoring/{model_id}
 }
 ```
 
-#### دریافت وضعیت نظارت برای همه مدل‌ها
+#### Getting the monitoring status for all models
 
 ```http
 GET /api/v1/mlops/monitoring
 ```
 
-#### ثبت پیش‌بینی برای نظارت
+#### Recording a prediction for monitoring
 
 ```http
 POST /api/v1/mlops/monitoring/{model_id}/record
@@ -79,32 +79,32 @@ Content-Type: application/json
 }
 ```
 
-### استفاده خودکار
+### Automatic use
 
-هنگامی که از endpoint `/api/v1/ml-models/predict` استفاده می‌کنید، پیش‌بینی‌ها به صورت خودکار برای نظارت ثبت می‌شوند (اگر `MODEL_MONITORING_ENABLED=True` باشد).
+When you use the `/api/v1/ml-models/predict` endpoint, predictions are recorded automatically for monitoring (if `MODEL_MONITORING_ENABLED=True`).
 
 ---
 
-## Real-time Messaging (پیام‌رسانی بلادرنگ)
+## Real-time Messaging
 
-### پشتیبانی از Kafka و RabbitMQ
+### Kafka and RabbitMQ support
 
-سیستم از هر دو پلتفرم پیام‌رسانی Kafka و RabbitMQ پشتیبانی می‌کند.
+The system supports both the Kafka and RabbitMQ messaging platforms.
 
-### تنظیمات
+### Settings
 
-در فایل `app/core/config.py`:
+In the file `app/core/config.py`:
 
 ```python
-MESSAGE_QUEUE_TYPE: str = "rabbitmq"  # یا "kafka"
+MESSAGE_QUEUE_TYPE: str = "rabbitmq"  # or "kafka"
 
-# تنظیمات RabbitMQ
+# RabbitMQ settings
 RABBITMQ_HOST: str = "localhost"
 RABBITMQ_PORT: int = 5672
 RABBITMQ_USER: str = "guest"
 RABBITMQ_PASSWORD: str = "guest"
 
-# تنظیمات Kafka
+# Kafka settings
 KAFKA_BOOTSTRAP_SERVERS: str = "localhost:9092"
 KAFKA_TOPIC_PATIENT_DATA: str = "patient-data"
 KAFKA_TOPIC_IMAGING_DATA: str = "imaging-data"
@@ -113,7 +113,7 @@ KAFKA_TOPIC_ALERTS: str = "alerts"
 
 ### API Endpoints
 
-#### ارسال پیام
+#### Sending a message
 
 ```http
 POST /api/v1/mlops/messaging/publish
@@ -132,7 +132,7 @@ Content-Type: application/json
 }
 ```
 
-#### دریافت وضعیت پیام‌رسانی
+#### Getting the messaging status
 
 ```http
 GET /api/v1/mlops/messaging/status
@@ -146,20 +146,20 @@ GET /api/v1/mlops/messaging/status
 }
 ```
 
-### استفاده در کد
+### Usage in code
 
 ```python
 from app.services.messaging.message_queue import get_message_queue
 
 queue = get_message_queue()
 
-# ارسال پیام
+# Send a message
 queue.publish("patient_data", {
     "patient_id": "P001",
     "event": "new_data"
 })
 
-# دریافت پیام (در background worker)
+# Receive a message (in a background worker)
 def process_message(message):
     print(f"Received: {message}")
 
@@ -170,13 +170,13 @@ queue.subscribe("patient_data", process_message)
 
 ## A/B Testing Framework
 
-### ایجاد و مدیریت تست‌های A/B
+### Creating and managing A/B tests
 
-این فریمورک امکان استقرار و تست نسخه‌های جدید مدل در کنار مدل فعلی را فراهم می‌کند.
+This framework makes it possible to deploy and test new model versions alongside the current model.
 
 ### API Endpoints
 
-#### ایجاد تست A/B
+#### Creating an A/B test
 
 ```http
 POST /api/v1/mlops/ab-testing/create
@@ -199,13 +199,13 @@ Content-Type: application/json
 }
 ```
 
-#### لیست تست‌های فعال
+#### List of active tests
 
 ```http
 GET /api/v1/mlops/ab-testing
 ```
 
-#### انتخاب مدل برای تست A/B
+#### Selecting a model for the A/B test
 
 ```http
 POST /api/v1/mlops/ab-testing/{test_id}/select-model?user_id=user123
@@ -220,7 +220,7 @@ POST /api/v1/mlops/ab-testing/{test_id}/select-model?user_id=user123
 }
 ```
 
-#### ثبت نتیجه تست
+#### Recording a test result
 
 ```http
 POST /api/v1/mlops/ab-testing/{test_id}/record
@@ -236,7 +236,7 @@ Content-Type: application/json
 }
 ```
 
-#### دریافت نتایج تست
+#### Getting the test results
 
 ```http
 GET /api/v1/mlops/ab-testing/{test_id}
@@ -267,46 +267,46 @@ GET /api/v1/mlops/ab-testing/{test_id}
 }
 ```
 
-#### توقف تست A/B
+#### Stopping an A/B test
 
 ```http
 POST /api/v1/mlops/ab-testing/{test_id}/stop?winner=treatment
 ```
 
-### جریان کار
+### Workflow
 
-1. ایجاد تست A/B با مدل کنترل و مدل جدید
-2. استفاده از endpoint `select-model` برای انتخاب مدل در هر درخواست
-3. ثبت نتایج پیش‌بینی‌ها
-4. بررسی نتایج و تحلیل آماری
-5. توقف تست و انتخاب برنده
+1. Create an A/B test with a control model and a new model
+2. Use the `select-model` endpoint to select a model on each request
+3. Record the prediction results
+4. Review the results and statistical analysis
+5. Stop the test and choose the winner
 
 ---
 
 ## Multi-Modality Data Processing
 
-### پردازش تصاویر پزشکی و گزارش‌های متنی
+### Processing medical images and text reports
 
-این سیستم امکان پردازش همزمان تصاویر پزشکی (CT, MRI, DICOM, NIfTI) و گزارش‌های متنی غیرساختاریافته را فراهم می‌کند.
+This system makes it possible to process medical images (CT, MRI, DICOM, NIfTI) and unstructured text reports simultaneously.
 
-### فرمت‌های پشتیبانی شده
+### Supported formats
 
-- **تصاویر:** DICOM (.dcm), NIfTI (.nii, .nii.gz), PNG, JPG, TIFF
-- **گزارش‌ها:** متن خام، گزارش‌های رادیولوژی، گزارش‌های بالینی
+- **Images:** DICOM (.dcm), NIfTI (.nii, .nii.gz), PNG, JPG, TIFF
+- **Reports:** Raw text, radiology reports, clinical reports
 
-### تنظیمات
+### Settings
 
 ```python
 MULTI_MODALITY_ENABLED: bool = True
-IMAGE_PROCESSING_BACKEND: str = "opencv"  # یا "pillow"
-TEXT_PROCESSING_BACKEND: str = "spacy"  # یا "nltk"
+IMAGE_PROCESSING_BACKEND: str = "opencv"  # or "pillow"
+TEXT_PROCESSING_BACKEND: str = "spacy"  # or "nltk"
 MAX_IMAGE_SIZE_MB: int = 50
 SUPPORTED_IMAGE_FORMATS: List[str] = ["dicom", "nifti", "png", "jpg", "jpeg", "tiff"]
 ```
 
 ### API Endpoints
 
-#### پردازش تصویر
+#### Image processing
 
 ```http
 POST /api/v1/multi-modality/process-image
@@ -355,7 +355,7 @@ text_report: "Findings: Mass in esophagus..."
 }
 ```
 
-#### پردازش متن
+#### Text processing
 
 ```http
 POST /api/v1/multi-modality/process-text
@@ -367,7 +367,7 @@ Content-Type: application/json
 }
 ```
 
-#### پردازش چندوجهی (تصویر + متن)
+#### Multimodal processing (image + text)
 
 ```http
 POST /api/v1/multi-modality/process-multi-modality
@@ -378,21 +378,21 @@ modality: MRI
 text_report: "MRI findings: ..."
 ```
 
-### استفاده در کد
+### Usage in code
 
 ```python
 from app.services.data_processing.multi_modality import MultiModalityProcessor
 
 processor = MultiModalityProcessor()
 
-# پردازش تصویر
+# Image processing
 result = processor.process_imaging_data(
     image_path="path/to/image.dcm",
     modality="CT",
     text_report="Findings: ..."
 )
 
-# پردازش متن
+# Text processing
 text_result = processor.process_text_only(
     text="Clinical report...",
     report_type="clinical"
@@ -401,36 +401,36 @@ text_result = processor.process_text_only(
 
 ---
 
-## نصب و راه‌اندازی
+## Installation and Setup
 
-### 1. نصب وابستگی‌ها
+### 1. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. راه‌اندازی Message Queue
+### 2. Setting up the Message Queue
 
 #### RabbitMQ
 
 ```bash
-# با Docker
+# With Docker
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
-# یا با docker-compose
+# Or with docker-compose
 docker-compose up -d rabbitmq
 ```
 
 #### Kafka
 
 ```bash
-# با Docker
+# With Docker
 docker-compose up -d kafka zookeeper
 ```
 
-### 3. تنظیم متغیرهای محیطی
+### 3. Setting the environment variables
 
-ایجاد فایل `.env`:
+Create the `.env` file:
 
 ```env
 MESSAGE_QUEUE_TYPE=rabbitmq
@@ -440,7 +440,7 @@ MODEL_MONITORING_ENABLED=true
 MULTI_MODALITY_ENABLED=true
 ```
 
-### 4. راه‌اندازی MongoDB (برای Model Registry و Monitoring)
+### 4. Setting up MongoDB (for the Model Registry and Monitoring)
 
 ```bash
 docker-compose up -d mongodb
@@ -448,16 +448,16 @@ docker-compose up -d mongodb
 
 ---
 
-## مثال‌های استفاده
+## Usage examples
 
-### مثال 1: نظارت بر مدل
+### Example 1: Model monitoring
 
 ```python
 from app.services.mlops.model_monitoring import ModelMonitoring
 
 monitoring = ModelMonitoring()
 
-# ثبت پیش‌بینی
+# Record a prediction
 monitoring.record_prediction(
     model_id="model_123",
     features={"age": 65, "bmi": 25},
@@ -465,19 +465,19 @@ monitoring.record_prediction(
     ground_truth=1
 )
 
-# بررسی وضعیت
+# Check the status
 status = monitoring.get_monitoring_status("model_123")
 print(status)
 ```
 
-### مثال 2: تست A/B
+### Example 2: A/B testing
 
 ```python
 from app.services.mlops.ab_testing import ABTestManager
 
 ab_manager = ABTestManager()
 
-# ایجاد تست
+# Create a test
 test_id = ab_manager.create_ab_test(
     test_name="New Model Test",
     control_model_id="model_v1",
@@ -485,10 +485,10 @@ test_id = ab_manager.create_ab_test(
     traffic_split=0.5
 )
 
-# انتخاب مدل
+# Select a model
 model_id, variant = ab_manager.select_model(test_id, user_id="user123")
 
-# ثبت نتیجه
+# Record a result
 ab_manager.record_prediction_result(
     test_id=test_id,
     variant=variant,
@@ -496,19 +496,19 @@ ab_manager.record_prediction_result(
     ground_truth=1
 )
 
-# دریافت نتایج
+# Get the results
 results = ab_manager.get_test_results(test_id)
 print(results)
 ```
 
-### مثال 3: پردازش چندوجهی
+### Example 3: Multimodal processing
 
 ```python
 from app.services.data_processing.multi_modality import MultiModalityProcessor
 
 processor = MultiModalityProcessor()
 
-# پردازش تصویر DICOM با گزارش
+# Process a DICOM image with a report
 result = processor.process_imaging_data(
     image_path="patient_scan.dcm",
     modality="CT",
@@ -521,41 +521,41 @@ print(result["text_report"]["extracted_entities"])
 
 ---
 
-## نکات مهم
+## Important Notes
 
-1. **Model Monitoring**: برای عملکرد بهتر، حداقل 100 پیش‌بینی برای بررسی drift و decay لازم است.
+1. **Model Monitoring**: For better performance, at least 100 predictions are needed to check for drift and decay.
 
-2. **A/B Testing**: برای نتایج آماری معتبر، حداقل 1000 پیش‌بینی برای هر variant توصیه می‌شود.
+2. **A/B Testing**: For statistically valid results, at least 1000 predictions per variant are recommended.
 
-3. **Message Queue**: در محیط production، از persistent queues استفاده کنید تا پیام‌ها در صورت restart از دست نروند.
+3. **Message Queue**: In the production environment, use persistent queues so that messages are not lost on restart.
 
-4. **Multi-Modality**: فایل‌های DICOM و NIfTI ممکن است بزرگ باشند. حداکثر اندازه را در تنظیمات تنظیم کنید.
-
----
-
-## عیب‌یابی
-
-### مشکل: Model Monitoring کار نمی‌کند
-
-- بررسی کنید که MongoDB در دسترس باشد
-- بررسی کنید که `MODEL_MONITORING_ENABLED=True` باشد
-- لاگ‌ها را برای خطاها بررسی کنید
-
-### مشکل: Message Queue متصل نمی‌شود
-
-- بررسی کنید که RabbitMQ یا Kafka در حال اجرا باشد
-- بررسی تنظیمات اتصال در `.env`
-- بررسی لاگ‌های اتصال
-
-### مشکل: پردازش تصویر خطا می‌دهد
-
-- بررسی کنید که کتابخانه‌های لازم نصب شده باشند (pydicom, nibabel, opencv-python)
-- بررسی اندازه فایل (نباید از `MAX_IMAGE_SIZE_MB` بیشتر باشد)
-- بررسی فرمت فایل (باید در `SUPPORTED_IMAGE_FORMATS` باشد)
+4. **Multi-Modality**: DICOM and NIfTI files may be large. Set the maximum size in the settings.
 
 ---
 
-## پشتیبانی
+## Troubleshooting
 
-برای سوالات و مشکلات، لطفاً issue در repository ایجاد کنید.
+### Problem: Model Monitoring does not work
+
+- Check that MongoDB is available
+- Check that `MODEL_MONITORING_ENABLED=True`
+- Check the logs for errors
+
+### Problem: The Message Queue does not connect
+
+- Check that RabbitMQ or Kafka is running
+- Check the connection settings in `.env`
+- Check the connection logs
+
+### Problem: Image processing gives an error
+
+- Check that the required libraries are installed (pydicom, nibabel, opencv-python)
+- Check the file size (it must not exceed `MAX_IMAGE_SIZE_MB`)
+- Check the file format (it must be in `SUPPORTED_IMAGE_FORMATS`)
+
+---
+
+## Support
+
+For questions and issues, please create an issue in the repository.
 

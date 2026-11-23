@@ -1,8 +1,8 @@
-# راهنمای سریع MVP - INEsCape
+# MVP Quick Guide - INEsCape
 
-## ⚡ شروع سریع در 5 دقیقه
+## ⚡ Quick start in 5 minutes
 
-### 1. نصب Docker (اگر ندارید)
+### 1. Install Docker (if you don't have it)
 
 ```bash
 # Windows: Download Docker Desktop
@@ -10,14 +10,14 @@
 # Linux: sudo apt-get install docker docker-compose
 ```
 
-### 2. Clone و Setup
+### 2. Clone and Setup
 
 ```bash
 git clone <repository-url>
 cd Intelligent-software-for-diagnosing-and-treating-esophageal-cancer
 ```
 
-### 3. راه‌اندازی Services
+### 3. Start Services
 
 ```bash
 # Start all services
@@ -52,11 +52,11 @@ python scripts/create_admin_user.py \
 # Start backend
 python scripts/run_server.py
 
-# در ترمینال دیگر: Start frontend (اختیاری)
+# In another terminal: Start frontend (optional)
 cd frontend && npm install && npm run dev
 ```
 
-### 6. تست کنید!
+### 6. Test it!
 
 ```bash
 # Health check
@@ -85,7 +85,7 @@ curl -X POST "http://localhost:8000/api/v1/synthetic-data/generate" \
 - [x] CDS functionality
 - [x] Frontend (optional)
 
-## 📱 دسترسی
+## 📱 Access
 
 - **Backend API:** http://localhost:8000
 - **API Docs:** http://localhost:8000/docs
@@ -101,11 +101,11 @@ Password: admin123
 Email: admin@example.com
 ```
 
-**⚠️ مهم:** در production حتماً password را تغییر دهید!
+**⚠️ Important:** Be sure to change the password in production!
 
-## 🐛 مشکلات رایج
+## 🐛 Common problems
 
-### Services شروع نمی‌شوند
+### Services do not start
 ```bash
 docker-compose down
 docker-compose up -d
@@ -123,29 +123,29 @@ docker-compose restart postgres
 ### Port already in use
 ```bash
 # Change ports in docker-compose.yml
-# یا stop service که port را استفاده می‌کند
+# Or stop the service that is using the port
 ```
 
 ## ✅ Verification
 
-پس از راه‌اندازی، این موارد را بررسی کنید:
+After setup, check the following:
 
 ```bash
 # 1. Health check
 curl http://localhost:8000/api/v1/health
-# باید {"status": "healthy"} برگرداند
+# Should return {"status": "healthy"}
 
 # 2. Database
 python scripts/check_services.py
-# باید همه services healthy باشند
+# All services should be healthy
 
 # 3. API Documentation
-# باز کردن http://localhost:8000/docs در browser
+# Open http://localhost:8000/docs in the browser
 ```
 
-## 🎉 موفق باشید!
+## 🎉 Good luck!
 
-MVP شما آماده استفاده است! برای اطلاعات بیشتر:
+Your MVP is ready to use! For more information:
 - [MVP Guide](MVP_GUIDE.md)
 - [Full Documentation](README.md)
 - [API Docs](http://localhost:8000/docs)

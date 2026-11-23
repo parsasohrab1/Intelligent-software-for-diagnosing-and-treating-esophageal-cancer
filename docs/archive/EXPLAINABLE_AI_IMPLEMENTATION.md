@@ -1,69 +1,69 @@
-# خلاصه پیاده‌سازی Explainable AI
+# Explainable AI Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Saliency Maps Generator ✅
-- ✅ پشتیبانی از Grad-CAM (TensorFlow/Keras و PyTorch)
-- ✅ پشتیبانی از Grad-CAM++
-- ✅ پشتیبانی از LIME
-- ✅ پشتیبانی از SHAP
-- ✅ تولید Heatmaps و Overlays
+- ✅ Grad-CAM support (TensorFlow/Keras and PyTorch)
+- ✅ Grad-CAM++ support
+- ✅ LIME support
+- ✅ SHAP support
+- ✅ Heatmap and Overlay generation
 
-**فایل‌ها:**
+**Files:**
 - `app/services/xai/saliency_maps.py`
 
 ### 2. Explainable AI Service ✅
-- ✅ سرویس توضیح‌پذیری برای تصاویر
-- ✅ استخراج Regions of Interest
-- ✅ شناسایی Confidence Regions
-- ✅ مقایسه روش‌های مختلف
+- ✅ Explainability service for images
+- ✅ Extracting Regions of Interest
+- ✅ Identifying Confidence Regions
+- ✅ Comparing different methods
 
-**فایل‌ها:**
+**Files:**
 - `app/services/xai/explainable_ai.py`
 
 ### 3. API Endpoints ✅
-- ✅ `POST /api/v1/xai/explain-image` - توضیح یک تصویر
-- ✅ `POST /api/v1/xai/explain-batch` - توضیح چند تصویر
-- ✅ `POST /api/v1/xai/compare-methods` - مقایسه روش‌ها
-- ✅ `GET /api/v1/xai/methods` - دریافت روش‌های موجود
+- ✅ `POST /api/v1/xai/explain-image` - Explain a single image
+- ✅ `POST /api/v1/xai/explain-batch` - Explain multiple images
+- ✅ `POST /api/v1/xai/compare-methods` - Compare methods
+- ✅ `GET /api/v1/xai/methods` - Get the available methods
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/xai.py`
 
 ### 4. Real-Time Integration ✅
-- ✅ یکپارچه‌سازی با VideoFrameProcessor
-- ✅ تولید Saliency Maps در real-time processing
-- ✅ بهینه‌سازی برای تأخیر کم
+- ✅ Integration with VideoFrameProcessor
+- ✅ Generating Saliency Maps in real-time processing
+- ✅ Optimization for low latency
 
-**فایل‌ها:**
-- `app/services/realtime/video_processor.py` (به‌روزرسانی شده)
+**Files:**
+- `app/services/realtime/video_processor.py` (updated)
 
 ### 5. Clinical System Integration ✅
-- ✅ ارسال Heatmaps به سیستم آندوسکوپی
-- ✅ ذخیره در PACS با Annotations
-- ✅ یکپارچه‌سازی با EHR
+- ✅ Sending Heatmaps to the endoscopy system
+- ✅ Saving in PACS with Annotations
+- ✅ Integration with the EHR
 
-## 📋 ویژگی‌ها
+## 📋 Features
 
 ### Saliency Maps
-- **Grad-CAM**: برای CNN models
-- **LIME**: برای model-agnostic explanations
-- **SHAP**: برای feature importance
-- **Overlay**: ترکیب heatmap با تصویر اصلی
+- **Grad-CAM**: For CNN models
+- **LIME**: For model-agnostic explanations
+- **SHAP**: For feature importance
+- **Overlay**: Combining the heatmap with the original image
 
 ### Regions of Interest
-- استخراج خودکار مناطق مهم
+- Automatic extraction of important regions
 - Bounding boxes
 - Confidence scores
 
 ### Real-Time Processing
-- تولید Saliency Maps در real-time
-- بهینه‌سازی برای تأخیر کم (< 200ms)
-- استفاده از Grad-CAM برای سرعت
+- Generating Saliency Maps in real-time
+- Optimization for low latency (< 200ms)
+- Using Grad-CAM for speed
 
 ## 🔄 Workflow
 
-### توضیح پیش‌بینی
+### Explaining a prediction
 ```
 Image → Model → Prediction
     ↓
@@ -74,7 +74,7 @@ Regions of Interest Extraction
 Display to Doctor
 ```
 
-### Real-Time در اتاق آندوسکوپی
+### Real-Time in the endoscopy room
 ```
 Video Frame → Model → Prediction + Saliency Map
     ↓
@@ -83,7 +83,7 @@ Overlay on Video → Display
 Send to Endoscopy System
 ```
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -121,15 +121,15 @@ Send to Endoscopy System
 }
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
-### در requirements.txt
+### In requirements.txt
 ```python
 lime==0.2.0.1  # LIME
 shap==0.43.0  # SHAP (already included)
 ```
 
-### در config.py
+### In config.py
 ```python
 XAI_ENABLED: bool = True
 XAI_DEFAULT_METHOD: str = "grad_cam"
@@ -137,20 +137,20 @@ XAI_REALTIME_METHOD: str = "grad_cam"
 XAI_SALIENCY_THRESHOLD: float = 0.5
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/EXPLAINABLE_AI.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Full guide**: `docs/EXPLAINABLE_AI.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های Explainable AI با موفقیت پیاده‌سازی شدند و آماده استفاده برای توضیح تصمیم‌گیری مدل‌ها هستند.
+All Explainable AI systems have been implemented successfully and are ready for use in explaining model decision-making.
 
 **Saliency Maps**: ✅  
 **Heatmaps**: ✅  
 **Real-Time Integration**: ✅  
 **Clinical System Integration**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

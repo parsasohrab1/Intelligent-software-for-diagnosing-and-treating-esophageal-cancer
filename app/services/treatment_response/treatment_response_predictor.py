@@ -1,6 +1,6 @@
 """
 Treatment Response Prediction
-پیش‌بینی پاسخ بیمار به شیمی‌درمانی یا رادیوتراپی نئوادجوانت
+Predicting a patient's response to neoadjuvant chemotherapy or radiotherapy
 """
 import logging
 import numpy as np
@@ -17,10 +17,10 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class TreatmentResponsePrediction:
-    """نتیجه پیش‌بینی پاسخ درمانی"""
+    """Treatment response prediction result"""
     patient_id: str
     treatment_type: str  # "Chemotherapy" or "Radiotherapy"
-    response_probability: float  # احتمال پاسخ موفق (0-1)
+    response_probability: float  # probability of a successful response (0-1)
     response_category: str  # "High", "Moderate", "Low"
     confidence: float
     biomarkers_contribution: Dict[str, float]
@@ -31,7 +31,7 @@ class TreatmentResponsePrediction:
 
 
 class TreatmentResponsePredictor:
-    """پیش‌بینی پاسخ به درمان نئوادجوانت"""
+    """Predict the response to neoadjuvant treatment"""
 
     def __init__(self):
         self.radiomics_extractor = RadiomicsExtractor()
@@ -48,18 +48,18 @@ class TreatmentResponsePredictor:
         model_id: Optional[str] = None
     ) -> TreatmentResponsePrediction:
         """
-        پیش‌بینی پاسخ به درمان نئوادجوانت
+        Predict the response to neoadjuvant treatment
         
         Args:
-            patient_id: شناسه بیمار
-            biomarkers: داده‌های بیومارکر (PD-L1, MSI, mutations, etc.)
-            radiomics_features: ویژگی‌های رادیومیکس (اگر از قبل استخراج شده)
-            imaging_data: تصویر برای استخراج رادیومیکس
-            treatment_type: نوع درمان ("Chemotherapy" or "Radiotherapy")
-            model_id: شناسه مدل (اگر None، از بهترین مدل استفاده می‌شود)
+            patient_id: patient ID
+            biomarkers: biomarker data (PD-L1, MSI, mutations, etc.)
+            radiomics_features: radiomics features (if already extracted)
+            imaging_data: image for extracting radiomics
+            treatment_type: treatment type ("Chemotherapy" or "Radiotherapy")
+            model_id: model ID (if None, the best model is used)
             
         Returns:
-            پیش‌بینی پاسخ درمانی
+            Treatment response prediction
         """
         try:
             # Extract radiomics if imaging data provided
@@ -125,7 +125,7 @@ class TreatmentResponsePredictor:
         biomarkers: Dict[str, Any],
         radiomics_features: Optional[Dict[str, Any]]
     ) -> pd.DataFrame:
-        """آماده‌سازی ویژگی‌ها برای مدل"""
+        """Prepare features for the model"""
         features = {}
         
         # Biomarker features
@@ -202,7 +202,7 @@ class TreatmentResponsePredictor:
         biomarkers: Dict[str, Any],
         radiomics_features: Optional[Dict[str, Any]]
     ) -> Tuple[float, float]:
-        """پیش‌بینی بر اساس قوانین (fallback)"""
+        """Rule-based prediction (fallback)"""
         score = 0.5  # Base probability
         confidence = 0.7
         
@@ -249,7 +249,7 @@ class TreatmentResponsePredictor:
         return score, confidence
 
     def _ml_prediction(self, features: pd.DataFrame) -> Tuple[float, float]:
-        """پیش‌بینی با مدل ML"""
+        """Prediction with an ML model"""
         try:
             if self.response_model is None:
                 return self._rule_based_prediction({}, None)
@@ -271,7 +271,7 @@ class TreatmentResponsePredictor:
             return self._rule_based_prediction({}, None)
 
     def _calculate_biomarker_contribution(self, biomarkers: Dict[str, Any]) -> Dict[str, float]:
-        """محاسبه سهم بیومارکرها"""
+        """Calculate the biomarkers' contribution"""
         contributions = {}
         
         # PD-L1
@@ -304,7 +304,7 @@ class TreatmentResponsePredictor:
         return contributions
 
     def _calculate_radiomics_contribution(self, radiomics_features: Dict[str, Any]) -> Dict[str, float]:
-        """محاسبه سهم رادیومیکس"""
+        """Calculate the radiomics contribution"""
         contributions = {}
         
         if not radiomics_features:
@@ -327,7 +327,7 @@ class TreatmentResponsePredictor:
         return contributions
 
     def _categorize_response(self, probability: float) -> str:
-        """دسته‌بندی احتمال پاسخ"""
+        """Categorize the response probability"""
         if probability >= 0.7:
             return "High"
         elif probability >= 0.4:
@@ -342,7 +342,7 @@ class TreatmentResponsePredictor:
         biomarkers_contrib: Dict[str, float],
         radiomics_contrib: Dict[str, float]
     ) -> List[str]:
-        """شناسایی عوامل کلیدی"""
+        """Identify the key factors"""
         factors = []
         
         # Top biomarker contributors
@@ -367,7 +367,7 @@ class TreatmentResponsePredictor:
         treatment_type: str,
         key_factors: List[str]
     ) -> str:
-        """تولید توصیه"""
+        """Generate a recommendation"""
         if category == "High":
             recommendation = (
                 f"High probability ({probability:.1%}) of successful response to {treatment_type}. "
@@ -394,7 +394,7 @@ class TreatmentResponsePredictor:
         biomarkers: Dict[str, Any],
         radiomics_features: Optional[Dict[str, Any]]
     ) -> float:
-        """ارزیابی کامل بودن داده"""
+        """Assess data completeness"""
         completeness = 0.0
         
         # Biomarker completeness
@@ -417,7 +417,7 @@ class TreatmentResponsePredictor:
         return completeness
 
     def _load_model(self, model_info: Dict) -> Optional[Any]:
-        """بارگذاری مدل"""
+        """Load the model"""
         try:
             model_path = model_info.get("model_path")
             

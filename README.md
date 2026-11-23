@@ -1,75 +1,75 @@
 # INEsCape - Intelligent Nanosystem for Esophageal Cancer
 
-**پلتفرم یکپارچه نانوترانوستیک برای تشخیص و درمان سرطان مری**
+**Integrated nanotheranostic platform for the diagnosis and treatment of esophageal cancer**
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-green.svg)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 📋 فهرست مطالب
+## 📋 Table of Contents
 
-- [معرفی](#معرفی)
-- [ویژگی‌های کلیدی](#ویژگی‌های-کلیدی)
-- [معماری](#معماری)
-- [نصب و راه‌اندازی](#نصب-و-راه‌اندازی)
-- [استفاده سریع](#استفاده-سریع)
-- [مستندات](#مستندات)
+- [Introduction](#-introduction)
+- [Key features](#-key-features)
+- [Architecture](#architecture)
+- [Installation and Setup](#installation-and-setup)
+- [Quick start](#-quick-start)
+- [Documentation](#documentation)
 - [API Documentation](#api-documentation)
-- [تست](#تست)
-- [استقرار](#استقرار)
-- [مشارکت](#مشارکت)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
 
-## 🎯 معرفی
+## 🎯 Introduction
 
-INEsCape یک پلتفرم جامع برای مدیریت سرطان مری است که شامل:
+INEsCape is a comprehensive platform for managing esophageal cancer, including:
 
-- **تولید داده سنتتیک** برای توسعه و تست
-- **جمع‌آوری داده واقعی** از منابع عمومی
-- **مدل‌های یادگیری ماشین** برای پیش‌بینی و تشخیص
-- **سیستم پشتیبانی تصمیم‌گیری بالینی (CDS)** برای کمک به پزشکان
-- **رابط کاربری وب** برای دسترسی آسان
-- **امنیت و اخلاقیات** برای حفاظت از داده‌ها
+- **Synthetic data generation** for development and testing
+- **Real data collection** from public sources
+- **Machine learning models** for prediction and diagnosis
+- **Clinical decision support system (CDS)** to assist physicians
+- **Web user interface** for easy access
+- **Security and ethics** to protect data
 
-## ✨ ویژگی‌های کلیدی
+## ✨ Key features
 
-### 🔬 تولید و مدیریت داده
-- تولید داده سنتتیک با کیفیت بالا
-- جمع‌آوری داده از TCGA, GEO, Kaggle
-- De-identification و quality control
-- یکپارچه‌سازی داده‌های سنتتیک و واقعی
+### 🔬 Data generation and management
+- High-quality synthetic data generation
+- Data collection from TCGA, GEO, Kaggle
+- De-identification and quality control
+- Integration of synthetic and real data
 
-### 🤖 یادگیری ماشین
-- مدل‌های مختلف: Logistic Regression, Random Forest, XGBoost, LightGBM, Neural Networks
-- Training pipeline با experiment tracking
-- Explainable AI با SHAP
-- Model registry و versioning
+### 🤖 Machine learning
+- Various models: Logistic Regression, Random Forest, XGBoost, LightGBM, Neural Networks
+- Training pipeline with experiment tracking
+- Explainable AI with SHAP
+- Model registry and versioning
 - **MLOps Features:**
   - Model Monitoring (Data Drift & Model Decay detection)
   - A/B Testing Framework
   - Real-time Messaging (Kafka/RabbitMQ)
   - Multi-Modality Data Processing (DICOM, NIfTI, Text Reports)
 
-### 🏥 پشتیبانی تصمیم‌گیری بالینی
-- پیش‌بینی ریسک سرطان
-- پیشنهادات درمانی بر اساس NCCN guidelines
-- امتیازدهی پیش‌آگهی
-- تطبیق با کارآزمایی‌های بالینی
-- نظارت بلادرنگ و هشدارها
+### 🏥 Clinical decision support
+- Cancer risk prediction
+- Treatment recommendations based on NCCN guidelines
+- Prognosis scoring
+- Matching with clinical trials
+- Real-time monitoring and alerts
 
-### 🔒 امنیت
-- Authentication با JWT
+### 🔒 Security
+- Authentication with JWT
 - Role-Based Access Control (RBAC)
-- Encryption برای داده‌های حساس
-- Audit logging کامل
+- Encryption for sensitive data
+- Complete audit logging
 - Ethical guidelines
 
-### 📊 رابط کاربری
-- Dashboard تعاملی
+### 📊 User interface
+- Interactive dashboard
 - Visualization tools
-- مدیریت patients
-- Interface برای تمام user types
+- Patient management
+- Interface for all user types
 
-## 🏗️ معماری
+## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -92,18 +92,18 @@ INEsCape یک پلتفرم جامع برای مدیریت سرطان مری اس
 └─────────┘    └───────────┘    └─────────┘
 ```
 
-## 🚀 نصب و راه‌اندازی
+## 🚀 Installation and Setup
 
-### پیش‌نیازها
+### Prerequisites
 
 - Python 3.11+
 - Docker & Docker Compose
-- Node.js 18+ (برای frontend)
-- PostgreSQL 14+ (یا استفاده از Docker)
-- MongoDB 6+ (یا استفاده از Docker)
-- Redis 7+ (یا استفاده از Docker)
+- Node.js 18+ (for the frontend)
+- PostgreSQL 14+ (or use Docker)
+- MongoDB 6+ (or use Docker)
+- Redis 7+ (or use Docker)
 
-### نصب سریع
+### Quick Installation
 
 ```bash
 # Clone repository
@@ -133,7 +133,7 @@ python scripts/create_admin_user.py \
 python scripts/run_server.py
 ```
 
-### نصب Frontend
+### Frontend installation
 
 ```bash
 cd frontend
@@ -141,9 +141,9 @@ npm install
 npm run dev
 ```
 
-## 🎮 استفاده سریع
+## 🎮 Quick start
 
-### 1. تولید داده سنتتیک
+### 1. Generate synthetic data
 
 ```python
 from app.services.synthetic_data_generator import EsophagealCancerSyntheticData
@@ -152,7 +152,7 @@ generator = EsophagealCancerSyntheticData()
 data = generator.generate_complete_dataset(n_patients=1000, cancer_ratio=0.3)
 ```
 
-### 2. آموزش مدل ML
+### 2. Train the ML model
 
 ```python
 from app.services.ml_training import MLTrainingPipeline
@@ -162,7 +162,7 @@ X_train, y_train, X_val, y_val, X_test, y_test = pipeline.prepare_data(data, "ha
 pipeline.train_model("RandomForest", X_train, y_train, X_val, y_val)
 ```
 
-### 3. استفاده از CDS
+### 3. Use the CDS
 
 ```python
 from app.services.cds.risk_predictor import RiskPredictor
@@ -197,7 +197,7 @@ curl -X POST "http://localhost:8000/api/v1/cds/risk-prediction" \
   -d '{"patient_data": {"age": 65, "gender": "Male", "smoking": true}}'
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
 - [Quick Start Guide](QUICK_START.md)
 - [Architecture Documentation](ARCHITECTURE.md)
@@ -205,32 +205,32 @@ curl -X POST "http://localhost:8000/api/v1/cds/risk-prediction" \
 - [User Manual](docs/USER_MANUAL.md)
 - [API Documentation](docs/API_DOCUMENTATION.md)
 - [Training Materials](docs/TRAINING_MATERIALS.md)
-- **[MLOps Features Guide](docs/MLOPS_FEATURES.md)** - راهنمای کامل ویژگی‌های MLOps
-- **[MLOps Setup Guide](MLOPS_SETUP_GUIDE.md)** - راهنمای راه‌اندازی MLOps
+- **[MLOps Features Guide](docs/MLOPS_FEATURES.md)** - Complete guide to MLOps features
+- **[MLOps Setup Guide](MLOPS_SETUP_GUIDE.md)** - MLOps setup guide
 
-### فازهای تکمیل شده
+### Completed phases
 
-- ✅ [فاز 1: زیرساخت و پایه‌گذاری](PHASE1_COMPLETION.md)
-- ✅ [فاز 2: تولید داده سنتتیک](PHASE2_COMPLETION.md)
-- ✅ [فاز 3: جمع‌آوری داده واقعی](PHASE3_COMPLETION.md)
-- ✅ [فاز 4: یکپارچه‌سازی و پردازش](PHASE4_COMPLETION.md)
-- ✅ [فاز 5: مدل‌های یادگیری ماشین](PHASE5_COMPLETION.md)
-- ✅ [فاز 6: سیستم پشتیبانی تصمیم‌گیری بالینی](PHASE6_COMPLETION.md)
-- ✅ [فاز 7: رابط کاربری و داشبورد](PHASE7_COMPLETION.md)
-- ✅ [فاز 8: امنیت و اخلاقیات](PHASE8_COMPLETION.md)
-- ✅ [فاز 9: استقرار و بهینه‌سازی](PHASE9_COMPLETION.md)
-- ✅ [فاز 10: تست و پذیرش نهایی](PHASE10_COMPLETION.md)
-- ✅ [فاز 11: نگهداری و بهبود مستمر](PHASE11_COMPLETION.md)
+- ✅ [Phase 1: Infrastructure and foundation](PHASE1_COMPLETION.md)
+- ✅ [Phase 2: Synthetic data generation](PHASE2_COMPLETION.md)
+- ✅ [Phase 3: Real data collection](PHASE3_COMPLETION.md)
+- ✅ [Phase 4: Integration and processing](PHASE4_COMPLETION.md)
+- ✅ [Phase 5: Machine learning models](PHASE5_COMPLETION.md)
+- ✅ [Phase 6: Clinical decision support system](PHASE6_COMPLETION.md)
+- ✅ [Phase 7: User interface and dashboard](PHASE7_COMPLETION.md)
+- ✅ [Phase 8: Security and ethics](PHASE8_COMPLETION.md)
+- ✅ [Phase 9: Deployment and optimization](PHASE9_COMPLETION.md)
+- ✅ [Phase 10: Testing and final acceptance](PHASE10_COMPLETION.md)
+- ✅ [Phase 11: Maintenance and continuous improvement](PHASE11_COMPLETION.md)
 
 ## 📖 API Documentation
 
-API documentation در دسترس است:
+API documentation is available at:
 
 - **Swagger UI:** http://localhost:8000/docs
 - **ReDoc:** http://localhost:8000/redoc
 - **OpenAPI Schema:** http://localhost:8000/openapi.json
 
-## 🧪 تست
+## 🧪 Testing
 
 ```bash
 # Run all tests
@@ -247,7 +247,7 @@ pytest -m performance
 pytest -m security
 ```
 
-## 🚢 استقرار
+## 🚢 Deployment
 
 ### Development
 
@@ -261,7 +261,7 @@ docker-compose up -d
 docker-compose -f docker-compose.prod.yml --env-file .env.prod up -d
 ```
 
-برای جزئیات بیشتر، [Deployment Guide](DEPLOYMENT.md) را ببینید.
+For more details, see the [Deployment Guide](DEPLOYMENT.md).
 
 ## 📊 Monitoring
 
@@ -269,7 +269,7 @@ docker-compose -f docker-compose.prod.yml --env-file .env.prod up -d
 - **Prometheus:** http://localhost:9090
 - **System Health:** http://localhost:8000/api/v1/health
 
-## 🔐 امنیت
+## 🔐 Security
 
 - JWT authentication
 - Role-based access control
@@ -277,30 +277,30 @@ docker-compose -f docker-compose.prod.yml --env-file .env.prod up -d
 - Audit logging
 - Ethical guidelines compliance
 
-## 👥 نقش‌های کاربری
+## 👥 User roles
 
-- **Data Scientist:** تولید داده، آموزش مدل
-- **Clinical Researcher:** جمع‌آوری داده، آنالیز
-- **Medical Oncologist:** استفاده از CDS
-- **System Administrator:** مدیریت سیستم
+- **Data Scientist:** Data generation, model training
+- **Clinical Researcher:** Data collection, analysis
+- **Medical Oncologist:** Using the CDS
+- **System Administrator:** System management
 
-## 🤝 مشارکت
+## 🤝 Contributing
 
-برای مشارکت در پروژه:
+To contribute to the project:
 
-1. Fork کنید
-2. Branch ایجاد کنید (`git checkout -b feature/AmazingFeature`)
-3. Commit کنید (`git commit -m 'Add some AmazingFeature'`)
-4. Push کنید (`git push origin feature/AmazingFeature`)
-5. Pull Request باز کنید
+1. Fork the repository
+2. Create a branch (`git checkout -b feature/AmazingFeature`)
+3. Commit (`git commit -m 'Add some AmazingFeature'`)
+4. Push (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## ⚠️ وضعیت واقعی و محدودیت‌های شناخته‌شده
+## ⚠️ Actual status and known limitations
 
-- پوشش تست‌های خودکار در حال حاضر حدود ۳۵٪ است، نه سطحی که ادعای «Production Ready» را به‌طور کامل توجیه کند.
-- مشکل ایزوله‌سازی تست‌های rate limiter به‌تازگی برطرف شده است.
-- رمزنگاری داده در حالت سکون (encryption-at-rest) فقط در سطح برخی فیلدهای حساس پیاده‌سازی شده و هنوز به همه فیلدهای حساس تعمیم نیافته است.
-- خروجی مدل به فرمت ONNX/TensorRT صرفاً در مستندات به‌عنوان گام آینده ذکر شده و هنوز پیاده‌سازی نشده است.
-- ممیزی کامل دسترس‌پذیری مطابق استاندارد WCAG انجام نشده؛ فقط یک بررسی هدفمند روی چند صفحه محدود صورت گرفته است.
+- Automated test coverage is currently about 35%, not at a level that fully justifies a "Production Ready" claim.
+- The test isolation problem of the rate limiter was recently fixed.
+- Encryption-at-rest has been implemented only for some sensitive fields and has not yet been generalized to all sensitive fields.
+- Exporting the model to ONNX/TensorRT format is mentioned only in the documentation as a future step and has not yet been implemented.
+- A full accessibility audit according to the WCAG standard has not been performed; only a targeted check on a few pages has been done.
 
 ### اعتبارسنجی با داده‌های واقعی و بلوغ فناوری (TRL)
 
@@ -313,18 +313,18 @@ docker-compose -f docker-compose.prod.yml --env-file .env.prod up -d
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📧 تماس
+## 📧 Contact
 
 - **Email:** support@inescape.com
 - **Documentation:** https://docs.inescape.com
 - **Issues:** https://github.com/inescape/issues
 
-## 🙏 تشکر
+## 🙏 Acknowledgments
 
-از تمام کسانی که در توسعه این پروژه مشارکت کرده‌اند، تشکر می‌کنیم.
+We thank everyone who has contributed to the development of this project.
 
 ---
 
-**نسخه:** 1.0.0  
-**وضعیت:** در حال توسعه فعال - نیازمند تکمیل پوشش تست و بررسی‌های امنیتی پیش از استقرار Production  
-**آخرین به‌روزرسانی:** 2024-12-19
+**Version:** 1.0.0
+**Status:** Under active development - test coverage and security reviews need to be completed before Production deployment
+**Last updated:** 2024-12-19

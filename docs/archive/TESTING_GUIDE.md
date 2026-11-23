@@ -1,52 +1,52 @@
-# راهنمای Testing - INEsCape
+# Testing Guide - INEsCape
 
-## 🧪 انواع تست‌ها
+## 🧪 Types of tests
 
 ### 1. Unit Tests
-تست‌های واحد برای functions و classes
+Unit tests for functions and classes
 
 ```bash
 pytest tests/ -m unit -v
 ```
 
 ### 2. Integration Tests
-تست‌های integration برای API endpoints
+Integration tests for API endpoints
 
 ```bash
 pytest tests/integration/ -v
 ```
 
 ### 3. End-to-End Tests
-تست‌های E2E برای complete workflows
+E2E tests for complete workflows
 
 ```bash
 pytest tests/e2e/ -v
 ```
 
 ### 4. Performance Tests
-تست‌های performance
+Performance tests
 
 ```bash
 pytest tests/performance/ -m performance -v
 ```
 
 ### 5. Security Tests
-تست‌های امنیتی
+Security tests
 
 ```bash
 pytest tests/security/ -m security -v
 ```
 
 ### 6. Usability Tests
-تست‌های usability
+Usability tests
 
 ```bash
 pytest tests/usability/ -m usability -v
 ```
 
-## 🚀 اجرای تست‌ها
+## 🚀 Running the tests
 
-### تمام تست‌ها
+### All tests
 
 ```bash
 # Run all tests
@@ -62,7 +62,7 @@ pytest -x
 pytest tests/test_health.py -v
 ```
 
-### با Coverage
+### With Coverage
 
 ```bash
 # Run with coverage
@@ -72,7 +72,7 @@ pytest --cov=app --cov-report=html --cov-report=term-missing
 # Open htmlcov/index.html in browser
 ```
 
-### با Markers
+### With Markers
 
 ```bash
 # Run only unit tests
@@ -103,15 +103,15 @@ pytest --cov=app --cov-report=html
 
 ## 🔧 Test Configuration
 
-فایل `pytest.ini` شامل:
+The `pytest.ini` file contains:
 - Test paths
 - Markers
 - Coverage settings
 - Output options
 
-## 📝 نوشتن تست جدید
+## 📝 Writing a new test
 
-### مثال Unit Test
+### Unit Test example
 
 ```python
 def test_function_name():
@@ -126,7 +126,7 @@ def test_function_name():
     assert result == expected_value
 ```
 
-### مثال Integration Test
+### Integration Test example
 
 ```python
 def test_api_endpoint(client):
@@ -191,5 +191,5 @@ pytest tests/test_health.py --cov=app
 
 ---
 
-**برای اجرای تست‌ها:** `pytest -v`
+**To run the tests:** `pytest -v`
 

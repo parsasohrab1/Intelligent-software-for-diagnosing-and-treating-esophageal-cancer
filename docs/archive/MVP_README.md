@@ -1,51 +1,51 @@
-# 🚀 INEsCape MVP - راهنمای کامل
+# 🚀 INEsCape MVP - Complete Guide
 
-## 🎯 MVP چیست؟
+## 🎯 What is an MVP?
 
-**Minimum Viable Product (MVP)** نسخه حداقلی و قابل استفاده از INEsCape است که شامل تمام قابلیت‌های اصلی برای شروع کار می‌باشد.
+The **Minimum Viable Product (MVP)** is a minimal, usable version of INEsCape that includes all the core capabilities to get started.
 
-## ✨ قابلیت‌های MVP
+## ✨ MVP capabilities
 
-### ✅ شامل شده در MVP
+### ✅ Included in the MVP
 
-1. **🔬 تولید داده سنتتیک**
-   - تولید 100-1000 نمونه داده واقع‌گرا
-   - Validation خودکار
-   - Export به CSV/JSON
+1. **🔬 Synthetic data generation**
+   - Generating 100-1000 realistic data samples
+   - Automatic Validation
+   - Export to CSV/JSON
 
-2. **🤖 مدل‌های یادگیری ماشین**
+2. **🤖 Machine learning models**
    - Random Forest
    - Logistic Regression
-   - Training و evaluation
+   - Training and evaluation
    - Model registry
 
-3. **🏥 پشتیبانی تصمیم‌گیری بالینی (CDS)**
-   - پیش‌بینی ریسک سرطان
-   - پیشنهادات درمانی
-   - امتیازدهی پیش‌آگهی
+3. **🏥 Clinical Decision Support (CDS)**
+   - Cancer risk prediction
+   - Treatment recommendations
+   - Prognosis scoring
 
-4. **🎨 رابط کاربری وب**
-   - Dashboard تعاملی
-   - Interface برای تولید داده
-   - Interface برای CDS
+4. **🎨 Web user interface**
+   - Interactive Dashboard
+   - Interface for data generation
+   - Interface for the CDS
 
-5. **🔒 امنیت پایه**
-   - Authentication با JWT
+5. **🔒 Basic security**
+   - Authentication with JWT
    - Role-based access control
    - Audit logging
 
-## 🚀 نصب و راه‌اندازی سریع
+## 🚀 Quick installation and setup
 
-### پیش‌نیازها
+### Prerequisites
 
 ```bash
-# بررسی نسخه‌ها
-python --version  # باید 3.11+ باشد
+# Check the versions
+python --version  # must be 3.11+
 docker --version
 docker-compose --version
 ```
 
-### نصب در 5 دقیقه
+### Installation in 5 minutes
 
 ```bash
 # 1. Clone repository
@@ -69,15 +69,15 @@ python scripts/create_admin_user.py --username admin --email admin@example.com -
 python scripts/run_server.py
 ```
 
-### دسترسی
+### Access
 
 - **API:** http://localhost:8000
 - **API Docs:** http://localhost:8000/docs
-- **Frontend:** http://localhost:3000 (اگر نصب شده)
+- **Frontend:** http://localhost:3000 (if installed)
 
-## 🎮 استفاده از MVP
+## 🎮 Using the MVP
 
-### مثال 1: تولید داده سنتتیک
+### Example 1: Generating synthetic data
 
 ```python
 from app.services.synthetic_data_generator import EsophagealCancerSyntheticData
@@ -88,7 +88,7 @@ data.to_csv("data.csv", index=False)
 print(f"Generated {len(data)} patients")
 ```
 
-### مثال 2: آموزش مدل
+### Example 2: Training a model
 
 ```python
 from app.services.ml_training import MLTrainingPipeline
@@ -107,7 +107,7 @@ metrics = pipeline.evaluate_model("RandomForest", X_test, y_test)
 print(f"Accuracy: {metrics['accuracy']:.3f}")
 ```
 
-### مثال 3: استفاده از CDS
+### Example 3: Using the CDS
 
 ```python
 from app.services.cds.risk_predictor import RiskPredictor
@@ -132,7 +132,7 @@ treatments = recommender.recommend_treatment(
 print(f"Found {len(treatments['recommendations'])} recommendations")
 ```
 
-### مثال 4: استفاده از API
+### Example 4: Using the API
 
 ```bash
 # 1. Login
@@ -153,7 +153,7 @@ curl -X POST "http://localhost:8000/api/v1/cds/risk-prediction" \
   -d '{"patient_data": {"age": 65, "gender": "Male", "smoking": true}}'
 ```
 
-## 📊 Demo Workflow کامل
+## 📊 Complete Demo Workflow
 
 ```python
 # Complete MVP workflow
@@ -219,7 +219,7 @@ for i, rec in enumerate(treatments['recommendations'][:3], 1):
 print("\n=== Demo Complete ===")
 ```
 
-## 🧪 تست MVP
+## 🧪 Testing the MVP
 
 ```bash
 # Health check
@@ -232,7 +232,7 @@ pytest tests/ -v
 python scripts/load_test.py --url http://localhost:8000 --endpoint /api/v1/health
 ```
 
-## 📈 معیارهای موفقیت MVP
+## 📈 MVP success metrics
 
 - ✅ System health check passing
 - ✅ Synthetic data generation working
@@ -244,7 +244,7 @@ python scripts/load_test.py --url http://localhost:8000 --endpoint /api/v1/healt
 
 ## 🔧 Troubleshooting
 
-### مشکل: Services شروع نمی‌شوند
+### Problem: The Services do not start
 
 ```bash
 # Check Docker
@@ -257,7 +257,7 @@ docker-compose restart
 docker-compose logs
 ```
 
-### مشکل: Database connection failed
+### Problem: Database connection failed
 
 ```bash
 # Check services
@@ -267,44 +267,44 @@ python scripts/check_services.py
 python scripts/init_database.py
 ```
 
-### مشکل: Import errors
+### Problem: Import errors
 
 ```bash
 # Reinstall dependencies
 pip install -r requirements.txt --force-reinstall
 ```
 
-## 📚 مستندات بیشتر
+## 📚 More documentation
 
-- [Quick Start Guide](QUICK_START_MVP.md) - راهنمای 5 دقیقه‌ای
-- [Full README](README.md) - مستندات کامل
-- [API Documentation](docs/API_DOCUMENTATION.md) - مستندات API
-- [User Manual](docs/USER_MANUAL.md) - راهنمای کاربر
-- [Deployment Guide](DEPLOYMENT.md) - راهنمای استقرار
+- [Quick Start Guide](QUICK_START_MVP.md) - 5-minute guide
+- [Full README](README.md) - Complete documentation
+- [API Documentation](docs/API_DOCUMENTATION.md) - API documentation
+- [User Manual](docs/USER_MANUAL.md) - User manual
+- [Deployment Guide](DEPLOYMENT.md) - Deployment guide
 
 ## 🎯 Next Steps
 
-بعد از MVP، می‌توانید:
+After the MVP, you can:
 
-1. **جمع‌آوری داده واقعی** از TCGA/GEO
-2. **مدل‌های پیشرفته** (Neural Networks)
+1. **Real data collection** from TCGA/GEO
+2. **Advanced models** (Neural Networks)
 3. **Advanced CDS** (Clinical trial matching)
-4. **Analytics** پیشرفته
+4. Advanced **Analytics**
 5. **Mobile app**
 
-## 🎉 خلاصه
+## 🎉 Summary
 
-MVP شامل:
-- ✅ تولید داده سنتتیک
-- ✅ مدل‌های ML پایه
-- ✅ CDS پایه
-- ✅ رابط کاربری
-- ✅ امنیت
+The MVP includes:
+- ✅ Synthetic data generation
+- ✅ Basic ML models
+- ✅ Basic CDS
+- ✅ User interface
+- ✅ Security
 
-**MVP آماده استفاده است!** 🚀
+**The MVP is ready for use!** 🚀
 
 ---
 
-**نسخه MVP:** 1.0.0  
-**وضعیت:** ✅ Production Ready  
-**تاریخ:** 2024-12-19
+**MVP version:** 1.0.0
+**Status:** ✅ Production Ready
+**Date:** 2024-12-19

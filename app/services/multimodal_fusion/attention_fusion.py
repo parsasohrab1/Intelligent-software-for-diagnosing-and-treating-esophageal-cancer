@@ -1,13 +1,13 @@
 """
 Multi-Modal Attention Fusion Architecture
-معماری ادغام چندوجهی با Attention Mechanism
+Multimodal fusion architecture with an Attention Mechanism
 
-این معماری نوآورانه برای ادغام مؤثر داده‌های چندگانه:
-- تصاویر آندوسکوپی
-- داده‌های رادیومیکس (CT/PET)
-- اطلاعات آزمایشگاهی/ژنتیکی
+This innovative architecture is for effective fusion of multiple data types:
+- Endoscopic images
+- Radiomics data (CT/PET)
+- Laboratory/genetic information
 
-با استفاده از Attention Layer برای وزن‌دهی هوشمند
+using an Attention Layer for intelligent weighting
 """
 import logging
 import numpy as np
@@ -48,7 +48,7 @@ TensorType = Any
 
 @dataclass
 class MultiModalInput:
-    """ورودی چندوجهی"""
+    """Multimodal input"""
     endoscopy_image: Optional[np.ndarray] = None
     radiomics_features: Optional[np.ndarray] = None
     lab_features: Optional[np.ndarray] = None
@@ -58,24 +58,24 @@ class MultiModalInput:
 class CrossModalAttentionLayer:
     """
     Cross-Modal Attention Layer
-    لایه توجه متقابل برای وزن‌دهی هوشمند بین modalities
+    Cross-attention layer for intelligent weighting between modalities
     
-    این لایه نوآورانه می‌تواند موضوع ثبت اختراع باشد.
+    This innovative layer could be the subject of a patent application.
     """
     
     def __init__(self, embed_dim: int, num_heads: int = 8, dropout: float = 0.1):
         """
         Args:
-            embed_dim: بعد embedding
-            num_heads: تعداد heads در multi-head attention
-            dropout: نرخ dropout
+            embed_dim: embedding dimension
+            num_heads: number of heads in multi-head attention
+            dropout: dropout rate
         """
         self.embed_dim = embed_dim
         self.num_heads = num_heads
         self.dropout = dropout
         
     def build_tensorflow(self):
-        """ساخت لایه با TensorFlow"""
+        """Build the layer with TensorFlow"""
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
         
@@ -113,13 +113,13 @@ class CrossModalAttentionLayer:
 
 
 class ModalitySpecificEncoder:
-    """Encoder اختصاصی برای هر modality"""
+    """Dedicated encoder for each modality"""
     
     @staticmethod
     def build_endoscopy_encoder(input_shape: Tuple[int, int, int], embed_dim: int = 256):
         """
-        Encoder برای تصاویر آندوسکوپی
-        استفاده از CNN برای استخراج ویژگی
+        Encoder for endoscopic images
+        Uses a CNN for feature extraction
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -171,8 +171,8 @@ class ModalitySpecificEncoder:
     @staticmethod
     def build_radiomics_encoder(input_dim: int, embed_dim: int = 256):
         """
-        Encoder برای داده‌های رادیومیکس
-        استفاده از Dense layers
+        Encoder for radiomics data
+        Uses Dense layers
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -194,7 +194,7 @@ class ModalitySpecificEncoder:
     @staticmethod
     def build_lab_encoder(input_dim: int, embed_dim: int = 128):
         """
-        Encoder برای داده‌های آزمایشگاهی
+        Encoder for laboratory data
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -215,7 +215,7 @@ class ModalitySpecificEncoder:
     @staticmethod
     def build_genomic_encoder(input_dim: int, embed_dim: int = 128):
         """
-        Encoder برای داده‌های ژنتیکی
+        Encoder for genetic data
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -236,12 +236,12 @@ class ModalitySpecificEncoder:
 
 class MultiModalAttentionFusion:
     """
-    معماری اصلی ادغام چندوجهی با Attention
+    Main multimodal fusion architecture with Attention
     
-    این معماری نوآورانه شامل:
-    1. Encoders اختصاصی برای هر modality
-    2. Cross-Modal Attention Layer برای وزن‌دهی
-    3. Fusion Layer برای ادغام نهایی
+    This innovative architecture includes:
+    1. Dedicated Encoders for each modality
+    2. Cross-Modal Attention Layer for weighting
+    3. Fusion Layer for the final fusion
     4. Prediction Head
     """
     
@@ -255,11 +255,11 @@ class MultiModalAttentionFusion:
     ):
         """
         Args:
-            embed_dim: بعد embedding مشترک
-            num_attention_heads: تعداد heads در attention
-            num_attention_layers: تعداد لایه‌های attention
-            dropout: نرخ dropout
-            use_positional_encoding: استفاده از positional encoding
+            embed_dim: shared embedding dimension
+            num_attention_heads: number of heads in attention
+            num_attention_layers: number of attention layers
+            dropout: dropout rate
+            use_positional_encoding: use positional encoding
         """
         self.embed_dim = embed_dim
         self.num_attention_heads = num_attention_heads
@@ -280,14 +280,14 @@ class MultiModalAttentionFusion:
         num_classes: int = 2
     ) -> Model:
         """
-        ساخت مدل کامل
+        Build the complete model
         
         Args:
-            endoscopy_shape: شکل تصویر آندوسکوپی (height, width, channels)
-            radiomics_dim: بعد ویژگی‌های رادیومیکس
-            lab_dim: بعد داده‌های آزمایشگاهی
-            genomic_dim: بعد داده‌های ژنتیکی
-            num_classes: تعداد کلاس‌های خروجی
+            endoscopy_shape: endoscopy image shape (height, width, channels)
+            radiomics_dim: radiomics feature dimension
+            lab_dim: laboratory data dimension
+            genomic_dim: genetic data dimension
+            num_classes: number of output classes
         """
         if not TENSORFLOW_AVAILABLE:
             raise ImportError("TensorFlow is not available")
@@ -411,7 +411,7 @@ class MultiModalAttentionFusion:
         return self.model
     
     def _add_positional_encoding(self, embeddings: TensorType) -> TensorType:
-        """افزودن positional encoding"""
+        """Add positional encoding"""
         batch_size = tf.shape(embeddings)[0]
         num_modalities = embeddings.shape[1]
         embed_dim = embeddings.shape[2]
@@ -442,7 +442,7 @@ class MultiModalAttentionFusion:
         loss: Optional[str] = None,
         metrics: Optional[List[str]] = None
     ):
-        """Compile مدل"""
+        """Compile the model"""
         if self.model is None:
             raise ValueError("Model must be built before compilation")
         
@@ -467,9 +467,9 @@ class MultiModalAttentionFusion:
     
     def get_attention_weights(self, inputs: Dict[str, np.ndarray]) -> np.ndarray:
         """
-        دریافت وزن‌های attention برای تفسیر
+        Get attention weights for interpretation
         
-        این می‌تواند برای explainability استفاده شود
+        This can be used for explainability
         """
         if self.model is None:
             raise ValueError("Model must be built first")

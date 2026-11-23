@@ -1,119 +1,119 @@
-# مدیریت داده‌های داشبورد
+# Dashboard Data Management
 # Dashboard Data Management
 
-راهنمای کامل برای ذخیره، پاک‌سازی و بازیابی داده‌های داشبورد
+A complete guide to saving, cleaning, and restoring dashboard data
 
-## خلاصه
+## Summary
 
-این اسکریپت‌ها به شما امکان می‌دهند:
-1. **ذخیره** تمام داده‌های فعلی دیتابیس
-2. **پاک‌سازی** داده‌های غیرضروری
-3. **بازیابی** داده‌های ذخیره شده
-4. **تنظیم** داشبورد برای اجرای زنده با داده‌های ثابت
+These scripts allow you to:
+1. **Save** all the current database data
+2. **Clean** unnecessary data
+3. **Restore** the saved data
+4. **Configure** the dashboard for live runs with fixed data
 
-## اسکریپت‌ها
+## Scripts
 
-### 1. `save_current_data.py` - ذخیره داده‌های فعلی
+### 1. `save_current_data.py` - Save the current data
 
-تمام داده‌های فعلی دیتابیس را در یک فایل JSON ذخیره می‌کند.
+Saves all the current database data to a JSON file.
 
 ```bash
 python scripts/save_current_data.py
 ```
 
-یا با نام فایل سفارشی:
+Or with a custom file name:
 ```bash
 python scripts/save_current_data.py --output my_data.json
 ```
 
-**خروجی:** فایل `data_snapshot.json` شامل:
-- تمام بیماران (Patients)
-- تمام داده‌های تصویربرداری (Imaging Data)
-- تمام داده‌های بالینی (Clinical Data)
-- تمام داده‌های ژنومیک (Genomic Data)
-- تمام داده‌های درمان (Treatment Data)
-- تمام کاربران (Users)
+**Output:** A `data_snapshot.json` file containing:
+- All patients (Patients)
+- All imaging data (Imaging Data)
+- All clinical data (Clinical Data)
+- All genomic data (Genomic Data)
+- All treatment data (Treatment Data)
+- All users (Users)
 
-### 2. `clear_unnecessary_data.py` - پاک‌سازی داده‌های غیرضروری
+### 2. `clear_unnecessary_data.py` - Clean unnecessary data
 
-داده‌های غیرضروری را از دیتابیس پاک می‌کند:
-- بیماران تکراری
-- داده‌های بدون بیمار مرتبط (orphaned data)
-- داده‌های تست (اختیاری)
+Removes unnecessary data from the database:
+- Duplicate patients
+- Data without a related patient (orphaned data)
+- Test data (optional)
 
 ```bash
-# پاک‌سازی با حفظ داده‌های سنتتیک (CAN/NOR)
+# Clean while keeping the synthetic data (CAN/NOR)
 python scripts/clear_unnecessary_data.py
 
-# پاک‌سازی کامل (حتی داده‌های سنتتیک)
+# Full clean (even the synthetic data)
 python scripts/clear_unnecessary_data.py --no-synthetic
 ```
 
-### 3. `restore_saved_data.py` - بازیابی داده‌های ذخیره شده
+### 3. `restore_saved_data.py` - Restore the saved data
 
-داده‌های ذخیره شده را از فایل snapshot بازیابی می‌کند.
+Restores the saved data from the snapshot file.
 
 ```bash
-# بازیابی بدون پاک‌سازی داده‌های موجود
+# Restore without clearing the existing data
 python scripts/restore_saved_data.py
 
-# بازیابی با پاک‌سازی داده‌های موجود
+# Restore with clearing the existing data
 python scripts/restore_saved_data.py --clear
 
-# استفاده از فایل سفارشی
+# Use a custom file
 python scripts/restore_saved_data.py --file my_data.json --clear
 ```
 
-### 4. `setup_live_dashboard_data.py` - تنظیم داشبورد زنده
+### 4. `setup_live_dashboard_data.py` - Configure the live dashboard
 
-این اسکریپت تمام مراحل را به صورت خودکار انجام می‌دهد:
-1. ذخیره داده‌های فعلی
-2. پاک‌سازی داده‌های غیرضروری
-3. بازیابی داده‌های ذخیره شده
+This script performs all the steps automatically:
+1. Save the current data
+2. Clean unnecessary data
+3. Restore the saved data
 
 ```bash
 python scripts/setup_live_dashboard_data.py
 ```
 
-## استفاده
+## Usage
 
-### سناریو 1: ذخیره و تنظیم داده‌های فعلی
+### Scenario 1: Saving and configuring the current data
 
 ```bash
-# 1. ذخیره داده‌های فعلی
+# 1. Save the current data
 python scripts/save_current_data.py
 
-# 2. پاک‌سازی داده‌های غیرضروری
+# 2. Clean unnecessary data
 python scripts/clear_unnecessary_data.py
 
-# 3. بازیابی داده‌های پاک شده (اختیاری)
+# 3. Restore the cleaned data (optional)
 python scripts/restore_saved_data.py --clear
 ```
 
-یا به صورت یکجا:
+Or all at once:
 ```bash
 python scripts/setup_live_dashboard_data.py
 ```
 
-### سناریو 2: بازیابی داده‌ها در هر بار اجرا
+### Scenario 2: Restoring data on every run
 
-پس از اجرای `setup_live_dashboard_data.py`، سیستم به صورت خودکار:
-- در هر بار راه‌اندازی داشبورد، ابتدا سعی می‌کند داده‌ها را از `data_snapshot.json` بازیابی کند
-- اگر snapshot موجود نباشد یا بازیابی ناموفق باشد، داده‌های جدید تولید می‌کند
+After running `setup_live_dashboard_data.py`, the system automatically:
+- On every dashboard startup, first tries to restore the data from `data_snapshot.json`
+- If the snapshot does not exist or the restore fails, generates new data
 
-### سناریو 3: به‌روزرسانی داده‌ها
+### Scenario 3: Updating the data
 
 ```bash
-# 1. ذخیره داده‌های جدید
+# 1. Save the new data
 python scripts/save_current_data.py
 
-# 2. تنظیم مجدد
+# 2. Reconfigure
 python scripts/setup_live_dashboard_data.py
 ```
 
-## ساختار فایل Snapshot
+## Snapshot file structure
 
-فایل `data_snapshot.json` شامل:
+The `data_snapshot.json` file contains:
 
 ```json
 {
@@ -133,39 +133,39 @@ python scripts/setup_live_dashboard_data.py
 }
 ```
 
-## نکات مهم
+## Important Notes
 
-1. **پشتیبان‌گیری:** همیشه قبل از پاک‌سازی، داده‌ها را ذخیره کنید
-2. **فایل Snapshot:** فایل `data_snapshot.json` را در سیستم کنترل نسخه (git) نگه دارید
-3. **امنیت:** فایل snapshot شامل پسورد کاربران نیست (برای امنیت)
-4. **بازیابی خودکار:** سیستم به صورت خودکار در هر بار راه‌اندازی، داده‌ها را از snapshot بازیابی می‌کند
+1. **Backup:** Always save the data before cleaning
+2. **Snapshot file:** Keep the `data_snapshot.json` file in version control (git)
+3. **Security:** The snapshot file does not contain user passwords (for security)
+4. **Automatic restore:** The system automatically restores the data from the snapshot on every startup
 
-## عیب‌یابی
+## Troubleshooting
 
-### خطا در ذخیره داده
-- بررسی اتصال به دیتابیس
-- بررسی دسترسی نوشتن در مسیر فایل
+### Error saving the data
+- Check the database connection
+- Check write access to the file path
 
-### خطا در بازیابی
-- بررسی وجود فایل snapshot
-- بررسی فرمت JSON فایل
-- بررسی اتصال به دیتابیس
+### Error restoring
+- Check that the snapshot file exists
+- Check the JSON format of the file
+- Check the database connection
 
-### داده‌ها نمایش داده نمی‌شوند
-- بررسی لاگ‌های سیستم
-- بررسی وجود snapshot
-- اجرای دستی `restore_saved_data.py`
+### Data is not displayed
+- Check the system logs
+- Check that the snapshot exists
+- Run `restore_saved_data.py` manually
 
-## مثال کامل
+## Complete example
 
 ```bash
-# 1. ذخیره داده‌های فعلی
+# 1. Save the current data
 python scripts/save_current_data.py
 
-# 2. تنظیم داشبورد زنده
+# 2. Configure the live dashboard
 python scripts/setup_live_dashboard_data.py
 
-# 3. راه‌اندازی داشبورد
+# 3. Start the dashboard
 # Backend:
 python -m uvicorn app.main:app --reload
 
@@ -174,8 +174,8 @@ cd frontend
 npm start
 ```
 
-## فایل‌های مرتبط
+## Related files
 
-- `data_snapshot.json` - فایل ذخیره داده‌ها
-- `app/core/database.py` - منطق بازیابی خودکار
-- `scripts/seed_initial_data.py` - تولید داده‌های اولیه
+- `data_snapshot.json` - The data storage file
+- `app/core/database.py` - Automatic restore logic
+- `scripts/seed_initial_data.py` - Initial data generation

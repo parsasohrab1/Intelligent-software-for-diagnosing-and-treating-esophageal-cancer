@@ -1,6 +1,6 @@
 """
 Treatment Response Prediction Module
-ماژول پیش‌بینی پاسخ به درمان
+Treatment response prediction module
 """
 from app.services.treatment_response.treatment_response_predictor import (
     TreatmentResponsePredictor,

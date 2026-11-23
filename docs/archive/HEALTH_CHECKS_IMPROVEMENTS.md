@@ -1,15 +1,15 @@
-# بهبود Health Checks - INEsCape
+# Health Checks Improvements - INEsCape
 
-**تاریخ شروع:** 2024-12-02  
-**وضعیت:** ✅ تکمیل شده
+**Start date:** 2024-12-02
+**Status:** ✅ Completed
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Health Check Service
 
-**فایل جدید:** `app/core/health_check.py`
+**New file:** `app/core/health_check.py`
 
-**ویژگی‌ها:**
+**Features:**
 - ✅ Comprehensive health checking
 - ✅ Service-specific checks
 - ✅ Performance metrics (response time)
@@ -120,7 +120,7 @@
 }
 ```
 
-### 5. فایل‌های ایجاد/بهبود یافته
+### 5. Files created/improved
 
 **New Files:**
 - ✅ `app/core/health_check.py` - Health check service
@@ -195,5 +195,5 @@
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

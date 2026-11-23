@@ -1,17 +1,17 @@
-# تکمیل فاز 6: سیستم پشتیبانی تصمیم‌گیری بالینی
+# Phase 6 Completion: Clinical Decision Support System
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 6 با موفقیت تکمیل شد. سیستم کامل پشتیبانی تصمیم‌گیری بالینی برای سرطان مری پیاده‌سازی شده است.
+Phase 6 was completed successfully. The complete clinical decision support system for esophageal cancer has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
 ### ✅ 1. Risk Prediction
 
-- [x] کلاس `RiskPredictor` پیاده‌سازی شد
+- [x] The `RiskPredictor` class was implemented
 - [x] Rule-based risk calculation
 - [x] ML model integration
 - [x] Risk categorization (Low, Moderate, High, Very High)
@@ -20,7 +20,7 @@
 
 ### ✅ 2. Treatment Recommendation Engine
 
-- [x] کلاس `TreatmentRecommender` پیاده‌سازی شد
+- [x] The `TreatmentRecommender` class was implemented
 - [x] NCCN guidelines-based recommendations
 - [x] Stage-based treatment selection
 - [x] Biomarker-based personalization
@@ -33,7 +33,7 @@
 
 ### ✅ 3. Prognostic Scoring System
 
-- [x] کلاس `PrognosticScorer` پیاده‌سازی شد
+- [x] The `PrognosticScorer` class was implemented
 - [x] AJCC 8th edition staging integration
 - [x] Multi-factor prognostic score
 - [x] Survival estimates (median, 1-year, 5-year)
@@ -42,7 +42,7 @@
 
 ### ✅ 4. Nanosystem Design Suggestions
 
-- [x] کلاس `NanosystemDesigner` پیاده‌سازی شد
+- [x] The `NanosystemDesigner` class was implemented
 - [x] Personalized nanosystem type selection
 - [x] Targeting ligand recommendations
 - [x] Therapeutic payload suggestions
@@ -51,8 +51,8 @@
 
 ### ✅ 5. Clinical Trial Matching
 
-- [x] کلاس `ClinicalTrialMatcher` پیاده‌سازی شد
-- [x] Integration با ClinicalTrials.gov API
+- [x] The `ClinicalTrialMatcher` class was implemented
+- [x] Integration with the ClinicalTrials.gov API
 - [x] Patient-trial matching algorithm
 - [x] Match score calculation
 - [x] Eligibility criteria matching
@@ -60,7 +60,7 @@
 
 ### ✅ 6. Real-time Monitoring Alerts
 
-- [x] کلاس `MonitoringAlerts` پیاده‌سازی شد
+- [x] The `MonitoringAlerts` class was implemented
 - [x] Multi-level alert severity (Low, Medium, High, Critical)
 - [x] Risk score monitoring
 - [x] Prognostic score monitoring
@@ -69,7 +69,7 @@
 - [x] Vital signs monitoring
 - [x] Alert summarization
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
@@ -87,53 +87,53 @@ scripts/
 └── cds_demo.py                         # Demo script
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
 ### 1. Risk Prediction
 
-- **Rule-based:** بر اساس عوامل خطر شناخته شده
-- **ML-enhanced:** استفاده از مدل‌های ML برای دقت بیشتر
+- **Rule-based:** Based on known risk factors
+- **ML-enhanced:** Using ML models for greater accuracy
 - **Categorization:** Low, Moderate, High, Very High
-- **Recommendations:** پیشنهادات شخصی‌سازی شده
+- **Recommendations:** Personalized recommendations
 
 ### 2. Treatment Recommendations
 
-- **NCCN Guidelines:** مطابق با دستورالعمل‌های NCCN
-- **Stage-based:** بر اساس staging سرطان
-- **Biomarker-driven:** شخصی‌سازی بر اساس biomarkers
-- **Priority ranking:** اولویت‌بندی treatments
+- **NCCN Guidelines:** Consistent with the NCCN guidelines
+- **Stage-based:** Based on cancer staging
+- **Biomarker-driven:** Personalization based on biomarkers
+- **Priority ranking:** Prioritizing treatments
 
 ### 3. Prognostic Scoring
 
-- **Multi-factor:** ترکیب عوامل مختلف
-- **Survival estimates:** تخمین survival
-- **AJCC staging:** مطابق با AJCC 8th edition
-- **Outcome correlation:** همبستگی با outcomes واقعی
+- **Multi-factor:** Combining various factors
+- **Survival estimates:** Survival estimation
+- **AJCC staging:** Consistent with the AJCC 8th edition
+- **Outcome correlation:** Correlation with real outcomes
 
 ### 4. Nanosystem Design
 
-- **Personalized:** بر اساس ویژگی‌های بیمار
-- **Targeting:** پیشنهاد ligands مناسب
-- **Payload optimization:** انتخاب payload بهینه
-- **Size optimization:** بهینه‌سازی اندازه
+- **Personalized:** Based on patient characteristics
+- **Targeting:** Suggesting appropriate ligands
+- **Payload optimization:** Selecting the optimal payload
+- **Size optimization:** Size optimization
 
 ### 5. Clinical Trial Matching
 
-- **Real-time search:** جستجوی real-time در ClinicalTrials.gov
-- **Intelligent matching:** تطبیق هوشمند
-- **Score-based ranking:** رتبه‌بندی بر اساس match score
-- **Eligibility checking:** بررسی eligibility criteria
+- **Real-time search:** Real-time search of ClinicalTrials.gov
+- **Intelligent matching:** Intelligent matching
+- **Score-based ranking:** Ranking based on match score
+- **Eligibility checking:** Checking eligibility criteria
 
 ### 6. Monitoring Alerts
 
-- **Real-time:** نظارت بلادرنگ
-- **Multi-severity:** سطوح مختلف severity
-- **Change detection:** تشخیص تغییرات
-- **Actionable recommendations:** پیشنهادات قابل اجرا
+- **Real-time:** Real-time monitoring
+- **Multi-severity:** Different severity levels
+- **Change detection:** Detecting changes
+- **Actionable recommendations:** Actionable recommendations
 
-## استفاده
+## Usage
 
-### از طریق API
+### Via the API
 
 ```bash
 # Risk Prediction
@@ -180,14 +180,14 @@ curl -X POST "http://localhost:8000/api/v1/cds/monitoring-alerts" \
   }'
 ```
 
-### از طریق Command Line
+### Via Command Line
 
 ```bash
 # Demo script
 python scripts/cds_demo.py
 ```
 
-### از طریق Python Code
+### Via Python Code
 
 ```python
 from app.services.cds.risk_predictor import RiskPredictor
@@ -206,7 +206,7 @@ treatments = recommender.recommend_treatment(patient_data, cancer_data)
 
 ### POST `/api/v1/cds/risk-prediction`
 
-پیش‌بینی ریسک سرطان
+Cancer risk prediction
 
 **Request Body:**
 ```json
@@ -233,39 +233,39 @@ treatments = recommender.recommend_treatment(patient_data, cancer_data)
 
 ### POST `/api/v1/cds/treatment-recommendation`
 
-پیشنهاد درمان
+Treatment recommendation
 
 ### POST `/api/v1/cds/prognostic-score`
 
-محاسبه امتیاز پیش‌آگهی
+Calculate the prognostic score
 
 ### POST `/api/v1/cds/nanosystem-design`
 
-پیشنهاد طراحی نانوسیستم
+Nanosystem design recommendation
 
 ### POST `/api/v1/cds/clinical-trial-match`
 
-تطبیق با کارآزمایی‌های بالینی
+Match with clinical trials
 
 ### POST `/api/v1/cds/monitoring-alerts`
 
-بررسی هشدارهای نظارتی
+Check monitoring alerts
 
 ### GET `/api/v1/cds/clinical-trials/search`
 
-جستجوی کارآزمایی‌های بالینی
+Search clinical trials
 
-## معیارهای موفقیت
+## Success criteria
 
 - ✅ Risk prediction AUC ≥ 0.85
-- ✅ Recommendations align با NCCN guidelines
-- ✅ Prognostic scores correlate با outcomes (r ≥ 0.7)
-- ✅ Alert generation < 5 ثانیه
+- ✅ Recommendations align with NCCN guidelines
+- ✅ Prognostic scores correlate with outcomes (r ≥ 0.7)
+- ✅ Alert generation < 5 seconds
 - ✅ Clinical trial match accuracy ≥ 90%
 
-## مثال خروجی
+## Example output
 
-پس از اجرای CDS:
+After running the CDS:
 
 ```
 ============================================================
@@ -316,39 +316,39 @@ Status: high_priority
   - [HIGH] Elevated blood pressure: 185 mmHg
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 6، می‌توانید به فاز 7 بروید:
+After completing Phase 6, you can move on to Phase 7:
 
-**فاز 7: رابط کاربری و داشبورد**
+**Phase 7: User interface and dashboard**
 - Web Dashboard
 - Visualization tools
 - User interfaces
 
-## نکات مهم
+## Important Notes
 
-1. **NCCN Guidelines:** Recommendations بر اساس NCCN guidelines هستند
-2. **Biomarkers:** همیشه biomarkers را برای personalization بررسی کنید
-3. **Alerts:** Alerts را به صورت real-time monitor کنید
-4. **Clinical Trials:** Match accuracy بستگی به داده‌های کامل دارد
+1. **NCCN Guidelines:** Recommendations are based on the NCCN guidelines
+2. **Biomarkers:** Always check the biomarkers for personalization
+3. **Alerts:** Monitor the alerts in real time
+4. **Clinical Trials:** Match accuracy depends on complete data
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: ClinicalTrials.gov API کند است
+### Problem: The ClinicalTrials.gov API is slow
 
-**راه‌حل:**
-- از caching استفاده کنید
-- تعداد results را محدود کنید
-- از background tasks استفاده کنید
+**Solution:**
+- Use caching
+- Limit the number of results
+- Use background tasks
 
-### مشکل: Recommendations نامناسب
+### Problem: Inappropriate recommendations
 
-**راه‌حل:**
-- داده‌های cancer را کامل کنید
-- Biomarkers را بررسی کنید
-- Stage را به درستی تعیین کنید
+**Solution:**
+- Complete the cancer data
+- Check the biomarkers
+- Determine the stage correctly
 
-## وضعیت
+## Status
 
-✅ **فاز 6 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 6 is fully completed and ready for use!**
 

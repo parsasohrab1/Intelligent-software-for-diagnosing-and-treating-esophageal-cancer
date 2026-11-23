@@ -1,6 +1,6 @@
 """
 Real-Time Video Processing for Endoscopy
-پردازش بلادرنگ ویدیو برای استفاده در اتاق آندوسکوپی
+Real-time video processing for use in the endoscopy room
 """
 import time
 import logging
@@ -19,25 +19,25 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class ProcessingResult:
-    """نتیجه پردازش یک فریم"""
+    """Result of processing a single frame"""
     frame_id: int
     timestamp: float
     processing_time_ms: float
     prediction: Optional[Dict] = None
     confidence: Optional[float] = None
     annotations: Optional[List[Dict]] = None
-    surgical_guidance: Optional[Dict] = None  # راهنمای جراحی
+    surgical_guidance: Optional[Dict] = None  # surgical guidance
     error: Optional[str] = None
 
 
 class VideoFrameProcessor:
-    """پردازشگر فریم‌های ویدیو با بهینه‌سازی برای تأخیر کم"""
+    """Video frame processor optimized for low latency"""
 
     def __init__(self, target_fps: int = 30, max_latency_ms: float = 200.0):
         """
         Args:
-            target_fps: فریم‌های هدف در ثانیه
-            max_latency_ms: حداکثر تأخیر مجاز (میلی‌ثانیه)
+            target_fps: target frames per second
+            max_latency_ms: maximum allowed latency (milliseconds)
         """
         self.target_fps = target_fps
         self.max_latency_ms = max_latency_ms
@@ -54,7 +54,7 @@ class VideoFrameProcessor:
         logger.info(f"VideoFrameProcessor initialized with device: {self.device}, max_latency: {max_latency_ms}ms")
 
     def _detect_device(self) -> str:
-        """تشخیص دستگاه پردازش (CPU, GPU, TPU)"""
+        """Detect the processing device (CPU, GPU, TPU)"""
         # Check for CUDA GPU
         try:
             import torch
@@ -87,13 +87,13 @@ class VideoFrameProcessor:
 
     def preprocess_frame(self, frame: np.ndarray) -> np.ndarray:
         """
-        پیش‌پردازش فریم برای کاهش تأخیر
+        Preprocess a frame to reduce latency
         
         Args:
-            frame: فریم ورودی (BGR format)
+            frame: input frame (BGR format)
             
         Returns:
-            فریم پیش‌پردازش شده
+            Preprocessed frame
         """
         start_time = time.time()
         
@@ -127,15 +127,15 @@ class VideoFrameProcessor:
         include_surgical_guidance: bool = False
     ) -> ProcessingResult:
         """
-        پردازش یک فریم با تأخیر کم
+        Process a single frame with low latency
         
         Args:
-            frame: فریم ورودی
-            model: مدل ML برای inference
-            frame_id: شناسه فریم
+            frame: input frame
+            model: ML model for inference
+            frame_id: frame ID
             
         Returns:
-            نتیجه پردازش
+            Processing result
         """
         start_time = time.time()
         timestamp = time.time()
@@ -234,7 +234,7 @@ class VideoFrameProcessor:
             )
 
     def _run_inference(self, model: Any, input_data: np.ndarray, include_saliency: bool = False) -> Optional[Dict]:
-        """اجرای inference با بهینه‌سازی"""
+        """Run inference with optimization"""
         try:
             # Try TensorFlow/Keras model
             if hasattr(model, 'predict'):
@@ -322,7 +322,7 @@ class VideoFrameProcessor:
         return None
 
     def get_performance_stats(self) -> Dict:
-        """دریافت آمار عملکرد"""
+        """Get performance statistics"""
         if not self.processing_times:
             return {
                 "total_frames": 0,
@@ -366,7 +366,7 @@ class VideoFrameProcessor:
 
 
 class VideoStreamProcessor:
-    """پردازشگر جریان ویدیو بلادرنگ"""
+    """Real-time video stream processor"""
 
     def __init__(
         self,
@@ -377,10 +377,10 @@ class VideoStreamProcessor:
     ):
         """
         Args:
-            model: مدل ML برای inference
-            target_fps: فریم‌های هدف در ثانیه
-            max_latency_ms: حداکثر تأخیر مجاز
-            buffer_size: اندازه بافر برای فریم‌ها
+            model: ML model for inference
+            target_fps: target frames per second
+            max_latency_ms: maximum allowed latency
+            buffer_size: buffer size for the frames
         """
         self.model = model
         self.frame_processor = VideoFrameProcessor(target_fps, max_latency_ms)
@@ -398,7 +398,7 @@ class VideoStreamProcessor:
         logger.info(f"VideoStreamProcessor initialized with max_latency: {max_latency_ms}ms")
 
     def start_processing(self):
-        """شروع پردازش"""
+        """Start processing"""
         if self.is_processing:
             return
         
@@ -408,7 +408,7 @@ class VideoStreamProcessor:
         logger.info("Video stream processing started")
 
     def stop_processing(self):
-        """توقف پردازش"""
+        """Stop processing"""
         self.is_processing = False
         if self.processing_thread:
             self.processing_thread.join(timeout=2.0)
@@ -416,7 +416,7 @@ class VideoStreamProcessor:
 
     def add_frame(self, frame: np.ndarray) -> bool:
         """
-        افزودن فریم به بافر پردازش
+        Add a frame to the processing buffer
         
         Returns:
             True if frame was added, False if buffer is full
@@ -436,14 +436,14 @@ class VideoStreamProcessor:
             return False
 
     def get_result(self, timeout: float = 0.1) -> Optional[ProcessingResult]:
-        """دریافت نتیجه پردازش"""
+        """Get the processing result"""
         try:
             return self.result_queue.get(timeout=timeout)
         except:
             return None
 
     def _processing_loop(self):
-        """حلقه پردازش فریم‌ها"""
+        """Frame processing loop"""
         while self.is_processing:
             try:
                 # Get frame from queue
@@ -475,6 +475,6 @@ class VideoStreamProcessor:
                 time.sleep(0.01)
 
     def get_performance_stats(self) -> Dict:
-        """دریافت آمار عملکرد"""
+        """Get performance statistics"""
         return self.frame_processor.get_performance_stats()
 

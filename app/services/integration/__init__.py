@@ -1,6 +1,6 @@
 """
 Clinical System Integration Module
-ماژول یکپارچه‌سازی با سیستم‌های کلینیک
+Module for integration with clinic systems
 """
 from app.services.integration.pacs_integration import (
     PACSIntegration,

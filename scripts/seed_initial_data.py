@@ -1,6 +1,6 @@
 """
 Script to seed initial data into database
-وارد کردن داده‌های اولیه به دیتابیس
+Import the initial data into the database
 """
 import sys
 import os
@@ -25,14 +25,14 @@ logger = logging.getLogger(__name__)
 
 
 def create_initial_users(db: Session):
-    """ایجاد کاربران اولیه"""
+    """Create the initial users"""
     logger.info("Creating initial users...")
     
     users = [
         {
             "username": "admin",
             "email": "admin@hospital.com",
-            "password": "admin123",  # باید در production تغییر کند
+            "password": "admin123",  # must be changed in production
             "full_name": "System Administrator",
             "role": Role.ADMIN,
             "is_active": True
@@ -98,7 +98,7 @@ def create_initial_users(db: Session):
 
 
 def seed_sample_patients(db: Session, n_patients: int = 50):
-    """وارد کردن نمونه بیماران"""
+    """Import sample patients"""
     logger.info(f"Seeding {n_patients} sample patients...")
     
     # Check if patients already exist
@@ -124,7 +124,7 @@ def seed_sample_patients(db: Session, n_patients: int = 50):
 
 
 def seed_compliance_data(db: Session):
-    """وارد کردن داده‌های اولیه compliance"""
+    """Import the initial compliance data"""
     logger.info("Seeding compliance data...")
     
     from app.core.compliance.validation_documentation import (

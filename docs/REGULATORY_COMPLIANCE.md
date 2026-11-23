@@ -1,55 +1,55 @@
-# انطباق نظارتی (Regulatory Compliance)
+# Regulatory Compliance
 
-این سند راهنمای سیستم انطباق نظارتی برای تجاری‌سازی و استفاده بالینی محصول است.
+This document is a guide to the regulatory compliance system for commercializing and clinically using the product.
 
-## استانداردهای پشتیبانی شده
+## Supported standards
 
-### FDA (آمریکا)
-- **510(k) Clearance**: برای دستگاه‌های پزشکی با equivalence به دستگاه موجود
-- **PMA (Premarket Approval)**: برای دستگاه‌های کلاس III
-- **De Novo**: برای دستگاه‌های جدید با risk profile پایین
+### FDA (US)
+- **510(k) Clearance**: For medical devices with equivalence to an existing device
+- **PMA (Premarket Approval)**: For Class III devices
+- **De Novo**: For new devices with a low risk profile
 
-### CE Mark (اروپا)
-- **Class I**: دستگاه‌های با خطر پایین
-- **Class IIa**: دستگاه‌های با خطر متوسط
-- **Class IIb**: دستگاه‌های با خطر بالا
-- **Class III**: دستگاه‌های با خطر بسیار بالا
+### CE Mark (Europe)
+- **Class I**: Low-risk devices
+- **Class IIa**: Medium-risk devices
+- **Class IIb**: High-risk devices
+- **Class III**: Very high-risk devices
 
-### وزارت بهداشت ایران
-- الزامات ثبت و تایید دستگاه‌های پزشکی
-- الزامات نرم‌افزارهای پزشکی
+### Iran Ministry of Health
+- Registration and approval requirements for medical devices
+- Requirements for medical software
 
-### استانداردهای بین‌المللی
-- **ISO 13485**: سیستم مدیریت کیفیت برای دستگاه‌های پزشکی
-- **IEC 62304**: چرخه حیات نرم‌افزار پزشکی
-- **ISO 14971**: مدیریت ریسک دستگاه‌های پزشکی
+### International standards
+- **ISO 13485**: Quality management system for medical devices
+- **IEC 62304**: Medical device software lifecycle
+- **ISO 14971**: Medical device risk management
 
-## سیستم‌های پیاده‌سازی شده
+## Implemented systems
 
 ### 1. Regulatory Tracking
-ردیابی ارسال‌های نظارتی و الزامات
+Tracking of regulatory submissions and requirements
 
-**ویژگی‌ها:**
-- ثبت ارسال‌های نظارتی
-- ردیابی الزامات
-- مدیریت مستندات
-- گزارش وضعیت انطباق
+**Features:**
+- Recording regulatory submissions
+- Requirement tracking
+- Document management
+- Compliance status reports
 
 **API Endpoints:**
-- `POST /api/v1/compliance/regulatory/submissions` - ایجاد ارسال نظارتی
-- `GET /api/v1/compliance/regulatory/submissions/{submission_id}` - وضعیت ارسال
-- `GET /api/v1/compliance/regulatory/compliance-summary` - خلاصه انطباق
+- `POST /api/v1/compliance/regulatory/submissions` - Create a regulatory submission
+- `GET /api/v1/compliance/regulatory/submissions/{submission_id}` - Submission status
+- `GET /api/v1/compliance/regulatory/compliance-summary` - Compliance summary
 
 ### 2. Validation Documentation
-مستندسازی فرآیندهای اعتبارسنجی
+Documentation of validation processes
 
-**ویژگی‌ها:**
-- پروتکل‌های اعتبارسنجی
-- موارد تست
-- اجرای تست‌ها
-- نتایج اعتبارسنجی
+**Features:**
+- Validation protocols
+- Test cases
+- Test execution
+- Validation results
 
-**انواع اعتبارسنجی:**
+**Validation types:**
 - Software Validation
 - Clinical Validation
 - Performance Validation
@@ -59,31 +59,31 @@
 - Algorithm Validation
 
 **API Endpoints:**
-- `POST /api/v1/compliance/validation/protocols` - ایجاد پروتکل
-- `GET /api/v1/compliance/validation/protocols/{protocol_id}` - خلاصه پروتکل
+- `POST /api/v1/compliance/validation/protocols` - Create a protocol
+- `GET /api/v1/compliance/validation/protocols/{protocol_id}` - Protocol summary
 
 ### 3. Quality Assurance
-سیستم تضمین کیفیت (ISO 13485)
+Quality assurance system (ISO 13485)
 
-**ویژگی‌ها:**
-- مدیریت مستندات QA
-- ممیزی‌های کیفیت
-- اقدامات اصلاحی (CAPA)
-- مدیریت عدم انطباق
+**Features:**
+- QA document management
+- Quality audits
+- Corrective actions (CAPA)
+- Non-conformance management
 
 **API Endpoints:**
-- `GET /api/v1/compliance/quality/metrics` - معیارهای کیفیت
+- `GET /api/v1/compliance/quality/metrics` - Quality metrics
 
 ### 4. Risk Management
-مدیریت ریسک (ISO 14971)
+Risk management (ISO 14971)
 
-**ویژگی‌ها:**
-- شناسایی و تحلیل ریسک
-- ارزیابی ریسک (Severity × Probability)
-- کنترل ریسک
-- کاهش ریسک
+**Features:**
+- Risk identification and analysis
+- Risk evaluation (Severity × Probability)
+- Risk control
+- Risk mitigation
 
-**سطح شدت:**
+**Severity level:**
 - Catastrophic (5)
 - Critical (4)
 - Serious (3)
@@ -91,33 +91,33 @@
 - Minor (1)
 - Negligible (0.5)
 
-**سطح احتمال:**
+**Probability level:**
 - Frequent (5)
 - Probable (4)
 - Occasional (3)
 - Remote (2)
 - Improbable (1)
 
-**سطح ریسک:**
+**Risk level:**
 - Intolerable (≥20)
 - High (12-19)
 - Medium (6-11)
 - Low (<6)
 
 **API Endpoints:**
-- `POST /api/v1/compliance/risk/risks` - ایجاد ریسک
-- `GET /api/v1/compliance/risk/summary` - خلاصه ریسک‌ها
+- `POST /api/v1/compliance/risk/risks` - Create a risk
+- `GET /api/v1/compliance/risk/summary` - Risk summary
 
 ### 5. Change Control
-کنترل تغییرات
+Change control
 
-**ویژگی‌ها:**
-- درخواست تغییر
-- تایید تغییر
-- تست تغییر
-- سابقه دستگاه (DHR)
+**Features:**
+- Change request
+- Change approval
+- Change testing
+- Device history record (DHR)
 
-**انواع تغییر:**
+**Change types:**
 - Bug Fix
 - Feature Addition
 - Enhancement
@@ -127,24 +127,24 @@
 - Documentation Update
 
 **API Endpoints:**
-- `POST /api/v1/compliance/change-control/requests` - ایجاد درخواست تغییر
-- `GET /api/v1/compliance/change-control/summary` - خلاصه تغییرات
+- `POST /api/v1/compliance/change-control/requests` - Create a change request
+- `GET /api/v1/compliance/change-control/summary` - Change summary
 
 ### 6. Software Lifecycle Management
-مدیریت چرخه حیات نرم‌افزار (IEC 62304)
+Software lifecycle management (IEC 62304)
 
-**ویژگی‌ها:**
-- مدیریت آیتم‌های نرم‌افزاری
-- الزامات نرم‌افزاری
-- مستندات طراحی
-- مستندات تست
+**Features:**
+- Software item management
+- Software requirements
+- Design documents
+- Test documents
 
-**کلاس‌های ایمنی:**
-- Class A: بدون خطر برای سلامت
-- Class B: خطر غیرجدی
-- Class C: خطر جدی یا مرگ‌بار
+**Safety classes:**
+- Class A: No risk to health
+- Class B: Non-serious risk
+- Class C: Serious or fatal risk
 
-**فازهای چرخه حیات:**
+**Lifecycle phases:**
 1. Planning
 2. Requirements
 3. Design
@@ -157,82 +157,82 @@
 10. Retirement
 
 **API Endpoints:**
-- `POST /api/v1/compliance/software-lifecycle/items` - ایجاد آیتم نرم‌افزاری
-- `GET /api/v1/compliance/software-lifecycle/items/{item_id}` - خلاصه چرخه حیات
+- `POST /api/v1/compliance/software-lifecycle/items` - Create a software item
+- `GET /api/v1/compliance/software-lifecycle/items/{item_id}` - Lifecycle summary
 
-## مستندات مورد نیاز
+## Required documents
 
-### برای FDA 510(k)
-1. **Device Description**: توضیحات دستگاه
-2. **Indications for Use**: موارد استفاده
-3. **Substantial Equivalence**: معادل بودن با دستگاه موجود
-4. **Performance Data**: داده‌های عملکرد
-5. **Software Documentation**: مستندات نرم‌افزار
-6. **Biocompatibility**: زیست‌سازگاری
-7. **Sterilization**: استریلیزاسیون
-8. **Labeling**: برچسب‌گذاری
+### For FDA 510(k)
+1. **Device Description**: Description of the device
+2. **Indications for Use**: Intended uses
+3. **Substantial Equivalence**: Equivalence to an existing device
+4. **Performance Data**: Performance data
+5. **Software Documentation**: Software documentation
+6. **Biocompatibility**: Biocompatibility
+7. **Sterilization**: Sterilization
+8. **Labeling**: Labeling
 
-### برای CE Mark
-1. **Technical Documentation**: مستندات فنی
-2. **Risk Management File**: فایل مدیریت ریسک
-3. **Clinical Evaluation**: ارزیابی بالینی
-4. **Post-Market Surveillance Plan**: برنامه نظارت پس از بازار
-5. **Declaration of Conformity**: اعلامیه انطباق
+### For CE Mark
+1. **Technical Documentation**: Technical documentation
+2. **Risk Management File**: Risk management file
+3. **Clinical Evaluation**: Clinical evaluation
+4. **Post-Market Surveillance Plan**: Post-market surveillance plan
+5. **Declaration of Conformity**: Declaration of conformity
 
-### برای وزارت بهداشت ایران
-1. **Technical Specifications**: مشخصات فنی
-2. **Clinical Data**: داده‌های بالینی
-3. **Quality Management System**: سیستم مدیریت کیفیت
-4. **Risk Analysis**: تحلیل ریسک
-5. **User Manual**: راهنمای کاربر
+### For the Iran Ministry of Health
+1. **Technical Specifications**: Technical specifications
+2. **Clinical Data**: Clinical data
+3. **Quality Management System**: Quality management system
+4. **Risk Analysis**: Risk analysis
+5. **User Manual**: User manual
 
-## فرآیند انطباق
+## Compliance process
 
-### مرحله 1: برنامه‌ریزی
-- تعیین استانداردهای مورد نیاز
-- ایجاد ارسال نظارتی
-- تعریف الزامات
+### Step 1: Planning
+- Determine the required standards
+- Create a regulatory submission
+- Define the requirements
 
-### مرحله 2: توسعه و مستندسازی
-- توسعه نرم‌افزار طبق IEC 62304
-- مستندسازی الزامات
-- مستندسازی طراحی
-- مستندسازی تست
+### Step 2: Development and documentation
+- Develop the software according to IEC 62304
+- Document the requirements
+- Document the design
+- Document the tests
 
-### مرحله 3: اعتبارسنجی
-- اجرای پروتکل‌های اعتبارسنجی
-- تست عملکرد
-- تست بالینی
-- تست ایمنی
+### Step 3: Validation
+- Execute the validation protocols
+- Performance testing
+- Clinical testing
+- Safety testing
 
-### مرحله 4: مدیریت ریسک
-- شناسایی ریسک‌ها
-- تحلیل و ارزیابی
-- کنترل و کاهش
-- تایید ریسک باقیمانده
+### Step 4: Risk management
+- Identify the risks
+- Analyze and evaluate
+- Control and mitigate
+- Approve the residual risk
 
-### مرحله 5: ارسال
-- آماده‌سازی مستندات
-- ارسال به سازمان نظارتی
-- پیگیری وضعیت
+### Step 5: Submission
+- Prepare the documents
+- Submit to the regulatory body
+- Follow up on the status
 
-### مرحله 6: تایید و انتشار
-- دریافت تایید
-- ثبت در DHR
-- انتشار محصول
+### Step 6: Approval and release
+- Receive approval
+- Record in the DHR
+- Release the product
 
-## بهترین روش‌ها
+## Best practices
 
-1. **مستندسازی مداوم**: مستندات را در طول توسعه ایجاد کنید
-2. **Traceability**: اطمینان از traceability الزامات تا تست
-3. **Change Control**: تمام تغییرات را کنترل کنید
-4. **Risk Management**: ریسک‌ها را به صورت مداوم مدیریت کنید
-5. **Quality Assurance**: سیستم QA را فعال نگه دارید
-6. **Audit Trail**: تمام اقدامات را ثبت کنید
+1. **Continuous documentation**: Create documents throughout development
+2. **Traceability**: Ensure traceability from requirements to tests
+3. **Change Control**: Control all changes
+4. **Risk Management**: Manage risks continuously
+5. **Quality Assurance**: Keep the QA system active
+6. **Audit Trail**: Record all actions
 
-## استفاده
+## Usage
 
-### مثال: ایجاد ارسال نظارتی
+### Example: Creating a regulatory submission
 ```python
 from app.core.compliance.regulatory_tracking import RegulatoryTracker, RegulatoryStandard
 
@@ -244,7 +244,7 @@ submission = tracker.create_submission(
 )
 ```
 
-### مثال: ایجاد ریسک
+### Example: Creating a risk
 ```python
 from app.core.compliance.risk_management import RiskManagement, RiskCategory, SeverityLevel, ProbabilityLevel
 
@@ -258,7 +258,7 @@ risk = risk_mgmt.create_risk(
 )
 ```
 
-### مثال: ایجاد پروتکل اعتبارسنجی
+### Example: Creating a validation protocol
 ```python
 from app.core.compliance.validation_documentation import ValidationDocumentation, ValidationType
 
@@ -271,7 +271,7 @@ protocol = validation.create_protocol(
 )
 ```
 
-## وضعیت
+## Status
 
-تمام سیستم‌های انطباق نظارتی با موفقیت پیاده‌سازی شدند و آماده استفاده برای تجاری‌سازی و استفاده بالینی هستند.
+All regulatory compliance systems have been implemented successfully and are ready for use in commercialization and clinical use.
 

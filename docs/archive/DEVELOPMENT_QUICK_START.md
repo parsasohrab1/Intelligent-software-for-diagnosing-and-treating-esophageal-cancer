@@ -1,22 +1,22 @@
-# ⚡ راه‌اندازی سریع Development
+# ⚡ Quick Development Setup
 
-## 🎯 شروع در 3 مرحله
+## 🎯 Start in 3 steps
 
-### مرحله 1: راه‌اندازی Docker Desktop
+### Step 1: Start Docker Desktop
 
-**⚠️ مهم:** Docker Desktop باید در حال اجرا باشد!
+**⚠️ Important:** Docker Desktop must be running!
 
-1. Docker Desktop را باز کنید
-2. منتظر بمانید تا Docker engine شروع شود (آیکون Docker در system tray سبز شود)
-3. بررسی کنید:
+1. Open Docker Desktop
+2. Wait until the Docker engine starts (the Docker icon in the system tray turns green)
+3. Check:
 
 ```bash
 docker ps
 ```
 
-اگر خطا داد، Docker Desktop را restart کنید.
+If it gives an error, restart Docker Desktop.
 
-### مرحله 2: راه‌اندازی Services
+### Step 2: Start the Services
 
 ```bash
 # Start all services
@@ -29,7 +29,7 @@ timeout /t 30
 python scripts/check_services.py
 ```
 
-### مرحله 3: Initialize و Start
+### Step 3: Initialize and Start
 
 ```bash
 # Initialize database
@@ -42,13 +42,13 @@ python scripts/create_admin_user.py --username admin --email admin@example.com -
 python scripts/run_server.py
 ```
 
-## ✅ بررسی
+## ✅ Verification
 
-باز کردن در browser:
+Open in the browser:
 - **API:** http://localhost:8000/api/v1/health
 - **API Docs:** http://localhost:8000/docs
 
-## 🚀 یا استفاده از Script
+## 🚀 Or use the Script
 
 ### Windows PowerShell:
 
@@ -63,7 +63,7 @@ chmod +x scripts/start_dev.sh
 ./scripts/start_dev.sh
 ```
 
-## 🐛 مشکلات رایج
+## 🐛 Common problems
 
 ### Docker Desktop not running
 
@@ -71,7 +71,7 @@ chmod +x scripts/start_dev.sh
 Error: Cannot connect to Docker daemon
 ```
 
-**راه‌حل:** Docker Desktop را باز کنید و منتظر بمانید تا شروع شود.
+**Solution:** Open Docker Desktop and wait for it to start.
 
 ### Port already in use
 
@@ -79,7 +79,7 @@ Error: Cannot connect to Docker daemon
 Error: Address already in use
 ```
 
-**راه‌حل:**
+**Solution:**
 ```bash
 # Find and kill process
 netstat -ano | findstr :8000
@@ -95,7 +95,7 @@ API_PORT=8001
 Error: connection refused
 ```
 
-**راه‌حل:**
+**Solution:**
 ```bash
 # Restart PostgreSQL
 docker-compose restart postgres
@@ -108,11 +108,11 @@ python scripts/check_services.py
 
 ### Hot Reload
 
-Server با `--reload` flag به صورت خودکار reload می‌شود.
+The server automatically reloads with the `--reload` flag.
 
 ### API Testing
 
-از Swagger UI استفاده کنید: http://localhost:8000/docs
+Use Swagger UI: http://localhost:8000/docs
 
 ### Logs
 
@@ -126,5 +126,5 @@ docker-compose logs -f app
 
 ---
 
-**برای اطلاعات بیشتر:** [DEVELOPMENT_SETUP.md](DEVELOPMENT_SETUP.md)
+**For more information:** [DEVELOPMENT_SETUP.md](DEVELOPMENT_SETUP.md)
 

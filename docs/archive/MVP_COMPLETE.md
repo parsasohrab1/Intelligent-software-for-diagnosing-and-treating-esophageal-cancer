@@ -1,12 +1,12 @@
-# 🎉 INEsCape MVP - تکمیل شده و آماده استفاده
+# 🎉 INEsCape MVP - Completed and Ready for Use
 
-## ✅ وضعیت: Production Ready
+## ✅ Status: Production Ready
 
-**تاریخ تکمیل:** 2024-12-19  
-**نسخه:** 1.0.0 MVP  
-**وضعیت:** ✅ آماده برای استفاده
+**Completion date:** 2024-12-19
+**Version:** 1.0.0 MVP
+**Status:** ✅ Ready for use
 
-## 🚀 شروع سریع
+## 🚀 Quick start
 
 ```bash
 # 1. Clone
@@ -25,61 +25,61 @@ python scripts/create_admin_user.py --username admin --email admin@example.com -
 python scripts/run_server.py
 ```
 
-**دسترسی:**
+**Access:**
 - API: http://localhost:8000
 - Docs: http://localhost:8000/docs
 - Frontend: http://localhost:3000
 
-## ✨ قابلیت‌های MVP
+## ✨ MVP capabilities
 
-### ✅ شامل شده
+### ✅ Included
 
-1. **تولید داده سنتتیک** - 100-1000 نمونه
-2. **مدل‌های ML** - Random Forest, Logistic Regression
+1. **Synthetic data generation** - 100-1000 samples
+2. **ML models** - Random Forest, Logistic Regression
 3. **CDS** - Risk prediction, Treatment recommendations
-4. **رابط کاربری** - Dashboard, Data generation, CDS
-5. **امنیت** - Authentication, RBAC, Audit logging
+4. **User interface** - Dashboard, Data generation, CDS
+5. **Security** - Authentication, RBAC, Audit logging
 
-## 📊 آمار پروژه
+## 📊 Project statistics
 
-- **11 فاز** کامل
+- **11 phases** complete
 - **50+ API endpoints**
 - **30+ services**
 - **100+ tests**
 - **> 80% test coverage**
 - **10+ documentation files**
 
-## 📚 مستندات
+## 📚 Documentation
 
-### شروع سریع
-- [START_HERE.md](START_HERE.md) - شروع کنید
-- [QUICK_START_MVP.md](QUICK_START_MVP.md) - راهنمای 5 دقیقه‌ای
-- [MVP_GUIDE.md](MVP_GUIDE.md) - راهنمای کامل MVP
+### Quick start
+- [START_HERE.md](START_HERE.md) - Start here
+- [QUICK_START_MVP.md](QUICK_START_MVP.md) - 5-minute guide
+- [MVP_GUIDE.md](MVP_GUIDE.md) - Complete MVP guide
 
-### استفاده
-- [README.md](README.md) - مستندات اصلی
-- [docs/USER_MANUAL.md](docs/USER_MANUAL.md) - راهنمای کاربر
+### Usage
+- [README.md](README.md) - Main documentation
+- [docs/USER_MANUAL.md](docs/USER_MANUAL.md) - User manual
 - [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) - API docs
 
-### استقرار
-- [DEPLOYMENT.md](DEPLOYMENT.md) - راهنمای استقرار
-- [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) - راهنمای کامل
+### Deployment
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Deployment guide
+- [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) - Complete guide
 
-## 🎯 مثال استفاده
+## 🎯 Usage example
 
 ```python
-# 1. تولید داده
+# 1. Generate data
 from app.services.synthetic_data_generator import EsophagealCancerSyntheticData
 generator = EsophagealCancerSyntheticData()
 data = generator.generate_complete_dataset(n_patients=100)
 
-# 2. آموزش مدل
+# 2. Train the model
 from app.services.ml_training import MLTrainingPipeline
 pipeline = MLTrainingPipeline()
 X_train, y_train, X_val, y_val, X_test, y_test = pipeline.prepare_data(data, "has_cancer")
 pipeline.train_model("RandomForest", X_train, y_train, X_val, y_val)
 
-# 3. استفاده از CDS
+# 3. Use the CDS
 from app.services.cds.risk_predictor import RiskPredictor
 predictor = RiskPredictor()
 risk = predictor.calculate_risk_score({"age": 65, "gender": "Male", "smoking": True})
@@ -87,17 +87,17 @@ risk = predictor.calculate_risk_score({"age": 65, "gender": "Male", "smoking": T
 
 ## ✅ Checklist
 
-- [x] تمام فازها تکمیل شده
+- [x] All phases completed
 - [x] Tests passing
-- [x] Documentation کامل
-- [x] MVP آماده
+- [x] Complete Documentation
+- [x] MVP ready
 - [x] Production ready
 
-## 🎉 آماده استفاده!
+## 🎉 Ready to use!
 
-**MVP کامل و آماده برای استفاده در production است!**
+**The MVP is complete and ready for use in production!**
 
 ---
 
-برای شروع: [START_HERE.md](START_HERE.md) را ببینید 🚀
+To get started: see [START_HERE.md](START_HERE.md) 🚀
 

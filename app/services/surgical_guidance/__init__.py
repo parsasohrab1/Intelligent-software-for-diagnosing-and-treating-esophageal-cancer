@@ -1,6 +1,6 @@
 """
 Surgical Guidance Module
-ماژول راهنمای جراحی Real-Time
+Real-Time surgical guidance module
 """
 from app.services.surgical_guidance.tumor_segmentation import (
     TumorSegmentation,

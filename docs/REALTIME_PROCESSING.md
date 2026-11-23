@@ -1,66 +1,66 @@
-# پردازش بلادرنگ (Real-Time Processing)
+# Real-Time Processing
 
-این سند راهنمای سیستم پردازش بلادرنگ برای استفاده در اتاق آندوسکوپی است.
+This document is a guide to the real-time processing system for use in the endoscopy room.
 
-## نیازمندی‌ها
+## Requirements
 
-### تأخیر (Latency)
-- **حداکثر تأخیر**: زیر 200 میلی‌ثانیه
-- **هدف**: پردازش در لحظه برای کمک به تشخیص
-- **FPS هدف**: 30 فریم در ثانیه
+### Latency
+- **Maximum latency**: Under 200 milliseconds
+- **Goal**: Instantaneous processing to assist diagnosis
+- **Target FPS**: 30 frames per second
 
-### سخت‌افزار
-- **GPU/TPU**: برای پردازش سریع
-- **Edge Computing**: پشتیبانی از دستگاه‌های لبه
-- **بهینه‌سازی**: برای کاهش تأخیر
+### Hardware
+- **GPU/TPU**: For fast processing
+- **Edge Computing**: Support for edge devices
+- **Optimization**: To reduce latency
 
-## ویژگی‌های پیاده‌سازی شده
+## Implemented features
 
 ### 1. Video Frame Processing
-پردازش فریم‌های ویدیو با تأخیر کم
+Processing video frames with low latency
 
-**ویژگی‌ها:**
-- پیش‌پردازش بهینه
-- کاهش resolution برای سرعت بیشتر
-- Normalization خودکار
-- پشتیبانی از GPU/TPU
+**Features:**
+- Optimized preprocessing
+- Resolution reduction for more speed
+- Automatic normalization
+- GPU/TPU support
 
-**کلاس:** `VideoFrameProcessor`
+**Class:** `VideoFrameProcessor`
 
 ### 2. Video Stream Processing
-پردازش جریان ویدیو بلادرنگ
+Real-time video stream processing
 
-**ویژگی‌ها:**
-- پردازش چندنخی (multi-threaded)
-- بافر فریم‌ها
-- پردازش غیرهمزمان
-- مدیریت صف نتایج
+**Features:**
+- Multi-threaded processing
+- Frame buffering
+- Asynchronous processing
+- Result queue management
 
-**کلاس:** `VideoStreamProcessor`
+**Class:** `VideoStreamProcessor`
 
 ### 3. Edge Computing Support
-پشتیبانی از Edge Computing
+Edge Computing support
 
-**دستگاه‌های پشتیبانی شده:**
+**Supported devices:**
 - NVIDIA Jetson (TensorRT)
 - Google Coral (Edge TPU)
 - Raspberry Pi (TensorFlow Lite)
 - Apple Silicon (Metal)
 - Intel NUC (OpenVINO)
 
-**کلاس:** `EdgeComputingManager`
+**Class:** `EdgeComputingManager`
 
 ## API Endpoints
 
-### پردازش فریم واحد
+### Single frame processing
 ```
 POST /api/v1/realtime/video/process-frame
 ```
 
 **Parameters:**
-- `file`: فایل تصویر (فریم)
-- `model_id`: شناسه مدل (اختیاری)
-- `max_latency_ms`: حداکثر تأخیر (پیش‌فرض: 200ms)
+- `file`: image file (frame)
+- `model_id`: model ID (optional)
+- `max_latency_ms`: maximum latency (default: 200ms)
 
 **Response:**
 ```json
@@ -75,7 +75,7 @@ POST /api/v1/realtime/video/process-frame
 }
 ```
 
-### WebSocket برای جریان ویدیو
+### WebSocket for the video stream
 ```
 WS /api/v1/realtime/video/stream
 ```
@@ -84,7 +84,7 @@ WS /api/v1/realtime/video/stream
 - Client sends video frames as bytes
 - Server returns processing results in real-time
 
-### آمار عملکرد
+### Performance statistics
 ```
 GET /api/v1/realtime/video/stats
 ```
@@ -105,20 +105,20 @@ GET /api/v1/realtime/video/stats
 }
 ```
 
-### اطلاعات دستگاه Edge
+### Edge device information
 ```
 GET /api/v1/realtime/edge/device-info
 ```
 
-### شروع/توقف جریان
+### Start/stop the stream
 ```
 POST /api/v1/realtime/video/start-stream
 POST /api/v1/realtime/video/stop-stream
 ```
 
-## استفاده
+## Usage
 
-### مثال: پردازش یک فریم
+### Example: Processing a single frame
 ```python
 from app.services.realtime.video_processor import VideoFrameProcessor
 import cv2
@@ -139,7 +139,7 @@ print(f"Processing time: {result.processing_time_ms}ms")
 print(f"Meets requirement: {result.processing_time_ms <= 200}")
 ```
 
-### مثال: پردازش جریان ویدیو
+### Example: Processing a video stream
 ```python
 from app.services.realtime.video_processor import VideoStreamProcessor
 
@@ -170,7 +170,7 @@ stats = processor.get_performance_stats()
 print(f"Average latency: {stats['avg_latency_ms']}ms")
 ```
 
-### مثال: بهینه‌سازی برای Edge
+### Example: Optimizing for Edge
 ```python
 from app.services.realtime.edge_computing import EdgeComputingManager
 
@@ -188,47 +188,47 @@ optimized_model = edge_manager.optimize_model_for_edge(
 )
 ```
 
-## بهینه‌سازی‌ها
+## Optimizations
 
-### 1. پیش‌پردازش
-- کاهش resolution برای فریم‌های بزرگ
-- Normalization سریع
-- تبدیل رنگ بهینه
+### 1. Preprocessing
+- Reduce resolution for large frames
+- Fast normalization
+- Optimized color conversion
 
 ### 2. Inference
-- استفاده از GPU/TPU
-- Batch processing (حتی برای یک فریم)
-- FP16 precision برای سرعت بیشتر
+- Use of GPU/TPU
+- Batch processing (even for a single frame)
+- FP16 precision for more speed
 
 ### 3. Threading
-- پردازش چندنخی
-- بافر برای جلوگیری از blocking
-- مدیریت صف‌ها
+- Multi-threaded processing
+- Buffering to prevent blocking
+- Queue management
 
 ### 4. Edge Optimization
-- TensorRT برای NVIDIA Jetson
-- Edge TPU برای Google Coral
-- TensorFlow Lite برای Raspberry Pi
-- Metal برای Apple Silicon
-- OpenVINO برای Intel
+- TensorRT for NVIDIA Jetson
+- Edge TPU for Google Coral
+- TensorFlow Lite for Raspberry Pi
+- Metal for Apple Silicon
+- OpenVINO for Intel
 
 ## Performance Monitoring
 
-### معیارهای کلیدی
-- **Average Latency**: میانگین تأخیر
-- **P95/P99 Latency**: تأخیر در صدک 95/99
-- **FPS**: فریم‌های پردازش شده در ثانیه
-- **Violation Rate**: درصد فریم‌هایی که تأخیر بیش از حد دارند
+### Key metrics
+- **Average Latency**: Mean latency
+- **P95/P99 Latency**: Latency at the 95th/99th percentile
+- **FPS**: Frames processed per second
+- **Violation Rate**: Percentage of frames with excessive latency
 
-### هدف‌ها
+### Targets
 - Average latency < 100ms
 - P95 latency < 150ms
 - P99 latency < 200ms
 - Violation rate < 1%
 
-## تنظیمات
+## Settings
 
-### در config.py
+### In config.py
 ```python
 REALTIME_ENABLED: bool = True
 REALTIME_TARGET_FPS: int = 30
@@ -239,42 +239,42 @@ REALTIME_USE_TPU: bool = False
 REALTIME_OPTIMIZATION_LEVEL: str = "high"
 ```
 
-## بهترین روش‌ها
+## Best practices
 
-1. **مدل بهینه**: استفاده از مدل‌های بهینه شده برای inference سریع
-2. **GPU/TPU**: استفاده از سخت‌افزار اختصاصی
-3. **Resolution**: کاهش resolution تا حد ممکن
-4. **Batch Size**: استفاده از batch size = 1 برای تأخیر کم
-5. **Precision**: استفاده از FP16 به جای FP32
-6. **Caching**: Cache کردن مدل در حافظه
-7. **Monitoring**: نظارت مداوم بر تأخیر
+1. **Optimized model**: Use optimized models for fast inference
+2. **GPU/TPU**: Use dedicated hardware
+3. **Resolution**: Reduce the resolution as much as possible
+4. **Batch Size**: Use batch size = 1 for low latency
+5. **Precision**: Use FP16 instead of FP32
+6. **Caching**: Cache the model in memory
+7. **Monitoring**: Continuously monitor latency
 
-## استفاده در اتاق آندوسکوپی
+## Use in the endoscopy room
 
-### معماری پیشنهادی
+### Suggested architecture
 ```
 Endoscopy Camera → Edge Device → Real-Time Processing → Display
                                     ↓
                               Results (< 200ms)
 ```
 
-### الزامات سخت‌افزاری
-- **Edge Device**: NVIDIA Jetson Nano/Xavier یا Google Coral
-- **GPU**: برای پردازش سریع
-- **Network**: Latency کم برای streaming
+### Hardware requirements
+- **Edge Device**: NVIDIA Jetson Nano/Xavier or Google Coral
+- **GPU**: For fast processing
+- **Network**: Low latency for streaming
 
 ### Workflow
-1. دریافت فریم از دوربین آندوسکوپی
-2. پیش‌پردازش سریع
-3. Inference با مدل بهینه شده
-4. نمایش نتایج در کمتر از 200ms
+1. Receive a frame from the endoscopy camera
+2. Fast preprocessing
+3. Inference with the optimized model
+4. Display results in under 200ms
 
-## وضعیت
+## Status
 
-سیستم پردازش بلادرنگ با موفقیت پیاده‌سازی شد و آماده استفاده در اتاق آندوسکوپی است.
+The real-time processing system has been implemented successfully and is ready for use in the endoscopy room.
 
-**تأخیر هدف**: < 200ms  
-**FPS هدف**: 30 fps  
-**پشتیبانی Edge**: ✅  
-**بهینه‌سازی GPU/TPU**: ✅
+**Target latency**: < 200ms
+**Target FPS**: 30 fps
+**Edge support**: ✅
+**GPU/TPU optimization**: ✅
 

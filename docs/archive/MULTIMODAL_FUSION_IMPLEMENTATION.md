@@ -1,6 +1,6 @@
-# خلاصه پیاده‌سازی معماری ادغام چندوجهی
+# Multimodal Fusion Architecture Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Modality-Specific Encoders ✅
 - ✅ Endoscopy Image Encoder (CNN-based)
@@ -8,7 +8,7 @@
 - ✅ Lab Data Encoder (Dense layers)
 - ✅ Genomic Data Encoder (Dense layers)
 
-**فایل‌ها:**
+**Files:**
 - `app/services/multimodal_fusion/attention_fusion.py`
 
 ### 2. Cross-Modal Attention Layer ✅
@@ -17,55 +17,55 @@
 - ✅ Feed-Forward Network
 - ✅ Positional Encoding
 
-**نوآوری:** این لایه می‌تواند موضوع ثبت اختراع باشد.
+**Innovation:** This layer could be the subject of a patent application.
 
-**فایل‌ها:**
+**Files:**
 - `app/services/multimodal_fusion/attention_fusion.py`
 
 ### 3. Multi-Modal Fusion Architecture ✅
-- ✅ یکپارچه‌سازی تمام encoders
+- ✅ Integration of all encoders
 - ✅ Stack embeddings
 - ✅ Apply attention layers
 - ✅ Weighted fusion
 - ✅ Prediction head
 
-**فایل‌ها:**
+**Files:**
 - `app/services/multimodal_fusion/attention_fusion.py`
 
 ### 4. Fusion Service ✅
-- ✅ آماده‌سازی ورودی‌ها
-- ✅ استخراج ویژگی‌ها
-- ✅ پیش‌بینی
-- ✅ استخراج attention weights
+- ✅ Preparing the inputs
+- ✅ Extracting features
+- ✅ Prediction
+- ✅ Extracting attention weights
 
-**فایل‌ها:**
+**Files:**
 - `app/services/multimodal_fusion/fusion_service.py`
 
 ### 5. API Endpoints ✅
-- ✅ `POST /api/v1/multimodal-fusion/predict` - پیش‌بینی چندوجهی
-- ✅ `POST /api/v1/multimodal-fusion/build-model` - ساخت مدل سفارشی
-- ✅ `GET /api/v1/multimodal-fusion/model-info` - اطلاعات مدل
+- ✅ `POST /api/v1/multimodal-fusion/predict` - Multimodal prediction
+- ✅ `POST /api/v1/multimodal-fusion/build-model` - Build a custom model
+- ✅ `GET /api/v1/multimodal-fusion/model-info` - Model information
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/multimodal_fusion.py`
 
-## 📋 ویژگی‌های کلیدی
+## 📋 Key features
 
-### معماری
+### Architecture
 - Modality-specific encoders
 - Cross-modal attention mechanism
 - Weighted fusion
 - Explainable attention weights
 
-### Modalities پشتیبانی شده
+### Supported Modalities
 - Endoscopy Images
 - Radiomics (CT/PET)
 - Lab Results
 - Genomic Data
 
-### نوآوری
-- **Cross-Modal Attention Layer**: وزن‌دهی هوشمند بین modalities
-- **Patent-pending**: می‌تواند موضوع ثبت اختراع باشد
+### Innovation
+- **Cross-Modal Attention Layer**: Intelligent weighting between modalities
+- **Patent-pending**: Could be the subject of a patent application
 
 ## 🔄 Workflow
 
@@ -87,7 +87,7 @@ Prediction Head
 Output + Attention Weights
 ```
 
-## 📊 مثال Response
+## 📊 Example Response
 
 ```json
 {
@@ -106,7 +106,7 @@ Output + Attention Weights
 }
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### Default Parameters
 ```python
@@ -117,14 +117,14 @@ DROPOUT: float = 0.1
 LEARNING_RATE: float = 0.001
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/MULTIMODAL_FUSION.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Full guide**: `docs/MULTIMODAL_FUSION.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های ادغام چندوجهی با موفقیت پیاده‌سازی شدند.
+All multimodal fusion systems have been implemented successfully.
 
 **Modality Encoders**: ✅  
 **Cross-Modal Attention**: ✅  
@@ -132,7 +132,7 @@ LEARNING_RATE: float = 0.001
 **API Endpoints**: ✅  
 **Explainability**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده  
-**نوآوری:** ✅ Patent-pending Attention Mechanism
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
+**Innovation:** ✅ Patent-pending Attention Mechanism
 

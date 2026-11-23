@@ -1,6 +1,6 @@
 """
 Real-Time Video Processing API Endpoints
-API برای پردازش بلادرنگ ویدیو در اتاق آندوسکوپی
+API for real-time video processing in the endoscopy room
 """
 import time
 import logging
@@ -22,7 +22,7 @@ router = APIRouter()
 
 
 class VideoProcessingRequest(BaseModel):
-    """درخواست پردازش ویدیو"""
+    """Video processing request"""
     model_id: Optional[str] = None
     target_fps: int = 30
     max_latency_ms: float = 200.0
@@ -30,7 +30,7 @@ class VideoProcessingRequest(BaseModel):
 
 
 class ProcessingStatsResponse(BaseModel):
-    """پاسخ آمار پردازش"""
+    """Processing statistics response"""
     total_frames: int
     avg_latency_ms: float
     min_latency_ms: float
@@ -63,9 +63,9 @@ async def process_video_frame(
     max_latency_ms: float = 200.0
 ):
     """
-    پردازش یک فریم ویدیو با تأخیر کم
+    Process a video frame with low latency
     
-    برای استفاده در اتاق آندوسکوپی با تأخیر زیر 200ms
+    For use in the endoscopy room with latency under 200ms
     """
     start_time = time.time()
     
@@ -134,7 +134,7 @@ async def process_video_frame(
 @router.websocket("/video/stream")
 async def video_stream_websocket(websocket: WebSocket):
     """
-    WebSocket endpoint برای پردازش جریان ویدیو بلادرنگ
+    WebSocket endpoint for real-time video stream processing
     
     Client sends video frames, server returns processing results
     """
@@ -205,7 +205,7 @@ async def video_stream_websocket(websocket: WebSocket):
 
 @router.get("/video/stats", response_model=ProcessingStatsResponse)
 async def get_processing_stats():
-    """دریافت آمار عملکرد پردازش"""
+    """Get processing performance statistics"""
     global _processor
     
     if _processor is None:
@@ -217,7 +217,7 @@ async def get_processing_stats():
 
 @router.get("/edge/device-info")
 async def get_edge_device_info():
-    """دریافت اطلاعات دستگاه Edge"""
+    """Get Edge device information"""
     edge_manager = get_edge_manager()
     info = edge_manager.get_device_info()
     return info
@@ -225,7 +225,7 @@ async def get_edge_device_info():
 
 @router.post("/video/start-stream")
 async def start_video_stream(request: VideoProcessingRequest):
-    """شروع جریان پردازش ویدیو"""
+    """Start the video processing stream"""
     global _processor
     
     try:
@@ -267,7 +267,7 @@ async def start_video_stream(request: VideoProcessingRequest):
 
 @router.post("/video/stop-stream")
 async def stop_video_stream():
-    """توقف جریان پردازش ویدیو"""
+    """Stop the video processing stream"""
     global _processor
     
     if _processor:

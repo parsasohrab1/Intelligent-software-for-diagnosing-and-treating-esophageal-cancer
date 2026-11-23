@@ -1,6 +1,6 @@
 """
 MLOps Module
-ماژول MLOps برای CI/CD، نظارت و مدیریت مدل‌ها
+MLOps module for CI/CD, monitoring and model management
 """
 from app.services.mlops.model_monitoring import ModelMonitoring
 from app.services.mlops.ab_testing import ABTestManager

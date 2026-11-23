@@ -1,19 +1,19 @@
-# بررسی CI/CD Pipeline
+# CI/CD Pipeline Review
 
-## 📋 خلاصه
+## 📋 Summary
 
-**وضعیت:** ✅ CI/CD Pipeline فعال است  
-**فایل:** `.github/workflows/ci.yml`  
-**Trigger:** Push به `main` یا `develop` branches
+**Status:** ✅ The CI/CD Pipeline is active
+**File:** `.github/workflows/ci.yml`
+**Trigger:** Push to the `main` or `develop` branches
 
-## 🔍 جزئیات Pipeline
+## 🔍 Pipeline details
 
 ### Workflow Name
 `CI Pipeline`
 
 ### Triggers
-- ✅ **Push** به branches: `main`, `develop`
-- ✅ **Pull Request** به branches: `main`, `develop`
+- ✅ **Push** to branches: `main`, `develop`
+- ✅ **Pull Request** to branches: `main`, `develop`
 
 ### Jobs
 
@@ -21,12 +21,12 @@
 **Runner:** `ubuntu-latest`
 
 **Services:**
-- PostgreSQL 14 (برای تست‌ها)
+- PostgreSQL 14 (for the tests)
 
 **Steps:**
 1. ✅ Checkout code
 2. ✅ Set up Python 3.9
-3. ✅ Install dependencies (`requirements.txt` و `requirements-dev.txt`)
+3. ✅ Install dependencies (`requirements.txt` and `requirements-dev.txt`)
 4. ✅ Lint with flake8
 5. ✅ Format check with black
 6. ✅ Type check with mypy
@@ -38,7 +38,7 @@
 
 #### 2. Build Job
 **Runner:** `ubuntu-latest`  
-**Depends on:** Test job (باید پاس شود)
+**Depends on:** Test job (must pass)
 
 **Steps:**
 1. ✅ Checkout code
@@ -73,40 +73,40 @@ pytest tests/ --cov=app --cov-report=xml
 - File: `./coverage.xml`
 - Flags: `unittests`
 
-## 🔗 لینک‌های مفید
+## 🔗 Useful links
 
 - **GitHub Actions:** https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer/actions
 - **Workflow File:** `.github/workflows/ci.yml`
 
-## ⚠️ نکات مهم
+## ⚠️ Important Notes
 
 ### 1. Python Version
-Pipeline از Python 3.9 استفاده می‌کند، اما پروژه ممکن است به Python 3.10 نیاز داشته باشد.
+The pipeline uses Python 3.9, but the project may require Python 3.10.
 
-**توصیه:** به‌روزرسانی به Python 3.10:
+**Recommendation:** Update to Python 3.10:
 ```yaml
 python-version: '3.10'
 ```
 
 ### 2. Dependencies
-Pipeline نیاز به:
-- `flake8` (برای linting)
-- `black` (برای formatting)
-- `mypy` (برای type checking)
-- `pytest` و `pytest-cov` (برای testing)
-- `codecov` (برای coverage upload)
+The pipeline requires:
+- `flake8` (for linting)
+- `black` (for formatting)
+- `mypy` (for type checking)
+- `pytest` and `pytest-cov` (for testing)
+- `codecov` (for coverage upload)
 
-**بررسی:** این dependencies در `requirements-dev.txt` موجود هستند؟
+**Check:** Are these dependencies in `requirements-dev.txt`?
 
 ### 3. Database Services
-Pipeline فقط PostgreSQL را setup می‌کند. اگر به MongoDB یا Redis نیاز دارید، باید اضافه شوند.
+The pipeline sets up only PostgreSQL. If you need MongoDB or Redis, they must be added.
 
 ### 4. Coverage Upload
-Codecov نیاز به token دارد. باید در repository secrets تنظیم شود.
+Codecov requires a token. It must be configured in the repository secrets.
 
-## 🚀 بهبودهای پیشنهادی
+## 🚀 Suggested improvements
 
-### 1. اضافه کردن MongoDB و Redis Services
+### 1. Add MongoDB and Redis Services
 ```yaml
 services:
   mongodb:
@@ -120,13 +120,13 @@ services:
       - 6379:6379
 ```
 
-### 2. اضافه کردن Security Scanning
+### 2. Add Security Scanning
 ```yaml
 - name: Security scan
   uses: github/super-linter@v4
 ```
 
-### 3. اضافه کردن Build Artifacts
+### 3. Add Build Artifacts
 ```yaml
 - name: Upload build artifacts
   uses: actions/upload-artifact@v3
@@ -135,7 +135,7 @@ services:
     path: inescape-api:latest
 ```
 
-### 4. اضافه کردن Deployment Job (Optional)
+### 4. Add a Deployment Job (Optional)
 ```yaml
 deploy:
   runs-on: ubuntu-latest
@@ -147,28 +147,28 @@ deploy:
         # Deployment commands
 ```
 
-## 📊 وضعیت فعلی
+## 📊 Current status
 
-### ✅ فعال
-- CI Pipeline تعریف شده
-- Trigger برای push و PR تنظیم شده
-- Test و Build jobs تعریف شده
+### ✅ Active
+- The CI Pipeline is defined
+- The Trigger for push and PR is set
+- The Test and Build jobs are defined
 
-### ⚠️ نیاز به بررسی
-- آیا workflow اجرا شده است؟
-- آیا tests پاس شده‌اند؟
-- آیا build موفق بوده است؟
-- آیا coverage upload کار می‌کند؟
+### ⚠️ Needs review
+- Has the workflow run?
+- Have the tests passed?
+- Was the build successful?
+- Does the coverage upload work?
 
-## 🔍 بررسی در GitHub
+## 🔍 Checking on GitHub
 
-برای بررسی وضعیت pipeline:
-1. برو به: https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer/actions
-2. آخرین workflow run را بررسی کن
-3. Logs را برای هر job بررسی کن
+To check the pipeline status:
+1. Go to: https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer/actions
+2. Check the latest workflow run
+3. Check the Logs for each job
 
 ---
 
-**تاریخ بررسی:** 2024-12-02  
-**وضعیت:** Pipeline فعال است و باید بعد از push اجرا شود
+**Review date:** 2024-12-02
+**Status:** The pipeline is active and should run after a push
 

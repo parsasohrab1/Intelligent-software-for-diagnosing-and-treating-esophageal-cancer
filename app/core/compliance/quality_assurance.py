@@ -1,6 +1,6 @@
 """
 Quality Assurance System
-سیستم تضمین کیفیت برای انطباق با ISO 13485
+Quality assurance system for compliance with ISO 13485
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,7 +12,7 @@ from app.core.database import Base
 
 
 class QADocumentType(str, Enum):
-    """انواع مستندات QA"""
+    """QA document types"""
     SOP = "sop"  # Standard Operating Procedure
     WORK_INSTRUCTION = "work_instruction"
     QUALITY_PLAN = "quality_plan"
@@ -24,7 +24,7 @@ class QADocumentType(str, Enum):
 
 
 class AuditType(str, Enum):
-    """انواع ممیزی"""
+    """Audit types"""
     INTERNAL_AUDIT = "internal_audit"
     EXTERNAL_AUDIT = "external_audit"
     SUPPLIER_AUDIT = "supplier_audit"
@@ -32,7 +32,7 @@ class AuditType(str, Enum):
 
 
 class AuditStatus(str, Enum):
-    """وضعیت ممیزی"""
+    """Audit status"""
     PLANNED = "planned"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
@@ -40,12 +40,12 @@ class AuditStatus(str, Enum):
 
 
 class QADocument(Base):
-    """مستندات QA"""
+    """QA documents"""
     __tablename__ = "qa_documents"
 
     document_id = Column(String(50), primary_key=True)
     document_type = Column(SQLEnum(QADocumentType), nullable=False)
-    document_number = Column(String(50), nullable=False, unique=True)  # شماره مستند
+    document_number = Column(String(50), nullable=False, unique=True)  # document number
     title = Column(String(200), nullable=False)
     version = Column(String(20), nullable=False, default="1.0")
     file_path = Column(String(500), nullable=True)
@@ -55,7 +55,7 @@ class QADocument(Base):
     approver = Column(String(100), nullable=True)
     approval_date = Column(Date, nullable=True)
     effective_date = Column(Date, nullable=True)
-    review_date = Column(Date, nullable=True)  # تاریخ بررسی بعدی
+    review_date = Column(Date, nullable=True)  # next review date
     is_current = Column(Boolean, default=True)
     is_obsolete = Column(Boolean, default=False)
     notes = Column(Text, nullable=True)
@@ -64,24 +64,24 @@ class QADocument(Base):
 
 
 class QualityAudit(Base):
-    """ممیزی کیفیت"""
+    """Quality audit"""
     __tablename__ = "quality_audits"
 
     audit_id = Column(String(50), primary_key=True)
     audit_type = Column(SQLEnum(AuditType), nullable=False)
     audit_number = Column(String(50), nullable=False, unique=True)
     title = Column(String(200), nullable=False)
-    scope = Column(Text, nullable=True)  # محدوده ممیزی
-    audit_standard = Column(String(100), nullable=True)  # استاندارد ممیزی (ISO 13485, etc.)
+    scope = Column(Text, nullable=True)  # audit scope
+    audit_standard = Column(String(100), nullable=True)  # audit standard (ISO 13485, etc.)
     planned_date = Column(Date, nullable=True)
     actual_date = Column(Date, nullable=True)
-    auditor = Column(String(100), nullable=True)  # ممیز
-    auditee = Column(String(100), nullable=True)  # ممیزی‌شونده
+    auditor = Column(String(100), nullable=True)  # auditor
+    auditee = Column(String(100), nullable=True)  # auditee
     status = Column(SQLEnum(AuditStatus), nullable=False, default=AuditStatus.PLANNED)
-    findings = Column(Text, nullable=True)  # یافته‌ها
-    non_conformances = Column(Text, nullable=True)  # عدم انطباق‌ها
-    observations = Column(Text, nullable=True)  # مشاهدات
-    recommendations = Column(Text, nullable=True)  # توصیه‌ها
+    findings = Column(Text, nullable=True)  # findings
+    non_conformances = Column(Text, nullable=True)  # non-conformances
+    observations = Column(Text, nullable=True)  # observations
+    recommendations = Column(Text, nullable=True)  # recommendations
     report_path = Column(String(500), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
@@ -91,7 +91,7 @@ class QualityAudit(Base):
 
 
 class CorrectiveAction(Base):
-    """اقدام اصلاحی (CAPA)"""
+    """Corrective action (CAPA)"""
     __tablename__ = "corrective_actions"
 
     action_id = Column(String(50), primary_key=True)
@@ -99,15 +99,15 @@ class CorrectiveAction(Base):
     action_number = Column(String(50), nullable=False, unique=True)
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
-    root_cause = Column(Text, nullable=True)  # علت ریشه‌ای
-    action_plan = Column(Text, nullable=True)  # برنامه اقدام
+    root_cause = Column(Text, nullable=True)  # root cause
+    action_plan = Column(Text, nullable=True)  # action plan
     responsible_person = Column(String(100), nullable=True)
     target_date = Column(Date, nullable=True)
     completion_date = Column(Date, nullable=True)
     verification_date = Column(Date, nullable=True)
     verified_by = Column(String(100), nullable=True)
     is_completed = Column(Boolean, default=False)
-    is_effective = Column(Boolean, default=False)  # آیا اقدام موثر بوده؟
+    is_effective = Column(Boolean, default=False)  # was the action effective?
     effectiveness_notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
@@ -117,7 +117,7 @@ class CorrectiveAction(Base):
 
 
 class NonConformance(Base):
-    """عدم انطباق"""
+    """Non-conformance"""
     __tablename__ = "non_conformances"
 
     nc_id = Column(String(50), primary_key=True)
@@ -127,10 +127,10 @@ class NonConformance(Base):
     category = Column(String(50), nullable=True)  # Major, Minor, Critical
     detected_date = Column(Date, nullable=False)
     detected_by = Column(String(100), nullable=True)
-    location = Column(String(100), nullable=True)  # محل شناسایی
-    impact_assessment = Column(Text, nullable=True)  # ارزیابی تاثیر
-    containment_action = Column(Text, nullable=True)  # اقدام مهار
-    root_cause_analysis = Column(Text, nullable=True)  # تحلیل علت ریشه‌ای
+    location = Column(String(100), nullable=True)  # location identified
+    impact_assessment = Column(Text, nullable=True)  # impact assessment
+    containment_action = Column(Text, nullable=True)  # containment action
+    root_cause_analysis = Column(Text, nullable=True)  # root cause analysis
     corrective_action_id = Column(String(50), ForeignKey("corrective_actions.action_id"), nullable=True)
     status = Column(String(20), nullable=False, default="open")  # open, in_progress, closed
     closed_date = Column(Date, nullable=True)
@@ -140,7 +140,7 @@ class NonConformance(Base):
 
 
 class QualityAssurance:
-    """سیستم تضمین کیفیت"""
+    """Quality assurance system"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -153,7 +153,7 @@ class QualityAssurance:
         version: str = "1.0",
         author: Optional[str] = None
     ) -> QADocument:
-        """ایجاد مستند QA"""
+        """Create a QA document"""
         document_id = f"QA_{document_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         document = QADocument(
@@ -179,7 +179,7 @@ class QualityAssurance:
         scope: Optional[str] = None,
         planned_date: Optional[date] = None
     ) -> QualityAudit:
-        """ایجاد ممیزی"""
+        """Create an audit"""
         audit_id = f"AUD_{audit_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         audit = QualityAudit(
@@ -205,7 +205,7 @@ class QualityAssurance:
         description: Optional[str] = None,
         audit_id: Optional[str] = None
     ) -> CorrectiveAction:
-        """ایجاد اقدام اصلاحی"""
+        """Create a corrective action"""
         action_id = f"CAPA_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         action = CorrectiveAction(
@@ -229,7 +229,7 @@ class QualityAssurance:
         description: Optional[str] = None,
         category: Optional[str] = None
     ) -> NonConformance:
-        """ایجاد عدم انطباق"""
+        """Create a non-conformance"""
         nc_id = f"NC_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         nc = NonConformance(
@@ -249,7 +249,7 @@ class QualityAssurance:
         return nc
 
     def get_quality_metrics(self) -> Dict:
-        """دریافت معیارهای کیفیت"""
+        """Get quality metrics"""
         total_audits = self.db.query(QualityAudit).count()
         completed_audits = self.db.query(QualityAudit).filter(
             QualityAudit.status == AuditStatus.COMPLETED

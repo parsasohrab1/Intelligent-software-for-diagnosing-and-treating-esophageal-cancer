@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ذخیره تمام داده‌های فعلی دیتابیس
+Save all the current database data
 Save all current database data to a snapshot file
 """
 import sys

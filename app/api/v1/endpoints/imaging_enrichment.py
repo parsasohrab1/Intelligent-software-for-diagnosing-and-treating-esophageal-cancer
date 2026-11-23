@@ -1,6 +1,6 @@
 """
 Imaging Data Enrichment API Endpoints
-API برای اضافه کردن داده‌های رادیولوژی و آندوسکوپی با تفسیر
+API for adding radiology and endoscopy data with interpretation
 """
 import logging
 from typing import Optional, Dict
@@ -61,7 +61,7 @@ async def add_radiology_data(
     current_user: User = Depends(require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR))
 ):
     """
-    اضافه کردن داده رادیولوژی برای یک بیمار
+    Add radiology data for a patient
     """
     try:
         enrichment = ImagingDataEnrichment(db)
@@ -110,7 +110,7 @@ async def add_endoscopy_data(
     current_user: User = Depends(require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR))
 ):
     """
-    اضافه کردن داده آندوسکوپی برای یک بیمار
+    Add endoscopy data for a patient
     """
     try:
         enrichment = ImagingDataEnrichment(db)
@@ -157,9 +157,9 @@ async def enrich_all_patients(
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
     """
-    غنی‌سازی داده‌های تصویربرداری برای تمام بیماران موجود در دیتابیس
+    Enrich the imaging data for all patients in the database
     
-    این endpoint داده‌های رادیولوژی و آندوسکوپی با تفسیر را برای تمام بیماران اضافه می‌کند.
+    This endpoint adds radiology and endoscopy data with interpretation for all patients.
     """
     try:
         enrichment = ImagingDataEnrichment(db)
@@ -186,7 +186,7 @@ async def get_patient_imaging_data(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    دریافت تمام داده‌های تصویربرداری یک بیمار (شامل رادیولوژی و آندوسکوپی)
+    Get all imaging data of a patient (including radiology and endoscopy)
     """
     try:
         imaging_data_list = db.query(ImagingData).filter(

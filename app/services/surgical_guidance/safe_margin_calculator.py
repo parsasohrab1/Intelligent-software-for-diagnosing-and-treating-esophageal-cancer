@@ -1,6 +1,6 @@
 """
 Safe Margin Calculator for Surgical Resection
-محاسبه حاشیه امن برداشت
+Calculating the safe resection margin
 """
 import logging
 import numpy as np
@@ -17,24 +17,24 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class SafeMargin:
-    """حاشیه امن برداشت"""
-    margin_mask: np.ndarray  # ماسک حاشیه امن
-    margin_distance_mm: float  # فاصله حاشیه (میلی‌متر)
-    resection_contour: np.ndarray  # کانتور برداشت پیشنهادی
-    resection_area_mm2: float  # مساحت برداشت (میلی‌متر مربع)
-    safety_score: float  # امتیاز ایمنی (0-1)
-    recommendations: List[str]  # توصیه‌ها
+    """Safe resection margin"""
+    margin_mask: np.ndarray  # safe margin mask
+    margin_distance_mm: float  # margin distance (millimeters)
+    resection_contour: np.ndarray  # suggested resection contour
+    resection_area_mm2: float  # resection area (square millimeters)
+    safety_score: float  # safety score (0-1)
+    recommendations: List[str]  # recommendations
 
 
 class SafeMarginCalculator:
-    """محاسبه حاشیه امن برداشت"""
+    """Calculate the safe resection margin"""
 
     def __init__(self):
-        # استانداردهای حاشیه امن بر اساس نوع سرطان
+        # Safe margin standards by cancer type
         self.margin_standards = {
-            "superficial": 2.0,  # 2mm برای نفوذ سطحی
-            "moderate": 5.0,  # 5mm برای نفوذ متوسط
-            "deep": 10.0  # 10mm برای نفوذ عمیق
+            "superficial": 2.0,  # 2mm for superficial invasion
+            "moderate": 5.0,  # 5mm for moderate invasion
+            "deep": 10.0  # 10mm for deep invasion
         }
 
     def calculate_safe_margin(
@@ -45,16 +45,16 @@ class SafeMarginCalculator:
         custom_margin_mm: Optional[float] = None
     ) -> SafeMargin:
         """
-        محاسبه حاشیه امن برداشت
+        Calculate the safe resection margin
         
         Args:
-            tumor_boundaries: مرزهای تومور
-            depth_estimation: تخمین عمق نفوذ
-            frame_shape: ابعاد فریم
-            custom_margin_mm: حاشیه سفارشی (میلی‌متر)
+            tumor_boundaries: tumor boundaries
+            depth_estimation: depth of invasion estimate
+            frame_shape: frame dimensions
+            custom_margin_mm: custom margin (millimeters)
             
         Returns:
-            حاشیه امن
+            Safe margin
         """
         try:
             if len(tumor_boundaries) == 0:
@@ -144,7 +144,7 @@ class SafeMarginCalculator:
             )
 
     def _determine_margin_distance(self, depth_estimation: DepthEstimation) -> float:
-        """تعیین فاصله حاشیه بر اساس عمق نفوذ"""
+        """Determine the margin distance based on the depth of invasion"""
         invasion_level = depth_estimation.invasion_level
         
         if invasion_level == "superficial":
@@ -160,7 +160,7 @@ class SafeMarginCalculator:
         depth_estimation: DepthEstimation,
         margin_distance_mm: float
     ) -> float:
-        """محاسبه امتیاز ایمنی"""
+        """Calculate the safety score"""
         try:
             score = 1.0
             
@@ -198,7 +198,7 @@ class SafeMarginCalculator:
         margin_distance_mm: float,
         safety_score: float
     ) -> List[str]:
-        """تولید توصیه‌ها"""
+        """Generate recommendations"""
         recommendations = []
         
         # Margin recommendation

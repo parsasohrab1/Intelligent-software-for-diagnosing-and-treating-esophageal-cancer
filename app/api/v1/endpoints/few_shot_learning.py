@@ -1,6 +1,6 @@
 """
 Few-Shot Learning API Endpoints
-API برای تشخیص زیرگونه‌های نادر با Few-Shot Learning
+API for detecting rare subtypes with Few-Shot Learning
 """
 import logging
 from typing import Dict, Optional, List
@@ -46,9 +46,9 @@ async def train_few_shot_model(
     current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
 ):
     """
-    آموزش مدل Few-Shot Learning برای زیرگونه نادر
+    Train a Few-Shot Learning model for a rare subtype
     
-    این endpoint برای آموزش با داده‌های کم طراحی شده است.
+    This endpoint is designed for training with little data.
     """
     try:
         # Load images
@@ -132,7 +132,7 @@ async def predict_rare_subtype(
     current_user: User = Depends(get_current_user_with_role)
 ):
     """
-    پیش‌بینی زیرگونه نادر با Few-Shot Learning
+    Predict a rare subtype with Few-Shot Learning
     """
     try:
         # Load query images
@@ -208,7 +208,7 @@ async def predict_rare_subtype(
 async def get_rare_subtypes(
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت لیست زیرگونه‌های نادر پشتیبانی شده"""
+    """Get the list of supported rare subtypes"""
     service = FewShotLearningService()
     subtypes = service.get_rare_subtypes_info()
     
@@ -224,7 +224,7 @@ async def get_method_info(
     method: str = Query("prototypical"),
     current_user: User = Depends(get_current_user_with_role)
 ):
-    """دریافت اطلاعات روش Few-Shot Learning"""
+    """Get information about the Few-Shot Learning method"""
     methods_info = {
         "prototypical": {
             "name": "Prototypical Networks",

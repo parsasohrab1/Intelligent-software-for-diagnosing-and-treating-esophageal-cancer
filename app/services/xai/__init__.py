@@ -1,6 +1,6 @@
 """
 Explainable AI Module
-ماژول توضیح‌پذیری برای مدل‌های ML
+Explainability module for ML models
 """
 from app.services.xai.saliency_maps import (
     SaliencyMapGenerator,

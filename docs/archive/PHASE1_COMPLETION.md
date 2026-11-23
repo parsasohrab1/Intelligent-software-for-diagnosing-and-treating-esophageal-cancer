@@ -1,38 +1,38 @@
-# تکمیل فاز 1: زیرساخت و پایه‌گذاری
+# Phase 1 Completion: Infrastructure and Foundation
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 1 با موفقیت تکمیل شد. تمام زیرساخت‌های پایه برای پروژه INEsCape راه‌اندازی شده است.
+Phase 1 was completed successfully. All the foundational infrastructure for the INEsCape project has been set up.
 
-## کارهای انجام شده
+## Work completed
 
-### ✅ 1. راه‌اندازی محیط توسعه
+### ✅ 1. Development environment setup
 
-- [x] ساختار پروژه ایجاد شد
-- [x] `requirements.txt` و `requirements-dev.txt` ایجاد شد
-- [x] `.env.example` برای تنظیمات محیطی
-- [x] `.gitignore` پیکربندی شد
-- [x] `pyproject.toml` برای code quality tools
-- [x] `.pre-commit-config.yaml` برای pre-commit hooks
+- [x] The project structure was created
+- [x] `requirements.txt` and `requirements-dev.txt` were created
+- [x] `.env.example` for environment settings
+- [x] `.gitignore` was configured
+- [x] `pyproject.toml` for code quality tools
+- [x] `.pre-commit-config.yaml` for pre-commit hooks
 
-### ✅ 2. طراحی معماری
+### ✅ 2. Architecture design
 
-- [x] `ARCHITECTURE.md` ایجاد شد
-- [x] معماری میکروسرویس مستند شد
-- [x] API contracts تعریف شد
-- [x] Database schema طراحی شد
+- [x] `ARCHITECTURE.md` was created
+- [x] The microservice architecture was documented
+- [x] API contracts were defined
+- [x] The Database schema was designed
 
-### ✅ 3. راه‌اندازی پایگاه داده
+### ✅ 3. Database setup
 
-- [x] `docker-compose.yml` با تمام سرویس‌ها
+- [x] `docker-compose.yml` with all services
   - PostgreSQL 14
   - MongoDB 6
   - Redis 7
   - MinIO
-- [x] Database models ایجاد شد:
+- [x] Database models were created:
   - `Patient`
   - `ClinicalData`
   - `GenomicData`
@@ -40,17 +40,17 @@
   - `TreatmentData`
   - `LabResult`
   - `QualityOfLife`
-- [x] Alembic برای migrations پیکربندی شد
-- [x] Database connection utilities ایجاد شد
-- [x] Scripts برای init و test database
+- [x] Alembic was configured for migrations
+- [x] Database connection utilities were created
+- [x] Scripts for init and test database
 
-### ✅ 4. زیرساخت Cloud
+### ✅ 4. Cloud infrastructure
 
-- [x] `Dockerfile` برای containerization
-- [x] `docker-compose.yml` برای local development
+- [x] `Dockerfile` for containerization
+- [x] `docker-compose.yml` for local development
 - [x] Monitoring setup:
   - Prometheus configuration
-  - Grafana datasources و dashboards
+  - Grafana datasources and dashboards
 - [x] Health check endpoints
 
 ### ✅ 5. CI/CD Pipeline
@@ -60,11 +60,11 @@
 - [x] Code quality checks (black, flake8, mypy)
 - [x] Docker build automation
 
-## ساختار پروژه
+## Project Structure
 
 ```
 .
-├── app/                      # کد اصلی اپلیکیشن
+├── app/                      # Main application code
 │   ├── api/                  # API endpoints
 │   │   └── v1/
 │   │       ├── endpoints/
@@ -114,40 +114,40 @@
 └── ARCHITECTURE.md            # Architecture docs
 ```
 
-## دستورات راه‌اندازی
+## Setup commands
 
-### 1. نصب وابستگی‌ها
+### 1. Install Dependencies
 ```bash
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
-### 2. تنظیم محیط
+### 2. Configure the environment
 ```bash
 cp .env.example .env
-# ویرایش .env با مقادیر مناسب
+# Edit .env with appropriate values
 ```
 
-### 3. راه‌اندازی سرویس‌ها
+### 3. Start the services
 ```bash
 docker-compose up -d
 ```
 
-### 4. راه‌اندازی پایگاه داده
+### 4. Set up the database
 ```bash
 python scripts/init_database.py
-# یا
+# or
 alembic upgrade head
 ```
 
-### 5. اجرای سرور
+### 5. Run the server
 ```bash
 python scripts/run_server.py
-# یا
+# or
 uvicorn app.main:app --reload
 ```
 
-## دسترسی به سرویس‌ها
+## Accessing the services
 
 - **API:** http://localhost:8000
 - **API Docs:** http://localhost:8000/docs
@@ -156,16 +156,16 @@ uvicorn app.main:app --reload
 - **MinIO Console:** http://localhost:9001 (minioadmin/minioadmin)
 - **Prometheus:** http://localhost:9090
 
-## تست‌ها
+## Tests
 
 ```bash
-# اجرای تست‌ها
+# Run the tests
 pytest
 
-# با coverage
+# With coverage
 pytest --cov=app --cov-report=html
 
-# تست اتصال به پایگاه داده
+# Test the database connection
 python scripts/test_db_connection.py
 ```
 
@@ -185,37 +185,37 @@ mypy app/
 isort app/
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 1، می‌توانید به فاز 2 بروید:
+After completing Phase 1, you can move on to Phase 2:
 
-**فاز 2: تولید داده‌های سنتتیک**
-- پیاده‌سازی موتور تولید داده
-- تولید داده‌های اولیه
-- اعتبارسنجی کیفیت داده
+**Phase 2: Synthetic data generation**
+- Implement the data generation engine
+- Generate the initial data
+- Validate data quality
 
-## نکات مهم
+## Important Notes
 
-1. **Environment Variables:** حتماً فایل `.env` را با مقادیر مناسب تنظیم کنید
-2. **Docker Services:** قبل از اجرای اپلیکیشن، مطمئن شوید که تمام سرویس‌های Docker در حال اجرا هستند
-3. **Database Migrations:** از Alembic برای مدیریت migrations استفاده کنید
-4. **Testing:** قبل از commit، تست‌ها را اجرا کنید
+1. **Environment Variables:** Be sure to configure the `.env` file with appropriate values
+2. **Docker Services:** Before running the application, make sure all the Docker services are running
+3. **Database Migrations:** Use Alembic to manage migrations
+4. **Testing:** Run the tests before committing
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: اتصال به پایگاه داده
-- بررسی کنید که Docker containers در حال اجرا هستند: `docker-compose ps`
-- بررسی لاگ‌ها: `docker-compose logs postgres`
+### Problem: Database connection
+- Check that the Docker containers are running: `docker-compose ps`
+- Check the logs: `docker-compose logs postgres`
 
-### مشکل: پورت در حال استفاده
-- پورت را در `docker-compose.yml` تغییر دهید
-- یا process استفاده‌کننده از پورت را متوقف کنید
+### Problem: Port already in use
+- Change the port in `docker-compose.yml`
+- Or stop the process using the port
 
-### مشکل: Import errors
-- مطمئن شوید که virtual environment فعال است
-- وابستگی‌ها را دوباره نصب کنید: `pip install -r requirements.txt`
+### Problem: Import errors
+- Make sure the virtual environment is active
+- Reinstall the dependencies: `pip install -r requirements.txt`
 
-## وضعیت
+## Status
 
-✅ **فاز 1 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 1 is fully completed and ready for use!**
 

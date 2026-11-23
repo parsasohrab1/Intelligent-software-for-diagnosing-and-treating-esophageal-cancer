@@ -1,45 +1,45 @@
-# خلاصه پیاده‌سازی یکپارچه‌سازی بومی
+# Native Integration Implementation Summary
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. PACS Integration ✅
-- ✅ یکپارچه‌سازی با سیستم‌های PACS
-- ✅ پشتیبانی از DICOM C-STORE, C-FIND, C-MOVE
-- ✅ دریافت و ارسال تصاویر DICOM
-- ✅ جستجوی مطالعات
+- ✅ Integration with PACS systems
+- ✅ Support for DICOM C-STORE, C-FIND, C-MOVE
+- ✅ Receiving and sending DICOM images
+- ✅ Searching studies
 
-**فایل‌ها:**
+**Files:**
 - `app/services/integration/pacs_integration.py`
 
 ### 2. Endoscopy Software Integration ✅
-- ✅ یکپارچه‌سازی با نرم‌افزارهای آندوسکوپی
-- ✅ پشتیبانی از Olympus, Pentax, Fujifilm, Karl Storz
-- ✅ دریافت جریان ویدیو زنده
-- ✅ دریافت داده‌های پروسیجر
-- ✅ ارسال نتایج تحلیل
+- ✅ Integration with endoscopy software
+- ✅ Support for Olympus, Pentax, Fujifilm, Karl Storz
+- ✅ Receiving a live video stream
+- ✅ Receiving procedure data
+- ✅ Sending analysis results
 
-**فایل‌ها:**
+**Files:**
 - `app/services/integration/endoscopy_integration.py`
 
 ### 3. EHR Integration ✅
-- ✅ یکپارچه‌سازی با سیستم‌های EHR
-- ✅ پشتیبانی از HL7 FHIR
-- ✅ پشتیبانی از Epic, Cerner, Allscripts, Athenahealth
-- ✅ دریافت اطلاعات بیمار
-- ✅ ایجاد Observation و Diagnostic Report
-- ✅ جستجوی بیماران
+- ✅ Integration with EHR systems
+- ✅ HL7 FHIR support
+- ✅ Support for Epic, Cerner, Allscripts, Athenahealth
+- ✅ Receiving patient information
+- ✅ Creating an Observation and Diagnostic Report
+- ✅ Searching patients
 
-**فایل‌ها:**
+**Files:**
 - `app/services/integration/ehr_integration.py`
 
 ### 4. Adapter Pattern ✅
-- ✅ الگوی Adapter برای یکپارچه‌سازی
+- ✅ Adapter pattern for integration
 - ✅ PACSAdapter
 - ✅ EndoscopyAdapter
 - ✅ EHRAdapter
-- ✅ IntegrationManager برای مدیریت متمرکز
+- ✅ IntegrationManager for centralized management
 
-**فایل‌ها:**
+**Files:**
 - `app/services/integration/integration_adapter.py`
 
 ### 5. API Endpoints ✅
@@ -48,37 +48,37 @@
 - ✅ EHR endpoints
 - ✅ Unified integration endpoints
 
-**فایل‌ها:**
+**Files:**
 - `app/api/v1/endpoints/integration.py`
 
 ## 📋 API Endpoints
 
 ### PACS
-- `POST /api/v1/integration/pacs/connect` - اتصال به PACS
-- `POST /api/v1/integration/pacs/store-image` - ذخیره تصویر DICOM
-- `GET /api/v1/integration/pacs/find-studies` - جستجوی مطالعات
+- `POST /api/v1/integration/pacs/connect` - Connect to PACS
+- `POST /api/v1/integration/pacs/store-image` - Store a DICOM image
+- `GET /api/v1/integration/pacs/find-studies` - Search studies
 
 ### Endoscopy
-- `POST /api/v1/integration/endoscopy/connect` - اتصال به سیستم آندوسکوپی
-- `GET /api/v1/integration/endoscopy/video-stream` - دریافت جریان ویدیو
-- `POST /api/v1/integration/endoscopy/send-analysis` - ارسال نتیجه تحلیل
+- `POST /api/v1/integration/endoscopy/connect` - Connect to the endoscopy system
+- `GET /api/v1/integration/endoscopy/video-stream` - Get the video stream
+- `POST /api/v1/integration/endoscopy/send-analysis` - Send the analysis result
 
 ### EHR
-- `POST /api/v1/integration/ehr/connect` - اتصال به EHR
-- `GET /api/v1/integration/ehr/patient/{patient_id}` - دریافت اطلاعات بیمار
-- `POST /api/v1/integration/ehr/create-observation` - ایجاد Observation
-- `POST /api/v1/integration/ehr/create-diagnostic-report` - ایجاد Diagnostic Report
+- `POST /api/v1/integration/ehr/connect` - Connect to the EHR
+- `GET /api/v1/integration/ehr/patient/{patient_id}` - Get patient information
+- `POST /api/v1/integration/ehr/create-observation` - Create an Observation
+- `POST /api/v1/integration/ehr/create-diagnostic-report` - Create a Diagnostic Report
 
 ### Unified
-- `GET /api/v1/integration/status` - وضعیت اتصال تمام سیستم‌ها
-- `POST /api/v1/integration/connect-all` - اتصال به تمام سیستم‌ها
-- `POST /api/v1/integration/disconnect-all` - قطع اتصال
-- `GET /api/v1/integration/patient/{patient_id}/all-systems` - دریافت داده از تمام سیستم‌ها
-- `POST /api/v1/integration/patient/{patient_id}/send-results` - ارسال نتایج به تمام سیستم‌ها
+- `GET /api/v1/integration/status` - Connection status of all systems
+- `POST /api/v1/integration/connect-all` - Connect to all systems
+- `POST /api/v1/integration/disconnect-all` - Disconnect
+- `GET /api/v1/integration/patient/{patient_id}/all-systems` - Get data from all systems
+- `POST /api/v1/integration/patient/{patient_id}/send-results` - Send results to all systems
 
 ## 🔄 Workflow
 
-### یکپارچه‌سازی کامل
+### Full integration
 ```
 1. Connect to PACS, Endoscopy, EHR
 2. Get patient data from all systems
@@ -86,14 +86,14 @@
 4. Send results back to all systems
 ```
 
-### استفاده در اتاق آندوسکوپی
+### Use in the endoscopy room
 ```
 Endoscopy Camera → Endoscopy Software → INEsCape → Analysis → Results
     ↓                                                              ↓
 PACS (Store Images)                                          EHR (Create Report)
 ```
 
-## 🔧 تنظیمات
+## 🔧 Settings
 
 ### PACS
 ```python
@@ -115,14 +115,14 @@ EHR_FHIR_BASE_URL: str = "https://fhir.epic.com/api/FHIR/R4"
 EHR_USE_OAUTH: bool = True
 ```
 
-## 📚 مستندات
+## 📚 Documentation
 
-- **راهنمای کامل**: `docs/CLINICAL_INTEGRATION.md`
-- **API Documentation**: `/docs` endpoint در FastAPI
+- **Full guide**: `docs/CLINICAL_INTEGRATION.md`
+- **API Documentation**: `/docs` endpoint in FastAPI
 
-## ✅ وضعیت
+## ✅ Status
 
-تمام سیستم‌های یکپارچه‌سازی با موفقیت پیاده‌سازی شدند و آماده استفاده برای یکپارچه‌سازی با سیستم‌های موجود کلینیک هستند.
+All integration systems have been implemented successfully and are ready for integration with existing clinic systems.
 
 **PACS Integration**: ✅  
 **Endoscopy Integration**: ✅  
@@ -130,6 +130,6 @@ EHR_USE_OAUTH: bool = True
 **Adapter Pattern**: ✅  
 **Unified API**: ✅
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 

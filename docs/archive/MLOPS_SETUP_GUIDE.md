@@ -1,37 +1,37 @@
-# راهنمای راه‌اندازی MLOps Features
+# MLOps Features Setup Guide
 
-این راهنما مراحل نصب و راه‌اندازی ویژگی‌های MLOps را به صورت گام‌به‌گام توضیح می‌دهد.
+This guide explains step by step the installation and setup of the MLOps features.
 
-## 📋 پیش‌نیازها
+## 📋 Prerequisites
 
 - Python 3.8+
-- Docker Desktop (برای RabbitMQ, Kafka, MongoDB)
+- Docker Desktop (for RabbitMQ, Kafka, MongoDB)
 - pip (Python package manager)
 
-## 🚀 مراحل راه‌اندازی
+## 🚀 Setup steps
 
-### مرحله 1: نصب وابستگی‌ها
+### Step 1: Install the dependencies
 
-#### روش 1: استفاده از اسکریپت خودکار
+#### Method 1: Using the automated script
 
 ```bash
 python scripts/setup_mlops.py
 ```
 
-این اسکریپت به صورت خودکار:
-- وابستگی‌های لازم را نصب می‌کند
-- فایل `.env` را ایجاد می‌کند
-- وضعیت سرویس‌ها را بررسی می‌کند
+This script automatically:
+- Installs the required dependencies
+- Creates the `.env` file
+- Checks the status of the services
 
-#### روش 2: نصب دستی
+#### Method 2: Manual installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### مرحله 2: تنظیم فایل .env
+### Step 2: Configure the .env file
 
-اگر فایل `.env` وجود ندارد، از `.env.example` کپی کنید:
+If the `.env` file does not exist, copy it from `.env.example`:
 
 ```bash
 # Windows
@@ -41,11 +41,11 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-سپس فایل `.env` را ویرایش کنید و تنظیمات زیر را بررسی کنید:
+Then edit the `.env` file and check the following settings:
 
 ```env
 # Message Queue
-MESSAGE_QUEUE_TYPE=rabbitmq  # یا "kafka"
+MESSAGE_QUEUE_TYPE=rabbitmq  # or "kafka"
 
 # RabbitMQ
 RABBITMQ_HOST=localhost
@@ -68,15 +68,15 @@ AB_TESTING_ENABLED=True
 MULTI_MODALITY_ENABLED=True
 ```
 
-### مرحله 3: راه‌اندازی سرویس‌ها با Docker
+### Step 3: Start the services with Docker
 
-#### راه‌اندازی همه سرویس‌ها (توصیه می‌شود)
+#### Start all services (recommended)
 
 ```bash
 docker-compose up -d
 ```
 
-این دستور همه سرویس‌ها را راه‌اندازی می‌کند:
+This command starts all the services:
 - PostgreSQL
 - MongoDB
 - Redis
@@ -86,128 +86,128 @@ docker-compose up -d
 - Prometheus
 - Grafana
 
-#### راه‌اندازی فقط سرویس‌های MLOps
+#### Start only the MLOps services
 
 ```bash
-# فقط RabbitMQ
+# RabbitMQ only
 docker-compose up -d rabbitmq mongodb
 
-# یا فقط Kafka
+# Or Kafka only
 docker-compose up -d kafka zookeeper mongodb
 
-# یا هر دو
+# Or both
 docker-compose up -d rabbitmq kafka zookeeper mongodb
 ```
 
-#### بررسی وضعیت سرویس‌ها
+#### Checking the status of the services
 
 ```bash
 docker-compose ps
 ```
 
-صبر کنید تا همه سرویس‌ها `healthy` شوند (30-60 ثانیه).
+Wait until all the services are `healthy` (30-60 seconds).
 
-### مرحله 4: بررسی اتصال سرویس‌ها
+### Step 4: Check the connectivity of the services
 
 #### RabbitMQ Management UI
 
-باز کردن در مرورگر:
+Open in the browser:
 ```
 http://localhost:15672
 ```
 
-ورود با:
+Log in with:
 - Username: `guest`
 - Password: `guest`
 
 #### Kafka
 
-بررسی با:
+Check with:
 ```bash
 docker exec -it inescape_kafka kafka-topics --list --bootstrap-server localhost:9092
 ```
 
 #### MongoDB
 
-بررسی با:
+Check with:
 ```bash
 docker exec -it inescape_mongodb mongosh -u inescape_user -p inescape_password
 ```
 
-### مرحله 5: راه‌اندازی Application
+### Step 5: Start the Application
 
 ```bash
-# روش 1: استفاده از اسکریپت
+# Method 1: Using the script
 python scripts/run_server.py
 
-# روش 2: مستقیم
+# Method 2: Directly
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
 ```
 
-### مرحله 6: تست کردن
+### Step 6: Testing
 
-#### تست با اسکریپت
+#### Testing with the script
 
 ```bash
 python scripts/test_mlops.py
 ```
 
-#### تست دستی
+#### Manual testing
 
 ```bash
-# تست API health
+# Test the API health
 curl http://localhost:8001/api/v1/health
 
-# تست messaging status
+# Test messaging status
 curl http://localhost:8001/api/v1/mlops/messaging/status
 
-# تست monitoring
+# Test monitoring
 curl http://localhost:8001/api/v1/mlops/monitoring
 
-# تست A/B testing
+# Test A/B testing
 curl http://localhost:8001/api/v1/mlops/ab-testing
 
-# تست multi-modality (text)
+# Test multi-modality (text)
 curl -X POST http://localhost:8001/api/v1/multi-modality/process-text \
   -H "Content-Type: application/json" \
   -d '{"text": "CT scan shows mass.", "report_type": "radiology"}'
 ```
 
-## 🔍 عیب‌یابی
+## 🔍 Troubleshooting
 
-### مشکل: Docker services شروع نمی‌شوند
+### Problem: The Docker services do not start
 
 ```bash
-# بررسی لاگ‌ها
+# Check the logs
 docker-compose logs rabbitmq
 docker-compose logs kafka
 docker-compose logs mongodb
 
-# Restart سرویس
+# Restart the service
 docker-compose restart rabbitmq
 ```
 
-### مشکل: Port در حال استفاده است
+### Problem: Port is in use
 
 ```bash
-# Windows: پیدا کردن process
+# Windows: Find the process
 netstat -ano | findstr :5672
 netstat -ano | findstr :9092
 
-# Linux/Mac: پیدا کردن process
+# Linux/Mac: Find the process
 lsof -i :5672
 lsof -i :9092
 
-# تغییر port در docker-compose.yml یا .env
+# Change the port in docker-compose.yml or .env
 ```
 
-### مشکل: وابستگی‌ها نصب نمی‌شوند
+### Problem: The dependencies do not install
 
 ```bash
-# به‌روزرسانی pip
+# Update pip
 python -m pip install --upgrade pip
 
-# نصب جداگانه
+# Install separately
 pip install pika==1.3.2
 pip install kafka-python==2.0.2
 pip install pydicom==2.4.4
@@ -216,71 +216,71 @@ pip install opencv-python==4.8.1.78
 pip install Pillow==10.1.0
 ```
 
-### مشکل: MongoDB connection failed
+### Problem: MongoDB connection failed
 
 ```bash
-# بررسی MongoDB
+# Check MongoDB
 docker-compose ps mongodb
 
 # Restart MongoDB
 docker-compose restart mongodb
 
-# بررسی لاگ
+# Check the logs
 docker-compose logs mongodb
 ```
 
-### مشکل: Message Queue متصل نمی‌شود
+### Problem: The Message Queue does not connect
 
-1. بررسی کنید که سرویس در حال اجرا باشد:
+1. Check that the service is running:
    ```bash
    docker-compose ps rabbitmq
-   # یا
+   # or
    docker-compose ps kafka
    ```
 
-2. بررسی تنظیمات در `.env`:
+2. Check the settings in `.env`:
    ```env
-   MESSAGE_QUEUE_TYPE=rabbitmq  # یا kafka
+   MESSAGE_QUEUE_TYPE=rabbitmq  # or kafka
    RABBITMQ_HOST=localhost
    RABBITMQ_PORT=5672
    ```
 
-3. تست اتصال:
+3. Test the connection:
    ```python
-   # برای RabbitMQ
+   # For RabbitMQ
    import pika
    connection = pika.BlockingConnection(
        pika.ConnectionParameters('localhost', 5672)
    )
    
-   # برای Kafka
+   # For Kafka
    from kafka import KafkaProducer
    producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
    ```
 
-## ✅ چک‌لیست راه‌اندازی
+## ✅ Setup Checklist
 
-- [ ] Python 3.8+ نصب شده
-- [ ] Docker Desktop در حال اجرا است
-- [ ] وابستگی‌ها نصب شده‌اند (`pip install -r requirements.txt`)
-- [ ] فایل `.env` ایجاد و تنظیم شده
-- [ ] سرویس‌های Docker راه‌اندازی شده‌اند
-- [ ] MongoDB در حال اجرا است
-- [ ] RabbitMQ یا Kafka در حال اجرا است
-- [ ] Application راه‌اندازی شده است
-- [ ] تست‌ها با موفقیت اجرا شده‌اند
+- [ ] Python 3.8+ is installed
+- [ ] Docker Desktop is running
+- [ ] The dependencies are installed (`pip install -r requirements.txt`)
+- [ ] The `.env` file is created and configured
+- [ ] The Docker services are started
+- [ ] MongoDB is running
+- [ ] RabbitMQ or Kafka is running
+- [ ] The Application is started
+- [ ] The tests ran successfully
 
-## 📚 منابع بیشتر
+## 📚 More resources
 
-- [مستندات کامل MLOps Features](docs/MLOPS_FEATURES.md)
-- [خلاصه پیاده‌سازی](MLOPS_IMPLEMENTATION_SUMMARY.md)
+- [Complete MLOps Features documentation](docs/MLOPS_FEATURES.md)
+- [Implementation summary](MLOPS_IMPLEMENTATION_SUMMARY.md)
 - [API Documentation](http://localhost:8001/docs)
 
-## 🆘 پشتیبانی
+## 🆘 Support
 
-اگر مشکلی پیش آمد:
-1. لاگ‌های Docker را بررسی کنید
-2. لاگ‌های Application را بررسی کنید
-3. اسکریپت `test_mlops.py` را اجرا کنید
-4. Issue در repository ایجاد کنید
+If a problem occurs:
+1. Check the Docker logs
+2. Check the Application logs
+3. Run the `test_mlops.py` script
+4. Create an Issue in the repository
 

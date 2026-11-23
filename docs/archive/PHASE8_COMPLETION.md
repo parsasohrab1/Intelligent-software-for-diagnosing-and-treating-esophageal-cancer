@@ -1,27 +1,27 @@
-# تکمیل فاز 8: امنیت و اخلاقیات
+# Phase 8 Completion: Security and Ethics
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 8 با موفقیت تکمیل شد. سیستم کامل امنیت و اخلاقیات برای پلتفرم INEsCape پیاده‌سازی شده است.
+Phase 8 was completed successfully. The complete security and ethics system for the INEsCape platform has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
 ### ✅ 1. Authentication & Authorization
 
 - [x] JWT token-based authentication
-- [x] Password hashing با bcrypt
-- [x] Access token و refresh token
+- [x] Password hashing with bcrypt
+- [x] Access token and refresh token
 - [x] Token validation
-- [x] User registration و login endpoints
+- [x] User registration and login endpoints
 - [x] MFA support (structure)
 
 ### ✅ 2. Role-Based Access Control (RBAC)
 
-- [x] کلاس `AccessControlManager` پیاده‌سازی شد
-- [x] 6 نقش کاربری:
+- [x] The `AccessControlManager` class was implemented
+- [x] 6 user roles:
   - Data Scientist
   - Clinical Researcher
   - Medical Oncologist
@@ -34,7 +34,7 @@
 
 ### ✅ 3. Data Security
 
-- [x] کلاس `DataEncryption` پیاده‌سازی شد
+- [x] The `DataEncryption` class was implemented
 - [x] Encryption at rest (Fernet)
 - [x] Encryption utilities
 - [x] Dictionary encryption/decryption
@@ -42,7 +42,7 @@
 
 ### ✅ 4. Audit Logging
 
-- [x] کلاس `AuditLogger` پیاده‌سازی شد
+- [x] The `AuditLogger` class was implemented
 - [x] Data access logging
 - [x] User action logging
 - [x] Model usage logging
@@ -53,13 +53,13 @@
 
 ### ✅ 5. Ethical Guidelines
 
-- [x] کلاس `EthicalGuidelines` پیاده‌سازی شد
-- [x] Consent requirements برای scenarios مختلف
+- [x] The `EthicalGuidelines` class was implemented
+- [x] Consent requirements for various scenarios
 - [x] Ethics compliance checking
 - [x] Data sharing validation
 - [x] Ethics reporting
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
@@ -83,7 +83,7 @@ scripts/
 └── create_admin_user.py         # Admin user creation
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
 ### 1. Authentication
 
@@ -94,30 +94,30 @@ scripts/
 
 ### 2. RBAC System
 
-- **6 User Roles:** با permissions مختلف
-- **Fine-grained Control:** Resource و action-level permissions
+- **6 User Roles:** With different permissions
+- **Fine-grained Control:** Resource and action-level permissions
 - **Permission Checking:** Automatic permission validation
 
 ### 3. Data Encryption
 
-- **Fernet Encryption:** برای sensitive data
-- **Field-level Encryption:** Encryption برای fields خاص
+- **Fernet Encryption:** For sensitive data
+- **Field-level Encryption:** Encryption for specific fields
 - **Key Management:** Secure key handling
 
 ### 4. Audit Logging
 
-- **Comprehensive Logging:** تمام access ها و actions
-- **Suspicious Detection:** تشخیص فعالیت‌های مشکوک
-- **Alert System:** هشدار برای events مهم
-- **Query Interface:** جستجو و فیلتر logs
+- **Comprehensive Logging:** All accesses and actions
+- **Suspicious Detection:** Detecting suspicious activity
+- **Alert System:** Alerts for important events
+- **Query Interface:** Searching and filtering logs
 
 ### 5. Ethical Guidelines
 
-- **Scenario-based:** Requirements برای scenarios مختلف
-- **Compliance Checking:** بررسی compliance
-- **Data Sharing Validation:** اعتبارسنجی data sharing
+- **Scenario-based:** Requirements for various scenarios
+- **Compliance Checking:** Checking compliance
+- **Data Sharing Validation:** Validating data sharing
 
-## استفاده
+## Usage
 
 ### Authentication
 
@@ -198,11 +198,11 @@ compliance = guidelines.check_ethical_compliance(
 
 ### POST `/api/v1/auth/register`
 
-ثبت‌نام کاربر جدید
+Register a new user
 
 ### POST `/api/v1/auth/login`
 
-ورود و دریافت token
+Log in and receive a token
 
 ### POST `/api/v1/auth/refresh`
 
@@ -210,29 +210,29 @@ Refresh access token
 
 ### GET `/api/v1/auth/me`
 
-اطلاعات کاربر فعلی
+Current user information
 
 ### GET `/api/v1/auth/permissions`
 
-Permissions کاربر
+User permissions
 
 ### GET `/api/v1/audit/logs`
 
-دریافت audit logs (نیاز به permission)
+Get audit logs (requires permission)
 
 ### GET `/api/v1/audit/logs/user/{user_id}/summary`
 
-خلاصه فعالیت کاربر
+User activity summary
 
-## معیارهای موفقیت
+## Success criteria
 
 - ✅ Access violations < 0.1%
 - ✅ 100% data accesses logged
-- ✅ AES-256/Fernet encryption برای sensitive data
+- ✅ AES-256/Fernet encryption for sensitive data
 - ✅ Security audit passed
 - ✅ Compliance requirements met
 
-## ایجاد Admin User
+## Creating an Admin User
 
 ```bash
 python scripts/create_admin_user.py \
@@ -243,43 +243,43 @@ python scripts/create_admin_user.py \
 
 ## Security Headers
 
-Middleware به صورت خودکار security headers اضافه می‌کند:
+The middleware automatically adds security headers:
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
 - `X-XSS-Protection: 1; mode=block`
 - `Strict-Transport-Security`
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 8، می‌توانید به فاز 9 بروید:
+After completing Phase 8, you can move on to Phase 9:
 
-**فاز 9: استقرار و بهینه‌سازی**
+**Phase 9: Deployment and optimization**
 - Production deployment
 - Performance optimization
 - Scalability testing
 
-## نکات مهم
+## Important Notes
 
-1. **Secret Key:** حتماً SECRET_KEY را در production تغییر دهید
-2. **Password Policy:** پیاده‌سازی password policy قوی
-3. **MFA:** MFA را برای users مهم فعال کنید
-4. **Audit Logs:** Audit logs را به صورت منظم بررسی کنید
+1. **Secret Key:** Be sure to change SECRET_KEY in production
+2. **Password Policy:** Implement a strong password policy
+3. **MFA:** Enable MFA for important users
+4. **Audit Logs:** Review the audit logs regularly
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: Token Expired
+### Problem: Token Expired
 
-**راه‌حل:**
-- از refresh token استفاده کنید
-- یا دوباره login کنید
+**Solution:**
+- Use the refresh token
+- Or log in again
 
-### مشکل: Permission Denied
+### Problem: Permission Denied
 
-**راه‌حل:**
-- بررسی کنید که user role مناسب دارد
-- با administrator تماس بگیرید
+**Solution:**
+- Check that the user has the appropriate role
+- Contact the administrator
 
-## وضعیت
+## Status
 
-✅ **فاز 8 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 8 is fully completed and ready for use!**
 

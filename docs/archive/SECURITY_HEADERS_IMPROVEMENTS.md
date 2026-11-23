@@ -1,89 +1,89 @@
 # Security Headers Improvements
 
-## ✅ پیاده‌سازی شده
+## ✅ Implemented
 
-### Security Headers اضافه شده
+### Security Headers added
 
 #### 1. X-Content-Type-Options
 - **Value:** `nosniff`
-- **Purpose:** جلوگیری از MIME type sniffing
-- **Impact:** جلوگیری از اجرای فایل‌های خطرناک به عنوان JavaScript
+- **Purpose:** Prevent MIME type sniffing
+- **Impact:** Prevents dangerous files from being executed as JavaScript
 
 #### 2. X-Frame-Options
 - **Value:** `DENY`
-- **Purpose:** جلوگیری از clickjacking attacks
-- **Impact:** جلوگیری از embed شدن صفحه در iframe
+- **Purpose:** Prevent clickjacking attacks
+- **Impact:** Prevents the page from being embedded in an iframe
 
 #### 3. X-XSS-Protection
 - **Value:** `1; mode=block`
-- **Purpose:** فعال‌سازی XSS protection در مرورگر
-- **Impact:** محافظت در برابر XSS attacks
+- **Purpose:** Enable XSS protection in the browser
+- **Impact:** Protection against XSS attacks
 
 #### 4. Content-Security-Policy (CSP)
 - **Development:** 
-  - Allow inline scripts/styles برای Swagger UI
+  - Allow inline scripts/styles for Swagger UI
   - Allow localhost connections
 - **Production:**
   - Strict policy
   - No inline scripts (except styles)
   - Upgrade insecure requests
-- **Impact:** جلوگیری از XSS, data injection, و دیگر attacks
+- **Impact:** Prevents XSS, data injection, and other attacks
 
 #### 5. Referrer-Policy
 - **Value:** `strict-origin-when-cross-origin`
-- **Purpose:** کنترل اطلاعات referrer
-- **Impact:** محافظت از privacy و جلوگیری از leak اطلاعات
+- **Purpose:** Control referrer information
+- **Impact:** Protects privacy and prevents information leaks
 
 #### 6. Permissions-Policy (Feature-Policy)
-- **Value:** تمام permissions غیرفعال
-- **Purpose:** کنترل دسترسی به browser features
-- **Impact:** جلوگیری از دسترسی غیرمجاز به camera, microphone, geolocation, etc.
+- **Value:** All permissions disabled
+- **Purpose:** Control access to browser features
+- **Impact:** Prevents unauthorized access to camera, microphone, geolocation, etc.
 
 #### 7. Cross-Origin Policies
 - **Cross-Origin-Embedder-Policy:** `require-corp`
 - **Cross-Origin-Opener-Policy:** `same-origin`
 - **Cross-Origin-Resource-Policy:** `same-origin`
-- **Impact:** محافظت در برابر cross-origin attacks
+- **Impact:** Protection against cross-origin attacks
 
 #### 8. X-Permitted-Cross-Domain-Policies
 - **Value:** `none`
-- **Purpose:** جلوگیری از cross-domain policy files
-- **Impact:** افزایش امنیت cross-origin requests
+- **Purpose:** Prevent cross-domain policy files
+- **Impact:** Increases the security of cross-origin requests
 
 #### 9. Strict-Transport-Security (HSTS)
 - **Value:** `max-age=31536000; includeSubDomains; preload`
-- **Environment:** فقط در production
-- **Purpose:** اجبار به استفاده از HTTPS
-- **Impact:** جلوگیری از man-in-the-middle attacks
+- **Environment:** Production only
+- **Purpose:** Enforce the use of HTTPS
+- **Impact:** Prevents man-in-the-middle attacks
 
-### Headers حذف شده
+### Headers removed
 
 #### 1. Server Header
-- **Action:** حذف شده
-- **Purpose:** مخفی کردن اطلاعات server
-- **Impact:** کاهش attack surface
+- **Action:** Removed
+- **Purpose:** Hide server information
+- **Impact:** Reduces the attack surface
 
 #### 2. X-Powered-By Header
-- **Action:** حذف شده
-- **Purpose:** مخفی کردن framework information
-- **Impact:** کاهش اطلاعات برای attackers
+- **Action:** Removed
+- **Purpose:** Hide framework information
+- **Impact:** Reduces information available to attackers
 
-## 📁 فایل‌های ایجاد/به‌روزرسانی شده
+## 📁 Files created/updated
 
 1. **app/core/security_headers.py** (new)
-   - کلاس `SecurityHeadersConfig` برای مدیریت security headers
-   - تابع `apply_security_headers()` برای اعمال headers
-   - پشتیبانی از environment-specific configurations
+   - The `SecurityHeadersConfig` class for managing security headers
+   - The `apply_security_headers()` function for applying headers
+   - Support for environment-specific configurations
 
 2. **app/middleware/security_middleware.py** (updated)
-   - استفاده از `SecurityHeadersConfig`
-   - اعمال خودکار headers به تمام responses
+   - Using `SecurityHeadersConfig`
+   - Automatically applying headers to all responses
 
 3. **tests/test_security_headers.py** (new)
-   - تست‌های جامع برای تمام security headers
-   - بررسی presence و correctness headers
+   - Comprehensive tests for all security headers
+   - Checking the presence and correctness of headers
 
-## 🧪 تست‌ها
+## 🧪 Tests
 
 ```bash
 # Run security headers tests
@@ -111,7 +111,7 @@ pytest tests/security/ -v
 
 ## 🔒 OWASP Compliance
 
-این پیاده‌سازی با **OWASP Security Headers** مطابقت دارد:
+This implementation complies with **OWASP Security Headers**:
 
 1. ✅ **A01:2021 – Broken Access Control**
    - X-Frame-Options prevents clickjacking
@@ -140,7 +140,7 @@ pytest tests/security/ -v
 
 ## 📝 Configuration
 
-Security headers به صورت خودکار بر اساس `ENVIRONMENT` تنظیم می‌شوند:
+Security headers are configured automatically based on `ENVIRONMENT`:
 
 ```python
 # Development
@@ -152,7 +152,7 @@ ENVIRONMENT=production  # Strict CSP + HSTS
 
 ## 🔍 Verification
 
-برای بررسی security headers:
+To check the security headers:
 
 ```bash
 # Using curl
@@ -164,7 +164,7 @@ curl -I http://localhost:8001/api/v1/health
 
 ## 📈 Security Score
 
-با این پیاده‌سازی، security score بهبود یافته است:
+With this implementation, the security score has improved:
 
 - **Before:** Basic security headers
 - **After:** Comprehensive OWASP-compliant headers

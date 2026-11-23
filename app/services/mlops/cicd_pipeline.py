@@ -1,6 +1,6 @@
 """
 CI/CD Pipeline for ML Models
-خط لوله CI/CD برای به‌روزرسانی منظم مدل‌ها
+CI/CD pipeline for regular model updates
 """
 import logging
 import os
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class PipelineStage(str, Enum):
-    """مراحل خط لوله CI/CD"""
+    """CI/CD pipeline stages"""
     DATA_COLLECTION = "data_collection"
     DATA_VALIDATION = "data_validation"
     MODEL_TRAINING = "model_training"
@@ -31,7 +31,7 @@ class PipelineStage(str, Enum):
 
 
 class PipelineStatus(str, Enum):
-    """وضعیت خط لوله"""
+    """Pipeline status"""
     PENDING = "pending"
     RUNNING = "running"
     SUCCESS = "success"
@@ -41,7 +41,7 @@ class PipelineStatus(str, Enum):
 
 @dataclass
 class PipelineResult:
-    """نتیجه اجرای خط لوله"""
+    """Pipeline execution result"""
     pipeline_id: str
     status: PipelineStatus
     stages: Dict[str, Dict]
@@ -53,7 +53,7 @@ class PipelineResult:
 
 
 class MLModelCICDPipeline:
-    """خط لوله CI/CD برای مدل‌های ML"""
+    """CI/CD pipeline for ML models"""
 
     def __init__(self):
         self.registry = ModelRegistry()
@@ -68,12 +68,12 @@ class MLModelCICDPipeline:
         retrain_threshold: Optional[float] = None
     ) -> PipelineResult:
         """
-        اجرای کامل خط لوله CI/CD
+        Run the full CI/CD pipeline
         
         Args:
-            model_type: نوع مدل (RandomForest, XGBoost, etc.)
-            trigger_reason: دلیل اجرا (scheduled, drift_detected, manual)
-            retrain_threshold: آستانه برای retraining (اگر None، از config استفاده می‌شود)
+            model_type: model type (RandomForest, XGBoost, etc.)
+            trigger_reason: reason for the run (scheduled, drift_detected, manual)
+            retrain_threshold: threshold for retraining (if None, config is used)
         """
         pipeline_id = f"pipeline_{model_type}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         start_time = datetime.now()
@@ -168,7 +168,7 @@ class MLModelCICDPipeline:
             )
 
     def _collect_training_data(self, model_type: str) -> Dict:
-        """مرحله 1: جمع‌آوری داده برای آموزش"""
+        """Stage 1: Collect data for training"""
         logger.info("Stage 1: Collecting training data")
         
         try:
@@ -193,7 +193,7 @@ class MLModelCICDPipeline:
             }
 
     def _validate_data(self, data_path: str) -> Dict:
-        """مرحله 2: اعتبارسنجی داده"""
+        """Stage 2: Validate the data"""
         logger.info("Stage 2: Validating data")
         
         try:
@@ -225,7 +225,7 @@ class MLModelCICDPipeline:
             }
 
     def _train_model(self, model_type: str, data_path: str) -> Dict:
-        """مرحله 3: آموزش مدل"""
+        """Stage 3: Train the model"""
         logger.info(f"Stage 3: Training {model_type} model")
         
         try:
@@ -251,7 +251,7 @@ class MLModelCICDPipeline:
             }
 
     def _validate_model(self, model_id: str) -> Dict:
-        """مرحله 4: اعتبارسنجی مدل"""
+        """Stage 4: Validate the model"""
         logger.info(f"Stage 4: Validating model {model_id}")
         
         try:
@@ -284,7 +284,7 @@ class MLModelCICDPipeline:
             }
 
     def _test_model(self, model_id: str) -> Dict:
-        """مرحله 5: تست مدل"""
+        """Stage 5: Test the model"""
         logger.info(f"Stage 5: Testing model {model_id}")
         
         try:
@@ -314,7 +314,7 @@ class MLModelCICDPipeline:
             }
 
     def _setup_ab_test(self, new_model_id: str, model_type: str) -> Dict:
-        """مرحله 6: راه‌اندازی A/B Testing"""
+        """Stage 6: Set up A/B Testing"""
         logger.info(f"Stage 6: Setting up A/B test for {new_model_id}")
         
         try:
@@ -358,7 +358,7 @@ class MLModelCICDPipeline:
             }
 
     def _deploy_model(self, model_id: str, metrics: Dict) -> Dict:
-        """مرحله 7: استقرار مدل"""
+        """Stage 7: Deploy the model"""
         logger.info(f"Stage 7: Deploying model {model_id}")
         
         try:
@@ -386,7 +386,7 @@ class MLModelCICDPipeline:
             }
 
     def _setup_monitoring(self, model_id: str) -> Dict:
-        """مرحله 8: راه‌اندازی نظارت"""
+        """Stage 8: Set up monitoring"""
         logger.info(f"Stage 8: Setting up monitoring for {model_id}")
         
         try:
@@ -408,7 +408,7 @@ class MLModelCICDPipeline:
 
     def check_retrain_conditions(self, model_id: str) -> Dict:
         """
-        بررسی شرایط retraining
+        Check the retraining conditions
         
         Returns:
             Dict with retrain_required flag and reasons
@@ -460,7 +460,7 @@ class MLModelCICDPipeline:
             }
 
     def get_pipeline_history(self, limit: int = 10) -> List[Dict]:
-        """دریافت تاریخچه خط لوله"""
+        """Get the pipeline history"""
         return [
             {
                 "pipeline_id": p.pipeline_id,

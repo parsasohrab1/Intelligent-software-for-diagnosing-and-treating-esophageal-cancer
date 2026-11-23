@@ -1,60 +1,60 @@
-# تکمیل فاز 4: یکپارچه‌سازی و پردازش داده
+# Phase 4 Completion: Data Integration and Processing
 
-**تاریخ تکمیل:** 2024-12-19  
-**وضعیت:** ✅ تکمیل شده
+**Completion date:** 2024-12-19
+**Status:** ✅ Completed
 
-## خلاصه
+## Summary
 
-فاز 4 با موفقیت تکمیل شد. سیستم یکپارچه‌سازی و پردازش داده برای آماده‌سازی داده‌ها برای یادگیری ماشین پیاده‌سازی شده است.
+Phase 4 was completed successfully. The data integration and processing system for preparing data for machine learning has been implemented.
 
-## کارهای انجام شده
+## Work completed
 
 ### ✅ 1. Hybrid Data Integration
 
-- [x] کلاس `HybridDataIntegrator` پیاده‌سازی شد
-- [x] Statistical matching بین synthetic و real data
+- [x] The `HybridDataIntegrator` class was implemented
+- [x] Statistical matching between synthetic and real data
 - [x] Data fusion algorithms (concatenate, weighted, matched)
-- [x] Quality metrics برای hybrid datasets
-- [x] Bias detection و correction
-- [x] Cross-validation بین synthetic و real data
+- [x] Quality metrics for hybrid datasets
+- [x] Bias detection and correction
+- [x] Cross-validation between synthetic and real data
 
 ### ✅ 2. Feature Engineering
 
-- [x] کلاس `FeatureEngineer` پیاده‌سازی شد
-- [x] استخراج features از multi-modal data:
+- [x] The `FeatureEngineer` class was implemented
+- [x] Extracting features from multi-modal data:
   - Patient demographics
   - Clinical data
   - Genomic data (mutations, CNV, expression)
   - Lab results
-- [x] ایجاد derived features
-- [x] Normalization و standardization
+- [x] Creating derived features
+- [x] Normalization and standardization
 - [x] Handling missing values
 - [x] Feature selection
 
 ### ✅ 3. Data Augmentation
 
-- [x] کلاس `DataAugmenter` پیاده‌سازی شد
-- [x] Augmentation با synthetic data
-- [x] SMOTE و ADASYN
+- [x] The `DataAugmenter` class was implemented
+- [x] Augmentation with synthetic data
+- [x] SMOTE and ADASYN
 - [x] Combined methods (SMOTETomek, SMOTEENN)
 - [x] Validation augmentation effectiveness
 
 ### ✅ 4. Data Warehouse
 
-- [x] کلاس `DataWarehouse` پیاده‌سازی شد
-- [x] طراحی schema برای data warehouse
+- [x] The `DataWarehouse` class was implemented
+- [x] Schema design for the data warehouse
 - [x] Fact tables (patients, clinical events, features)
 - [x] Dimension tables (features)
 - [x] OLAP queries
 - [x] Feature statistics
 
-## ساختار فایل‌های ایجاد شده
+## Structure of the created files
 
 ```
 app/
 ├── services/
 │   ├── data_integration/
-│   │   └── hybrid_integrator.py    # یکپارچه‌سازی
+│   │   └── hybrid_integrator.py    # Integration
 │   ├── feature_engineering.py      # Feature engineering
 │   ├── data_augmentation.py        # Data augmentation
 │   └── data_warehouse.py           # Data warehouse
@@ -64,41 +64,41 @@ scripts/
 └── integrate_data.py                # CLI script
 ```
 
-## ویژگی‌های کلیدی
+## Key features
 
-### 1. یکپارچه‌سازی پیشرفته
+### 1. Advanced integration
 
-- **Statistical Matching:** مقایسه آماری بین synthetic و real data
+- **Statistical Matching:** Statistical comparison between synthetic and real data
 - **Multiple Fusion Methods:** concatenate, weighted, matched
-- **Bias Detection:** شناسایی bias در داده‌های یکپارچه شده
-- **Cross-validation:** اعتبارسنجی بین datasets
+- **Bias Detection:** Identifying bias in the integrated data
+- **Cross-validation:** Validation between datasets
 
-### 2. Feature Engineering جامع
+### 2. Comprehensive Feature Engineering
 
-- **Multi-modal Features:** از تمام منابع داده
-- **Derived Features:** ایجاد features جدید از features موجود
-- **Normalization:** Standardization و MinMax scaling
-- **Feature Selection:** انتخاب بهترین features
+- **Multi-modal Features:** From all data sources
+- **Derived Features:** Creating new features from existing features
+- **Normalization:** Standardization and MinMax scaling
+- **Feature Selection:** Selecting the best features
 
 ### 3. Augmentation Methods
 
-- **Synthetic Augmentation:** استفاده از داده‌های سنتتیک
+- **Synthetic Augmentation:** Using synthetic data
 - **SMOTE:** Synthetic Minority Over-sampling Technique
 - **ADASYN:** Adaptive Synthetic Sampling
-- **Combined Methods:** ترکیب over-sampling و under-sampling
+- **Combined Methods:** Combining over-sampling and under-sampling
 
 ### 4. Data Warehouse
 
-- **Star Schema:** Fact و dimension tables
-- **OLAP Queries:** پرس‌وجوهای تحلیلی
-- **Feature Statistics:** آمار features
+- **Star Schema:** Fact and dimension tables
+- **OLAP Queries:** Analytical queries
+- **Feature Statistics:** Feature statistics
 
-## استفاده
+## Usage
 
-### از طریق API
+### Via the API
 
 ```bash
-# یکپارچه‌سازی داده
+# Data integration
 curl -X POST "http://localhost:8000/api/v1/data-integration/integrate" \
   -H "Content-Type: application/json" \
   -d '{
@@ -127,24 +127,24 @@ curl -X POST "http://localhost:8000/api/v1/data-integration/augment" \
   }'
 ```
 
-### از طریق Command Line
+### Via Command Line
 
 ```bash
-# یکپارچه‌سازی
+# Integration
 python scripts/integrate_data.py \
   --synthetic synthetic_data/patients.csv \
   --real collected_data/tcga/patients.csv \
   --output integrated_data.csv \
   --fusion-method concatenate
 
-# با Feature Engineering
+# With Feature Engineering
 python scripts/integrate_data.py \
   --synthetic synthetic_data/patients.csv \
   --real collected_data/tcga/patients.csv \
   --output integrated_data.csv \
   --engineer-features
 
-# با Augmentation
+# With Augmentation
 python scripts/integrate_data.py \
   --synthetic synthetic_data/patients.csv \
   --real collected_data/tcga/patients.csv \
@@ -152,7 +152,7 @@ python scripts/integrate_data.py \
   --augment
 ```
 
-### از طریق Python Code
+### Via Python Code
 
 ```python
 from app.services.data_integration.hybrid_integrator import HybridDataIntegrator
@@ -179,7 +179,7 @@ augmented_data = augmenter.augment_with_synthetic(
 
 ### POST `/api/v1/data-integration/integrate`
 
-یکپارچه‌سازی synthetic و real data
+Integrate synthetic and real data
 
 **Request Body:**
 ```json
@@ -210,30 +210,30 @@ augmented_data = augmenter.augment_with_synthetic(
 
 ### POST `/api/v1/data-integration/engineer-features`
 
-Feature engineering از multi-modal data
+Feature engineering from multi-modal data
 
 ### POST `/api/v1/data-integration/augment`
 
-Augment کردن داده با synthetic samples
+Augment data with synthetic samples
 
 ### POST `/api/v1/data-integration/warehouse/load`
 
-بارگذاری داده در warehouse
+Load data into the warehouse
 
 ### GET `/api/v1/data-integration/warehouse/query`
 
-پرس‌وجو از warehouse
+Query the warehouse
 
-## معیارهای موفقیت
+## Success criteria
 
-- ✅ Correlation ≥ 0.8 بین synthetic و real data
-- ✅ Feature extraction < 30 دقیقه per dataset
-- ✅ Augmentation بهبود performance ≥ 5%
-- ✅ Data warehouse queries < 5 ثانیه
+- ✅ Correlation ≥ 0.8 between synthetic and real data
+- ✅ Feature extraction < 30 minutes per dataset
+- ✅ Augmentation improves performance ≥ 5%
+- ✅ Data warehouse queries < 5 seconds
 
-## مثال خروجی
+## Example output
 
-پس از یکپارچه‌سازی:
+After integration:
 
 ```
 Loading data...
@@ -254,40 +254,40 @@ Engineered 45 features
 ✅ Integration complete!
 ```
 
-## مراحل بعدی
+## Next steps
 
-پس از تکمیل فاز 4، می‌توانید به فاز 5 بروید:
+After completing Phase 4, you can move on to Phase 5:
 
-**فاز 5: مدل‌های یادگیری ماشین**
-- آموزش مدل‌های ML
+**Phase 5: Machine learning models**
+- Training ML models
 - Transfer learning
 - Model validation
 - Explainable AI
 
-## نکات مهم
+## Important Notes
 
-1. **Feature Engineering:** همیشه features را normalize کنید
-2. **Augmentation:** روش مناسب را بر اساس داده انتخاب کنید
-3. **Data Warehouse:** برای datasets بزرگ استفاده کنید
-4. **Quality Metrics:** همیشه quality metrics را بررسی کنید
+1. **Feature Engineering:** Always normalize the features
+2. **Augmentation:** Choose the appropriate method based on the data
+3. **Data Warehouse:** Use it for large datasets
+4. **Quality Metrics:** Always check the quality metrics
 
-## مشکلات احتمالی و راه‌حل
+## Possible problems and solutions
 
-### مشکل: Memory Error برای datasets بزرگ
+### Problem: Memory Error for large datasets
 
-**راه‌حل:**
-- داده‌ها را به batches تقسیم کنید
-- از data warehouse استفاده کنید
-- فقط features ضروری را استخراج کنید
+**Solution:**
+- Split the data into batches
+- Use the data warehouse
+- Extract only the essential features
 
-### مشکل: Feature Engineering کند است
+### Problem: Feature Engineering is slow
 
-**راه‌حل:**
-- از parallel processing استفاده کنید
-- فقط features مهم را استخراج کنید
-- Cache کردن results
+**Solution:**
+- Use parallel processing
+- Extract only the important features
+- Cache the results
 
-## وضعیت
+## Status
 
-✅ **فاز 4 به طور کامل تکمیل شد و آماده استفاده است!**
+✅ **Phase 4 is fully completed and ready for use!**
 

@@ -1,6 +1,6 @@
 """
 Radiomics Feature Extraction
-استخراج ویژگی‌های رادیومیکس از تصاویر پزشکی
+Extracting radiomics features from medical images
 """
 import logging
 import numpy as np
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class RadiomicsExtractor:
-    """استخراج ویژگی‌های رادیومیکس از تصاویر"""
+    """Extract radiomics features from images"""
 
     def __init__(self):
         self.feature_categories = [
@@ -31,15 +31,15 @@ class RadiomicsExtractor:
         modality: str = "CT"
     ) -> Dict[str, Any]:
         """
-        استخراج ویژگی‌های رادیومیکس از تصویر
+        Extract radiomics features from an image
         
         Args:
-            image: تصویر ورودی
-            mask: ماسک ROI (اختیاری)
-            modality: نوع تصویربرداری
+            image: input image
+            mask: ROI mask (optional)
+            modality: imaging type
             
         Returns:
-            ویژگی‌های رادیومیکس
+            Radiomics features
         """
         try:
             features = {
@@ -84,7 +84,7 @@ class RadiomicsExtractor:
             }
 
     def _preprocess_image(self, image: np.ndarray, modality: str) -> np.ndarray:
-        """پیش‌پردازش تصویر"""
+        """Image preprocessing"""
         # Convert to grayscale if needed
         if len(image.shape) == 3:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -97,7 +97,7 @@ class RadiomicsExtractor:
         return image.astype(np.uint8)
 
     def _create_default_mask(self, image: np.ndarray) -> np.ndarray:
-        """ایجاد ماسک پیش‌فرض (کل تصویر)"""
+        """Create a default mask (the entire image)"""
         return np.ones_like(image, dtype=np.uint8)
 
     def _extract_first_order_features(
@@ -105,7 +105,7 @@ class RadiomicsExtractor:
         image: np.ndarray,
         mask: np.ndarray
     ) -> Dict[str, float]:
-        """استخراج ویژگی‌های مرتبه اول"""
+        """Extract first-order features"""
         try:
             roi = image[mask > 0]
             
@@ -140,7 +140,7 @@ class RadiomicsExtractor:
         image: np.ndarray,
         mask: np.ndarray
     ) -> Dict[str, float]:
-        """استخراج ویژگی‌های شکل"""
+        """Extract shape features"""
         try:
             # Find contours
             contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -177,7 +177,7 @@ class RadiomicsExtractor:
         image: np.ndarray,
         mask: np.ndarray
     ) -> Dict[str, float]:
-        """استخراج ویژگی‌های بافت"""
+        """Extract texture features"""
         try:
             roi = image[mask > 0]
             
@@ -212,7 +212,7 @@ class RadiomicsExtractor:
         image: np.ndarray,
         mask: np.ndarray
     ) -> Dict[str, float]:
-        """استخراج ویژگی‌های موجک"""
+        """Extract wavelet features"""
         try:
             # Simplified wavelet features
             # In production, use pywavelets or similar library
@@ -246,7 +246,7 @@ class RadiomicsExtractor:
         image: np.ndarray,
         mask: np.ndarray
     ) -> Dict[str, float]:
-        """استخراج ویژگی‌های گرادیان"""
+        """Extract gradient features"""
         try:
             roi = image[mask > 0]
             
@@ -273,7 +273,7 @@ class RadiomicsExtractor:
             return {}
 
     def _calculate_glcm(self, image: np.ndarray, mask: np.ndarray, distance: int = 1) -> np.ndarray:
-        """محاسبه GLCM (simplified)"""
+        """Compute the GLCM (simplified)"""
         try:
             # Simplified GLCM calculation
             levels = 256
@@ -298,7 +298,7 @@ class RadiomicsExtractor:
             return np.zeros((256, 256))
 
     def _glcm_contrast(self, glcm: np.ndarray) -> float:
-        """محاسبه contrast از GLCM"""
+        """Compute contrast from the GLCM"""
         try:
             contrast = 0.0
             for i in range(glcm.shape[0]):
@@ -309,7 +309,7 @@ class RadiomicsExtractor:
             return 0.0
 
     def _glcm_dissimilarity(self, glcm: np.ndarray) -> float:
-        """محاسبه dissimilarity از GLCM"""
+        """Compute dissimilarity from the GLCM"""
         try:
             dissimilarity = 0.0
             for i in range(glcm.shape[0]):
@@ -320,7 +320,7 @@ class RadiomicsExtractor:
             return 0.0
 
     def _glcm_homogeneity(self, glcm: np.ndarray) -> float:
-        """محاسبه homogeneity از GLCM"""
+        """Compute homogeneity from the GLCM"""
         try:
             homogeneity = 0.0
             for i in range(glcm.shape[0]):
@@ -331,14 +331,14 @@ class RadiomicsExtractor:
             return 0.0
 
     def _glcm_energy(self, glcm: np.ndarray) -> float:
-        """محاسبه energy از GLCM"""
+        """Compute energy from the GLCM"""
         try:
             return float(np.sqrt(np.sum(glcm ** 2)))
         except:
             return 0.0
 
     def _glcm_correlation(self, glcm: np.ndarray) -> float:
-        """محاسبه correlation از GLCM"""
+        """Compute correlation from the GLCM"""
         try:
             mean_i = np.sum([i * np.sum(glcm[i, :]) for i in range(glcm.shape[0])])
             mean_j = np.sum([j * np.sum(glcm[:, j]) for j in range(glcm.shape[1])])
@@ -359,7 +359,7 @@ class RadiomicsExtractor:
             return 0.0
 
     def _skewness(self, data: np.ndarray) -> float:
-        """محاسبه skewness"""
+        """Compute skewness"""
         try:
             mean = np.mean(data)
             std = np.std(data)
@@ -370,7 +370,7 @@ class RadiomicsExtractor:
             return 0.0
 
     def _kurtosis(self, data: np.ndarray) -> float:
-        """محاسبه kurtosis"""
+        """Compute kurtosis"""
         try:
             mean = np.mean(data)
             std = np.std(data)
@@ -381,7 +381,7 @@ class RadiomicsExtractor:
             return 0.0
 
     def _entropy(self, data: np.ndarray) -> float:
-        """محاسبه entropy"""
+        """Compute entropy"""
         try:
             hist, _ = np.histogram(data, bins=256)
             hist = hist[hist > 0]

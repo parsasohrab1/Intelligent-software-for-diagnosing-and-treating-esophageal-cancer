@@ -1,6 +1,6 @@
 """
 Validation Documentation System
-برای مستندسازی فرآیندهای اعتبارسنجی و تست
+For documenting validation and testing processes
 """
 from typing import Dict, Optional, List
 from datetime import datetime, date
@@ -12,7 +12,7 @@ from app.core.database import Base
 
 
 class ValidationType(str, Enum):
-    """انواع اعتبارسنجی"""
+    """Validation types"""
     SOFTWARE_VALIDATION = "software_validation"
     CLINICAL_VALIDATION = "clinical_validation"
     PERFORMANCE_VALIDATION = "performance_validation"
@@ -23,7 +23,7 @@ class ValidationType(str, Enum):
 
 
 class ValidationStatus(str, Enum):
-    """وضعیت اعتبارسنجی"""
+    """Validation status"""
     PLANNED = "planned"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
@@ -32,18 +32,18 @@ class ValidationStatus(str, Enum):
 
 
 class ValidationProtocol(Base):
-    """پروتکل اعتبارسنجی"""
+    """Validation protocol"""
     __tablename__ = "validation_protocols"
 
     protocol_id = Column(String(50), primary_key=True)
     validation_type = Column(SQLEnum(ValidationType), nullable=False)
     title = Column(String(200), nullable=False)
     version = Column(String(20), nullable=False, default="1.0")
-    objective = Column(Text, nullable=True)  # هدف اعتبارسنجی
-    scope = Column(Text, nullable=True)  # محدوده
-    acceptance_criteria = Column(Text, nullable=True)  # معیارهای پذیرش
-    test_environment = Column(Text, nullable=True)  # محیط تست
-    test_data_description = Column(Text, nullable=True)  # توضیحات داده تست
+    objective = Column(Text, nullable=True)  # validation objective
+    scope = Column(Text, nullable=True)  # scope
+    acceptance_criteria = Column(Text, nullable=True)  # acceptance criteria
+    test_environment = Column(Text, nullable=True)  # test environment
+    test_data_description = Column(Text, nullable=True)  # test data description
     status = Column(SQLEnum(ValidationStatus), nullable=False, default=ValidationStatus.PLANNED)
     planned_start_date = Column(Date, nullable=True)
     planned_end_date = Column(Date, nullable=True)
@@ -61,17 +61,17 @@ class ValidationProtocol(Base):
 
 
 class ValidationTestCase(Base):
-    """مورد تست اعتبارسنجی"""
+    """Validation test case"""
     __tablename__ = "validation_test_cases"
 
     test_case_id = Column(String(50), primary_key=True)
     protocol_id = Column(String(50), ForeignKey("validation_protocols.protocol_id"), nullable=False)
-    test_case_number = Column(String(20), nullable=False)  # شماره تست
+    test_case_number = Column(String(20), nullable=False)  # test number
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
-    preconditions = Column(Text, nullable=True)  # پیش‌شرط‌ها
-    test_steps = Column(Text, nullable=True)  # مراحل تست
-    expected_result = Column(Text, nullable=True)  # نتیجه مورد انتظار
+    preconditions = Column(Text, nullable=True)  # preconditions
+    test_steps = Column(Text, nullable=True)  # test steps
+    expected_result = Column(Text, nullable=True)  # expected result
     priority = Column(String(20), nullable=True)  # High, Medium, Low
     is_required = Column(Boolean, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -83,7 +83,7 @@ class ValidationTestCase(Base):
 
 
 class ValidationExecution(Base):
-    """اجرای تست اعتبارسنجی"""
+    """Validation test execution"""
     __tablename__ = "validation_executions"
 
     execution_id = Column(String(50), primary_key=True)
@@ -92,9 +92,9 @@ class ValidationExecution(Base):
     execution_date = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     executed_by = Column(String(100), nullable=True)
     status = Column(String(20), nullable=False)  # Pass, Fail, Blocked, Skipped
-    actual_result = Column(Text, nullable=True)  # نتیجه واقعی
-    deviation = Column(Text, nullable=True)  # انحراف از انتظار
-    screenshots = Column(Text, nullable=True)  # مسیر تصاویر
+    actual_result = Column(Text, nullable=True)  # actual result
+    deviation = Column(Text, nullable=True)  # deviation from expectation
+    screenshots = Column(Text, nullable=True)  # screenshot paths
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
@@ -103,23 +103,23 @@ class ValidationExecution(Base):
 
 
 class ValidationResult(Base):
-    """نتیجه اعتبارسنجی"""
+    """Validation result"""
     __tablename__ = "validation_results"
 
     result_id = Column(String(50), primary_key=True)
     protocol_id = Column(String(50), ForeignKey("validation_protocols.protocol_id"), nullable=False)
     overall_status = Column(String(20), nullable=False)  # Pass, Fail, Conditional Pass
-    summary = Column(Text, nullable=True)  # خلاصه نتایج
+    summary = Column(Text, nullable=True)  # results summary
     total_test_cases = Column(Integer, default=0)
     passed_test_cases = Column(Integer, default=0)
     failed_test_cases = Column(Integer, default=0)
     blocked_test_cases = Column(Integer, default=0)
-    pass_rate = Column(Float, nullable=True)  # درصد موفقیت
-    deviations = Column(Text, nullable=True)  # انحرافات
-    recommendations = Column(Text, nullable=True)  # توصیه‌ها
+    pass_rate = Column(Float, nullable=True)  # success percentage
+    deviations = Column(Text, nullable=True)  # deviations
+    recommendations = Column(Text, nullable=True)  # recommendations
     approved_by = Column(String(100), nullable=True)
     approval_date = Column(Date, nullable=True)
-    report_path = Column(String(500), nullable=True)  # مسیر گزارش
+    report_path = Column(String(500), nullable=True)  # report path
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
@@ -128,7 +128,7 @@ class ValidationResult(Base):
 
 
 class ValidationDocumentation:
-    """سیستم مستندسازی اعتبارسنجی"""
+    """Validation documentation system"""
 
     def __init__(self, db: Session):
         self.db = db
@@ -141,7 +141,7 @@ class ValidationDocumentation:
         scope: Optional[str] = None,
         acceptance_criteria: Optional[str] = None
     ) -> ValidationProtocol:
-        """ایجاد پروتکل اعتبارسنجی"""
+        """Create a validation protocol"""
         protocol_id = f"VAL_{validation_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         
         protocol = ValidationProtocol(
@@ -168,7 +168,7 @@ class ValidationDocumentation:
         description: Optional[str] = None,
         expected_result: Optional[str] = None
     ) -> ValidationTestCase:
-        """افزودن مورد تست"""
+        """Add a test case"""
         test_case_id = f"{protocol_id}_TC_{test_case_number}"
         
         test_case = ValidationTestCase(
@@ -193,7 +193,7 @@ class ValidationDocumentation:
         actual_result: Optional[str] = None,
         executed_by: Optional[str] = None
     ) -> ValidationExecution:
-        """اجرای مورد تست"""
+        """Execute a test case"""
         test_case = self.db.query(ValidationTestCase).filter(
             ValidationTestCase.test_case_id == test_case_id
         ).first()
@@ -223,7 +223,7 @@ class ValidationDocumentation:
         protocol_id: str,
         approved_by: Optional[str] = None
     ) -> ValidationResult:
-        """تولید نتیجه اعتبارسنجی"""
+        """Generate the validation result"""
         # Get all test cases for protocol
         test_cases = self.db.query(ValidationTestCase).filter(
             ValidationTestCase.protocol_id == protocol_id
@@ -280,7 +280,7 @@ class ValidationDocumentation:
         return result
 
     def get_protocol_summary(self, protocol_id: str) -> Dict:
-        """خلاصه پروتکل اعتبارسنجی"""
+        """Validation protocol summary"""
         protocol = self.db.query(ValidationProtocol).filter(
             ValidationProtocol.protocol_id == protocol_id
         ).first()

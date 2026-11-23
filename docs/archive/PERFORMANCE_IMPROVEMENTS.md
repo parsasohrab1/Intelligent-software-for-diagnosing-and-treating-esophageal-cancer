@@ -1,19 +1,19 @@
-# بهبود Performance - INEsCape
+# Performance Improvements - INEsCape
 
-**تاریخ شروع:** 2024-12-02  
-**وضعیت:** ✅ در حال پیشرفت
+**Start date:** 2024-12-02
+**Status:** ✅ In progress
 
-## ✅ کارهای انجام شده
+## ✅ Work Done
 
 ### 1. Caching Implementation
 
-#### CacheManager بهبود یافته
+#### Improved CacheManager
 - ✅ Redis-based caching
 - ✅ TTL support
 - ✅ Pattern-based cache invalidation
 - ✅ Key generation with MD5 hashing
 
-#### Caching در Endpoints
+#### Caching in Endpoints
 - ✅ **Patients API:**
   - List patients (5 min cache)
   - Get patient by ID (10 min cache)
@@ -47,7 +47,7 @@
 - ✅ X-Process-Time header
 - ✅ MongoDB storage for metrics
 
-### 4. فایل‌های ایجاد/بهبود یافته
+### 4. Created/improved files
 
 **New Files:**
 - ✅ `app/core/query_cache.py` - Query caching utilities
@@ -133,5 +133,5 @@ cache_manager.delete("specific_key")        # Clear specific key
 
 ---
 
-**آخرین به‌روزرسانی:** 2024-12-02
+**Last updated:** 2024-12-02
 

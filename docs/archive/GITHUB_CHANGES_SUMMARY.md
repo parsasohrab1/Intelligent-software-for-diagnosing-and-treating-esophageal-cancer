@@ -1,21 +1,21 @@
-# خلاصه تغییرات در GitHub
+# Summary of Changes on GitHub
 
 ## 📊 Commit Details
 
 **Commit Hash:** `737a23c`  
 **Message:** `feat: Add staging environment setup, testing infrastructure, and development tools`
 
-**تاریخ:** 2024-12-02  
+**Date:** 2024-12-02
 **Branch:** `main`
 
-## 📈 آمار تغییرات
+## 📈 Change statistics
 
-- **187 فایل** تغییر یافت
-- **23,551 خط** اضافه شد (+)
-- **1,733 خط** حذف شد (-)
-- **Net Change:** +21,818 خط
+- **187 files** changed
+- **23,551 lines** added (+)
+- **1,733 lines** removed (-)
+- **Net Change:** +21,818 lines
 
-## 📁 دسته‌بندی فایل‌های جدید
+## 📁 Categorization of new files
 
 ### 🚀 Staging Environment
 - `docker-compose.staging.yml` - Staging Docker Compose configuration
@@ -73,43 +73,43 @@
 ### ⚙️ CI/CD
 - `.github/workflows/ci.yml` - GitHub Actions CI
 
-## 🔍 تغییرات کلیدی
+## 🔍 Key changes
 
 ### 1. Staging Environment
-- ✅ محیط staging کامل با isolation
-- ✅ Deployment scripts برای Windows و Linux
-- ✅ Configuration جداگانه
+- ✅ Complete staging environment with isolation
+- ✅ Deployment scripts for Windows and Linux
+- ✅ Separate configuration
 
 ### 2. Testing
 - ✅ Fix TensorFlow import issues
 - ✅ Fix OpenAPI schema tests
-- ✅ بهبود test coverage
-- ✅ مستندات کامل testing
+- ✅ Improved test coverage
+- ✅ Complete testing documentation
 
 ### 3. Development Tools
-- ✅ Setup scripts خودکار
+- ✅ Automated setup scripts
 - ✅ Quick start guides
 - ✅ Development documentation
 
 ### 4. Code Quality
 - ✅ Fix import errors
-- ✅ بهبود error handling
+- ✅ Improved error handling
 - ✅ Code organization
 
-## 🔗 لینک‌های مفید
+## 🔗 Useful links
 
 - **Repository:** https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer
 - **Commit:** https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer/commit/737a23c
 - **Commits:** https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer/commits/main
 
-## ✅ وضعیت
+## ✅ Status
 
-- ✅ Commit موفق
-- ✅ Push به remote انجام شد
-- ✅ تمام فایل‌ها sync شدند
-- ✅ Repository به‌روز است
+- ✅ Commit successful
+- ✅ Push to remote done
+- ✅ All files synced
+- ✅ The repository is up to date
 
 ---
 
-**برای مشاهده جزئیات:** باز کردن commit در GitHub
+**To see the details:** Open the commit on GitHub
 
