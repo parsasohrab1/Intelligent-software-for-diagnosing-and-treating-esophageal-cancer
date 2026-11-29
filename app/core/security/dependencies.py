@@ -210,12 +210,14 @@ def check_patient_access(
     
     if not can_access:
         # Log unauthorized access attempt
-        audit_logger.log_security_event(
-            event_type="unauthorized_patient_access",
-            severity="high",
-            description=f"User {current_user.username} attempted to access patient {patient_id} without permission",
-            user_id=current_user.user_id
-        )
+        logger = get_audit_logger()
+        if logger:
+            logger.log_security_event(
+                event_type="unauthorized_patient_access",
+                severity="high",
+                description=f"User {current_user.username} attempted to access patient {patient_id} without permission",
+                user_id=current_user.user_id
+            )
         
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

@@ -814,14 +814,14 @@ async def explain_prediction(
         if not model_info:
             raise HTTPException(status_code=404, detail="Model not found")
 
-        # Load model and explain
-        # ... (similar to predict endpoint)
+        # Loading the model and building the feature frame is not implemented yet.
+        raise HTTPException(
+            status_code=501,
+            detail="SHAP explanation for a registered model is not implemented yet",
+        )
 
-        explainer = ExplainableAI()
-        explanation = explainer.explain_prediction(model.model, feature_df)
-
-        return explanation
-
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Error explaining prediction: {str(e)}"
@@ -838,14 +838,14 @@ async def get_explanation_report(model_id: str):
         if not model_info:
             raise HTTPException(status_code=404, detail="Model not found")
 
-        # Load model and generate report
-        # ... (load model logic)
+        # Loading the model and a background sample is not implemented yet.
+        raise HTTPException(
+            status_code=501,
+            detail="Explanation report for a registered model is not implemented yet",
+        )
 
-        explainer = ExplainableAI()
-        report = explainer.generate_explanation_report(model.model, X_sample)
-
-        return report
-
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Error generating report: {str(e)}"

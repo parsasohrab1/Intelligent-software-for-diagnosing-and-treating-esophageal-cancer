@@ -67,7 +67,10 @@ async def collect_metrics(current_user: dict = Depends(get_current_user)):
     if user_role != Role.SYSTEM_ADMINISTRATOR:
         raise HTTPException(status_code=403, detail="Admin access required")
 
-    metrics = system_monitor.collect_metrics()
+    monitor = get_system_monitor()
+    if not monitor:
+        raise HTTPException(status_code=503, detail="System monitoring unavailable")
+    metrics = monitor.collect_metrics()
     return metrics
 
 
