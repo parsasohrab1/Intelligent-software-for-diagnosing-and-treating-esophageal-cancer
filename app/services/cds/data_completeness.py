@@ -138,7 +138,13 @@ def validate_patient_data(patient_data: Dict[str, Any]) -> Dict[str, Any]:
                     )
             except (TypeError, ValueError):
                 missing_recommended.append("bmi")
-                _add_warning(warnings, "bmi", "warning", recommended_fields["bmi"][0], recommended_fields["bmi"][1])
+                _add_warning(
+                    warnings,
+                    "bmi",
+                    "warning",
+                    recommended_fields["bmi"][0],
+                    recommended_fields["bmi"][1],
+                )
 
     total_checks = 2 + len(recommended_fields)
     passed = total_checks - len(missing_required) - len(missing_recommended)
@@ -249,7 +255,9 @@ def validate_cancer_data(cancer_data: Optional[Dict[str, Any]]) -> Dict[str, Any
         "missing_required": missing_required,
         "missing_recommended": missing_recommended,
         "warnings": warnings,
-        "clinical_guidance": _clinical_guidance(is_complete, missing_required, missing_recommended, context="treatment"),
+        "clinical_guidance": _clinical_guidance(
+            is_complete, missing_required, missing_recommended, context="treatment"
+        ),
     }
 
 
@@ -263,7 +271,9 @@ def validate_cds_inputs(
     context: 'risk_prediction' | 'treatment' | 'full'
     """
     patient_validation = validate_patient_data(patient_data)
-    cancer_validation = validate_cancer_data(cancer_data) if context in ("treatment", "full") else None
+    cancer_validation = (
+        validate_cancer_data(cancer_data) if context in ("treatment", "full") else None
+    )
 
     all_warnings = list(patient_validation["warnings"])
     if cancer_validation:

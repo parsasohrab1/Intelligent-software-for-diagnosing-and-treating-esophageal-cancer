@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 class ModelStatus(str, Enum):
     """Model status"""
+
     DEVELOPMENT = "development"
     STAGING = "staging"
     PRODUCTION = "production"
@@ -25,6 +26,7 @@ class ModelStatus(str, Enum):
 @dataclass
 class ModelVersion:
     """Model version"""
+
     version_id: str
     model_id: str
     version_number: str  # Semantic versioning: major.minor.patch
@@ -51,11 +53,11 @@ class ModelVersioning:
         metrics: Dict,
         version_number: Optional[str] = None,
         parent_version: Optional[str] = None,
-        changelog: Optional[str] = None
+        changelog: Optional[str] = None,
     ) -> ModelVersion:
         """
         Create a new version of a model
-        
+
         Args:
             model_id: model ID
             model_path: model file path
@@ -63,7 +65,7 @@ class ModelVersioning:
             version_number: version number (if None, generated automatically)
             parent_version: parent version
             changelog: changes
-            
+
         Returns:
             ModelVersion object
         """
@@ -82,9 +84,9 @@ class ModelVersioning:
                     version_number = "1.0.0"
             else:
                 version_number = "1.0.0"
-        
+
         version_id = f"{model_id}_v{version_number}"
-        
+
         version = ModelVersion(
             version_id=version_id,
             model_id=model_id,
@@ -95,16 +97,16 @@ class ModelVersioning:
             deployed_at=None,
             status=ModelStatus.DEVELOPMENT,
             parent_version=parent_version,
-            changelog=changelog
+            changelog=changelog,
         )
-        
+
         # Store version
         if model_id not in self.versions:
             self.versions[model_id] = []
         self.versions[model_id].append(version)
-        
+
         logger.info(f"Created version {version_number} for model {model_id}")
-        
+
         return version
 
     def get_versions(self, model_id: str) -> List[ModelVersion]:
@@ -124,7 +126,7 @@ class ModelVersioning:
         version = self._find_version(version_id)
         if not version:
             return False
-        
+
         version.status = ModelStatus.STAGING
         logger.info(f"Promoted version {version_id} to staging")
         return True
@@ -134,29 +136,29 @@ class ModelVersioning:
         version = self._find_version(version_id)
         if not version:
             return False
-        
+
         # Archive current production version
         current_prod = self.get_current_production_version(version.model_id)
         if current_prod:
             current_prod.status = ModelStatus.ARCHIVED
-        
+
         # Promote new version
         version.status = ModelStatus.PRODUCTION
         version.deployed_at = datetime.now()
-        
+
         # Update registry
         self.registry.set_production_model(version.model_id)
-        
+
         logger.info(f"Promoted version {version_id} to production")
         return True
 
     def rollback_to_version(self, version_id: str) -> bool:
         """
         Rollback to the previous version
-        
+
         Args:
             version_id: version ID to roll back to
-            
+
         Returns:
             True if successful
         """
@@ -164,58 +166,60 @@ class ModelVersioning:
         if not version:
             logger.error(f"Version {version_id} not found")
             return False
-        
+
         # Get current production
         current_prod = self.get_current_production_version(version.model_id)
         if current_prod:
             current_prod.status = ModelStatus.ROLLED_BACK
-        
+
         # Rollback to specified version
         version.status = ModelStatus.PRODUCTION
         version.deployed_at = datetime.now()
-        
+
         # Update registry
         self.registry.set_production_model(version.model_id)
-        
+
         logger.info(f"Rolled back to version {version_id}")
         return True
 
     def rollback_to_previous(self, model_id: str) -> Optional[ModelVersion]:
         """
         Rollback to the previous version (last production version)
-        
+
         Returns:
             Version that was rolled back to, or None
         """
         versions = self.get_versions(model_id)
-        
+
         # Find current production
         current_prod = None
         previous_prod = None
-        
+
         for i, version in enumerate(reversed(versions)):
             if version.status == ModelStatus.PRODUCTION:
                 current_prod = version
                 # Find previous production version
                 for j in range(i + 1, len(versions)):
-                    if versions[-(j+1)].status == ModelStatus.ARCHIVED:
-                        previous_prod = versions[-(j+1)]
+                    if versions[-(j + 1)].status == ModelStatus.ARCHIVED:
+                        previous_prod = versions[-(j + 1)]
                         break
                 break
-        
+
         if not current_prod or not previous_prod:
             logger.error("No previous production version found for rollback")
             return None
-        
+
         # Rollback
         current_prod.status = ModelStatus.ROLLED_BACK
         previous_prod.status = ModelStatus.PRODUCTION
         previous_prod.deployed_at = datetime.now()
-        
+
         # Update registry
         self.registry.set_production_model(model_id)
-        
-        logger.info(f"Rolled back from {current_prod.version_number} to {previous_prod.version_number}")
+
+        logger.info(
+            f"Rolled back from {current_prod.version_number} to {previous_prod.version_number}"
+        )
         return previous_prod
 
     def _find_version(self, version_id: str) -> Optional[ModelVersion]:
@@ -229,7 +233,7 @@ class ModelVersioning:
     def get_version_history(self, model_id: str) -> List[Dict]:
         """Get the version history"""
         versions = self.get_versions(model_id)
-        
+
         return [
             {
                 "version_id": v.version_id,
@@ -239,8 +243,7 @@ class ModelVersioning:
                 "deployed_at": v.deployed_at.isoformat() if v.deployed_at else None,
                 "metrics": v.metrics,
                 "changelog": v.changelog,
-                "parent_version": v.parent_version
+                "parent_version": v.parent_version,
             }
             for v in versions
         ]
-

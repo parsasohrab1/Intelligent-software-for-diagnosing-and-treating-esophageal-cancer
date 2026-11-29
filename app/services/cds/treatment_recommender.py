@@ -62,9 +62,7 @@ class TreatmentRecommender:
             ],
         }
 
-    def recommend_treatment(
-        self, patient_data: Dict, cancer_data: Optional[Dict] = None
-    ) -> Dict:
+    def recommend_treatment(self, patient_data: Dict, cancer_data: Optional[Dict] = None) -> Dict:
         """Recommend treatment based on patient and cancer characteristics"""
         recommendations = {
             "patient_id": patient_data.get("patient_id"),
@@ -127,15 +125,11 @@ class TreatmentRecommender:
 
         # Sort by priority
         priority_order = {"primary": 1, "adjuvant": 2, "targeted": 3}
-        recommendations["recommendations"].sort(
-            key=lambda x: priority_order.get(x["priority"], 4)
-        )
+        recommendations["recommendations"].sort(key=lambda x: priority_order.get(x["priority"], 4))
 
         return recommendations
 
-    def _determine_stage(
-        self, patient_data: Dict, cancer_data: Optional[Dict]
-    ) -> str:
+    def _determine_stage(self, patient_data: Dict, cancer_data: Optional[Dict]) -> str:
         """Determine cancer stage"""
         if cancer_data:
             t_stage = cancer_data.get("t_stage", "")
@@ -157,9 +151,7 @@ class TreatmentRecommender:
             return "stage_II"  # Default assumption
         return "stage_I"
 
-    def _is_applicable(
-        self, regimen: str, patient_data: Dict, cancer_data: Optional[Dict]
-    ) -> bool:
+    def _is_applicable(self, regimen: str, patient_data: Dict, cancer_data: Optional[Dict]) -> bool:
         """Check if treatment is applicable"""
         # Check for HER2+ for Trastuzumab
         if "Trastuzumab" in regimen or "HER2" in regimen:
@@ -173,7 +165,11 @@ class TreatmentRecommender:
                         if not her2_genes:
                             # Check expression
                             expression = cancer_data.get("gene_expression", "{}")
-                            expr_dict = json.loads(expression) if isinstance(expression, str) else expression
+                            expr_dict = (
+                                json.loads(expression)
+                                if isinstance(expression, str)
+                                else expression
+                            )
                             if isinstance(expr_dict, dict) and expr_dict.get("HER2", 0) > 10:
                                 return True
                     return False
@@ -230,4 +226,3 @@ class TreatmentRecommender:
             pass
 
         return personalized
-

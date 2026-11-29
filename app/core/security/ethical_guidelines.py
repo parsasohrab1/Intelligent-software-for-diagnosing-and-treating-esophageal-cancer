@@ -8,6 +8,7 @@ from enum import Enum
 
 class DataUsageScenario(str, Enum):
     """Data usage scenarios"""
+
     SYNTHETIC_DATA_RESEARCH = "synthetic_data_research"
     REAL_DATA_RESEARCH = "real_data_research"
     CLINICAL_DECISION_SUPPORT = "clinical_decision_support"
@@ -57,9 +58,7 @@ class EthicalGuidelines:
             },
         }
 
-    def get_consent_requirements(
-        self, scenario: DataUsageScenario
-    ) -> Dict:
+    def get_consent_requirements(self, scenario: DataUsageScenario) -> Dict:
         """Get consent requirements for a scenario"""
         return self.consent_requirements.get(scenario, {})
 
@@ -102,9 +101,7 @@ class EthicalGuidelines:
 
         # Check data protection
         if data_type == "real" and requirements.get("data_protection") != "Full de-identification":
-            compliance["warnings"].append(
-                "Real data requires full de-identification"
-            )
+            compliance["warnings"].append("Real data requires full de-identification")
 
         # Check user role permissions
         if user_role not in ["data_scientist", "clinical_researcher", "medical_oncologist"]:
@@ -133,9 +130,7 @@ class EthicalGuidelines:
 
         # Add recommendations
         if requirements.get("consent_required"):
-            report["recommendations"].append(
-                "Ensure informed consent is obtained and documented"
-            )
+            report["recommendations"].append("Ensure informed consent is obtained and documented")
 
         if requirements.get("ethics_approval") != "Exempt":
             report["recommendations"].append(
@@ -173,12 +168,9 @@ class EthicalGuidelines:
         # Check purpose
         purpose = sharing_details.get("purpose", "")
         if "commercial" in purpose.lower():
-            validation["warnings"].append(
-                "Commercial use may require additional approvals"
-            )
+            validation["warnings"].append("Commercial use may require additional approvals")
 
         if len(validation["errors"]) == 0:
             validation["valid"] = True
 
         return validation
-

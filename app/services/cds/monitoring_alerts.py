@@ -10,6 +10,7 @@ from enum import Enum
 
 class AlertSeverity(Enum):
     """Alert severity levels"""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -27,9 +28,7 @@ class MonitoringAlerts:
             "treatment_response": {"high": "Stable Disease", "critical": "Progressive Disease"},
         }
 
-    def check_alerts(
-        self, patient_data: Dict, previous_data: Optional[Dict] = None
-    ) -> List[Dict]:
+    def check_alerts(self, patient_data: Dict, previous_data: Optional[Dict] = None) -> List[Dict]:
         """Check for alerts based on patient data"""
         alerts = []
 
@@ -91,9 +90,7 @@ class MonitoringAlerts:
 
         return alerts
 
-    def _check_biomarker_changes(
-        self, current_data: Dict, previous_data: Dict
-    ) -> List[Dict]:
+    def _check_biomarker_changes(self, current_data: Dict, previous_data: Dict) -> List[Dict]:
         """Check for significant biomarker changes"""
         alerts = []
 
@@ -190,4 +187,3 @@ class MonitoringAlerts:
             "status": status,
             "alerts": alerts,
         }
-

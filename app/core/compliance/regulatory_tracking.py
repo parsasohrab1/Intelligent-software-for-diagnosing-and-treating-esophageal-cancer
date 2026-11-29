@@ -13,6 +13,7 @@ from app.core.database import Base
 
 class RegulatoryStandard(str, Enum):
     """Regulatory standards"""
+
     FDA_510K = "fda_510k"  # FDA 510(k) clearance
     FDA_PMA = "fda_pma"  # FDA Premarket Approval
     FDA_DE_NOVO = "fda_de_novo"  # FDA De Novo
@@ -28,6 +29,7 @@ class RegulatoryStandard(str, Enum):
 
 class ComplianceStatus(str, Enum):
     """Compliance status"""
+
     NOT_STARTED = "not_started"
     IN_PROGRESS = "in_progress"
     UNDER_REVIEW = "under_review"
@@ -39,6 +41,7 @@ class ComplianceStatus(str, Enum):
 
 class RegulatorySubmission(Base):
     """Record regulatory submissions"""
+
     __tablename__ = "regulatory_submissions"
 
     submission_id = Column(String(50), primary_key=True)
@@ -62,10 +65,13 @@ class RegulatorySubmission(Base):
 
 class RegulatoryRequirement(Base):
     """Regulatory requirements"""
+
     __tablename__ = "regulatory_requirements"
 
     requirement_id = Column(String(50), primary_key=True)
-    submission_id = Column(String(50), ForeignKey("regulatory_submissions.submission_id"), nullable=False)
+    submission_id = Column(
+        String(50), ForeignKey("regulatory_submissions.submission_id"), nullable=False
+    )
     requirement_code = Column(String(50), nullable=False)  # requirement code
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
@@ -86,11 +92,16 @@ class RegulatoryRequirement(Base):
 
 class RegulatoryDocument(Base):
     """Regulatory documents"""
+
     __tablename__ = "regulatory_documents"
 
     document_id = Column(String(50), primary_key=True)
-    submission_id = Column(String(50), ForeignKey("regulatory_submissions.submission_id"), nullable=True)
-    requirement_id = Column(String(50), ForeignKey("regulatory_requirements.requirement_id"), nullable=True)
+    submission_id = Column(
+        String(50), ForeignKey("regulatory_submissions.submission_id"), nullable=True
+    )
+    requirement_id = Column(
+        String(50), ForeignKey("regulatory_requirements.requirement_id"), nullable=True
+    )
     document_type = Column(String(50), nullable=False)  # SOP, Test Report, Validation Report, etc.
     title = Column(String(200), nullable=False)
     version = Column(String(20), nullable=False, default="1.0")
@@ -120,23 +131,23 @@ class RegulatoryTracker:
         self,
         standard: RegulatoryStandard,
         submission_number: Optional[str] = None,
-        regulatory_body: Optional[str] = None
+        regulatory_body: Optional[str] = None,
     ) -> RegulatorySubmission:
         """Create a new regulatory submission"""
         submission_id = f"{standard.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         submission = RegulatorySubmission(
             submission_id=submission_id,
             standard=standard,
             status=ComplianceStatus.NOT_STARTED,
             submission_number=submission_number,
-            regulatory_body=regulatory_body
+            regulatory_body=regulatory_body,
         )
-        
+
         self.db.add(submission)
         self.db.commit()
         self.db.refresh(submission)
-        
+
         return submission
 
     def add_requirement(
@@ -145,44 +156,44 @@ class RegulatoryTracker:
         requirement_code: str,
         title: str,
         description: Optional[str] = None,
-        category: Optional[str] = None
+        category: Optional[str] = None,
     ) -> RegulatoryRequirement:
         """Add a regulatory requirement"""
         requirement_id = f"{submission_id}_{requirement_code}"
-        
+
         requirement = RegulatoryRequirement(
             requirement_id=requirement_id,
             submission_id=submission_id,
             requirement_code=requirement_code,
             title=title,
             description=description,
-            category=category
+            category=category,
         )
-        
+
         self.db.add(requirement)
         self.db.commit()
         self.db.refresh(requirement)
-        
+
         return requirement
 
     def mark_requirement_complete(
-        self,
-        requirement_id: str,
-        verified_by: Optional[str] = None
+        self, requirement_id: str, verified_by: Optional[str] = None
     ) -> bool:
         """Mark a requirement as completed"""
-        requirement = self.db.query(RegulatoryRequirement).filter(
-            RegulatoryRequirement.requirement_id == requirement_id
-        ).first()
-        
+        requirement = (
+            self.db.query(RegulatoryRequirement)
+            .filter(RegulatoryRequirement.requirement_id == requirement_id)
+            .first()
+        )
+
         if not requirement:
             return False
-        
+
         requirement.is_completed = True
         requirement.completion_date = date.today()
         requirement.verified_by = verified_by
         requirement.verification_date = date.today()
-        
+
         self.db.commit()
         return True
 
@@ -194,11 +205,11 @@ class RegulatoryTracker:
         title: str,
         version: str = "1.0",
         file_path: Optional[str] = None,
-        author: Optional[str] = None
+        author: Optional[str] = None,
     ) -> RegulatoryDocument:
         """Add a regulatory document"""
         document_id = f"DOC_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         document = RegulatoryDocument(
             document_id=document_id,
             submission_id=submission_id,
@@ -207,85 +218,90 @@ class RegulatoryTracker:
             title=title,
             version=version,
             file_path=file_path,
-            author=author
+            author=author,
         )
-        
+
         self.db.add(document)
         self.db.commit()
         self.db.refresh(document)
-        
+
         return document
 
     def get_submission_status(self, submission_id: str) -> Dict:
         """Get the status of a regulatory submission"""
-        submission = self.db.query(RegulatorySubmission).filter(
-            RegulatorySubmission.submission_id == submission_id
-        ).first()
-        
+        submission = (
+            self.db.query(RegulatorySubmission)
+            .filter(RegulatorySubmission.submission_id == submission_id)
+            .first()
+        )
+
         if not submission:
             return {}
-        
-        requirements = self.db.query(RegulatoryRequirement).filter(
-            RegulatoryRequirement.submission_id == submission_id
-        ).all()
-        
+
+        requirements = (
+            self.db.query(RegulatoryRequirement)
+            .filter(RegulatoryRequirement.submission_id == submission_id)
+            .all()
+        )
+
         total_requirements = len(requirements)
         completed_requirements = len([r for r in requirements if r.is_completed])
         required_requirements = len([r for r in requirements if r.is_required])
         completed_required = len([r for r in requirements if r.is_required and r.is_completed])
-        
+
         return {
             "submission_id": submission.submission_id,
             "standard": submission.standard.value,
             "status": submission.status.value,
-            "submission_date": submission.submission_date.isoformat() if submission.submission_date else None,
-            "approval_date": submission.approval_date.isoformat() if submission.approval_date else None,
+            "submission_date": submission.submission_date.isoformat()
+            if submission.submission_date
+            else None,
+            "approval_date": submission.approval_date.isoformat()
+            if submission.approval_date
+            else None,
             "total_requirements": total_requirements,
             "completed_requirements": completed_requirements,
             "required_requirements": required_requirements,
             "completed_required": completed_required,
-            "completion_percentage": (completed_required / required_requirements * 100) if required_requirements > 0 else 0,
+            "completion_percentage": (completed_required / required_requirements * 100)
+            if required_requirements > 0
+            else 0,
             "requirements": [
                 {
                     "requirement_id": r.requirement_id,
                     "code": r.requirement_code,
                     "title": r.title,
                     "is_completed": r.is_completed,
-                    "is_required": r.is_required
+                    "is_required": r.is_required,
                 }
                 for r in requirements
-            ]
+            ],
         }
 
     def get_compliance_summary(self) -> Dict:
         """Compliance status summary"""
         submissions = self.db.query(RegulatorySubmission).all()
-        
+
         summary = {
             "total_submissions": len(submissions),
             "by_standard": {},
             "by_status": {},
-            "overall_compliance": {}
+            "overall_compliance": {},
         }
-        
+
         for submission in submissions:
             # By standard
             standard_key = submission.standard.value
             if standard_key not in summary["by_standard"]:
-                summary["by_standard"][standard_key] = {
-                    "total": 0,
-                    "approved": 0,
-                    "in_progress": 0
-                }
+                summary["by_standard"][standard_key] = {"total": 0, "approved": 0, "in_progress": 0}
             summary["by_standard"][standard_key]["total"] += 1
             if submission.status == ComplianceStatus.APPROVED:
                 summary["by_standard"][standard_key]["approved"] += 1
             elif submission.status in [ComplianceStatus.IN_PROGRESS, ComplianceStatus.UNDER_REVIEW]:
                 summary["by_standard"][standard_key]["in_progress"] += 1
-            
+
             # By status
             status_key = submission.status.value
             summary["by_status"][status_key] = summary["by_status"].get(status_key, 0) + 1
-        
-        return summary
 
+        return summary

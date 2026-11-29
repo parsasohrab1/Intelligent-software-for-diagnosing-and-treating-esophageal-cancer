@@ -30,7 +30,7 @@ class BaseMLModel(ABC):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train the model"""
         pass
@@ -56,7 +56,8 @@ class BaseMLModel(ABC):
         )
 
         y_pred = self.predict(X)
-        y_proba = self.predict_proba(X)[:, 1] if len(y_proba.shape) > 1 else y_proba
+        proba = self.predict_proba(X)
+        y_proba = proba[:, 1] if proba.ndim > 1 else proba
 
         metrics = {
             "accuracy": accuracy_score(y, y_pred),
@@ -97,4 +98,3 @@ class BaseMLModel(ABC):
             self.model_name = data["model_name"]
             self.feature_names = data["feature_names"]
             self.is_trained = data["is_trained"]
-

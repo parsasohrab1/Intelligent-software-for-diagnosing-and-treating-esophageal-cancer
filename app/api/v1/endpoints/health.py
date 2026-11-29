@@ -14,10 +14,7 @@ health_service = HealthCheckService()
 @router.get("/")
 async def health():
     """Basic health check - quick response for load balancers"""
-    return {
-        "status": "ok",
-        "service": "inescape-api"
-    }
+    return {"status": "ok", "service": "inescape-api"}
 
 
 @router.get("/liveness")
@@ -50,13 +47,12 @@ async def check_service(service_name: str):
         "cache": health_service.check_cache,
         "disk": health_service.check_disk_space,
     }
-    
+
     if service_name not in service_checks:
         return {
             "status": "error",
             "message": f"Unknown service: {service_name}",
-            "available_services": list(service_checks.keys())
+            "available_services": list(service_checks.keys()),
         }
-    
-    return service_checks[service_name]()
 
+    return service_checks[service_name]()

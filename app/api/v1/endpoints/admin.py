@@ -24,6 +24,7 @@ async def get_cache_stats():
     """
     try:
         from app.core.advanced_cache import get_cache_manager
+
         manager = get_cache_manager()
         return manager.get_stats()
     except Exception as e:
@@ -45,6 +46,7 @@ async def get_database_index_health():
     """
     try:
         from app.core.database_indexes import get_index_health_report
+
         return get_index_health_report()
     except Exception as e:
         raise HTTPException(status_code=503, detail=f"Index health unavailable: {e}")

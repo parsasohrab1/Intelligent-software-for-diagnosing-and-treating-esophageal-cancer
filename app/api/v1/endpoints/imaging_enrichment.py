@@ -23,6 +23,7 @@ router = APIRouter()
 
 class RadiologyDataRequest(BaseModel):
     """Request for adding radiology data"""
+
     patient_id: str = Field(..., description="Patient ID")
     modality: str = Field("CT_Chest_Abdomen", description="Imaging modality")
     findings: Optional[str] = Field(None, description="Radiology findings")
@@ -37,6 +38,7 @@ class RadiologyDataRequest(BaseModel):
 
 class EndoscopyDataRequest(BaseModel):
     """Request for adding endoscopy data"""
+
     patient_id: str = Field(..., description="Patient ID")
     findings: Optional[str] = Field(None, description="Endoscopy findings")
     impression: Optional[str] = Field(None, description="Endoscopist impression")
@@ -49,6 +51,7 @@ class EndoscopyDataRequest(BaseModel):
 
 class EnrichAllPatientsRequest(BaseModel):
     """Request for enriching all patients"""
+
     include_radiology: bool = Field(True, description="Include radiology data")
     include_endoscopy: bool = Field(True, description="Include endoscopy data")
     generate_interpretations: bool = Field(True, description="Generate automatic interpretations")
@@ -58,7 +61,9 @@ class EnrichAllPatientsRequest(BaseModel):
 async def add_radiology_data(
     request: RadiologyDataRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(
+        require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR)
+    ),
 ):
     """
     Add radiology data for a patient
@@ -75,7 +80,7 @@ async def add_radiology_data(
             lymph_nodes_positive=request.lymph_nodes_positive,
             contrast_used=request.contrast_used,
             radiologist_id=request.radiologist_id,
-            imaging_date=request.imaging_date
+            imaging_date=request.imaging_date,
         )
 
         return {
@@ -93,8 +98,10 @@ async def add_radiology_data(
                 "lymph_nodes_positive": imaging_data.lymph_nodes_positive,
                 "contrast_used": imaging_data.contrast_used,
                 "radiologist_id": imaging_data.radiologist_id,
-                "imaging_date": imaging_data.imaging_date.isoformat() if imaging_data.imaging_date else None
-            }
+                "imaging_date": imaging_data.imaging_date.isoformat()
+                if imaging_data.imaging_date
+                else None,
+            },
         }
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -107,7 +114,9 @@ async def add_radiology_data(
 async def add_endoscopy_data(
     request: EndoscopyDataRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(
+        require_role(Role.MEDICAL_ONCOLOGIST, Role.DATA_ENGINEER, Role.SYSTEM_ADMINISTRATOR)
+    ),
 ):
     """
     Add endoscopy data for a patient
@@ -122,7 +131,7 @@ async def add_endoscopy_data(
             wall_thickness_cm=request.wall_thickness_cm,
             lymph_nodes_positive=request.lymph_nodes_positive,
             endoscopist_id=request.endoscopist_id,
-            imaging_date=request.imaging_date
+            imaging_date=request.imaging_date,
         )
 
         return {
@@ -140,8 +149,10 @@ async def add_endoscopy_data(
                 "lymph_nodes_positive": imaging_data.lymph_nodes_positive,
                 "contrast_used": imaging_data.contrast_used,
                 "radiologist_id": imaging_data.radiologist_id,
-                "imaging_date": imaging_data.imaging_date.isoformat() if imaging_data.imaging_date else None
-            }
+                "imaging_date": imaging_data.imaging_date.isoformat()
+                if imaging_data.imaging_date
+                else None,
+            },
         }
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -154,11 +165,11 @@ async def add_endoscopy_data(
 async def enrich_all_patients(
     request: EnrichAllPatientsRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER)),
 ):
     """
     Enrich the imaging data for all patients in the database
-    
+
     This endpoint adds radiology and endoscopy data with interpretation for all patients.
     """
     try:
@@ -166,13 +177,13 @@ async def enrich_all_patients(
         stats = enrichment.enrich_all_patients(
             include_radiology=request.include_radiology,
             include_endoscopy=request.include_endoscopy,
-            generate_interpretations=request.generate_interpretations
+            generate_interpretations=request.generate_interpretations,
         )
 
         return {
             "success": True,
             "message": "Imaging data enrichment completed",
-            "statistics": stats
+            "statistics": stats,
         }
     except Exception as e:
         logger.error(f"Error enriching all patients: {str(e)}")
@@ -183,38 +194,38 @@ async def enrich_all_patients(
 async def get_patient_imaging_data(
     patient_id: str,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """
     Get all imaging data of a patient (including radiology and endoscopy)
     """
     try:
-        imaging_data_list = db.query(ImagingData).filter(
-            ImagingData.patient_id == patient_id
-        ).order_by(ImagingData.imaging_date.desc()).all()
+        imaging_data_list = (
+            db.query(ImagingData)
+            .filter(ImagingData.patient_id == patient_id)
+            .order_by(ImagingData.imaging_date.desc())
+            .all()
+        )
 
         result = []
         for img in imaging_data_list:
-            result.append({
-                "image_id": img.image_id,
-                "patient_id": img.patient_id,
-                "imaging_modality": img.imaging_modality,
-                "findings": img.findings,
-                "impression": img.impression,
-                "tumor_length_cm": img.tumor_length_cm,
-                "wall_thickness_cm": img.wall_thickness_cm,
-                "lymph_nodes_positive": img.lymph_nodes_positive,
-                "contrast_used": img.contrast_used,
-                "radiologist_id": img.radiologist_id,
-                "imaging_date": img.imaging_date.isoformat() if img.imaging_date else None
-            })
+            result.append(
+                {
+                    "image_id": img.image_id,
+                    "patient_id": img.patient_id,
+                    "imaging_modality": img.imaging_modality,
+                    "findings": img.findings,
+                    "impression": img.impression,
+                    "tumor_length_cm": img.tumor_length_cm,
+                    "wall_thickness_cm": img.wall_thickness_cm,
+                    "lymph_nodes_positive": img.lymph_nodes_positive,
+                    "contrast_used": img.contrast_used,
+                    "radiologist_id": img.radiologist_id,
+                    "imaging_date": img.imaging_date.isoformat() if img.imaging_date else None,
+                }
+            )
 
-        return {
-            "patient_id": patient_id,
-            "imaging_data": result,
-            "count": len(result)
-        }
+        return {"patient_id": patient_id, "imaging_data": result, "count": len(result)}
     except Exception as e:
         logger.error(f"Error getting patient imaging data: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error getting patient imaging data: {str(e)}")
-

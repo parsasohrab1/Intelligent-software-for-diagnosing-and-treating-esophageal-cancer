@@ -31,9 +31,7 @@ class DataAugmenter:
 
         # Combine
         augmented = pd.concat([real_data, synthetic_subset], ignore_index=True)
-        augmented["data_source"] = (
-            ["real"] * len(real_data) + ["synthetic"] * len(synthetic_subset)
-        )
+        augmented["data_source"] = ["real"] * len(real_data) + ["synthetic"] * len(synthetic_subset)
 
         return augmented
 
@@ -113,10 +111,8 @@ class DataAugmenter:
             common_classes = set(original_dist.index) & set(augmented_dist.index)
             if len(common_classes) > 0:
                 similarity = sum(
-                    min(original_dist.get(c, 0), augmented_dist.get(c, 0))
-                    for c in common_classes
+                    min(original_dist.get(c, 0), augmented_dist.get(c, 0)) for c in common_classes
                 )
                 validation["distribution_similarity"] = similarity
 
         return validation
-

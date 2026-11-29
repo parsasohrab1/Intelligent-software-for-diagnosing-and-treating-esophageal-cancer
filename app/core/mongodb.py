@@ -28,6 +28,7 @@ def get_mongodb_client() -> Optional[MongoClient]:
             # Don't test connection here - let it fail gracefully when actually used
         except Exception as e:
             import logging
+
             logging.warning(f"MongoDB client creation failed: {e}")
             # MongoDB not available - set to None to prevent retries
             _client = None
@@ -52,4 +53,3 @@ def close_mongodb_connection():
         _client.close()
         _client = None
         _database = None
-

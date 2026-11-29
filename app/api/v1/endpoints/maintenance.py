@@ -21,6 +21,7 @@ router = APIRouter()
 _system_monitor = None
 _issue_tracker = None
 
+
 def get_system_monitor():
     global _system_monitor
     if _system_monitor is None:
@@ -30,6 +31,7 @@ def get_system_monitor():
             _system_monitor = None
     return _system_monitor
 
+
 def get_issue_tracker():
     global _issue_tracker
     if _issue_tracker is None:
@@ -38,6 +40,8 @@ def get_issue_tracker():
         except Exception:
             _issue_tracker = None
     return _issue_tracker
+
+
 performance_analyzer = PerformanceAnalyzer()
 access_control = AccessControlManager()
 
@@ -67,7 +71,10 @@ async def collect_metrics(current_user: dict = Depends(get_current_user)):
     if user_role != Role.SYSTEM_ADMINISTRATOR:
         raise HTTPException(status_code=403, detail="Admin access required")
 
-    metrics = system_monitor.collect_metrics()
+    monitor = get_system_monitor()
+    if not monitor:
+        raise HTTPException(status_code=503, detail="System monitoring unavailable")
+    metrics = monitor.collect_metrics()
     return metrics
 
 
@@ -203,4 +210,3 @@ async def get_issue_statistics(current_user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=503, detail="Issue tracking unavailable")
     stats = tracker.get_issue_statistics()
     return stats
-

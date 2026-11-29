@@ -9,6 +9,7 @@ from app.core.security.rbac import Role
 
 class UserBase(BaseModel):
     """Base user schema"""
+
     username: str
     email: EmailStr
     full_name: Optional[str] = None
@@ -17,11 +18,13 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     """Schema for creating a user"""
+
     password: str
 
 
 class UserResponse(UserBase):
     """Schema for user response"""
+
     user_id: str
     is_active: bool
     mfa_enabled: bool
@@ -34,6 +37,7 @@ class UserResponse(UserBase):
 
 class UserLogin(BaseModel):
     """Schema for user login"""
+
     username: str
     password: str
     mfa_code: Optional[str] = None
@@ -41,7 +45,7 @@ class UserLogin(BaseModel):
 
 class Token(BaseModel):
     """Token schema"""
+
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
-

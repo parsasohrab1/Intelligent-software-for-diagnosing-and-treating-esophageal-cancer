@@ -18,9 +18,7 @@ class FeatureEngineer:
         self.label_encoders = {}
         self.feature_names = []
 
-    def extract_features_from_patients(
-        self, patients_df: pd.DataFrame
-    ) -> pd.DataFrame:
+    def extract_features_from_patients(self, patients_df: pd.DataFrame) -> pd.DataFrame:
         """Extract features from patient demographics"""
         features = pd.DataFrame()
 
@@ -50,9 +48,7 @@ class FeatureEngineer:
 
         return features
 
-    def extract_features_from_clinical(
-        self, clinical_df: pd.DataFrame
-    ) -> pd.DataFrame:
+    def extract_features_from_clinical(self, clinical_df: pd.DataFrame) -> pd.DataFrame:
         """Extract features from clinical data"""
         features = pd.DataFrame()
 
@@ -73,13 +69,13 @@ class FeatureEngineer:
         if "tumor_length_cm" in clinical_df.columns:
             features["tumor_length"] = clinical_df["tumor_length_cm"]
         if "t_stage" in clinical_df.columns:
-            features["t_stage_numeric"] = clinical_df["t_stage"].str.extract(
-                r"(\d+)"
-            )[0].astype(float)
+            features["t_stage_numeric"] = (
+                clinical_df["t_stage"].str.extract(r"(\d+)")[0].astype(float)
+            )
         if "n_stage" in clinical_df.columns:
-            features["n_stage_numeric"] = clinical_df["n_stage"].str.extract(
-                r"(\d+)"
-            )[0].astype(float)
+            features["n_stage_numeric"] = (
+                clinical_df["n_stage"].str.extract(r"(\d+)")[0].astype(float)
+            )
         if "m_stage" in clinical_df.columns:
             features["m_stage_numeric"] = (clinical_df["m_stage"] == "M1").astype(int)
 
@@ -91,16 +87,12 @@ class FeatureEngineer:
             features = pd.concat([features, symptoms_features], axis=1)
 
         if "risk_factors" in clinical_df.columns:
-            risk_features = self._extract_json_features(
-                clinical_df["risk_factors"], prefix="risk"
-            )
+            risk_features = self._extract_json_features(clinical_df["risk_factors"], prefix="risk")
             features = pd.concat([features, risk_features], axis=1)
 
         return features
 
-    def extract_features_from_genomic(
-        self, genomic_df: pd.DataFrame
-    ) -> pd.DataFrame:
+    def extract_features_from_genomic(self, genomic_df: pd.DataFrame) -> pd.DataFrame:
         """Extract features from genomic data"""
         features = pd.DataFrame()
 
@@ -111,23 +103,17 @@ class FeatureEngineer:
 
         # Copy number variations
         if "copy_number_variations" in genomic_df.columns:
-            cnv_features = self._extract_cnv_features(
-                genomic_df["copy_number_variations"]
-            )
+            cnv_features = self._extract_cnv_features(genomic_df["copy_number_variations"])
             features = pd.concat([features, cnv_features], axis=1)
 
         # Gene expression
         if "gene_expression" in genomic_df.columns:
-            expression_features = self._extract_expression_features(
-                genomic_df["gene_expression"]
-            )
+            expression_features = self._extract_expression_features(genomic_df["gene_expression"])
             features = pd.concat([features, expression_features], axis=1)
 
         # PD-L1 status
         if "pdl1_status" in genomic_df.columns:
-            features["pdl1_positive"] = (genomic_df["pdl1_status"] == "Positive").astype(
-                int
-            )
+            features["pdl1_positive"] = (genomic_df["pdl1_status"] == "Positive").astype(int)
         if "pdl1_percentage" in genomic_df.columns:
             features["pdl1_percentage"] = genomic_df["pdl1_percentage"]
 
@@ -163,9 +149,7 @@ class FeatureEngineer:
 
         return features
 
-    def _extract_json_features(
-        self, json_series: pd.Series, prefix: str
-    ) -> pd.DataFrame:
+    def _extract_json_features(self, json_series: pd.Series, prefix: str) -> pd.DataFrame:
         """Extract features from JSON columns"""
         features = pd.DataFrame()
 
@@ -177,15 +161,15 @@ class FeatureEngineer:
                         feature_name = f"{prefix}_{key}"
                         if feature_name not in features.columns:
                             features[feature_name] = 0
-                        features.loc[idx, feature_name] = int(value) if isinstance(value, bool) else value
+                        features.loc[idx, feature_name] = (
+                            int(value) if isinstance(value, bool) else value
+                        )
             except:
                 pass
 
         return features.fillna(0)
 
-    def _extract_mutation_features(
-        self, mutations_series: pd.Series
-    ) -> pd.DataFrame:
+    def _extract_mutation_features(self, mutations_series: pd.Series) -> pd.DataFrame:
         """Extract features from mutations JSON"""
         features = pd.DataFrame()
 
@@ -245,9 +229,7 @@ class FeatureEngineer:
 
         return features.fillna(0)
 
-    def _extract_expression_features(
-        self, expression_series: pd.Series
-    ) -> pd.DataFrame:
+    def _extract_expression_features(self, expression_series: pd.Series) -> pd.DataFrame:
         """Extract features from gene expression JSON"""
         features = pd.DataFrame()
 
@@ -260,18 +242,14 @@ class FeatureEngineer:
 
         for idx, expr_json in expression_series.items():
             try:
-                expression = (
-                    json.loads(expr_json) if isinstance(expr_json, str) else expr_json
-                )
+                expression = json.loads(expr_json) if isinstance(expr_json, str) else expr_json
                 if isinstance(expression, dict):
                     for gene in important_genes:
                         if gene in expression:
                             features.loc[idx, f"expression_{gene}"] = expression[gene]
                     if "MSI_status" in expression:
                         msi = expression["MSI_status"]
-                        features.loc[idx, "msi_status_encoded"] = (
-                            1 if msi == "MSI-H" else 0
-                        )
+                        features.loc[idx, "msi_status_encoded"] = 1 if msi == "MSI-H" else 0
             except:
                 pass
 
@@ -303,18 +281,14 @@ class FeatureEngineer:
 
         # Merge lab features
         if lab_features is not None and not lab_features.empty:
-            combined = combined.merge(
-                lab_features, left_index=True, right_index=True, how="left"
-            )
+            combined = combined.merge(lab_features, left_index=True, right_index=True, how="left")
 
         # Fill missing values
         combined = combined.fillna(0)
 
         return combined
 
-    def normalize_features(
-        self, features: pd.DataFrame, method: str = "standard"
-    ) -> pd.DataFrame:
+    def normalize_features(self, features: pd.DataFrame, method: str = "standard") -> pd.DataFrame:
         """Normalize features"""
         if method == "standard":
             scaler = StandardScaler()
@@ -325,9 +299,7 @@ class FeatureEngineer:
 
         numeric_cols = features.select_dtypes(include=[np.number]).columns
         features_normalized = features.copy()
-        features_normalized[numeric_cols] = scaler.fit_transform(
-            features[numeric_cols]
-        )
+        features_normalized[numeric_cols] = scaler.fit_transform(features[numeric_cols])
 
         self.scaler = scaler
         return features_normalized
@@ -354,4 +326,3 @@ class FeatureEngineer:
         selected_cols = numeric_cols[selector.get_support()].tolist()
 
         return features[selected_cols], selected_cols
-

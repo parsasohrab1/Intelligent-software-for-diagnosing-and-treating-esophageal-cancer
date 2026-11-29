@@ -46,9 +46,7 @@ class ClinicalTrialMatcher:
                     "status": study.get("status", {}).get("overallStatus", ""),
                     "phase": protocol_section.get("designModule", {}).get("phases", []),
                     "eligibility_criteria": eligibility.get("eligibilityCriteria", ""),
-                    "conditions": [
-                        c.get("name", "") for c in eligibility.get("conditions", [])
-                    ],
+                    "conditions": [c.get("name", "") for c in eligibility.get("conditions", [])],
                 }
 
                 trials.append(trial)
@@ -77,9 +75,7 @@ class ClinicalTrialMatcher:
 
         # Match based on patient characteristics
         for trial in trials:
-            match_score = self._calculate_match_score(
-                patient_data, cancer_data, trial
-            )
+            match_score = self._calculate_match_score(patient_data, cancer_data, trial)
 
             if match_score["score"] > 0.5:  # Threshold for matching
                 matches["matches"].append(
@@ -99,9 +95,7 @@ class ClinicalTrialMatcher:
         # Calculate overall match statistics
         matches["total_trials_found"] = len(trials)
         matches["matching_trials"] = len(matches["matches"])
-        matches["match_rate"] = (
-            len(matches["matches"]) / len(trials) if trials else 0
-        )
+        matches["match_rate"] = len(matches["matches"]) / len(trials) if trials else 0
 
         return matches
 
@@ -190,4 +184,3 @@ class ClinicalTrialMatcher:
             pass
 
         return biomarkers
-
