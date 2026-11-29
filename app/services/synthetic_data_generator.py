@@ -445,7 +445,7 @@ class EsophagealCancerSyntheticData:
                         )
                         if random.random() < 0.4:
                             findings.append("FDG-avid lymph nodes")
-                    
+
                     elif modality == "MRI":
                         findings.append(
                             f"Esophageal wall thickening with enhancement ({np.random.uniform(1.2, 2.8):.1f} cm)"
@@ -608,7 +608,8 @@ class EsophagealCancerSyntheticData:
 
             if treatment_record["vital_status"] == "Deceased":
                 treatment_record["death_date"] = (
-                    datetime.strptime(diagnosis_date, "%Y-%m-%d") + timedelta(days=int(survival_days))
+                    datetime.strptime(diagnosis_date, "%Y-%m-%d")
+                    + timedelta(days=int(survival_days))
                 ).strftime("%Y-%m-%d")
                 treatment_record["cause_of_death"] = (
                     "Esophageal cancer" if random.random() < 0.8 else "Other causes"
@@ -723,7 +724,7 @@ class EsophagealCancerSyntheticData:
         """Save generated data to database"""
         from datetime import datetime
         import logging
-        
+
         logger = logging.getLogger(__name__)
         logger.info("Starting to save data to database...")
 
@@ -839,15 +840,21 @@ class EsophagealCancerSyntheticData:
                 if row.get("imaging_modality") == "MRI":
                     mri_count += 1
             except Exception as e:
-                logger.error(f"Error saving imaging record for patient {row.get('patient_id')}: {e}")
+                logger.error(
+                    f"Error saving imaging record for patient {row.get('patient_id')}: {e}"
+                )
                 continue
 
         db.commit()
-        logger.info(f"✅ Saved {mri_count} MRI records out of {len(dataset['imaging'])} total imaging records")
-        
+        logger.info(
+            f"✅ Saved {mri_count} MRI records out of {len(dataset['imaging'])} total imaging records"
+        )
+
         # Verify MRI records were actually saved (refresh session to see committed data)
         db.expire_all()
-        saved_mri_count = db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
+        saved_mri_count = (
+            db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
+        )
         logger.info(f"✅ Verified: {saved_mri_count} MRI records now in database")
 
         # Save treatment data
@@ -899,14 +906,19 @@ class EsophagealCancerSyntheticData:
         # Flush before commit to send pending changes to database
         db.flush()
         db.commit()
-        
+
         logger.info("✅ Data saved to database successfully!")
         print("✅ Data saved to database successfully!")
-        
+
         # Final verification - check all imaging modalities
         db.expire_all()  # Refresh all objects from database
         total_imaging = db.query(ImagingData).count()
-        total_mri_final = db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
-        logger.info(f"✅ Final verification: {total_imaging} total imaging records, {total_mri_final} MRI records in database")
-        print(f"✅ Final verification: {total_imaging} total imaging records, {total_mri_final} MRI records in database")
-
+        total_mri_final = (
+            db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
+        )
+        logger.info(
+            f"✅ Final verification: {total_imaging} total imaging records, {total_mri_final} MRI records in database"
+        )
+        print(
+            f"✅ Final verification: {total_imaging} total imaging records, {total_mri_final} MRI records in database"
+        )

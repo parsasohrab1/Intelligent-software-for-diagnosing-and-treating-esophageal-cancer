@@ -84,7 +84,9 @@ def cached(ttl: int = 3600, key_prefix: str = "cache"):
                 return cached_value
 
             # Execute function
-            result = await func(*args, **kwargs) if hasattr(func, '__call__') else func(*args, **kwargs)
+            result = (
+                await func(*args, **kwargs) if hasattr(func, "__call__") else func(*args, **kwargs)
+            )
 
             # Store in cache
             cache_manager.set(cache_key, result, ttl=ttl)
@@ -92,5 +94,5 @@ def cached(ttl: int = 3600, key_prefix: str = "cache"):
             return result
 
         return wrapper
-    return decorator
 
+    return decorator

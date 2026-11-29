@@ -99,9 +99,9 @@ async def init_db():
     """Initialize database (create tables if not exist) and seed data if empty"""
     import logging
     from sqlalchemy.exc import OperationalError
-    
+
     logger = logging.getLogger(__name__)
-    
+
     try:
         # Import all models here to ensure they are registered
         from app.models import (  # noqa: F401
@@ -120,7 +120,7 @@ async def init_db():
             logger.warning(f"Database connection test failed: {conn_err}")
             logger.warning("App will continue but database operations may fail")
             return  # Exit early if connection fails
-        
+
         # Create all tables
         try:
             Base.metadata.create_all(bind=engine)
@@ -128,15 +128,14 @@ async def init_db():
         except Exception as create_err:
             logger.warning(f"Table creation failed: {create_err}")
             logger.warning("Tables may already exist or database is not accessible")
-        
+
         # Auto-seed data if database is empty (run in background thread to not block startup)
         import threading
+
         try:
             # Run in background thread to not block startup
             seed_thread = threading.Thread(
-                target=_auto_seed_data_if_empty_sync,
-                daemon=True,
-                name="AutoSeedData"
+                target=_auto_seed_data_if_empty_sync, daemon=True, name="AutoSeedData"
             )
             seed_thread.start()
             logger.info("Auto-seeding thread started (checking database in background)...")
@@ -165,35 +164,40 @@ def _auto_seed_data_if_empty_sync():
     from app.models.patient import Patient
     from app.models.imaging_data import ImagingData
     from pathlib import Path
-    
+
     logger = logging.getLogger(__name__)
-    
+
     try:
         # Check if data exists
         db = SessionLocal()
         try:
             patient_count = db.query(Patient).count()
             mri_count = db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
-            
+
             # If we have less than 10 patients or no MRI data, try to restore from snapshot
             if patient_count < 10 or mri_count < 10:
                 logger.info("=" * 60)
                 logger.info("Database is empty or has insufficient data.")
                 logger.info(f"Current: {patient_count} patients, {mri_count} MRI images")
                 logger.info("=" * 60)
-                
+
                 # Try to restore from saved snapshot first
                 snapshot_path = Path("data_snapshot.json")
                 if snapshot_path.exists():
                     logger.info("Found saved data snapshot. Restoring...")
                     try:
                         from scripts.restore_saved_data import restore_saved_data
+
                         if restore_saved_data(str(snapshot_path), clear_existing=True):
                             # Verify after restore
                             db.expire_all()
                             new_patient_count = db.query(Patient).count()
-                            new_mri_count = db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
-                            
+                            new_mri_count = (
+                                db.query(ImagingData)
+                                .filter(ImagingData.imaging_modality == "MRI")
+                                .count()
+                            )
+
                             if new_patient_count >= 10 and new_mri_count >= 10:
                                 logger.info("=" * 60)
                                 logger.info("✅ Data restored from snapshot!")
@@ -203,37 +207,40 @@ def _auto_seed_data_if_empty_sync():
                                 logger.info("=" * 60)
                                 return
                             else:
-                                logger.warning("Restored data insufficient. Will generate new data...")
+                                logger.warning(
+                                    "Restored data insufficient. Will generate new data..."
+                                )
                         else:
-                            logger.warning("Failed to restore from snapshot. Will generate new data...")
+                            logger.warning(
+                                "Failed to restore from snapshot. Will generate new data..."
+                            )
                     except Exception as restore_err:
                         logger.warning(f"Error restoring from snapshot: {restore_err}")
                         logger.warning("Will generate new data...")
                 else:
                     logger.info("No saved snapshot found. Will generate new data...")
-                
+
                 # If restore failed or no snapshot, generate synthetic data
                 logger.info("Generating new synthetic data...")
                 from app.services.synthetic_data_generator import EsophagealCancerSyntheticData
-                
+
                 generator = EsophagealCancerSyntheticData(seed=42)
-                
+
                 # Generate data: 50 patients with 40% cancer ratio
                 logger.info("Generating 50 patients with 40% cancer ratio...")
-                dataset = generator.generate_all_data(
-                    n_patients=50,
-                    cancer_ratio=0.4
-                )
-                
+                dataset = generator.generate_all_data(n_patients=50, cancer_ratio=0.4)
+
                 # Save to database
                 logger.info("Saving data to database...")
                 generator.save_to_database(dataset, db)
                 db.commit()
-                
+
                 # Verify
                 new_patient_count = db.query(Patient).count()
-                new_mri_count = db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
-                
+                new_mri_count = (
+                    db.query(ImagingData).filter(ImagingData.imaging_modality == "MRI").count()
+                )
+
                 logger.info("=" * 60)
                 logger.info("✅ Auto-seeding completed!")
                 logger.info(f"   Patients: {new_patient_count}")
@@ -241,12 +248,14 @@ def _auto_seed_data_if_empty_sync():
                 logger.info("   Dashboard is now ready with data!")
                 logger.info("=" * 60)
             else:
-                logger.info(f"✅ Database already has data: {patient_count} patients, {mri_count} MRI images")
+                logger.info(
+                    f"✅ Database already has data: {patient_count} patients, {mri_count} MRI images"
+                )
         finally:
             db.close()
     except Exception as e:
         import traceback
+
         logger.error(f"❌ Auto-seeding failed: {e}")
         logger.error(traceback.format_exc())
         # Don't raise - let the app continue
-

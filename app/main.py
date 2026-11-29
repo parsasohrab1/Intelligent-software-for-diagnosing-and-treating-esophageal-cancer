@@ -28,8 +28,9 @@ configure_logging()
 async def lifespan(app: FastAPI):
     """Lifespan events for the application"""
     import logging
+
     logger = logging.getLogger(__name__)
-    
+
     # Startup
     try:
         await init_db()
@@ -41,6 +42,7 @@ async def lifespan(app: FastAPI):
     # Initialize strategic database indexes (PostgreSQL partial indexes, etc.)
     try:
         from app.core.database_indexes import initialize_indexes
+
         await initialize_indexes()
         logger.info("Strategic database indexes initialized")
     except Exception as e:
@@ -48,11 +50,12 @@ async def lifespan(app: FastAPI):
 
     # Initialize cache warming
     try:
-        if getattr(settings, 'CACHE_ENABLED', True):
+        if getattr(settings, "CACHE_ENABLED", True):
             from app.services.cache_warming_service import (
                 initialize_cache_warming,
                 shutdown_cache_warming,
             )
+
             await initialize_cache_warming()
             logger.info("Cache warming initialized successfully")
     except Exception as e:
@@ -62,6 +65,7 @@ async def lifespan(app: FastAPI):
     # Optional: pre-load best ML model into memory so first /predict is fast
     try:
         from app.api.v1.endpoints.ml_models import warm_up_best_model
+
         warmed_id = warm_up_best_model()
         if warmed_id:
             logger.info("Model warm-up: best model %s loaded", warmed_id)
@@ -69,11 +73,12 @@ async def lifespan(app: FastAPI):
         logger.debug("Model warm-up skipped: %s", e)
 
     yield
-    
+
     # Shutdown
     try:
-        if getattr(settings, 'CACHE_ENABLED', True):
+        if getattr(settings, "CACHE_ENABLED", True):
             from app.services.cache_warming_service import shutdown_cache_warming
+
             await shutdown_cache_warming()
             logger.info("Cache warming shutdown complete")
     except Exception as e:
@@ -138,12 +143,14 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     """Handle validation errors"""
     errors = []
     for error in exc.errors():
-        errors.append({
-            "field": ".".join(str(loc) for loc in error["loc"]),
-            "message": error["msg"],
-            "type": error["type"],
-        })
-    
+        errors.append(
+            {
+                "field": ".".join(str(loc) for loc in error["loc"]),
+                "message": error["msg"],
+                "type": error["type"],
+            }
+        )
+
     return JSONResponse(
         status_code=422,
         content={
@@ -162,93 +169,110 @@ async def general_exception_handler(request: Request, exc: Exception):
     import logging
     from sqlalchemy.exc import OperationalError, DisconnectionError, SQLAlchemyError
     from pymongo.errors import PyMongoError
-    
+
     logger = logging.getLogger(__name__)
-    
+
     path = str(request.url.path)
-    is_dashboard_endpoint = any([
-        "/api/v1/patients" in path and ("dashboard" in path or path.endswith("/patients/")),
-        "/api/v1/data-collection/metadata/statistics" in path,
-        "/api/v1/ml-models/models" in path,
-        "/api/v1/imaging/mri" in path,
-        "/api/v1/cds/services" in path,
-    ])
-    
+    is_dashboard_endpoint = any(
+        [
+            "/api/v1/patients" in path and ("dashboard" in path or path.endswith("/patients/")),
+            "/api/v1/data-collection/metadata/statistics" in path,
+            "/api/v1/ml-models/models" in path,
+            "/api/v1/imaging/mri" in path,
+            "/api/v1/cds/services" in path,
+        ]
+    )
+
     # Check if it's a database/MongoDB error or any error on dashboard endpoints
-    is_db_error = isinstance(exc, (OperationalError, DisconnectionError, SQLAlchemyError, PyMongoError))
-    
+    is_db_error = isinstance(
+        exc, (OperationalError, DisconnectionError, SQLAlchemyError, PyMongoError)
+    )
+
     if is_db_error:
         logger.warning(f"Database/MongoDB error in {path}: {exc}")
     else:
         logger.error(f"Error in {path}: {exc}")
         logger.error(traceback.format_exc())
-    
+
     # For GET endpoints on dashboard, return empty arrays/defaults instead of 500
     if request.method == "GET" and is_dashboard_endpoint:
-        logger.warning(f"Returning empty/default response for dashboard endpoint {path} due to error: {exc}")
-        
+        logger.warning(
+            f"Returning empty/default response for dashboard endpoint {path} due to error: {exc}"
+        )
+
         # Return appropriate empty responses for dashboard endpoints
-        if "/api/v1/patients" in path or path.endswith("/patients/") or "/patients/dashboard" in path or "/dashboard-simple" in path:
+        if (
+            "/api/v1/patients" in path
+            or path.endswith("/patients/")
+            or "/patients/dashboard" in path
+            or "/dashboard-simple" in path
+        ):
             return JSONResponse(status_code=200, content=[])
         elif "/api/v1/data-collection/metadata/statistics" in path:
-            return JSONResponse(status_code=200, content={
-                "total_datasets": 0,
-                "by_source": {},
-                "by_data_type": {},
-            })
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "total_datasets": 0,
+                    "by_source": {},
+                    "by_data_type": {},
+                },
+            )
         elif "/api/v1/ml-models/models" in path:
             return JSONResponse(status_code=200, content={"models": [], "count": 0})
         elif "/api/v1/imaging/mri" in path:
             return JSONResponse(status_code=200, content=[])
         elif "/api/v1/cds/services" in path:
             # CDS services should always work - return the services list
-            return JSONResponse(status_code=200, content={
-                "services": [
-                    {
-                        "name": "Risk Prediction",
-                        "id": "risk-prediction",
-                        "description": "Predict risk of esophageal cancer development",
-                        "endpoint": "/cds/risk-prediction"
-                    },
-                    {
-                        "name": "Treatment Recommendation",
-                        "id": "treatment-recommendation",
-                        "description": "Recommend treatment based on patient characteristics",
-                        "endpoint": "/cds/treatment-recommendation"
-                    },
-                    {
-                        "name": "Prognostic Scoring",
-                        "id": "prognostic-score",
-                        "description": "Calculate prognostic score for patient",
-                        "endpoint": "/cds/prognostic-score"
-                    },
-                    {
-                        "name": "Nanosystem Design",
-                        "id": "nanosystem-design",
-                        "description": "Suggest personalized nanosystem design",
-                        "endpoint": "/cds/nanosystem-design"
-                    },
-                    {
-                        "name": "Clinical Trial Matching",
-                        "id": "clinical-trial-match",
-                        "description": "Match patient to clinical trials",
-                        "endpoint": "/cds/clinical-trial-match"
-                    },
-                    {
-                        "name": "Monitoring Alerts",
-                        "id": "monitoring-alerts",
-                        "description": "Check for monitoring alerts",
-                        "endpoint": "/cds/monitoring-alerts"
-                    }
-                ],
-                "count": 6
-            })
-    
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "services": [
+                        {
+                            "name": "Risk Prediction",
+                            "id": "risk-prediction",
+                            "description": "Predict risk of esophageal cancer development",
+                            "endpoint": "/cds/risk-prediction",
+                        },
+                        {
+                            "name": "Treatment Recommendation",
+                            "id": "treatment-recommendation",
+                            "description": "Recommend treatment based on patient characteristics",
+                            "endpoint": "/cds/treatment-recommendation",
+                        },
+                        {
+                            "name": "Prognostic Scoring",
+                            "id": "prognostic-score",
+                            "description": "Calculate prognostic score for patient",
+                            "endpoint": "/cds/prognostic-score",
+                        },
+                        {
+                            "name": "Nanosystem Design",
+                            "id": "nanosystem-design",
+                            "description": "Suggest personalized nanosystem design",
+                            "endpoint": "/cds/nanosystem-design",
+                        },
+                        {
+                            "name": "Clinical Trial Matching",
+                            "id": "clinical-trial-match",
+                            "description": "Match patient to clinical trials",
+                            "endpoint": "/cds/clinical-trial-match",
+                        },
+                        {
+                            "name": "Monitoring Alerts",
+                            "id": "monitoring-alerts",
+                            "description": "Check for monitoring alerts",
+                            "endpoint": "/cds/monitoring-alerts",
+                        },
+                    ],
+                    "count": 6,
+                },
+            )
+
     # Log the error for non-dashboard endpoints
     if not is_dashboard_endpoint:
         logger.error(f"Unhandled exception: {exc}")
         logger.error(traceback.format_exc())
-    
+
     # Print to console in debug mode
     if settings.DEBUG:
         print(f"\n{'='*60}")
@@ -256,7 +280,7 @@ async def general_exception_handler(request: Request, exc: Exception):
         print(f"{'='*60}")
         traceback.print_exc()
         print(f"{'='*60}\n")
-    
+
     # Return safe error response for non-dashboard endpoints
     try:
         return JSONResponse(
@@ -265,7 +289,9 @@ async def general_exception_handler(request: Request, exc: Exception):
                 "error": "INTERNAL_SERVER_ERROR",
                 "detail": "An internal server error occurred",
                 "path": path,
-            } if not settings.DEBUG else {
+            }
+            if not settings.DEBUG
+            else {
                 "error": "INTERNAL_SERVER_ERROR",
                 "detail": str(exc),
                 "path": path,
@@ -276,10 +302,9 @@ async def general_exception_handler(request: Request, exc: Exception):
         # If even JSONResponse fails, return plain text
         logger.error(f"Failed to create error response: {e}")
         from fastapi.responses import Response
+
         return Response(
-            content=f"Internal Server Error: {str(exc)}",
-            status_code=500,
-            media_type="text/plain"
+            content=f"Internal Server Error: {str(exc)}", status_code=500, media_type="text/plain"
         )
 
 
@@ -309,30 +334,24 @@ async def health_check():
 async def readiness_check():
     """Readiness check endpoint for Kubernetes (legacy - use /api/v1/health/readiness)"""
     from app.core.health_check import HealthCheckService
-    
+
     health_service = HealthCheckService()
     readiness = health_service.get_readiness()
-    
+
     status_code = 200 if readiness["status"] == "ready" else 503
-    
-    return JSONResponse(
-        content=readiness,
-        status_code=status_code
-    )
+
+    return JSONResponse(content=readiness, status_code=status_code)
 
 
 @app.get("/live")
 async def liveness_check():
     """Liveness check endpoint for Kubernetes (legacy - use /api/v1/health/liveness)"""
     from app.core.health_check import HealthCheckService
-    
+
     health_service = HealthCheckService()
     liveness = health_service.get_liveness()
-    
-    return JSONResponse(
-        content=liveness,
-        status_code=200
-    )
+
+    return JSONResponse(content=liveness, status_code=200)
 
 
 if __name__ == "__main__":
@@ -342,4 +361,3 @@ if __name__ == "__main__":
         port=settings.API_PORT,
         reload=settings.DEBUG,
     )
-

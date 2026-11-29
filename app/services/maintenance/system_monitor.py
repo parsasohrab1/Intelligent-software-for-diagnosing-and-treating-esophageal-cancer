@@ -39,6 +39,7 @@ class SystemMonitor:
         """Check PostgreSQL database"""
         try:
             from app.core.database import engine
+
             with engine.connect() as conn:
                 result = conn.execute("SELECT 1")
                 result.fetchone()
@@ -90,6 +91,7 @@ class SystemMonitor:
         """Check API health"""
         try:
             import requests
+
             response = requests.get("http://localhost:8000/api/v1/health", timeout=5)
             return {
                 "status": "healthy" if response.status_code == 200 else "unhealthy",
@@ -105,7 +107,7 @@ class SystemMonitor:
         """Get system health summary"""
         if self.monitoring_collection is None:
             return {"status": "no_data", "message": "MongoDB not available"}
-        
+
         cutoff_time = (datetime.now() - timedelta(hours=hours)).isoformat()
 
         metrics = list(
@@ -142,7 +144,7 @@ class SystemMonitor:
         """Get performance trends"""
         if self.monitoring_collection is None:
             return {"database": [], "mongodb": [], "redis": []}
-        
+
         cutoff_time = (datetime.now() - timedelta(days=days)).isoformat()
 
         metrics = list(
@@ -181,4 +183,3 @@ class SystemMonitor:
                 )
 
         return trends
-

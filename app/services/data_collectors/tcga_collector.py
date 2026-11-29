@@ -126,9 +126,7 @@ class TCGACollector(BaseDataCollector):
             response.raise_for_status()
 
             # Parse TSV data
-            df = pd.read_csv(
-                response.text.split("\n"), sep="\t", skiprows=1, low_memory=False
-            )
+            df = pd.read_csv(response.text.split("\n"), sep="\t", skiprows=1, low_memory=False)
 
             return df
 
@@ -155,9 +153,7 @@ class TCGACollector(BaseDataCollector):
         required_columns = ["case_id", "submitter_id"]
         missing_columns = [col for col in required_columns if col not in data.columns]
         if missing_columns:
-            validation_result["warnings"].append(
-                f"Missing columns: {', '.join(missing_columns)}"
-            )
+            validation_result["warnings"].append(f"Missing columns: {', '.join(missing_columns)}")
 
         # Check for missing values
         missing_percentage = (data.isnull().sum().sum() / data.size) * 100
@@ -167,4 +163,3 @@ class TCGACollector(BaseDataCollector):
             )
 
         return validation_result
-

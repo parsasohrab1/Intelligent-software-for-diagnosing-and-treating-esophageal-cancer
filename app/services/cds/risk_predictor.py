@@ -33,45 +33,89 @@ class RiskPredictor:
         if age >= 60:
             age_risk = min(1.0, (age - 60) / 30)  # Normalized to 0-1
             risk_score += age_risk * self.risk_factors_weights["age"]
-            factors.append({"factor": "age", "risk": age_risk, "contribution": age_risk * self.risk_factors_weights["age"]})
+            factors.append(
+                {
+                    "factor": "age",
+                    "risk": age_risk,
+                    "contribution": age_risk * self.risk_factors_weights["age"],
+                }
+            )
 
         # Gender factor
         if patient_data.get("gender") == "Male":
             gender_risk = 0.8  # Males have higher risk
             risk_score += gender_risk * self.risk_factors_weights["gender"]
-            factors.append({"factor": "gender", "risk": gender_risk, "contribution": gender_risk * self.risk_factors_weights["gender"]})
+            factors.append(
+                {
+                    "factor": "gender",
+                    "risk": gender_risk,
+                    "contribution": gender_risk * self.risk_factors_weights["gender"],
+                }
+            )
 
         # Smoking
         if patient_data.get("smoking", False):
             risk_score += 1.0 * self.risk_factors_weights["smoking"]
-            factors.append({"factor": "smoking", "risk": 1.0, "contribution": self.risk_factors_weights["smoking"]})
+            factors.append(
+                {
+                    "factor": "smoking",
+                    "risk": 1.0,
+                    "contribution": self.risk_factors_weights["smoking"],
+                }
+            )
 
         # Alcohol
         if patient_data.get("alcohol", False):
             risk_score += 0.8 * self.risk_factors_weights["alcohol"]
-            factors.append({"factor": "alcohol", "risk": 0.8, "contribution": 0.8 * self.risk_factors_weights["alcohol"]})
+            factors.append(
+                {
+                    "factor": "alcohol",
+                    "risk": 0.8,
+                    "contribution": 0.8 * self.risk_factors_weights["alcohol"],
+                }
+            )
 
         # Obesity (BMI > 30)
         bmi = patient_data.get("bmi", 25)
         if bmi > 30:
             obesity_risk = min(1.0, (bmi - 30) / 10)
             risk_score += obesity_risk * self.risk_factors_weights["obesity"]
-            factors.append({"factor": "obesity", "risk": obesity_risk, "contribution": obesity_risk * self.risk_factors_weights["obesity"]})
+            factors.append(
+                {
+                    "factor": "obesity",
+                    "risk": obesity_risk,
+                    "contribution": obesity_risk * self.risk_factors_weights["obesity"],
+                }
+            )
 
         # GERD
         if patient_data.get("gerd", False):
             risk_score += 1.0 * self.risk_factors_weights["gerd"]
-            factors.append({"factor": "gerd", "risk": 1.0, "contribution": self.risk_factors_weights["gerd"]})
+            factors.append(
+                {"factor": "gerd", "risk": 1.0, "contribution": self.risk_factors_weights["gerd"]}
+            )
 
         # Barrett's esophagus
         if patient_data.get("barretts_esophagus", False):
             risk_score += 1.0 * self.risk_factors_weights["barretts_esophagus"]
-            factors.append({"factor": "barretts_esophagus", "risk": 1.0, "contribution": self.risk_factors_weights["barretts_esophagus"]})
+            factors.append(
+                {
+                    "factor": "barretts_esophagus",
+                    "risk": 1.0,
+                    "contribution": self.risk_factors_weights["barretts_esophagus"],
+                }
+            )
 
         # Family history
         if patient_data.get("family_history", False):
             risk_score += 0.6 * self.risk_factors_weights["family_history"]
-            factors.append({"factor": "family_history", "risk": 0.6, "contribution": 0.6 * self.risk_factors_weights["family_history"]})
+            factors.append(
+                {
+                    "factor": "family_history",
+                    "risk": 0.6,
+                    "contribution": 0.6 * self.risk_factors_weights["family_history"],
+                }
+            )
 
         # Normalize to 0-1
         risk_score = min(1.0, risk_score)
@@ -171,4 +215,3 @@ class RiskPredictor:
             return "Close monitoring and preventive measures recommended"
         else:
             return "Immediate evaluation and intervention recommended"
-

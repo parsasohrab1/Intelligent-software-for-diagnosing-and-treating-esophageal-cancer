@@ -122,7 +122,9 @@ class DataQualityAssessor:
             if any(keyword in col_lower for keyword in relevant_keywords):
                 relevant_columns.append(col)
 
-        relevance_percentage = (len(relevant_columns) / len(data.columns)) * 100 if len(data.columns) > 0 else 0
+        relevance_percentage = (
+            (len(relevant_columns) / len(data.columns)) * 100 if len(data.columns) > 0 else 0
+        )
         score = min(100, relevance_percentage * 2)  # Scale to 100
 
         return {
@@ -131,4 +133,3 @@ class DataQualityAssessor:
             "relevant_columns": relevant_columns,
             "total_columns": len(data.columns),
         }
-

@@ -13,7 +13,7 @@ def get_redis_client():
         try:
             import redis
             from app.core.config import settings
-            
+
             _redis_client = redis.Redis(
                 host=settings.REDIS_HOST,
                 port=settings.REDIS_PORT,
@@ -37,4 +37,3 @@ def close_redis_connection():
     if _redis_client:
         _redis_client.close()
         _redis_client = None
-

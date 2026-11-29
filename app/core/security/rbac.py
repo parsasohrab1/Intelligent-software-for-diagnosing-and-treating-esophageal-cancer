@@ -7,6 +7,7 @@ from enum import Enum
 
 class Role(str, Enum):
     """User roles"""
+
     DATA_SCIENTIST = "data_scientist"
     CLINICAL_RESEARCHER = "clinical_researcher"
     MEDICAL_ONCOLOGIST = "medical_oncologist"
@@ -17,6 +18,7 @@ class Role(str, Enum):
 
 class Permission(str, Enum):
     """Permissions"""
+
     # Data permissions
     READ_SYNTHETIC = "read_synthetic"
     READ_DEIDENTIFIED = "read_deidentified"
@@ -80,9 +82,7 @@ class AccessControlManager:
     def __init__(self):
         pass
 
-    def check_access(
-        self, user_role: Role, resource_type: str, action: str
-    ) -> bool:
+    def check_access(self, user_role: Role, resource_type: str, action: str) -> bool:
         """Check if user has permission to perform action"""
         # Get user permissions
         permissions = self.ROLE_PERMISSIONS.get(user_role, [])
@@ -125,6 +125,7 @@ class AccessControlManager:
 
     def require_permission(self, permission: Permission):
         """Decorator to require specific permission"""
+
         def decorator(func):
             def wrapper(*args, **kwargs):
                 # This would be used with dependency injection
@@ -132,6 +133,7 @@ class AccessControlManager:
                 # if permission not in self.get_user_permissions(user_role):
                 #     raise HTTPException(status_code=403, detail="Insufficient permissions")
                 return func(*args, **kwargs)
-            return wrapper
-        return decorator
 
+            return wrapper
+
+        return decorator

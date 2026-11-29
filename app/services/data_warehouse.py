@@ -23,7 +23,8 @@ class DataWarehouse:
         with self.engine.connect() as conn:
             # Fact table for patient data
             conn.execute(
-                text("""
+                text(
+                    """
                 CREATE TABLE IF NOT EXISTS fact_patients (
                     patient_id VARCHAR(50) PRIMARY KEY,
                     age INTEGER,
@@ -33,12 +34,14 @@ class DataWarehouse:
                     data_source VARCHAR(20),
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
-                """)
+                """
+                )
             )
 
             # Fact table for clinical events
             conn.execute(
-                text("""
+                text(
+                    """
                 CREATE TABLE IF NOT EXISTS fact_clinical_events (
                     event_id SERIAL PRIMARY KEY,
                     patient_id VARCHAR(50),
@@ -50,12 +53,14 @@ class DataWarehouse:
                     tumor_size FLOAT,
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
-                """)
+                """
+                )
             )
 
             # Dimension table for features
             conn.execute(
-                text("""
+                text(
+                    """
                 CREATE TABLE IF NOT EXISTS dim_features (
                     feature_id SERIAL PRIMARY KEY,
                     feature_name VARCHAR(100) UNIQUE,
@@ -63,12 +68,14 @@ class DataWarehouse:
                     feature_category VARCHAR(50),
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
-                """)
+                """
+                )
             )
 
             # Fact table for features
             conn.execute(
-                text("""
+                text(
+                    """
                 CREATE TABLE IF NOT EXISTS fact_features (
                     patient_id VARCHAR(50),
                     feature_id INTEGER,
@@ -77,7 +84,8 @@ class DataWarehouse:
                     PRIMARY KEY (patient_id, feature_id),
                     FOREIGN KEY (feature_id) REFERENCES dim_features(feature_id)
                 )
-                """)
+                """
+                )
             )
 
             conn.commit()
@@ -102,9 +110,7 @@ class DataWarehouse:
             method="multi",
         )
 
-    def load_features(
-        self, features_df: pd.DataFrame, feature_metadata: Optional[Dict] = None
-    ):
+    def load_features(self, features_df: pd.DataFrame, feature_metadata: Optional[Dict] = None):
         """Load features to warehouse"""
         # Load feature dimensions
         if feature_metadata:
@@ -134,12 +140,8 @@ class DataWarehouse:
 
         # Get feature IDs
         with self.engine.connect() as conn:
-            feature_ids = pd.read_sql(
-                "SELECT feature_id, feature_name FROM dim_features", conn
-            )
-            feature_facts = feature_facts.merge(
-                feature_ids, on="feature_name", how="left"
-            )
+            feature_ids = pd.read_sql("SELECT feature_id, feature_name FROM dim_features", conn)
+            feature_facts = feature_facts.merge(feature_ids, on="feature_name", how="left")
             feature_facts = feature_facts.dropna(subset=["feature_id"])
 
         feature_facts[["patient_id", "feature_id", "feature_value"]].to_sql(
@@ -180,4 +182,3 @@ class DataWarehouse:
         GROUP BY f.feature_id, f.feature_name, f.feature_type, f.feature_category
         """
         return pd.read_sql(query, self.engine)
-

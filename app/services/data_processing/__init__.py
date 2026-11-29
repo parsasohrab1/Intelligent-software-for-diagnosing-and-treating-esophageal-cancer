@@ -8,4 +8,3 @@ from app.services.data_processing.multi_modality import (
 )
 
 __all__ = ["ImageProcessor", "TextReportProcessor", "MultiModalityProcessor"]
-

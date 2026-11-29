@@ -36,7 +36,9 @@ def concordance_index(time, event, risk, strata: Optional[Sequence] = None) -> f
     return float((concordant + 0.5 * tied) / n)
 
 
-def time_dependent_auc(time, event, risk, horizon_days: float, strata: Optional[Sequence] = None) -> Dict:
+def time_dependent_auc(
+    time, event, risk, horizon_days: float, strata: Optional[Sequence] = None
+) -> Dict:
     """Cumulative/dynamic AUC at ``horizon_days`` (unweighted).
 
     cases    = died at or before the horizon
@@ -55,7 +57,9 @@ def time_dependent_auc(time, event, risk, horizon_days: float, strata: Optional[
     n = pair.sum()
     if n == 0:
         return {"auc": float("nan"), "n_cases": int(cases.sum()), "n_controls": int(controls.sum())}
-    auc = (((r[:, None] > r[None, :]) & pair).sum() + 0.5 * ((r[:, None] == r[None, :]) & pair).sum()) / n
+    auc = (
+        ((r[:, None] > r[None, :]) & pair).sum() + 0.5 * ((r[:, None] == r[None, :]) & pair).sum()
+    ) / n
     return {"auc": float(auc), "n_cases": int(cases.sum()), "n_controls": int(controls.sum())}
 
 
@@ -144,7 +148,9 @@ def bootstrap_ci(
     return {"lower": float(lo), "upper": float(hi), "n_valid": len(values)}
 
 
-def permutation_p_value(time, event, risk, strata=None, n_perm: int = 2000, seed: int = 20260507) -> float:
+def permutation_p_value(
+    time, event, risk, strata=None, n_perm: int = 2000, seed: int = 20260507
+) -> float:
     """One-sided p: probability that a random risk ordering reaches the observed C-index."""
     rng = np.random.default_rng(seed)
     observed = concordance_index(time, event, risk, strata)

@@ -30,7 +30,7 @@ class BaseMLModel(ABC):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train the model"""
         pass
@@ -98,4 +98,3 @@ class BaseMLModel(ABC):
             self.model_name = data["model_name"]
             self.feature_names = data["feature_names"]
             self.is_trained = data["is_trained"]
-

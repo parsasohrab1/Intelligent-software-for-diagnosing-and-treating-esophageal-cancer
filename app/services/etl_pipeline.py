@@ -27,9 +27,7 @@ class ETLPipeline:
     ):
         self.tcga_collector = TCGACollector(api_key=tcga_api_key)
         self.geo_collector = GEOCollector(api_key=geo_api_key)
-        self.kaggle_collector = KaggleCollector(
-            api_key=kaggle_key, username=kaggle_username
-        )
+        self.kaggle_collector = KaggleCollector(api_key=kaggle_key, username=kaggle_username)
         self.deidentifier = DataDeidentifier()
 
         # Setup output directory
@@ -52,9 +50,7 @@ class ETLPipeline:
         print(f"Found {len(datasets)} datasets from {source}")
         return datasets
 
-    def transform(
-        self, data: pd.DataFrame, source: str, dataset_id: str
-    ) -> pd.DataFrame:
+    def transform(self, data: pd.DataFrame, source: str, dataset_id: str) -> pd.DataFrame:
         """Transform data to unified format"""
         print(f"Transforming data from {source} (dataset: {dataset_id})...")
 
@@ -62,9 +58,7 @@ class ETLPipeline:
         deidentified_data = self.deidentifier.deidentify_dataframe(data)
 
         # Standardize column names
-        deidentified_data.columns = deidentified_data.columns.str.lower().str.replace(
-            " ", "_"
-        )
+        deidentified_data.columns = deidentified_data.columns.str.lower().str.replace(" ", "_")
 
         # Add metadata columns
         deidentified_data["source"] = source
@@ -73,9 +67,7 @@ class ETLPipeline:
 
         return deidentified_data
 
-    def load(
-        self, data: pd.DataFrame, source: str, dataset_id: str, format: str = "csv"
-    ) -> str:
+    def load(self, data: pd.DataFrame, source: str, dataset_id: str, format: str = "csv") -> str:
         """Load data to storage"""
         print(f"Loading data from {source} (dataset: {dataset_id})...")
 
@@ -162,12 +154,12 @@ class ETLPipeline:
                             pipeline_result["datasets_processed"] += 1
                         else:
                             pipeline_result["datasets_failed"] += 1
-                            pipeline_result["errors"].append(
-                                f"Failed to download {dataset_id}"
-                            )
+                            pipeline_result["errors"].append(f"Failed to download {dataset_id}")
                     else:
                         # Just save metadata
-                        metadata_path = self.output_dir / source.lower() / f"{dataset_id}_metadata.json"
+                        metadata_path = (
+                            self.output_dir / source.lower() / f"{dataset_id}_metadata.json"
+                        )
                         metadata_path.parent.mkdir(exist_ok=True)
                         with open(metadata_path, "w") as f:
                             json.dump(dataset, f, indent=2, default=str)
@@ -191,4 +183,3 @@ class ETLPipeline:
         print(f"{'='*50}\n")
 
         return pipeline_result
-

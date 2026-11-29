@@ -25,9 +25,7 @@ class IntegrateDataRequest(BaseModel):
         default="concatenate",
         description="Fusion method: concatenate, weighted, or matched",
     )
-    matching_threshold: float = Field(
-        default=0.8, description="Threshold for matching method"
-    )
+    matching_threshold: float = Field(default=0.8, description="Threshold for matching method")
 
 
 class FeatureEngineeringRequest(BaseModel):
@@ -48,9 +46,7 @@ class AugmentDataRequest(BaseModel):
     real_data_path: str = Field(..., description="Path to real data")
     synthetic_data_path: str = Field(..., description="Path to synthetic data")
     target_column: str = Field(..., description="Target column name")
-    augmentation_ratio: float = Field(
-        default=0.5, description="Ratio of synthetic to real data"
-    )
+    augmentation_ratio: float = Field(default=0.5, description="Ratio of synthetic to real data")
     method: str = Field(
         default="synthetic",
         description="Augmentation method: synthetic, smote, adasyn, or combined",
@@ -75,10 +71,12 @@ async def integrate_data(request: IntegrateDataRequest):
             raise HTTPException(status_code=400, detail="Real data path required")
 
         # Statistical matching
-        key_columns = ["age", "gender", "has_cancer"] if "has_cancer" in synthetic_data.columns else ["age", "gender"]
-        matching_scores = integrator.statistical_matching(
-            synthetic_data, real_data, key_columns
+        key_columns = (
+            ["age", "gender", "has_cancer"]
+            if "has_cancer" in synthetic_data.columns
+            else ["age", "gender"]
         )
+        matching_scores = integrator.statistical_matching(synthetic_data, real_data, key_columns)
 
         # Fuse datasets
         fused_data = integrator.fuse_datasets(
@@ -92,7 +90,9 @@ async def integrate_data(request: IntegrateDataRequest):
         quality_metrics = integrator.calculate_quality_metrics(fused_data)
 
         # Detect bias
-        sensitive_columns = ["gender", "ethnicity"] if "ethnicity" in fused_data.columns else ["gender"]
+        sensitive_columns = (
+            ["gender", "ethnicity"] if "ethnicity" in fused_data.columns else ["gender"]
+        )
         bias_report = integrator.detect_bias(fused_data, sensitive_columns)
 
         return {
@@ -157,9 +157,7 @@ async def engineer_features(request: FeatureEngineeringRequest):
         }
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error engineering features: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error engineering features: {str(e)}")
 
 
 @router.post("/augment")
@@ -208,9 +206,7 @@ async def augment_data(request: AugmentDataRequest):
         }
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error augmenting data: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error augmenting data: {str(e)}")
 
 
 @router.post("/warehouse/load")
@@ -238,9 +234,7 @@ async def load_to_warehouse(
         return {"message": f"Data loaded to warehouse: {data_type}"}
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error loading to warehouse: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error loading to warehouse: {str(e)}")
 
 
 @router.get("/warehouse/query")
@@ -252,9 +246,7 @@ async def query_warehouse(query: str):
         return {"data": result.to_dict(orient="records"), "count": len(result)}
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error querying warehouse: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error querying warehouse: {str(e)}")
 
 
 @router.get("/warehouse/statistics")
@@ -266,7 +258,4 @@ async def get_warehouse_statistics():
         return {"statistics": stats.to_dict(orient="records")}
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error getting statistics: {str(e)}"
-        )
-
+        raise HTTPException(status_code=500, detail=f"Error getting statistics: {str(e)}")
