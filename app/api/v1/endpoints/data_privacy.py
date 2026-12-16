@@ -17,6 +17,7 @@ router = APIRouter()
 
 class DataDeletionRequest(BaseModel):
     """Request model for data deletion"""
+
     patient_id: str
     reason: str = "patient_request"
     anonymize_instead: bool = False  # If True, anonymize instead of deleting
@@ -24,6 +25,7 @@ class DataDeletionRequest(BaseModel):
 
 class DataDeletionResponse(BaseModel):
     """Response model for data deletion"""
+
     patient_id: str
     status: str
     deleted_at: str
@@ -37,29 +39,26 @@ class DataDeletionResponse(BaseModel):
 async def delete_patient_data(
     request: DataDeletionRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """
     Delete all patient data (GDPR Right to be Forgotten)
     Requires SYSTEM_ADMINISTRATOR role
-    
+
     This permanently deletes all patient data including:
     - Patient record
     - Clinical data
     - Lab results
     - Imaging data
     - Treatment data
-    
+
     WARNING: This action is irreversible!
     """
     retention_policy = DataRetentionPolicy(db)
-    
+
     if request.anonymize_instead:
         # Anonymize instead of deleting
-        result = retention_policy.anonymize_patient_data(
-            request.patient_id,
-            keep_statistics=True
-        )
+        result = retention_policy.anonymize_patient_data(request.patient_id, keep_statistics=True)
         return DataDeletionResponse(
             patient_id=request.patient_id,
             status=result.get("status", "unknown"),
@@ -67,16 +66,14 @@ async def delete_patient_data(
             reason=request.reason,
             tables_affected=result.get("tables_affected", []),
             records_deleted=0,
-            error=result.get("error")
+            error=result.get("error"),
         )
     else:
         # Delete data
         result = retention_policy.delete_patient_data(
-            request.patient_id,
-            reason=request.reason,
-            user_id=current_user.user_id
+            request.patient_id, reason=request.reason, user_id=current_user.user_id
         )
-        
+
         return DataDeletionResponse(
             patient_id=result["patient_id"],
             status=result["status"],
@@ -84,7 +81,7 @@ async def delete_patient_data(
             reason=result["reason"],
             tables_affected=result["tables_affected"],
             records_deleted=result["records_deleted"],
-            error=result.get("error")
+            error=result.get("error"),
         )
 
 
@@ -92,18 +89,18 @@ async def delete_patient_data(
 async def cleanup_expired_data(
     dry_run: bool = True,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """
     Clean up data that has exceeded retention period (HIPAA 7-year requirement)
     Requires SYSTEM_ADMINISTRATOR role
-    
+
     Args:
         dry_run: If True, only report what would be deleted without actually deleting
     """
     retention_policy = DataRetentionPolicy(db)
     summary = retention_policy.cleanup_expired_data(dry_run=dry_run)
-    
+
     return summary
 
 
@@ -122,6 +119,5 @@ async def get_retention_policy(
         "treatment_data_retention_days": DataRetentionPolicy.TREATMENT_DATA_RETENTION_DAYS,
         "audit_log_retention_days": DataRetentionPolicy.AUDIT_LOG_RETENTION_DAYS,
         "gdpr_deletion_immediate": DataRetentionPolicy.GDPR_DELETION_IMMEDIATE,
-        "note": "Retention periods are set according to HIPAA requirements (7 years)"
+        "note": "Retention periods are set according to HIPAA requirements (7 years)",
     }
-

@@ -49,7 +49,11 @@ class ExplainableAI:
 
             # Create explainer
             if hasattr(model, "predict_proba"):
-                explainer = shap.TreeExplainer(model) if hasattr(model, "tree_") else shap.Explainer(model, X_background)
+                explainer = (
+                    shap.TreeExplainer(model)
+                    if hasattr(model, "tree_")
+                    else shap.Explainer(model, X_background)
+                )
             else:
                 explainer = shap.Explainer(model, X_background)
 
@@ -65,9 +69,13 @@ class ExplainableAI:
             feature_importance = dict(zip(X.columns, mean_abs_shap))
 
             return {
-                "shap_values": shap_values.values.tolist() if hasattr(shap_values, "values") else shap_values.tolist(),
+                "shap_values": shap_values.values.tolist()
+                if hasattr(shap_values, "values")
+                else shap_values.tolist(),
                 "feature_importance": feature_importance,
-                "base_value": float(shap_values.base_values[0]) if hasattr(shap_values, "base_values") else 0.0,
+                "base_value": float(shap_values.base_values[0])
+                if hasattr(shap_values, "base_values")
+                else 0.0,
             }
 
         except ImportError:
@@ -98,7 +106,9 @@ class ExplainableAI:
 
         return {
             "instance": instance.to_dict(orient="records")[0],
-            "prediction": float(prediction) if isinstance(prediction, (int, float, np.number)) else prediction.tolist(),
+            "prediction": float(prediction)
+            if isinstance(prediction, (int, float, np.number))
+            else prediction.tolist(),
             "feature_importance": feature_importance,
             "shap_explanation": shap_explanation,
         }
@@ -131,4 +141,3 @@ class ExplainableAI:
             report["shap_summary"] = {"error": "SHAP calculation failed"}
 
         return report
-

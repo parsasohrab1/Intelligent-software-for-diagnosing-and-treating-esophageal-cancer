@@ -21,9 +21,7 @@ class ImageProcessor:
         self.max_size_mb = settings.MAX_IMAGE_SIZE_MB
         self.supported_formats = settings.SUPPORTED_IMAGE_FORMATS
 
-    def process_image(
-        self, image_path: str, modality: str = "CT"
-    ) -> Dict[str, Any]:
+    def process_image(self, image_path: str, modality: str = "CT") -> Dict[str, Any]:
         """
         Process a medical image file
         Returns metadata and processed image data
@@ -214,9 +212,7 @@ class ImageProcessor:
                 }
 
         except ImportError:
-            logger.warning(
-                f"{self.backend} not installed. Install opencv-python or Pillow"
-            )
+            logger.warning(f"{self.backend} not installed. Install opencv-python or Pillow")
             return {"error": f"Image processing requires {self.backend} library"}
         except Exception as e:
             logger.error(f"Error processing standard image: {str(e)}")
@@ -336,11 +332,13 @@ class TextReportProcessor:
         matches = re.finditer(pattern, text)
 
         for match in matches:
-            measurements.append({
-                "value": float(match.group(1)),
-                "unit": match.group(2),
-                "text": match.group(0),
-            })
+            measurements.append(
+                {
+                    "value": float(match.group(1)),
+                    "unit": match.group(2),
+                    "text": match.group(0),
+                }
+            )
 
         return measurements
 
@@ -385,4 +383,3 @@ class MultiModalityProcessor:
     def process_text_only(self, text: str, report_type: str = "clinical") -> Dict[str, Any]:
         """Process text report only"""
         return self.text_processor.process_text_report(text, report_type)
-

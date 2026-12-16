@@ -34,8 +34,9 @@ try:
     from app.services.ml_improvements.accuracy_optimizer import (
         AccuracyOptimizer,
         HyperparameterTuner,
-        FeatureEngineer
+        FeatureEngineer,
     )
+
     ACCURACY_OPTIMIZATION_AVAILABLE = True
 except ImportError:
     ACCURACY_OPTIMIZATION_AVAILABLE = False
@@ -54,9 +55,17 @@ class MLTrainingPipeline:
         self.best_model = None
         self.best_score = 0.0
         self.optimize_accuracy = optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE
-        self.accuracy_optimizer = AccuracyOptimizer() if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE) else None
-        self.feature_engineer = FeatureEngineer() if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE) else None
-        self.hyperparameter_tuner = HyperparameterTuner() if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE) else None
+        self.accuracy_optimizer = (
+            AccuracyOptimizer() if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE) else None
+        )
+        self.feature_engineer = (
+            FeatureEngineer() if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE) else None
+        )
+        self.hyperparameter_tuner = (
+            HyperparameterTuner()
+            if (optimize_accuracy and ACCURACY_OPTIMIZATION_AVAILABLE)
+            else None
+        )
 
     def prepare_data(
         self,
@@ -73,12 +82,8 @@ class MLTrainingPipeline:
 
         # Handle missing values
         if preprocess and self.feature_engineer:
-            imputer = SimpleImputer(strategy='median')
-            X = pd.DataFrame(
-                imputer.fit_transform(X),
-                columns=X.columns,
-                index=X.index
-            )
+            imputer = SimpleImputer(strategy="median")
+            X = pd.DataFrame(imputer.fit_transform(X), columns=X.columns, index=X.index)
 
         # Train/test split
         X_train, X_test, y_train, y_test = train_test_split(
@@ -98,19 +103,11 @@ class MLTrainingPipeline:
         if preprocess and self.feature_engineer:
             scaler = StandardScaler()
             X_train = pd.DataFrame(
-                scaler.fit_transform(X_train),
-                columns=X_train.columns,
-                index=X_train.index
+                scaler.fit_transform(X_train), columns=X_train.columns, index=X_train.index
             )
-            X_val = pd.DataFrame(
-                scaler.transform(X_val),
-                columns=X_val.columns,
-                index=X_val.index
-            )
+            X_val = pd.DataFrame(scaler.transform(X_val), columns=X_val.columns, index=X_val.index)
             X_test = pd.DataFrame(
-                scaler.transform(X_test),
-                columns=X_test.columns,
-                index=X_test.index
+                scaler.transform(X_test), columns=X_test.columns, index=X_test.index
             )
 
         return X_train, y_train, X_val, y_val, X_test, y_test
@@ -123,7 +120,7 @@ class MLTrainingPipeline:
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
         optimize: bool = True,
-        **kwargs
+        **kwargs,
     ) -> Dict:
         """Train a specific model with accuracy optimization"""
         # Get optimal hyperparameters if optimization is enabled
@@ -131,7 +128,7 @@ class MLTrainingPipeline:
             optimal_params = self.hyperparameter_tuner.get_optimal_hyperparameters(model_name)
             # Merge with user-provided kwargs (user kwargs take precedence)
             kwargs = {**optimal_params, **kwargs}
-        
+
         # Initialize model
         if model_name == "LogisticRegression":
             model = LogisticRegressionModel(**kwargs)
@@ -150,11 +147,11 @@ class MLTrainingPipeline:
         if optimize:
             try:
                 classes = np.unique(y_train)
-                class_weights = compute_class_weight('balanced', classes=classes, y=y_train)
+                class_weights = compute_class_weight("balanced", classes=classes, y=y_train)
                 class_weight_dict = dict(zip(classes, class_weights))
-                
+
                 # Add class_weight to kwargs if model supports it
-                if hasattr(model.model, 'set_params'):
+                if hasattr(model.model, "set_params"):
                     try:
                         model.model.set_params(class_weight=class_weight_dict)
                     except:
@@ -163,9 +160,7 @@ class MLTrainingPipeline:
                 pass
 
         # Train
-        training_history = model.train(
-            X_train, y_train, X_val, y_val, **kwargs
-        )
+        training_history = model.train(X_train, y_train, X_val, y_val, **kwargs)
 
         # Store model
         self.models[model_name] = model
@@ -174,11 +169,11 @@ class MLTrainingPipeline:
         if X_val is not None and y_val is not None:
             val_metrics = model.evaluate(X_val, y_val)
             training_history.update(val_metrics)
-            
+
             # Add optimization info
             if optimize:
-                training_history['optimization_enabled'] = True
-                training_history['optimal_hyperparameters'] = kwargs
+                training_history["optimization_enabled"] = True
+                training_history["optimal_hyperparameters"] = kwargs
 
         return training_history
 
@@ -199,9 +194,7 @@ class MLTrainingPipeline:
         for model_name in models:
             print(f"\nTraining {model_name}...")
             try:
-                history = self.train_model(
-                    model_name, X_train, y_train, X_val, y_val
-                )
+                history = self.train_model(model_name, X_train, y_train, X_val, y_val)
                 results[model_name] = history
 
                 # Track best model
@@ -217,12 +210,7 @@ class MLTrainingPipeline:
         return results
 
     def cross_validate(
-        self,
-        model_name: str,
-        X: pd.DataFrame,
-        y: pd.Series,
-        cv: int = 5,
-        **kwargs
+        self, model_name: str, X: pd.DataFrame, y: pd.Series, cv: int = 5, **kwargs
     ) -> Dict:
         """Perform cross-validation"""
         if model_name not in self.models:
@@ -232,7 +220,11 @@ class MLTrainingPipeline:
 
         # Cross-validation
         cv_scores = cross_val_score(
-            model.model, X, y, cv=StratifiedKFold(n_splits=cv, shuffle=True, random_state=42), scoring="accuracy"
+            model.model,
+            X,
+            y,
+            cv=StratifiedKFold(n_splits=cv, shuffle=True, random_state=42),
+            scoring="accuracy",
         )
 
         return {
@@ -263,12 +255,8 @@ class MLTrainingPipeline:
             "precision": float(
                 precision_score(y_test, y_pred, average="weighted", zero_division=0)
             ),
-            "recall": float(
-                recall_score(y_test, y_pred, average="weighted", zero_division=0)
-            ),
-            "f1_score": float(
-                f1_score(y_test, y_pred, average="weighted", zero_division=0)
-            ),
+            "recall": float(recall_score(y_test, y_pred, average="weighted", zero_division=0)),
+            "f1_score": float(f1_score(y_test, y_pred, average="weighted", zero_division=0)),
         }
 
         try:
@@ -333,4 +321,3 @@ class MLTrainingPipeline:
             model.save_model(model_path)
 
         print(f"Experiment saved to {output_dir}/")
-

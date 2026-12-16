@@ -9,6 +9,7 @@ from app.core.security.encryption import DataEncryption
 
 class MaskingLevel(str, Enum):
     """Data masking levels"""
+
     NONE = "none"  # No masking - full access
     PARTIAL = "partial"  # Partial masking (e.g., show last 4 digits)
     FULL = "full"  # Full masking (complete anonymization)
@@ -80,38 +81,38 @@ class DataMasking:
         self.encryption = DataEncryption(use_aes256=True)
 
     def mask_patient_data(
-        self, 
-        data: Dict[str, Any], 
-        user_role: Role,
-        has_consent: bool = False
+        self, data: Dict[str, Any], user_role: Role, has_consent: bool = False
     ) -> Dict[str, Any]:
         """
         Mask patient data based on user role and consent
-        
+
         Args:
             data: Patient data dictionary
             user_role: User's role
             has_consent: Whether patient has given consent for data access
-            
+
         Returns:
             Masked data dictionary
         """
-        if not has_consent and user_role not in [Role.MEDICAL_ONCOLOGIST, Role.SYSTEM_ADMINISTRATOR]:
+        if not has_consent and user_role not in [
+            Role.MEDICAL_ONCOLOGIST,
+            Role.SYSTEM_ADMINISTRATOR,
+        ]:
             # Without consent, apply full masking for most roles
             return self._apply_full_masking(data)
-        
+
         # Get masking rules for role
         masking_rules = self.ROLE_MASKING_RULES.get(user_role, {})
-        
+
         masked_data = {}
         for key, value in data.items():
             if value is None:
                 masked_data[key] = None
                 continue
-                
+
             # Get masking level for this field
             masking_level = masking_rules.get(key.lower(), MaskingLevel.NONE)
-            
+
             if masking_level == MaskingLevel.NONE:
                 masked_data[key] = value
             elif masking_level == MaskingLevel.FULL:
@@ -126,16 +127,16 @@ class DataMasking:
                     masked_data[key] = None
             else:
                 masked_data[key] = value
-        
+
         return masked_data
 
     def _mask_value(self, field_name: str, value: Any, show_last: int = 0) -> str:
         """Mask a single value"""
         if value is None:
             return None
-        
+
         value_str = str(value)
-        
+
         # Special handling for different field types
         if field_name.lower() in ["email", "phone", "phone_number"]:
             # For email: mask@domain.com -> m***@d***.com
@@ -147,12 +148,12 @@ class DataMasking:
                     masked_local = local[0] + "*" * (len(local) - 1) if len(local) > 1 else "*"
                     masked_domain = domain[0] + "*" * (len(domain) - 1) if len(domain) > 1 else "*"
                     return f"{masked_local}@{masked_domain}"
-            
+
             # For phone: (123) 456-7890 -> (***) ***-7890
             if len(value_str) > show_last:
                 return "*" * (len(value_str) - show_last) + value_str[-show_last:]
             return "*" * len(value_str)
-        
+
         # For other fields
         if len(value_str) > show_last:
             return "*" * (len(value_str) - show_last) + value_str[-show_last:]
@@ -162,13 +163,13 @@ class DataMasking:
         """Apply full masking to all sensitive fields"""
         masked = {}
         sensitive_fields = DataEncryption.PHI_FIELDS
-        
+
         for key, value in data.items():
             if any(field.lower() == key.lower() for field in sensitive_fields):
                 masked[key] = "***REDACTED***"
             else:
                 masked[key] = value
-        
+
         return masked
 
     def anonymize_patient_id(self, patient_id: str, salt: Optional[str] = None) -> str:
@@ -176,34 +177,32 @@ class DataMasking:
         return self.encryption.hash_identifier(patient_id, salt)
 
     def deidentify_dataset(
-        self, 
-        dataset: List[Dict[str, Any]], 
-        user_role: Role,
-        has_consent: bool = False
+        self, dataset: List[Dict[str, Any]], user_role: Role, has_consent: bool = False
     ) -> List[Dict[str, Any]]:
         """
         De-identify an entire dataset
-        
+
         Args:
             dataset: List of patient records
             user_role: User's role
             has_consent: Whether consent has been obtained
-            
+
         Returns:
             De-identified dataset
         """
         deidentified = []
         for record in dataset:
             masked_record = self.mask_patient_data(record, user_role, has_consent)
-            
+
             # Replace patient_id with anonymized version
             if "patient_id" in masked_record:
                 original_id = record.get("patient_id")
                 if original_id:
                     masked_record["patient_id"] = self.anonymize_patient_id(str(original_id))
-                    masked_record["original_patient_id_hash"] = self.encryption.hash_identifier(str(original_id))
-            
-            deidentified.append(masked_record)
-        
-        return deidentified
+                    masked_record["original_patient_id_hash"] = self.encryption.hash_identifier(
+                        str(original_id)
+                    )
 
+            deidentified.append(masked_record)
+
+        return deidentified

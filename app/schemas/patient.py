@@ -8,6 +8,7 @@ from datetime import datetime
 
 class PatientBase(BaseModel):
     """Base patient schema"""
+
     age: int
     gender: str
     ethnicity: Optional[str] = None
@@ -18,15 +19,16 @@ class PatientBase(BaseModel):
 
 class PatientCreate(PatientBase):
     """Schema for creating a patient"""
+
     patient_id: str
 
 
 class PatientResponse(PatientBase):
     """Schema for patient response"""
+
     patient_id: str
     created_at: datetime
     updated_at: datetime
 
     class Config:
         from_attributes = True
-

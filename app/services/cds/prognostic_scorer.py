@@ -137,9 +137,7 @@ class PrognosticScorer:
             "calculated_at": datetime.now().isoformat(),
         }
 
-    def _determine_stage(
-        self, patient_data: Dict, cancer_data: Optional[Dict]
-    ) -> str:
+    def _determine_stage(self, patient_data: Dict, cancer_data: Optional[Dict]) -> str:
         """Determine cancer stage"""
         if cancer_data:
             t_stage = cancer_data.get("t_stage", "")
@@ -210,4 +208,3 @@ class PrognosticScorer:
 
         except Exception as e:
             return {"error": str(e)}
-

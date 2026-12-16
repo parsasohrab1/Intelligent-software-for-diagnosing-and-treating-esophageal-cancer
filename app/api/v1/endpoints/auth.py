@@ -61,9 +61,7 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=Token)
-async def login(
-    form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)
-):
+async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     """Login and get access token"""
     # Find user
     user = db.query(User).filter(User.username == form_data.username).first()
@@ -88,15 +86,12 @@ async def login(
         )
 
     # Create tokens
-    access_token = create_access_token(
-        data={"sub": user.username, "role": user.role.value}
-    )
-    refresh_token = create_refresh_token(
-        data={"sub": user.username, "role": user.role.value}
-    )
+    access_token = create_access_token(data={"sub": user.username, "role": user.role.value})
+    refresh_token = create_refresh_token(data={"sub": user.username, "role": user.role.value})
 
     # Update last login
     from datetime import datetime
+
     user.last_login = datetime.now()
     db.commit()
 
@@ -121,12 +116,8 @@ async def refresh_token(refresh_token: str):
     role = payload.get("role")
 
     # Create new tokens
-    access_token = create_access_token(
-        data={"sub": username, "role": role}
-    )
-    new_refresh_token = create_refresh_token(
-        data={"sub": username, "role": role}
-    )
+    access_token = create_access_token(data={"sub": username, "role": role})
+    new_refresh_token = create_refresh_token(data={"sub": username, "role": role})
 
     return {
         "access_token": access_token,
@@ -136,7 +127,9 @@ async def refresh_token(refresh_token: str):
 
 
 @router.get("/me", response_model=UserResponse)
-async def get_current_user_info(current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)):
+async def get_current_user_info(
+    current_user: dict = Depends(get_current_user), db: Session = Depends(get_db)
+):
     """Get current user information"""
     user = db.query(User).filter(User.username == current_user["username"]).first()
     if not user:
@@ -157,4 +150,3 @@ async def get_user_permissions(current_user: dict = Depends(get_current_user)):
         "role": user_role.value,
         "permissions": [p.value for p in permissions],
     }
-

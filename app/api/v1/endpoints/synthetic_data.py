@@ -16,10 +16,10 @@ router = APIRouter()
 class GenerateDataRequest(BaseModel):
     """Request model for data generation"""
 
-    n_patients: int = Field(default=1000, ge=1, le=10000, description="Number of patients to generate")
-    cancer_ratio: float = Field(
-        default=0.3, ge=0.0, le=1.0, description="Ratio of cancer patients"
+    n_patients: int = Field(
+        default=1000, ge=1, le=10000, description="Number of patients to generate"
     )
+    cancer_ratio: float = Field(default=0.3, ge=0.0, le=1.0, description="Ratio of cancer patients")
     seed: Optional[int] = Field(default=42, description="Random seed for reproducibility")
     save_to_db: bool = Field(default=False, description="Save data to database")
 
@@ -67,6 +67,7 @@ async def generate_synthetic_data(
         if request.save_to_db:
             try:
                 import logging
+
                 logger = logging.getLogger(__name__)
                 logger.info("Starting to save data to database...")
                 generator.save_to_database(dataset, db)
@@ -78,9 +79,11 @@ async def generate_synthetic_data(
             except Exception as save_error:
                 # Log error but don't fail the request
                 import logging
+
                 logger = logging.getLogger(__name__)
                 logger.error(f"Error saving data to database: {save_error}")
                 import traceback
+
                 logger.error(traceback.format_exc())
                 # Rollback on error
                 db.rollback()
@@ -141,15 +144,15 @@ async def get_generation_statistics(db: Session = Depends(get_read_db)):
     """Get statistics about generated synthetic data with caching (multi-level cache + compression)"""
     from app.models.patient import Patient
     from app.core.advanced_cache import get_cache_manager
-    
+
     cache_manager = get_cache_manager()
     cache_key = cache_manager.generate_key("synthetic_data", "statistics")
-    
+
     # Try to get from cache
     cached_stats = cache_manager.get(cache_key)
     if cached_stats is not None:
         return cached_stats
-    
+
     # Query database
     total_patients = db.query(Patient).count()
     cancer_patients = db.query(Patient).filter(Patient.has_cancer == True).count()
@@ -161,8 +164,8 @@ async def get_generation_statistics(db: Session = Depends(get_read_db)):
         "normal_patients": normal_patients,
         "cancer_ratio": round(cancer_patients / total_patients, 3) if total_patients > 0 else 0,
     }
-    
+
     # Cache for 15 minutes
     cache_manager.set(cache_key, stats, ttl=900)
-    
+
     return stats

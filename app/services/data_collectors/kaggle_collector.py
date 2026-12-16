@@ -57,9 +57,7 @@ class KaggleCollector(BaseDataCollector):
             return False
 
         try:
-            self.kaggle_api.api.dataset_download_files(
-                dataset_id, path=output_path, unzip=True
-            )
+            self.kaggle_api.api.dataset_download_files(dataset_id, path=output_path, unzip=True)
             return True
 
         except Exception as e:
@@ -82,4 +80,3 @@ class KaggleCollector(BaseDataCollector):
             return validation_result
 
         return validation_result
-

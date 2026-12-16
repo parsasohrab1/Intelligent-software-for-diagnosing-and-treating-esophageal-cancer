@@ -31,11 +31,11 @@ class ImagingDataEnrichment:
         lymph_nodes_positive: Optional[int] = None,
         contrast_used: bool = True,
         radiologist_id: Optional[str] = None,
-        imaging_date: Optional[date] = None
+        imaging_date: Optional[date] = None,
     ) -> ImagingData:
         """
         Add radiology data for a patient
-        
+
         Args:
             patient_id: patient ID
             modality: imaging type (CT_Chest_Abdomen, MRI, PET_CT, etc.)
@@ -47,7 +47,7 @@ class ImagingDataEnrichment:
             contrast_used: contrast used
             radiologist_id: radiologist ID
             imaging_date: imaging date
-            
+
         Returns:
             ImagingData object
         """
@@ -68,7 +68,7 @@ class ImagingDataEnrichment:
                 lymph_nodes_positive=lymph_nodes_positive,
                 contrast_used=contrast_used,
                 radiologist_id=radiologist_id or "RAD001",
-                imaging_date=imaging_date or date.today()
+                imaging_date=imaging_date or date.today(),
             )
 
             self.db.add(imaging_data)
@@ -92,11 +92,11 @@ class ImagingDataEnrichment:
         wall_thickness_cm: Optional[float] = None,
         lymph_nodes_positive: Optional[int] = None,
         endoscopist_id: Optional[str] = None,
-        imaging_date: Optional[date] = None
+        imaging_date: Optional[date] = None,
     ) -> ImagingData:
         """
         Add endoscopy data for a patient
-        
+
         Args:
             patient_id: patient ID
             findings: findings
@@ -106,7 +106,7 @@ class ImagingDataEnrichment:
             lymph_nodes_positive: number of positive lymph nodes
             endoscopist_id: endoscopist ID
             imaging_date: endoscopy date
-            
+
         Returns:
             ImagingData object
         """
@@ -127,7 +127,7 @@ class ImagingDataEnrichment:
                 lymph_nodes_positive=lymph_nodes_positive,
                 contrast_used=False,  # Endoscopy doesn't use contrast
                 radiologist_id=endoscopist_id or "END001",
-                imaging_date=imaging_date or date.today()
+                imaging_date=imaging_date or date.today(),
             )
 
             self.db.add(imaging_data)
@@ -146,16 +146,16 @@ class ImagingDataEnrichment:
         self,
         include_radiology: bool = True,
         include_endoscopy: bool = True,
-        generate_interpretations: bool = True
+        generate_interpretations: bool = True,
     ) -> Dict[str, int]:
         """
         Enrich imaging data for all patients
-        
+
         Args:
             include_radiology: add radiology data
             include_endoscopy: add endoscopy data
             generate_interpretations: automatically generate interpretations
-            
+
         Returns:
             Operation statistics
         """
@@ -163,7 +163,7 @@ class ImagingDataEnrichment:
             # Get all patients
             patients = self.db.query(Patient).all()
             total_patients = len(patients)
-            
+
             radiology_count = 0
             endoscopy_count = 0
             errors = []
@@ -171,19 +171,26 @@ class ImagingDataEnrichment:
             for patient in patients:
                 try:
                     # Check if patient already has imaging data
-                    existing_imaging = self.db.query(ImagingData).filter(
-                        ImagingData.patient_id == patient.patient_id
-                    ).first()
+                    existing_imaging = (
+                        self.db.query(ImagingData)
+                        .filter(ImagingData.patient_id == patient.patient_id)
+                        .first()
+                    )
 
                     # Add radiology data if requested and not exists
                     if include_radiology:
-                        if not existing_imaging or existing_imaging.imaging_modality != "CT_Chest_Abdomen":
+                        if (
+                            not existing_imaging
+                            or existing_imaging.imaging_modality != "CT_Chest_Abdomen"
+                        ):
                             if generate_interpretations:
-                                findings, impression = self._generate_radiology_interpretation(patient)
+                                findings, impression = self._generate_radiology_interpretation(
+                                    patient
+                                )
                             else:
                                 findings = None
                                 impression = None
-                            
+
                             self.add_radiology_data(
                                 patient_id=patient.patient_id,
                                 modality="CT_Chest_Abdomen",
@@ -191,7 +198,7 @@ class ImagingDataEnrichment:
                                 impression=impression,
                                 tumor_length_cm=self._generate_tumor_length(patient),
                                 wall_thickness_cm=self._generate_wall_thickness(patient),
-                                lymph_nodes_positive=self._generate_lymph_nodes(patient)
+                                lymph_nodes_positive=self._generate_lymph_nodes(patient),
                             )
                             radiology_count += 1
 
@@ -199,18 +206,20 @@ class ImagingDataEnrichment:
                     if include_endoscopy:
                         if not existing_imaging or existing_imaging.imaging_modality != "Endoscopy":
                             if generate_interpretations:
-                                findings, impression = self._generate_endoscopy_interpretation(patient)
+                                findings, impression = self._generate_endoscopy_interpretation(
+                                    patient
+                                )
                             else:
                                 findings = None
                                 impression = None
-                            
+
                             self.add_endoscopy_data(
                                 patient_id=patient.patient_id,
                                 findings=findings,
                                 impression=impression,
                                 tumor_length_cm=self._generate_tumor_length(patient),
                                 wall_thickness_cm=self._generate_wall_thickness(patient),
-                                lymph_nodes_positive=self._generate_lymph_nodes(patient)
+                                lymph_nodes_positive=self._generate_lymph_nodes(patient),
                             )
                             endoscopy_count += 1
 
@@ -224,7 +233,7 @@ class ImagingDataEnrichment:
                 "radiology_added": radiology_count,
                 "endoscopy_added": endoscopy_count,
                 "errors": len(errors),
-                "error_details": errors[:10]  # First 10 errors
+                "error_details": errors[:10],  # First 10 errors
             }
 
         except Exception as e:
@@ -254,7 +263,7 @@ class ImagingDataEnrichment:
                 f"No evidence of esophageal malignancy. Normal radiological appearance. "
                 f"Clinical correlation recommended."
             )
-        
+
         return findings, impression
 
     def _generate_endoscopy_interpretation(self, patient: Patient) -> tuple[str, str]:
@@ -281,7 +290,7 @@ class ImagingDataEnrichment:
                 f"Normal endoscopic appearance. No evidence of malignancy. "
                 f"Histopathology pending for confirmation."
             )
-        
+
         return findings, impression
 
     def _generate_tumor_length(self, patient: Patient) -> Optional[float]:
@@ -301,4 +310,3 @@ class ImagingDataEnrichment:
         if patient.has_cancer:
             return random.randint(0, 5)
         return 0
-

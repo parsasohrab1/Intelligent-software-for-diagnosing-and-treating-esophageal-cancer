@@ -16,4 +16,3 @@ __all__ = [
     "MessageQueueFactory",
     "get_message_queue",
 ]
-

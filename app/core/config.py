@@ -32,7 +32,9 @@ class Settings(BaseSettings):
     SQLITE_DB_PATH: str = "data/inescape.db"  # SQLite database file path
 
     # Read replica (production): optional PostgreSQL read replica URL for read-only queries
-    DATABASE_READ_REPLICA_URL: Optional[str] = None  # e.g. postgresql://user:pass@replica-host:5432/db
+    DATABASE_READ_REPLICA_URL: Optional[
+        str
+    ] = None  # e.g. postgresql://user:pass@replica-host:5432/db
 
     # Query timeout (PostgreSQL only): prevent long-running queries from hanging connections (seconds)
     QUERY_TIMEOUT_SECONDS: int = 30
@@ -42,6 +44,7 @@ class Settings(BaseSettings):
         if self.USE_SQLITE:
             # Ensure directory exists
             import os
+
             os.makedirs(os.path.dirname(self.SQLITE_DB_PATH), exist_ok=True)
             return f"sqlite:///{self.SQLITE_DB_PATH}"
         return (
@@ -101,7 +104,9 @@ class Settings(BaseSettings):
     # Distributed tracing: OpenTelemetry is only enabled when an OTLP endpoint
     # is configured, so local dev/tests never need a collector running.
     OTEL_EXPORTER_OTLP_ENDPOINT: str = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "")
-    OTEL_EXPORTER_OTLP_INSECURE: bool = os.getenv("OTEL_EXPORTER_OTLP_INSECURE", "true").lower() == "true"
+    OTEL_EXPORTER_OTLP_INSECURE: bool = (
+        os.getenv("OTEL_EXPORTER_OTLP_INSECURE", "true").lower() == "true"
+    )
 
     # HIPAA/GDPR Compliance Settings
     USE_AES256_ENCRYPTION: bool = True  # Use AES-256 for HIPAA compliance
@@ -140,7 +145,7 @@ class Settings(BaseSettings):
     MODEL_DECAY_THRESHOLD: float = 0.05  # Performance degradation threshold
     MONITORING_WINDOW_SIZE: int = 1000  # Number of predictions to monitor
     MONITORING_CHECK_INTERVAL: int = 3600  # Check interval in seconds
-    
+
     # GAN Model Configuration
     GAN_MODEL_PATH: str = "models/gan/final_model"  # Path to trained GAN model weights
     GAN_ENABLED: bool = True  # Enable GAN image generation
@@ -155,7 +160,7 @@ class Settings(BaseSettings):
     TEXT_PROCESSING_BACKEND: str = "spacy"  # Options: "spacy", "nltk"
     MAX_IMAGE_SIZE_MB: int = 50
     SUPPORTED_IMAGE_FORMATS: List[str] = ["dicom", "nifti", "png", "jpg", "jpeg", "tiff"]
-    
+
     # Real-Time Processing
     REALTIME_ENABLED: bool = True
     REALTIME_TARGET_FPS: int = 30
@@ -164,7 +169,7 @@ class Settings(BaseSettings):
     REALTIME_USE_GPU: bool = True
     REALTIME_USE_TPU: bool = False
     REALTIME_OPTIMIZATION_LEVEL: str = "high"  # low, medium, high
-    
+
     # Clinical System Integration
     PACS_ENABLED: bool = True
     PACS_HOST: str = "localhost"
@@ -185,12 +190,12 @@ class Settings(BaseSettings):
     CACHE_COMPRESSION_ENABLED: bool = True
     CACHE_COMPRESSION_THRESHOLD: int = 1024  # Compress data larger than 1KB
     CACHE_COMPRESSION_ALGORITHM: str = "gzip"  # Options: "gzip", "zlib", "none"
-    
+
     # Cache Warming Configuration
     CACHE_WARMING_ENABLED: bool = True
     CACHE_WARMING_INTERVAL: int = 1800  # Check interval in seconds (30 minutes)
     CACHE_WARMING_ON_STARTUP: bool = True  # Warm cache on application startup
-    
+
     # Endpoint-specific cache TTLs
     CACHE_TTL_DASHBOARD: int = 300  # 5 minutes for dashboard
     CACHE_TTL_PATIENTS_LIST: int = 120  # 2 minutes for patients list
@@ -229,7 +234,8 @@ def _validate_production_settings(s: "Settings") -> None:
         return
 
     problems = [
-        field for field, insecure_value in _INSECURE_DEFAULTS.items()
+        field
+        for field, insecure_value in _INSECURE_DEFAULTS.items()
         if getattr(s, field) == insecure_value
     ]
     if not s.ENCRYPTION_KEY:
@@ -254,4 +260,3 @@ def get_settings() -> Settings:
 
 
 settings = get_settings()
-

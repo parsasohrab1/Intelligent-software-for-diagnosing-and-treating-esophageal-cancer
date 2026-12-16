@@ -68,8 +68,7 @@ class HybridDataIntegrator:
                 common_cats = set(synth_dist.index) & set(real_dist.index)
                 if len(common_cats) > 0:
                     similarity = sum(
-                        min(synth_dist.get(cat, 0), real_dist.get(cat, 0))
-                        for cat in common_cats
+                        min(synth_dist.get(cat, 0), real_dist.get(cat, 0)) for cat in common_cats
                     )
                     matching_scores[f"{col}_similarity"] = similarity
 
@@ -86,9 +85,7 @@ class HybridDataIntegrator:
         if fusion_method == "concatenate":
             # Simple concatenation
             fused = pd.concat([synthetic_data, real_data], ignore_index=True)
-            fused["data_source"] = (
-                ["synthetic"] * len(synthetic_data) + ["real"] * len(real_data)
-            )
+            fused["data_source"] = ["synthetic"] * len(synthetic_data) + ["real"] * len(real_data)
             return fused
 
         elif fusion_method == "weighted":
@@ -120,9 +117,7 @@ class HybridDataIntegrator:
         fused = pd.concat([synthetic_data, real_data], ignore_index=True)
         return fused
 
-    def calculate_quality_metrics(
-        self, fused_data: pd.DataFrame
-    ) -> Dict[str, float]:
+    def calculate_quality_metrics(self, fused_data: pd.DataFrame) -> Dict[str, float]:
         """Calculate quality metrics for fused dataset"""
         metrics = {
             "total_samples": len(fused_data),
@@ -205,4 +200,3 @@ class HybridDataIntegrator:
                     print(f"Error in validation for {col}: {str(e)}")
 
         return validation_results
-

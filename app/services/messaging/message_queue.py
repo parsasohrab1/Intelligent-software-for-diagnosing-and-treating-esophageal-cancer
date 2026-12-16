@@ -46,9 +46,7 @@ class RabbitMQQueue(MessageQueueInterface):
             self.channel = None
             self._connect()
         except ImportError:
-            logger.warning(
-                "pika not installed. Install with: pip install pika"
-            )
+            logger.warning("pika not installed. Install with: pip install pika")
             self.pika = None
 
     def _connect(self):
@@ -95,10 +93,12 @@ class RabbitMQQueue(MessageQueueInterface):
             }
             queue_name = queue_mapping.get(topic, topic)
 
-            message_body = json.dumps({
-                **message,
-                "timestamp": datetime.now().isoformat(),
-            })
+            message_body = json.dumps(
+                {
+                    **message,
+                    "timestamp": datetime.now().isoformat(),
+                }
+            )
 
             self.channel.basic_publish(
                 exchange="",
@@ -169,9 +169,7 @@ class KafkaQueue(MessageQueueInterface):
             self.consumers = {}
             self._connect_producer()
         except ImportError:
-            logger.warning(
-                "kafka-python not installed. Install with: pip install kafka-python"
-            )
+            logger.warning("kafka-python not installed. Install with: pip install kafka-python")
             self.KafkaProducer = None
             self.KafkaConsumer = None
 
@@ -289,9 +287,7 @@ class MessageQueueFactory:
         elif queue_type == "rabbitmq":
             return RabbitMQQueue()
         else:
-            logger.warning(
-                f"Unknown queue type: {queue_type}. Defaulting to RabbitMQ"
-            )
+            logger.warning(f"Unknown queue type: {queue_type}. Defaulting to RabbitMQ")
             return RabbitMQQueue()
 
 
@@ -305,4 +301,3 @@ def get_message_queue() -> MessageQueueInterface:
     if _message_queue is None:
         _message_queue = MessageQueueFactory.create()
     return _message_queue
-
