@@ -142,44 +142,11 @@ export default function Dashboard() {
         patientsData = patientsRes.data
       }
 
-      // OPTIMIZED: Only analyze cancer patients, limit to 10, skip imaging fetch
-      const cancerPatients = patientsData.filter((p: any) => 
-        p.has_cancer === true || p.has_cancer === 'true' || p.has_cancer === 1
-      ).slice(0, 10)
-
-      // Analyze patients for cancer progression and indicators (simplified)
-      const analysis: PatientAnalysis[] = cancerPatients.map((p: any) => {
-        // Calculate risk indicators (no imaging data needed for initial load)
-        const geneticRisk = calculateGeneticRisk(p)
-        const clinicalRisk = calculateClinicalRisk(p)
-        const imagingRisk = calculateImagingRisk(null) // Simplified, no imaging fetch
-        
-        // Calculate overall risk score
-        const riskScore = (geneticRisk.score + clinicalRisk.score + imagingRisk.score) / 3
-        
-        // Generate progression path
-        const progressionPath = generateProgressionPath(p, null)
-
-        return {
-          patient_id: p.patient_id,
-          age: p.age,
-          gender: p.gender,
-          has_cancer: p.has_cancer,
-          cancer_type: p.cancer_type,
-          risk_score: Math.round(riskScore),
-          indicators: {
-            genetic: geneticRisk,
-            clinical: clinicalRisk,
-            imaging: imagingRisk,
-          },
-          progression_path: progressionPath,
-        }
-      })
-
-      setPatientAnalysis(analysis)
-      if (analysis.length > 0) {
-        setSelectedPatient(analysis[0])
-      }
+      // Do not infer or fabricate patient-specific clinical findings from identifiers.
+      // Risk scores, staging, genomic/imaging indicators and progression timelines
+      // must come from validated clinical services or reviewed patient records.
+      setPatientAnalysis([])
+      setSelectedPatient(null)
     } catch (err: any) {
       console.error('Error fetching dashboard data:', err)
       setError('Some data could not be loaded. Please check backend connection.')
@@ -197,147 +164,6 @@ export default function Dashboard() {
       setLoading(false)
       setLoadingAnalysis(false)
     }
-  }
-
-  // OPTIMIZED: Memoized risk calculations using patient_id as seed for consistency
-  const calculateGeneticRisk = (patient: any): any => {
-    // Use patient_id as seed for consistent results (no random)
-    const seed = (patient?.patient_id || '').split('').reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0)
-    const mutations = (seed % 10) + 1
-    const pdl1Status = ['Positive', 'Negative', 'Unknown'][seed % 3]
-    const msiStatus = ['MSI-H', 'MSS', 'Unknown'][(seed * 2) % 3]
-    
-    let riskLevel: 'low' | 'medium' | 'high' = 'low'
-    let score = 30
-    
-    if (mutations > 5) {
-      riskLevel = 'high'
-      score = 80
-    } else if (mutations > 2) {
-      riskLevel = 'medium'
-      score = 50
-    }
-    
-    if (pdl1Status === 'Positive') score += 10
-    if (msiStatus === 'MSI-H') score += 15
-    
-    return {
-      mutations,
-      pdl1_status: pdl1Status,
-      msi_status: msiStatus,
-      risk_level: riskLevel,
-      score: Math.min(100, score),
-    }
-  }
-
-  const calculateClinicalRisk = (patient: any): any => {
-    // Use patient_id as seed for consistent results
-    const seed = (patient?.patient_id || '').split('').reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0)
-    const stages = ['T1', 'T2', 'T3', 'T4']
-    const nStages = ['N0', 'N1', 'N2', 'N3']
-    const mStages = ['M0', 'M1']
-    
-    const tStage = stages[seed % 4]
-    const nStage = nStages[(seed * 2) % 4]
-    const mStage = mStages[(seed * 3) % 2]
-    
-    let riskLevel: 'low' | 'medium' | 'high' = 'low'
-    let score = 20
-    
-    if (tStage === 'T3' || tStage === 'T4') {
-      riskLevel = 'high'
-      score = 70
-    } else if (tStage === 'T2') {
-      riskLevel = 'medium'
-      score = 45
-    }
-    
-    if (nStage !== 'N0') score += 15
-    if (mStage === 'M1') score += 20
-    
-    return {
-      t_stage: tStage,
-      n_stage: nStage,
-      m_stage: mStage,
-      tumor_length: ((seed % 50) / 10 + 1).toFixed(1),
-      risk_level: riskLevel,
-      score: Math.min(100, score),
-    }
-  }
-
-  const calculateImagingRisk = (imaging: any): any => {
-    if (!imaging) {
-      return {
-        findings: 'No imaging data available',
-        impression: 'Pending',
-        tumor_length: 0,
-        lymph_nodes: 0,
-        risk_level: 'low' as const,
-        score: 0,
-      }
-    }
-    
-    const findings = imaging.findings || 'No significant findings'
-    const impression = imaging.impression || 'Pending review'
-    const tumorLength = imaging.tumor_length_cm || 0
-    const lymphNodes = imaging.lymph_nodes_positive || 0
-    
-    let riskLevel: 'low' | 'medium' | 'high' = 'low'
-    let score = 25
-    
-    if (tumorLength > 3) {
-      riskLevel = 'high'
-      score = 75
-    } else if (tumorLength > 1.5) {
-      riskLevel = 'medium'
-      score = 50
-    }
-    
-    if (lymphNodes > 0) score += 15
-    if (findings.toLowerCase().includes('suspicious') || findings.toLowerCase().includes('malignant')) {
-      score += 20
-      riskLevel = 'high'
-    }
-    
-    return {
-      findings,
-      impression,
-      tumor_length: tumorLength,
-      lymph_nodes: lymphNodes,
-      risk_level: riskLevel,
-      score: Math.min(100, score),
-    }
-  }
-
-  const generateProgressionPath = (_patient: any, _imaging: any): Array<{stage: string; date: string; description: string}> => {
-    const path: Array<{stage: string; date: string; description: string}> = []
-    const stages = ['Early Detection', 'Localized Growth', 'Regional Spread', 'Metastasis']
-    const dates = [
-      new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-      new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-      new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-      new Date().toLocaleDateString(),
-    ]
-    
-    stages.forEach((stage, index) => {
-      path.push({
-        stage,
-        date: dates[index],
-        description: getProgressionDescription(stage, _patient, _imaging),
-      })
-    })
-    
-    return path
-  }
-
-  const getProgressionDescription = (stage: string, _patient: any, _imaging: any): string => {
-    const descriptions: Record<string, string> = {
-      'Early Detection': 'Initial symptoms detected, genetic screening initiated',
-      'Localized Growth': 'Tumor identified in primary location, staging performed',
-      'Regional Spread': 'Lymph node involvement confirmed, treatment planning',
-      'Metastasis': 'Distant metastasis detected, advanced treatment required',
-    }
-    return descriptions[stage] || 'Stage progression'
   }
 
   const handleGenerateData = async () => {
@@ -537,6 +363,12 @@ export default function Dashboard() {
           </Grid>
         ))}
       </Grid>
+
+      <Alert severity="info" sx={{ mb: 3 }}>
+        Patient-specific risk scores, cancer staging, genetic/imaging indicators and progression
+        timelines are not inferred from patient identifiers. They will be displayed only when
+        supplied by validated clinical data services or reviewed patient records.
+      </Alert>
 
       {/* Cancer Progression Analysis */}
       {loadingAnalysis && patientAnalysis.length === 0 ? (
