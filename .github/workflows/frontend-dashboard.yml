@@ -1,0 +1,71 @@
+name: Frontend Dashboard Smoke Test
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-dashboard.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-dashboard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-dashboard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dashboard-build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Type-check and build dashboard
+        working-directory: frontend
+        run: npm run build
+
+      - name: Start Vite preview
+        working-directory: frontend
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/inescape-vite-preview.log 2>&1 &
+          echo $! > /tmp/inescape-vite-preview.pid
+
+      - name: Smoke-test dashboard routes
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ -o /tmp/inescape-dashboard.html; then
+              break
+            fi
+            sleep 2
+          done
+          test -s /tmp/inescape-dashboard.html
+          grep -q '<div id="root"></div>' /tmp/inescape-dashboard.html
+          curl --fail --silent http://127.0.0.1:4173/dashboard > /tmp/inescape-dashboard-route.html
+          grep -q '<div id="root"></div>' /tmp/inescape-dashboard-route.html
+
+      - name: Upload preview logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inescape-dashboard-preview-logs
+          path: /tmp/inescape-vite-preview.log
+          if-no-files-found: ignore
