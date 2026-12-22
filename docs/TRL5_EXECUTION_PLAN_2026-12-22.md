@@ -44,6 +44,10 @@ The 391-patient API replay also passed: **0 HTTP failures, 0 model/API mismatche
 
 ## 3. Real data sources to integrate next
 
+The three identified imaging collections are now registered in `data/real_world/imaging_sources_registry.json`, with acquisition rules and limitations documented in `docs/REAL_IMAGING_DATA_SOURCES.md`. Registration is metadata-only; no image download or blanket data-use approval is claimed.
+
+
+
 ### 3.1 Imaging and pathology
 
 1. **NCI Imaging Data Commons — TCGA-ESCA.** IDC currently lists 185 subjects for esophageal carcinoma with CT, segmentation and slide-microscopy modalities plus clinical, genomic and histopathology supporting data. Use its collection query and case identifiers to build a patient-level manifest; download only the selected, permitted studies rather than attempting the entire collection. The IDC collection page reports that the full image export exceeds 1 TB, so selective retrieval is essential.

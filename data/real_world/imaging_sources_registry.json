@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "product": "INEsCape",
+  "updated_at": "2026-12-22",
+  "purpose": "Registry of external real-world imaging cohorts for controlled acquisition, linkage, quality control, model development and independent validation. Entries do not prove image download or blanket authorization.",
+  "acquisition_policy": {
+    "download_mode": "selective_and_reproducible",
+    "default_action": "metadata_only",
+    "never_commit_patient_images": true,
+    "require_patient_level_split": true,
+    "require_deidentification_review": true,
+    "require_license_and_terms_review": true,
+    "require_ethics_or_data_use_approval_where_applicable": true,
+    "store_images_outside_git": true,
+    "record_manifest_checksums": true
+  },
+  "sources": [
+    {
+      "id": "IDC-TCGA-ESCA",
+      "provider": "NCI Imaging Data Commons",
+      "collection": "TCGA-ESCA",
+      "url": "https://portal.imaging.datacommons.cancer.gov/collections/tcga_esca/",
+      "doi": [
+        "10.7937/K9/TCIA.2016.VPTNRGFY",
+        "10.5281/zenodo.12690012"
+      ],
+      "anatomy": "Esophagus",
+      "disease": "Esophageal carcinoma",
+      "subjects_reported": 185,
+      "modalities": [
+        "SEG",
+        "CT",
+        "SM"
+      ],
+      "supporting_data": [
+        "clinical",
+        "genomics",
+        "histopathology"
+      ],
+      "access": "Public; IDC provides per-file license metadata.",
+      "license": "Check each file/series license; IDC states most data CC-BY, with a smaller CC-BY-NC subset.",
+      "acquisition": "Use idc-index and collection-specific selective download; no full download by default.",
+      "suggested_cli": [
+        "python -m pip install --upgrade idc-index",
+        "idc download tcga_esca"
+      ],
+      "intended_use": [
+        "DICOM and slide-microscopy ingestion",
+        "segmentation pipeline evaluation",
+        "cross-modal patient-level linkage after permitted identifiers are mapped"
+      ],
+      "limitations": [
+        "185 is collection subject count, not 185 labeled examples per modality or endpoint.",
+        "Full export exceeds 1 TB; use query-based selection.",
+        "Confirm each asset license before commercial or model-training use."
+      ],
+      "status": "identified_not_downloaded"
+    },
+    {
+      "id": "TCIA-TCGA-ESCA",
+      "provider": "The Cancer Imaging Archive",
+      "collection": "TCGA-ESCA",
+      "url": "https://www.cancerimagingarchive.net/collection/tcga-esca/",
+      "doi": [
+        "10.7937/K9/TCIA.2016.VPTNRGFY"
+      ],
+      "anatomy": "Esophagus",
+      "disease": "Esophageal carcinoma",
+      "subjects_reported": 16,
+      "studies_reported": 17,
+      "series_reported": 126,
+      "images_reported": 20593,
+      "size_reported": "10.94 GB",
+      "modalities": [
+        "CT"
+      ],
+      "formats": [
+        "DICOM"
+      ],
+      "supporting_data": [
+        "clinical",
+        "genomics",
+        "pathology images"
+      ],
+      "access": "Public; TCIA portal and NBIA Data Retriever.",
+      "license": "CC BY 3.0; follow TCIA attribution, data usage policy and applicable TCGA restrictions.",
+      "acquisition": "Download a filtered TCIA manifest or selected series through the official portal/NBIA Data Retriever.",
+      "intended_use": [
+        "DICOM ingestion smoke test",
+        "radiology preprocessing and image-header QC",
+        "patient-key linkage feasibility"
+      ],
+      "limitations": [
+        "16 subjects; feasibility testing only, not stand-alone external validation.",
+        "Not all 185 IDC subjects are represented in this radiology subset."
+      ],
+      "status": "identified_not_downloaded"
+    },
+    {
+      "id": "TCIA-CMB-GEC",
+      "provider": "The Cancer Imaging Archive / NCI Cancer Moonshot Biobank",
+      "collection": "CMB-GEC",
+      "url": "https://www.cancerimagingarchive.net/collection/cmb-gec/",
+      "doi": [
+        "10.7937/E7KH-R486"
+      ],
+      "anatomy": "Esophagus",
+      "disease": "Gastroesophageal cancer",
+      "subjects_reported": 27,
+      "modalities": [
+        "CT",
+        "MR",
+        "PT",
+        "Whole Slide Image"
+      ],
+      "formats": [
+        "DICOM",
+        "JSON",
+        "SVS"
+      ],
+      "supporting_data": [
+        "clinical",
+        "genomics",
+        "pathology metadata"
+      ],
+      "access": "Mixed access: public assets and NIH Controlled Data Access Policy assets are both listed.",
+      "license": "Do not assume a single license. TCIA lists CC BY 4.0 for specified public assets and controlled access for restricted subsets; inspect each category and asset.",
+      "acquisition": "Create collection-level metadata inventory; request controlled access where needed; download only permitted assets.",
+      "intended_use": [
+        "Multimodal pipeline feasibility",
+        "pathology and radiology ingestion",
+        "exploratory treatment-response research after linked longitudinal outcomes are verified"
+      ],
+      "limitations": [
+        "Gastroesophageal cohort is not synonymous with esophageal-only disease; verify diagnosis/site/histology per subject.",
+        "27 is the collection count, not 27 subjects per modality or all public.",
+        "Linked clinical/genomic data may require separate authorization."
+      ],
+      "status": "identified_access_review_required"
+    }
+  ],
+  "integration_requirements": [
+    "Create source-specific subject/series manifests without exporting direct identifiers.",
+    "Map only permitted de-identified subject keys; never infer matches from approximate names or dates.",
+    "Separate ESCC, EAC and gastroesophageal junction cases before model development.",
+    "Track modality presence, image quality, labels, staging, treatment and outcomes separately.",
+    "Split train/validation/test by patient and reserve an external cohort.",
+    "Do not treat metadata-only records, thumbnails or synthetic images as clinical image pixels.",
+    "Report downloaded, readable, labeled and eligible subject counts independently."
+  ]
+}
