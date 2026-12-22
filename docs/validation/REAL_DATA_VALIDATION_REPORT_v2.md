@@ -1,6 +1,6 @@
 # v2 validation report — data-driven Cox model (Leave-One-Cohort-Out)
 
-> Auto-generated: `2026-10-07T19:35:02+00:00` — protocol: [`VALIDATION_PROTOCOL_v2.md`](VALIDATION_PROTOCOL_v2.md) (commit `7ec9a6b`). The numbers below come directly from running the validation script (`scripts/run_real_data_validation*.py`).
+> Auto-generated: `2026-12-22T10:48:00+00:00` — protocol: [`VALIDATION_PROTOCOL_v2.md`](VALIDATION_PROTOCOL_v2.md) (commit `1b23ba8`). The numbers below come directly from running the validation script (`scripts/run_real_data_validation*.py`).
 
 ## Overall result: ✅ PASS — all pre-specified criteria are met
 

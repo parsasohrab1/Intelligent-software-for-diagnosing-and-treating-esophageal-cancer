@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T10:51:59+00:00",
+  "product": "INEsCape",
+  "purpose": "local data readiness and provenance audit; not clinical validation",
+  "cohorts": [
+    {
+      "cohort": "TCGA-ESCA",
+      "status": "cached_real_research_data",
+      "parsed_source_records": 185,
+      "patients_after_protocol_inclusion_rules": 184,
+      "excluded_invalid_follow_up_time": 1,
+      "excluded_missing_vital_status": 0,
+      "events_after_protocol_inclusion": 76,
+      "source": "NCI GDC (TCGA-ESCA)",
+      "source_url": "https://api.gdc.cancer.gov/cases",
+      "retrieved_at": "2026-12-22T10:51:59+00:00",
+      "source_release": "Data Release 46.0 - August 10, 2026",
+      "cache_file": "data/real_world/cache/tcga_esca_gdc_cases.json",
+      "cache_bytes": 1277329,
+      "cache_sha256": "f24eeaa1b965f55902a10b47207b0c5c5411f263a65b3f4bdc37a889fbf3a9aa",
+      "limitations": {
+        "retrospective_public_cohort": true,
+        "local_clinical_site_validation": false,
+        "patient_identifiers_exported": false
+      }
+    },
+    {
+      "cohort": "GSE53624",
+      "status": "cached_real_research_data",
+      "parsed_source_records": 119,
+      "patients_after_protocol_inclusion_rules": 119,
+      "excluded_invalid_follow_up_time": 0,
+      "excluded_missing_vital_status": 0,
+      "events_after_protocol_inclusion": 73,
+      "source": "NCBI GEO GSE53624",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE53nnn/GSE53624/matrix/GSE53624_series_matrix.txt.gz",
+      "retrieved_at": "2026-12-22T10:51:59+00:00",
+      "source_release": null,
+      "cache_file": "data/real_world/cache/gse53624_series_matrix_header.txt",
+      "cache_bytes": 443371,
+      "cache_sha256": "76d7c22f6109e092cc03db5b602aada29116cb4c80996ffdf4e991337740ce77",
+      "limitations": {
+        "retrospective_public_cohort": true,
+        "local_clinical_site_validation": false,
+        "patient_identifiers_exported": false
+      }
+    },
+    {
+      "cohort": "ICGC-ESCC",
+      "status": "cached_real_research_data",
+      "parsed_source_records": 88,
+      "patients_after_protocol_inclusion_rules": 88,
+      "excluded_invalid_follow_up_time": 0,
+      "excluded_missing_vital_status": 0,
+      "events_after_protocol_inclusion": 41,
+      "source": "cBioPortal escc_icgc (ICGC, Nature 2014)",
+      "source_url": "https://www.cbioportal.org/api/studies/escc_icgc",
+      "retrieved_at": "2026-12-22T10:51:59+00:00",
+      "source_release": null,
+      "cache_file": "data/real_world/cache/icgc_escc_cbioportal.json",
+      "cache_bytes": 683112,
+      "cache_sha256": "1f9fc02014ab7e2770fc9b2416d6d4245962287d5d0aa7066ab264373fb95ef8",
+      "limitations": {
+        "retrospective_public_cohort": true,
+        "local_clinical_site_validation": false,
+        "patient_identifiers_exported": false
+      }
+    }
+  ],
+  "summary": {
+    "eligible_records_across_cohorts_not_deduplicated": 391,
+    "events_across_cohorts_not_deduplicated": 190,
+    "cohort_count": 3,
+    "local_image_asset_count": 0,
+    "metadata_json_count": 200,
+    "image_model_training_ready": false,
+    "local_clinical_validation_complete": false
+  },
+  "interpretation": [
+    "Cohort counts are cohort-level records after the current product inclusion rules; do not interpret their sum as unique people across studies.",
+    "Clinical/survival cohort snapshots are real research data; they are not local-hospital patient data.",
+    "Metadata JSON files are not image pixels and do not qualify as an imaging dataset.",
+    "A retrospective prognostic module passing its locked protocol does not validate diagnosis, imaging, treatment recommendation, or the full product."
+  ]
+}

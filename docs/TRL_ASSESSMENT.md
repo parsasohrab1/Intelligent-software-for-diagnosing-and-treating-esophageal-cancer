@@ -1,6 +1,6 @@
 # Technology Readiness Level (TRL) Assessment — INEsCape
 
-> Last updated: 2026-10-07 · Basis: reproducible evidence in the repository (not claims).
+> Last updated: 2026-12-22 · Basis: reproducible evidence in the repository (not claims). See the [TRL-5 execution plan](TRL5_EXECUTION_PLAN_2026-12-22.md) and [real-data asset audit](validation/REAL_DATA_ASSET_AUDIT.json).
 > TRL is an indicator of **technology readiness**, not regulatory status; none of these assessments implies FDA/CE/Ministry of Health approval.
 
 ## 1. Summary result
