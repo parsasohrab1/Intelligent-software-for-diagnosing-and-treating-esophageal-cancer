@@ -103,3 +103,16 @@ The three identified imaging collections are now registered in `data/real_world/
 - NCBI GEO GSE53624: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE53624
 - NCBI GEO GSE43732: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43732
 - NCBI GEO GSE55856: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE55856
+## 8. Imaging intake gate implementation (2026-12-22)
+
+The next engineering increment is implemented in:
+- scripts/validate_imaging_manifest.py — deterministic, dependency-light intake validator.
+- docs/templates/imaging_manifest.example.json — intentionally empty manifest template (no fabricated patients/assets).
+- docs/IMAGING_DATA_INTAKE_AND_VALIDATION.md — controlled intake, storage, labeling, split and model-development procedure.
+- tests/test_imaging_manifest.py — positive and negative tests for permissions, direct identifiers, source registry, checksums, patient leakage and cohort-held-out external testing.
+
+The validator blocks unknown source IDs, unverified permissions, malformed SHA-256 values, duplicate series keys, direct-identifier field names, invalid intended-use declarations, patient-level split leakage, mixing a source-level external test cohort with development data, path traversal and missing files (when --image-root is supplied). Optional hash verification checks the acquired asset against the manifest digest.
+
+Verification: 9 manifest tests plus the registry test passed; the broader focused real-data/prognostic/API/audit suite passed 41 tests. Python compilation, git diff --check and the empty example-manifest CLI smoke test passed.
+
+Boundary: this is an engineering/data-governance gate only. No image data were downloaded; the empty example is not evidence of acquired data, image readability, expert labels, diagnostic model performance or clinical validation. Product-wide TRL remains 4.

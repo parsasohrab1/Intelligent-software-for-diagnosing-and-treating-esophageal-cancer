@@ -75,3 +75,6 @@ python scripts/export_validated_model.py          # only on PASS
 python scripts/replay_real_patients_through_api.py --report
 pytest --noconftest --no-cov tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_real_data_api.py
 ```
+## 8. Imaging intake control added (2026-12-22)
+
+A machine-checkable manifest validator and an empty example template have been added. They enforce source-registry membership, permission verification, intended-use declarations, pseudonymous keys, SHA-256 syntax/optional file verification, duplicate-series checks, patient-level split isolation and source-level external-test isolation. This improves data-governance and reproducibility readiness but does not change the imaging module's TRL: no real image pixels have been acquired into the controlled pipeline and no expert-labeled imaging evaluation has been completed.
