@@ -17,6 +17,8 @@
 
 **Do not market the complete product as TRL 5 yet.** The defensible claim is that the retrospective Cox prognostic component has TRL-5-level evidence under the software-specific interpretation documented in `docs/TRL_ASSESSMENT.md`; the integrated product remains TRL 4 until the missing critical modules and full-stack relevant-environment test are completed.
 
+**Deployment check (2026-12-22):** Docker Engine is available and the merged Compose topology parses, but the staging stack was not started: `.env.staging` does not provide `STAGING_POSTGRES_PASSWORD` or `STAGING_MONGODB_PASSWORD`. No default/blank database credentials were used. Complete the local staging secret configuration before running the integrated-stack smoke test.
+
 ## 2. Local real-data inventory (reproduced 2026-12-22)
 
 Run `python scripts/audit_esophageal_data_assets.py` to regenerate `docs/validation/REAL_DATA_ASSET_AUDIT.json`.
