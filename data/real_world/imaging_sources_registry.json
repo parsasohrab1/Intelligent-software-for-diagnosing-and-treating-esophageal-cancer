@@ -221,6 +221,48 @@
         },
         "download_status": "in_progress"
       }
+    },
+    {
+      "id": "IDC-CMB-GEC",
+      "provider": "NCI Imaging Data Commons",
+      "collection": "CMB-GEC",
+      "url": "https://portal.imaging.datacommons.cancer.gov/collections/cmb_gec/",
+      "doi": ["10.7937/E7KH-R486"],
+      "anatomy": "Gastroesophageal tract; subject-level esophageal phenotype must be verified",
+      "disease": "Gastroesophageal cancer",
+      "subjects_reported": 27,
+      "modalities": ["CT", "MR", "PT", "SEG", "SM", "SR"],
+      "formats": ["DICOM"],
+      "access": "Public IDC-indexed series only; controlled or separately restricted CMB-GEC assets are not included.",
+      "license": "CC BY 4.0 for all series in the current IDC inventory snapshot; re-check asset-level terms at acquisition time.",
+      "acquisition": "Use idc-index collection query and series-level selection; acquire public series only.",
+      "intended_use": ["multimodal ingestion and quality control", "research pipeline feasibility after subject-level diagnosis/site review"],
+      "limitations": [
+        "27 is the collection-level subject count; only 18 unique subjects appear in the selected public indexed series across modalities.",
+        "Per-modality subject counts overlap and must not be added.",
+        "Gastroesophageal does not mean esophageal-only; clinical phenotype and label provenance must be reviewed per subject.",
+        "No clinical diagnosis or treatment-response labels are inferred from the imaging index."
+      ],
+      "status": "inventory_verified_download_in_progress",
+      "idc_inventory_snapshot": {
+        "date": "2026-12-23",
+        "idc_index_version": "0.14.0",
+        "index_release": "26.0.0",
+        "collection_subjects_reported": 27,
+        "subjects_with_selected_public_assets": 18,
+        "total_series": 1424,
+        "total_size_MB": 34303.103,
+        "license": "CC BY 4.0",
+        "modalities": {
+          "CT": {"subjects": 12, "series": 235, "size_MB": 21907.281004},
+          "MR": {"subjects": 1, "series": 14, "size_MB": 167.376542},
+          "PT": {"subjects": 1, "series": 2, "size_MB": 55.394928},
+          "SEG": {"subjects": 6, "series": 579, "size_MB": 122.75865},
+          "SM": {"subjects": 16, "series": 20, "size_MB": 11829.965392},
+          "SR": {"subjects": 6, "series": 574, "size_MB": 220.326702}
+        },
+        "download_status": "in_progress"
+      }
     }
   ],
   "integration_requirements": [

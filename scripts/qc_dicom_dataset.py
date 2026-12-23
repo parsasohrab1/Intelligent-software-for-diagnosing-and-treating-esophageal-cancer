@@ -77,12 +77,16 @@ def summarize_records(records: List[Dict[str, Any]], unreadable: int = 0) -> Dic
             "patient_identity_removed_missing": sum(r["patient_identity_removed"] == "MISSING" for r in items),
             "deidentification_method_missing": sum(not r["deidentification_method_present"] for r in items),
         }
+    identifier_counts = Counter(
+        field for record in records for field in record["identifier_field_presence"]
+    )
     return {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "files_parsed": len(records),
         "files_unreadable_or_non_dicom": unreadable,
         "duplicate_sop_uid_count": duplicate_sops,
         "collections": summaries,
+        "identifier_field_counts": dict(identifier_counts),
         "privacy_note": "No PatientID, PatientName, birth date or raw DICOM UID values are written to this report.",
     }
 

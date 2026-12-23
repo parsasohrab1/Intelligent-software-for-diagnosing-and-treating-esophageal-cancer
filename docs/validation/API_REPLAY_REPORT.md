@@ -10,7 +10,7 @@
 | HTTP errors | 0 |
 | Inconsistencies between the HTTP response and the direct model prediction | 0 |
 | Response contract violations (1- and 3-year horizons only, probability ordering, risk group, validation label) | 0 |
-| Latency p50 / p95 (ms, in-process) | 18.5 / 26.4 |
+| Latency p50 / p95 (ms, in-process; 2026-12-23 rerun) | 39.0 / 57.1 |
 | In-sample C-index from the HTTP responses | 0.649 |
 | `GET /real-data/catalog` — number of sources | 15 |
 | `GET /real-data/validation?version=v2` — all criteria PASS | True |

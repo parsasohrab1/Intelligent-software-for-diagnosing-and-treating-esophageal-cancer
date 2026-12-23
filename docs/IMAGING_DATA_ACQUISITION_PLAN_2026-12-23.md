@@ -79,7 +79,9 @@ The clinical survival model was retrained from the existing three real tabular c
 - 1-year absolute calibration error 0.0178;
 - log-rank p = 6.26e-7.
 
-The validated Cox model was exported to the product model path after the pre-registered validation passed.
+The validated Cox model was exported to the product model path after the pre-registered validation passed. A post-export API replay sent 391 real-cohort requests: 0 HTTP failures, 0 model/HTTP mismatches, 0 contract errors, p50 39.0 ms and p95 57.1 ms in-process. The validation endpoint returned all criteria PASS. The HTTP-derived C-index (0.649) is in-sample and is reported only as an integration consistency check, not as external performance. The legacy endpoint continues to emit its failure-validation notice.
+
+The focused test run passed 50 tests with 3 existing Pydantic/SQLAlchemy deprecation or configuration warnings.
 
 **No supervised image-diagnosis model is claimed as trained in this stage.** The downloaded imaging series do not, by themselves, provide clinically adjudicated tumor labels, treatment-response labels or a complete linked outcome table. CMB-GEC is gastroesophageal and must be phenotyped at subject level before any esophageal-only claim. The TCGA-ESCA SM collection is large but not yet downloaded. Imaging model training must wait for verified label linkage, QC, patient-level splits, pathology review and an untouched external test cohort.
 
@@ -98,6 +100,8 @@ A partial, independently downloaded TCGA-ESCA CT subset was scanned using pydico
 - PatientName was populated in 1,958 headers, while PatientIdentityRemoved was YES and DeidentificationMethod was present in all 1,958. No other monitored direct-identifier fields were populated.
 
 PatientName tag presence still requires a manual de-identification review before the dataset is cleared for broader model use. No raw tag values are included in the report. This is a smoke-QC subset only and must not be extrapolated to all 1,862 selected IDC series.
+
+A second 1,000-file IDC smoke scan was run while the download was still active. It parsed 1,000 DICOM files with no unreadable files, but four WSI objects produced end-of-file delimiter warnings and four records lacked core identifiers; the sample also flagged direct-identifier tag presence and missing de-identification evidence in a small number of records. Because this scan overlapped active transfer, these records may be partial/in-flight objects. They are not declared acceptable or defective yet: the full QC must be rerun after transfer completion, with suspect files quarantined if warnings persist. The QC code now reports the names/counts of populated identifier fields without their values.
 
 ## Execution status at report authoring
 

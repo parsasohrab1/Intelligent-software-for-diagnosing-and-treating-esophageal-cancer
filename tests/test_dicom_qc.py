@@ -41,3 +41,4 @@ def test_summary_flags_missing_pixel_data_and_identifier_presence():
     assert item["invalid_dimensions_for_pixel_modalities"] == 1
     assert item["patient_name_present"] == 1
     assert item["patient_identity_removed_missing"] == 1
+    assert report["identifier_field_counts"] == {"PatientName": 1}
