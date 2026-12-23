@@ -145,8 +145,8 @@ def main() -> int:
         seriesInstanceUID=series_uids,
         downloadDir=str(root / "files"),
         dry_run=args.dry_run,
-        quiet=False,
-        show_progress_bar=True,
+        quiet=True,
+        show_progress_bar=False,
         use_s5cmd_sync=True,
         source_bucket_location="aws",
     )
