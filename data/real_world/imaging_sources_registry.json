@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "product": "INEsCape",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "purpose": "Registry of external real-world imaging cohorts for controlled acquisition, linkage, quality control, model development and independent validation. Entries do not prove image download or blanket authorization.",
   "acquisition_policy": {
     "download_mode": "selective_and_reproducible",
@@ -54,7 +54,47 @@
         "Full export exceeds 1 TB; use query-based selection.",
         "Confirm each asset license before commercial or model-training use."
       ],
-      "status": "identified_not_downloaded"
+      "status": "inventory_verified_download_in_progress",
+      "idc_inventory_snapshot": {
+        "date": "2026-12-23",
+        "idc_index_version": "0.14.0",
+        "index_release": "26.0.0",
+        "total_subjects": 185,
+        "total_series": 834,
+        "total_size_MB": 253317.257,
+        "modalities": {
+          "CT": {
+            "subjects": 16,
+            "series": 126,
+            "size_MB": 10943.1943,
+            "license": "CC BY 3.0"
+          },
+          "SEG": {
+            "subjects": 156,
+            "series": 312,
+            "size_MB": 34.157056,
+            "license": "CC BY 4.0"
+          },
+          "SM": {
+            "subjects": 185,
+            "series": 396,
+            "size_MB": 242339.9056,
+            "license": "CC BY 3.0"
+          }
+        },
+        "download_plan": {
+          "included_modalities": [
+            "CT",
+            "SEG"
+          ],
+          "deferred_modalities": [
+            "SM"
+          ],
+          "deferred_size_MB": 242339.9056,
+          "reason": "Full WSI download would leave insufficient free space for safe processing."
+        },
+        "download_status": "in_progress"
+      }
     },
     {
       "id": "TCIA-TCGA-ESCA",
@@ -94,7 +134,8 @@
         "16 subjects; feasibility testing only, not stand-alone external validation.",
         "Not all 185 IDC subjects are represented in this radiology subset."
       ],
-      "status": "identified_not_downloaded"
+      "status": "inventory_verified_mirrored_in_idc_download_plan",
+      "acquisition_note": "Its public CT series are mirrored in IDC TCGA-ESCA and are being acquired once through the IDC selection to avoid duplicate storage."
     },
     {
       "id": "TCIA-CMB-GEC",
@@ -136,7 +177,50 @@
         "27 is the collection count, not 27 subjects per modality or all public.",
         "Linked clinical/genomic data may require separate authorization."
       ],
-      "status": "identified_access_review_required"
+      "status": "inventory_verified_download_in_progress",
+      "idc_inventory_snapshot": {
+        "date": "2026-12-23",
+        "idc_index_version": "0.14.0",
+        "index_release": "26.0.0",
+        "collection_subjects_reported": 27,
+        "subjects_with_selected_public_assets": 18,
+        "total_series": 1424,
+        "total_size_MB": 34303.103,
+        "license": "CC BY 4.0",
+        "modalities": {
+          "CT": {
+            "subjects": 12,
+            "series": 235,
+            "size_MB": 21907.281004
+          },
+          "MR": {
+            "subjects": 1,
+            "series": 14,
+            "size_MB": 167.376542
+          },
+          "PT": {
+            "subjects": 1,
+            "series": 2,
+            "size_MB": 55.394928
+          },
+          "SEG": {
+            "subjects": 6,
+            "series": 579,
+            "size_MB": 122.75865
+          },
+          "SM": {
+            "subjects": 16,
+            "series": 20,
+            "size_MB": 11829.965392
+          },
+          "SR": {
+            "subjects": 6,
+            "series": 574,
+            "size_MB": 220.326702
+          }
+        },
+        "download_status": "in_progress"
+      }
     }
   ],
   "integration_requirements": [
@@ -147,5 +231,34 @@
     "Split train/validation/test by patient and reserve an external cohort.",
     "Do not treat metadata-only records, thumbnails or synthetic images as clinical image pixels.",
     "Report downloaded, readable, labeled and eligible subject counts independently."
-  ]
+  ],
+  "acquisition_snapshot": {
+    "date": "2026-12-23",
+    "storage_root_outside_git": "Documents/INEsCape-Research-Data/imaging",
+    "idc_selected_series": 1862,
+    "idc_estimated_size_GB": 45.28,
+    "selection": {
+      "tcga_esca": [
+        "CT",
+        "SEG"
+      ],
+      "cmb_gec": [
+        "CT",
+        "MR",
+        "PT",
+        "SEG",
+        "SR",
+        "SM"
+      ]
+    },
+    "deferred": {
+      "tcga_esca": {
+        "SM_series": 396,
+        "subjects": 185,
+        "size_GB": 242.34
+      }
+    },
+    "download_status": "in_progress",
+    "note": "The IDC and TCIA copies of TCGA-ESCA CT are deduplicated by using IDC as the acquisition source."
+  }
 }

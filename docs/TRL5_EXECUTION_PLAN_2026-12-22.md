@@ -116,3 +116,11 @@ The validator blocks unknown source IDs, unverified permissions, malformed SHA-2
 Verification: 9 manifest tests plus the registry test passed; the broader focused real-data/prognostic/API/audit suite passed 41 tests. Python compilation, git diff --check and the empty example-manifest CLI smoke test passed.
 
 Boundary: this is an engineering/data-governance gate only. No image data were downloaded; the empty example is not evidence of acquired data, image readability, expert labels, diagnostic model performance or clinical validation. Product-wide TRL remains 4.
+
+## Imaging acquisition increment (2026-12-23)
+
+IDC inventory release 26.0.0 was queried and recorded. A storage-aware acquisition was started for all TCGA-ESCA CT+SEG and all public CMB-GEC modalities (1,862 series; estimated 45.28 GB). TCGA-ESCA SM (396 series; ~242.34 GB) is inventoried but deferred because the connected computer cannot safely store the full TCGA+ CMB corpus while retaining working space. The live acquisition report and exact modality counts are in docs/IMAGING_DATA_ACQUISITION_PLAN_2026-12-23.md. At the time of this update the download remained in progress; no full-completion claim is made.
+
+A DICOM QC script and tests were added. A partial TCGA-ESCA CT smoke-QC parsed 1,958 files from 7 subjects and 18 series with no missing UIDs, pixel-data elements or dimensions and no duplicate SOP UIDs. PatientName is populated in the headers but PatientIdentityRemoved=YES and de-identification method are present; manual review remains required. No image-diagnosis model has been trained because the image cohorts do not yet have verified clinical labels linked to the image series.
+
+The clinical Cox model was re-run under the unchanged pre-registered LOCO protocol; all eight acceptance criteria passed and the validated model was re-exported. The focused product/data/API/imaging test suite passed 50 tests (3 existing deprecation/configuration warnings). Product-wide TRL remains 4.
