@@ -49,7 +49,7 @@ Image pixels are stored outside Git at:
 
     C:\Users\asus\Documents\INEsCape-Research-Data\imaging\IDC\files
 
-At the last status update (2026-12-23 07:25:10Z), the IDC transfer was still running. The destination contained approximately 2.30 GB (about 5.08% of the estimated transfer); this is an observed directory size including in-flight files, not a validated completion count. Live status is in acquisition_status.json outside the repository. Keep the computer powered and connected; if interrupted, rerun the same idc-index selection into the same destination.
+At the last status update (2026-12-23 07:28:50Z), the IDC transfer was still running. The destination contained approximately 2.93 GB (about 6.47% of the estimated transfer); this is an observed directory size including in-flight files, not a validated completion count. Live status is in acquisition_status.json outside the repository. Keep the computer powered and connected; if interrupted, rerun the same idc-index selection into the same destination.
 
 ## Quality-control evidence
 
