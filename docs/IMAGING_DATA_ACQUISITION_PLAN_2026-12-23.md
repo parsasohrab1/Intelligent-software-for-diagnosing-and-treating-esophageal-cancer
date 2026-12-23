@@ -81,7 +81,7 @@ The clinical survival model was retrained from the existing three real tabular c
 
 The validated Cox model was exported to the product model path after the pre-registered validation passed. A post-export API replay sent 391 real-cohort requests: 0 HTTP failures, 0 model/HTTP mismatches, 0 contract errors, p50 39.0 ms and p95 57.1 ms in-process. The validation endpoint returned all criteria PASS. The HTTP-derived C-index (0.649) is in-sample and is reported only as an integration consistency check, not as external performance. The legacy endpoint continues to emit its failure-validation notice.
 
-The focused test run passed 50 tests with 3 existing Pydantic/SQLAlchemy deprecation or configuration warnings.
+The focused test run passed 51 tests with 3 existing Pydantic/SQLAlchemy deprecation or configuration warnings.
 
 **No supervised image-diagnosis model is claimed as trained in this stage.** The downloaded imaging series do not, by themselves, provide clinically adjudicated tumor labels, treatment-response labels or a complete linked outcome table. CMB-GEC is gastroesophageal and must be phenotyped at subject level before any esophageal-only claim. The TCGA-ESCA SM collection is large but not yet downloaded. Imaging model training must wait for verified label linkage, QC, patient-level splits, pathology review and an untouched external test cohort.
 

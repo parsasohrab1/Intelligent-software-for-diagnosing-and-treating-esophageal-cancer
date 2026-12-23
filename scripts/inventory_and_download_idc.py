@@ -23,6 +23,11 @@ def subject_key(collection: str, patient_id: str) -> str:
     return hashlib.sha256(f"{collection}:{patient_id}".encode("utf-8")).hexdigest()[:20]
 
 
+def mb_to_bytes(size_mb: float) -> int:
+    # IDC series_size_MB and idc-index disk estimates use decimal MB/GB.
+    return int(round(float(size_mb) * 1_000_000))
+
+
 def build_inventory(client: Any) -> Dict[str, Any]:
     query = """
     SELECT collection_id, Modality, license_short_name,
@@ -87,7 +92,7 @@ def main() -> int:
     inventory = build_inventory(client)
     (root / "idc_source_inventory.json").write_text(json.dumps(inventory, indent=2), encoding="utf-8")
     selection = build_download_selection(client, include_tcga_sm=args.include_tcga_sm, max_series=args.max_series)
-    selected_bytes = sum(float(r.get("series_size_MB") or 0) for r in selection) * 1024 * 1024
+    selected_bytes = mb_to_bytes(sum(float(r.get("series_size_MB") or 0) for r in selection))
     selected_subjects = {
         (r["collection_id"], r["PatientID"]) for r in selection
     }
