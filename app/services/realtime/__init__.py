@@ -5,12 +5,9 @@ Real-time processing module for use in the endoscopy room
 from app.services.realtime.video_processor import (
     VideoFrameProcessor,
     VideoStreamProcessor,
-    ProcessingResult
+    ProcessingResult,
 )
-from app.services.realtime.edge_computing import (
-    EdgeComputingManager,
-    EdgeDeviceType
-)
+from app.services.realtime.edge_computing import EdgeComputingManager, EdgeDeviceType
 
 __all__ = [
     "VideoFrameProcessor",
@@ -19,4 +16,3 @@ __all__ = [
     "EdgeComputingManager",
     "EdgeDeviceType",
 ]
-

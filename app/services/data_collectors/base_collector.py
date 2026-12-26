@@ -31,4 +31,3 @@ class BaseDataCollector(ABC):
     def get_metadata(self, dataset_id: str) -> Dict:
         """Get metadata for a dataset"""
         return {}
-

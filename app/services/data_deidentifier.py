@@ -128,4 +128,3 @@ class DataDeidentifier:
             verification["has_hash_identifier"] = True
 
         return verification
-

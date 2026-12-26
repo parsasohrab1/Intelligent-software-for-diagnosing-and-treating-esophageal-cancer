@@ -5,7 +5,18 @@ Risk management system for compliance with ISO 14971
 from typing import Dict, Optional, List
 from datetime import datetime, date
 from enum import Enum
-from sqlalchemy import Column, String, Text, DateTime, Date, Boolean, Enum as SQLEnum, ForeignKey, Integer, Float
+from sqlalchemy import (
+    Column,
+    String,
+    Text,
+    DateTime,
+    Date,
+    Boolean,
+    Enum as SQLEnum,
+    ForeignKey,
+    Integer,
+    Float,
+)
 from sqlalchemy.orm import Session, relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -13,6 +24,7 @@ from app.core.database import Base
 
 class RiskCategory(str, Enum):
     """Risk category"""
+
     CLINICAL = "clinical"  # clinical risk
     TECHNICAL = "technical"  # technical risk
     SOFTWARE = "software"  # software risk
@@ -24,6 +36,7 @@ class RiskCategory(str, Enum):
 
 class SeverityLevel(str, Enum):
     """Severity level"""
+
     CATASTROPHIC = "catastrophic"  # catastrophic
     CRITICAL = "critical"  # critical
     SERIOUS = "serious"  # serious
@@ -34,6 +47,7 @@ class SeverityLevel(str, Enum):
 
 class ProbabilityLevel(str, Enum):
     """Probability level"""
+
     FREQUENT = "frequent"  # frequent (>1%)
     PROBABLE = "probable"  # probable (0.1-1%)
     OCCASIONAL = "occasional"  # occasional (0.01-0.1%)
@@ -43,6 +57,7 @@ class ProbabilityLevel(str, Enum):
 
 class RiskStatus(str, Enum):
     """Risk status"""
+
     IDENTIFIED = "identified"  # identified
     ANALYZED = "analyzed"  # analyzed
     EVALUATED = "evaluated"  # evaluated
@@ -53,6 +68,7 @@ class RiskStatus(str, Enum):
 
 class Risk(Base):
     """Risk"""
+
     __tablename__ = "risks"
 
     risk_id = Column(String(50), primary_key=True)
@@ -86,11 +102,14 @@ class Risk(Base):
 
 class RiskControl(Base):
     """Risk control"""
+
     __tablename__ = "risk_controls"
 
     control_id = Column(String(50), primary_key=True)
     risk_id = Column(String(50), ForeignKey("risks.risk_id"), nullable=False)
-    control_type = Column(String(50), nullable=False)  # elimination, substitution, engineering, administrative, PPE
+    control_type = Column(
+        String(50), nullable=False
+    )  # elimination, substitution, engineering, administrative, PPE
     control_description = Column(Text, nullable=True)
     implementation_date = Column(Date, nullable=True)
     responsible_person = Column(String(100), nullable=True)
@@ -115,7 +134,7 @@ class RiskManagement:
         SeverityLevel.SERIOUS: 3,
         SeverityLevel.MODERATE: 2,
         SeverityLevel.MINOR: 1,
-        SeverityLevel.NEGLIGIBLE: 0.5
+        SeverityLevel.NEGLIGIBLE: 0.5,
     }
 
     PROBABILITY_WEIGHTS = {
@@ -123,7 +142,7 @@ class RiskManagement:
         ProbabilityLevel.PROBABLE: 4,
         ProbabilityLevel.OCCASIONAL: 3,
         ProbabilityLevel.REMOTE: 2,
-        ProbabilityLevel.IMPROBABLE: 1
+        ProbabilityLevel.IMPROBABLE: 1,
     }
 
     def __init__(self, db: Session):
@@ -153,14 +172,14 @@ class RiskManagement:
         category: RiskCategory,
         severity: SeverityLevel,
         probability: ProbabilityLevel,
-        description: Optional[str] = None
+        description: Optional[str] = None,
     ) -> Risk:
         """Create a risk"""
         risk_id = f"RISK_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         risk_score = self.calculate_risk_score(severity, probability)
         risk_level = self.get_risk_level(risk_score)
-        
+
         risk = Risk(
             risk_id=risk_id,
             risk_number=risk_number,
@@ -171,35 +190,32 @@ class RiskManagement:
             probability=probability,
             risk_score=risk_score,
             initial_risk_level=risk_level,
-            status=RiskStatus.IDENTIFIED
+            status=RiskStatus.IDENTIFIED,
         )
-        
+
         self.db.add(risk)
         self.db.commit()
         self.db.refresh(risk)
-        
+
         return risk
 
     def add_control(
-        self,
-        risk_id: str,
-        control_type: str,
-        control_description: Optional[str] = None
+        self, risk_id: str, control_type: str, control_description: Optional[str] = None
     ) -> RiskControl:
         """Add a risk control"""
         control_id = f"CTRL_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         control = RiskControl(
             control_id=control_id,
             risk_id=risk_id,
             control_type=control_type,
-            control_description=control_description
+            control_description=control_description,
         )
-        
+
         self.db.add(control)
         self.db.commit()
         self.db.refresh(control)
-        
+
         return control
 
     def mitigate_risk(
@@ -207,67 +223,58 @@ class RiskManagement:
         risk_id: str,
         mitigation_measures: str,
         new_severity: Optional[SeverityLevel] = None,
-        new_probability: Optional[ProbabilityLevel] = None
+        new_probability: Optional[ProbabilityLevel] = None,
     ) -> Risk:
         """Mitigate a risk"""
         risk = self.db.query(Risk).filter(Risk.risk_id == risk_id).first()
-        
+
         if not risk:
             raise ValueError(f"Risk {risk_id} not found")
-        
+
         # Update severity and probability if provided
         if new_severity:
             risk.severity = new_severity
         if new_probability:
             risk.probability = new_probability
-        
+
         # Recalculate risk score
         risk.risk_score = self.calculate_risk_score(risk.severity, risk.probability)
         risk.residual_risk_level = self.get_risk_level(risk.risk_score)
-        
+
         risk.mitigation_measures = mitigation_measures
         risk.status = RiskStatus.MITIGATED
-        
+
         self.db.commit()
         self.db.refresh(risk)
-        
+
         return risk
 
     def get_risk_summary(self) -> Dict:
         """Risk summary"""
         all_risks = self.db.query(Risk).all()
-        
+
         summary = {
             "total_risks": len(all_risks),
             "by_category": {},
             "by_status": {},
-            "by_level": {
-                "Intolerable": 0,
-                "High": 0,
-                "Medium": 0,
-                "Low": 0
-            },
-            "mitigation_status": {
-                "mitigated": 0,
-                "accepted": 0,
-                "open": 0
-            }
+            "by_level": {"Intolerable": 0, "High": 0, "Medium": 0, "Low": 0},
+            "mitigation_status": {"mitigated": 0, "accepted": 0, "open": 0},
         }
-        
+
         for risk in all_risks:
             # By category
             cat = risk.category.value
             summary["by_category"][cat] = summary["by_category"].get(cat, 0) + 1
-            
+
             # By status
             status = risk.status.value
             summary["by_status"][status] = summary["by_status"].get(status, 0) + 1
-            
+
             # By level
             level = risk.residual_risk_level or risk.initial_risk_level
             if level:
                 summary["by_level"][level] = summary["by_level"].get(level, 0) + 1
-            
+
             # Mitigation status
             if risk.status == RiskStatus.MITIGATED:
                 summary["mitigation_status"]["mitigated"] += 1
@@ -275,6 +282,5 @@ class RiskManagement:
                 summary["mitigation_status"]["accepted"] += 1
             else:
                 summary["mitigation_status"]["open"] += 1
-        
-        return summary
 
+        return summary

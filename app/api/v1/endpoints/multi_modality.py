@@ -12,6 +12,7 @@ router = APIRouter()
 
 class ProcessTextRequest(BaseModel):
     """Request model for processing text report"""
+
     text: str = Field(..., description="Text report content")
     report_type: str = Field("clinical", description="Type of report (clinical, radiology, etc.)")
 
@@ -28,7 +29,9 @@ async def process_image(
         import os
 
         # Save uploaded file temporarily
-        with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(file.filename)[1]) as tmp_file:
+        with tempfile.NamedTemporaryFile(
+            delete=False, suffix=os.path.splitext(file.filename)[1]
+        ) as tmp_file:
             content = await file.read()
             tmp_file.write(content)
             tmp_path = tmp_file.name
@@ -76,7 +79,9 @@ async def process_multi_modality(
         import os
 
         # Save uploaded file temporarily
-        with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(file.filename)[1]) as tmp_file:
+        with tempfile.NamedTemporaryFile(
+            delete=False, suffix=os.path.splitext(file.filename)[1]
+        ) as tmp_file:
             content = await file.read()
             tmp_file.write(content)
             tmp_path = tmp_file.name
@@ -95,5 +100,6 @@ async def process_multi_modality(
                 os.remove(tmp_path)
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error processing multi-modality data: {str(e)}")
-
+        raise HTTPException(
+            status_code=500, detail=f"Error processing multi-modality data: {str(e)}"
+        )

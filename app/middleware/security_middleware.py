@@ -44,7 +44,11 @@ class SecurityMiddleware(BaseHTTPMiddleware):
 
         # Log slow requests (but don't fail if audit logger fails)
         # Skip logging for health/status endpoints to avoid overhead
-        if process_time > 5.0 and "/health" not in request.url.path and "/cds/services" not in request.url.path:
+        if (
+            process_time > 5.0
+            and "/health" not in request.url.path
+            and "/cds/services" not in request.url.path
+        ):
             try:
                 if audit_logger.collection is not None:
                     audit_logger.log_security_event(
@@ -59,10 +63,10 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         # Add comprehensive security headers using utility (but don't fail if it errors)
         try:
             from app.core.security_headers import apply_security_headers
+
             apply_security_headers(response)
         except Exception:
             # Don't fail if security headers can't be applied
             pass
 
         return response
-

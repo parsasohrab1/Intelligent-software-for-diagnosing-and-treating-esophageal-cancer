@@ -83,9 +83,13 @@ class CoxPrognosticModel:
         self.t_median = self.n_median = None
         self.base_times: Optional[np.ndarray] = None
         self.base_cumhaz: Optional[np.ndarray] = None
-        self.risk_cutoffs: Optional[List[float]] = None  # tertile cut-points of the linear predictor
+        self.risk_cutoffs: Optional[
+            List[float]
+        ] = None  # tertile cut-points of the linear predictor
         self.training_summary: Dict = {}
-        self.validation: Optional[Dict[str, Any]] = None  # attached by scripts/export_validated_model.py
+        self.validation: Optional[
+            Dict[str, Any]
+        ] = None  # attached by scripts/export_validated_model.py
 
     # -- design matrix --------------------------------------------------
     def _design(self, df: pd.DataFrame) -> np.ndarray:
@@ -108,8 +112,12 @@ class CoxPrognosticModel:
         t = df["time_days"].to_numpy(float)
         e = df["event"].to_numpy(float)
         res = minimize(
-            _nll_and_grad, np.zeros(X.shape[1]), args=(X, t, e, lam),
-            jac=True, method="L-BFGS-B", options={"maxiter": 500},
+            _nll_and_grad,
+            np.zeros(X.shape[1]),
+            args=(X, t, e, lam),
+            jac=True,
+            method="L-BFGS-B",
+            options={"maxiter": 500},
         )
         self.beta, self.lam = res.x, float(lam)
 
@@ -121,11 +129,21 @@ class CoxPrognosticModel:
         d = np.bincount(inv, weights=e, minlength=len(ut))
         self.base_times, self.base_cumhaz = ut, np.cumsum(d / risk_w)
         self.risk_cutoffs = [float(c) for c in np.quantile(eta, [1 / 3, 2 / 3])]
-        self.training_summary = {"n": int(len(df)), "events": int(e.sum()), "converged": bool(res.success)}
+        self.training_summary = {
+            "n": int(len(df)),
+            "events": int(e.sum()),
+            "converged": bool(res.success),
+        }
         return self
 
     @staticmethod
-    def select_lambda(df: pd.DataFrame, grid: Sequence[float] = LAMBDA_GRID, folds: int = 5, repeats: int = 3, seed: int = 20260507) -> Dict:
+    def select_lambda(
+        df: pd.DataFrame,
+        grid: Sequence[float] = LAMBDA_GRID,
+        folds: int = 5,
+        repeats: int = 3,
+        seed: int = 20260507,
+    ) -> Dict:
         """Choose ridge lambda by repeated K-fold CV (mean held-out C-index) on ``df`` only."""
         scores = {lam: [] for lam in grid}
         n = len(df)
@@ -137,7 +155,9 @@ class CoxPrognosticModel:
                 tr, te = df.iloc[fold_of != k], df.iloc[fold_of == k]
                 for lam in grid:
                     m = CoxPrognosticModel().fit(tr, lam)
-                    c = concordance_index(te["time_days"], te["event"].astype(int), m.linear_predictor(te))
+                    c = concordance_index(
+                        te["time_days"], te["event"].astype(int), m.linear_predictor(te)
+                    )
                     if not np.isnan(c):
                         scores[lam].append(c)
         mean = {lam: float(np.mean(v)) if v else float("nan") for lam, v in scores.items()}
@@ -160,7 +180,9 @@ class CoxPrognosticModel:
         return 0.0 if idx < 0 else float(self.base_cumhaz[idx])
 
     def predict_survival(self, df: pd.DataFrame, horizon_days: float) -> np.ndarray:
-        return np.exp(-self.cumulative_baseline_hazard(horizon_days) * np.exp(self.linear_predictor(df)))
+        return np.exp(
+            -self.cumulative_baseline_hazard(horizon_days) * np.exp(self.linear_predictor(df))
+        )
 
     def risk_group(self, lp: np.ndarray) -> np.ndarray:
         lo, hi = self.risk_cutoffs
@@ -179,8 +201,10 @@ class CoxPrognosticModel:
             "features": FEATURES,
             "beta": self.beta.tolist(),
             "lambda": self.lam,
-            "age_mean": self.age_mean, "age_sd": self.age_sd,
-            "t_median": self.t_median, "n_median": self.n_median,
+            "age_mean": self.age_mean,
+            "age_sd": self.age_sd,
+            "t_median": self.t_median,
+            "n_median": self.n_median,
             "base_times": self.base_times.tolist(),
             "base_cumhaz": self.base_cumhaz.tolist(),
             "risk_cutoffs": self.risk_cutoffs,
@@ -204,7 +228,12 @@ class CoxPrognosticModel:
 
     def save(self, path) -> None:
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump(self.to_dict(), fh, indent=1, default=lambda o: o if not isinstance(o, np.generic) else o.item())
+            json.dump(
+                self.to_dict(),
+                fh,
+                indent=1,
+                default=lambda o: o if not isinstance(o, np.generic) else o.item(),
+            )
 
     @classmethod
     def load(cls, path) -> "CoxPrognosticModel":
@@ -213,7 +242,9 @@ class CoxPrognosticModel:
 
     # -- single-patient API ---------------------------------------------
     @staticmethod
-    def patient_frame(patient_data: Dict[str, Any], cancer_data: Optional[Dict[str, Any]] = None) -> pd.DataFrame:
+    def patient_frame(
+        patient_data: Dict[str, Any], cancer_data: Optional[Dict[str, Any]] = None
+    ) -> pd.DataFrame:
         """Map the CDS request vocabulary onto the unified cohort columns."""
         patient_data, cancer_data = patient_data or {}, cancer_data or {}
         hist_text = (
@@ -234,7 +265,9 @@ class CoxPrognosticModel:
         }
         return pd.DataFrame([row])
 
-    def predict_patient(self, patient_data: Dict[str, Any], cancer_data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def predict_patient(
+        self, patient_data: Dict[str, Any], cancer_data: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
         df = self.patient_frame(patient_data, cancer_data)
         lp = float(self.linear_predictor(df)[0])
         row = df.iloc[0]

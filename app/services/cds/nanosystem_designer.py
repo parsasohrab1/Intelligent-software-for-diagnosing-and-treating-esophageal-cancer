@@ -64,9 +64,7 @@ class NanosystemDesigner:
             },
         }
 
-    def suggest_nanosystem(
-        self, patient_data: Dict, cancer_data: Optional[Dict] = None
-    ) -> Dict:
+    def suggest_nanosystem(self, patient_data: Dict, cancer_data: Optional[Dict] = None) -> Dict:
         """Suggest personalized nanosystem design"""
         suggestions = {
             "patient_id": patient_data.get("patient_id"),
@@ -161,9 +159,7 @@ class NanosystemDesigner:
 
         return biomarkers
 
-    def _suggest_nanosystem_type(
-        self, cancer_type: str, biomarkers: Dict
-    ) -> str:
+    def _suggest_nanosystem_type(self, cancer_type: str, biomarkers: Dict) -> str:
         """Suggest nanosystem type"""
         # For most cases, liposomal is a good default
         if cancer_type == "adenocarcinoma":
@@ -173,9 +169,7 @@ class NanosystemDesigner:
         else:
             return "liposomal"
 
-    def _suggest_targeting(
-        self, cancer_data: Dict, biomarkers: Dict
-    ) -> Optional[Dict]:
+    def _suggest_targeting(self, cancer_data: Dict, biomarkers: Dict) -> Optional[Dict]:
         """Suggest targeting ligand"""
         # HER2 targeting
         if biomarkers.get("her2_positive"):
@@ -200,9 +194,7 @@ class NanosystemDesigner:
             "rationale": "EGFR is commonly expressed in esophageal cancer",
         }
 
-    def _suggest_payload(
-        self, cancer_type: str, biomarkers: Dict
-    ) -> Optional[str]:
+    def _suggest_payload(self, cancer_type: str, biomarkers: Dict) -> Optional[str]:
         """Suggest therapeutic payload"""
         # Chemotherapy payload
         if cancer_type == "adenocarcinoma":
@@ -225,4 +217,3 @@ class NanosystemDesigner:
             "quantum_dot": "5-10 nm",
         }
         return size_ranges.get(nanosystem_type, "50-150 nm")
-
