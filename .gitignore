@@ -75,7 +75,7 @@ synthetic_data/
 raw_data/
 
 # Model Files
-models/
+/models/
 *.pkl
 *.h5
 *.pt
