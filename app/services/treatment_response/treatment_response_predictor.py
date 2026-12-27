@@ -72,19 +72,30 @@ class TreatmentResponsePredictor:
             # Prepare features
             features = self._prepare_features(biomarkers, radiomics_features)
             
-            # Load or use default model
-            if model_id:
-                model_info = self.registry.get_model(model_id)
-                if model_info:
-                    self.response_model = self._load_model(model_info)
-            
-            # If no model, use rule-based prediction
+            # Only a model explicitly promoted to production and carrying an
+            # external-validation attestation may be used for response prediction.
+            model_info = (
+                self.registry.get_model(model_id)
+                if model_id
+                else self.registry.get_production_model("treatment_response")
+            )
+            if (
+                model_info
+                and model_info.get("status") == "production"
+                and model_info.get("metrics", {}).get("external_validation_passed") is True
+            ):
+                self.response_model = self._load_model(model_info)
+
+            # Never emit a clinical-looking probability from heuristic rules.
+            # An active/draft/research model is not sufficient for clinical inference.
             if self.response_model is None:
-                response_prob, confidence = self._rule_based_prediction(
-                    biomarkers, radiomics_features
+                raise RuntimeError(
+                    "No trained treatment-response model is loaded. "
+                    "The former rule-based fallback was disabled because it was not "
+                    "validated against real treatment/outcome data. Supply a validated "
+                    "research model through the model registry before prediction."
                 )
-            else:
-                response_prob, confidence = self._ml_prediction(features)
+            response_prob, confidence = self._ml_prediction(features)
             
             # Calculate contributions
             biomarkers_contrib = self._calculate_biomarker_contribution(biomarkers)
