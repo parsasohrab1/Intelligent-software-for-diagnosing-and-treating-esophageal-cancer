@@ -35,6 +35,8 @@ def validate_manifest(frame: pd.DataFrame, image_root: Path, verify_hashes: bool
         errors.append("all records require permission_verified=true")
     if not (frame["qc_status"].astype(str) == "pass").all():
         errors.append("all records must pass image QC")
+    if not frame["anatomy"].astype(str).str.lower().isin({"esophagus", "oesophagus"}).all():
+        errors.append("this product-specific trainer accepts esophageal images only")
     if not set(frame["split"].astype(str)).issubset(SPLITS):
         errors.append(f"split must be one of {sorted(SPLITS)}")
     if not frame["sha256"].astype(str).map(lambda x: bool(HEX64.fullmatch(x))).all():
@@ -47,7 +49,7 @@ def validate_manifest(frame: pd.DataFrame, image_root: Path, verify_hashes: bool
         errors.append("both development and independent external_test rows are required")
     if not set(dev["source_id"]).isdisjoint(set(ext["source_id"])):
         errors.append("external_test source must be independent from development sources")
-    for _, group in frame.groupby(["source_id", "subject_key"]):
+    for _, group in frame.groupby("subject_key"):
         if group["split"].nunique() > 1:
             errors.append("patient-level leakage: one subject_key occurs in multiple splits")
             break
