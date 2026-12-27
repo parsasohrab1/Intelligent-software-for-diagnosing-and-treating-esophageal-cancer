@@ -47,8 +47,14 @@ def exploratory_delta_c(scored: pd.DataFrame, n_boot: int = 2000, seed: int = SE
     t = scored["time_days"].to_numpy(float)
     e = scored["event"].to_numpy(int)
     strata = scored["cohort"].to_numpy()
-    cols = {k: scored[c].to_numpy(float) for k, c in
-            (("model", "risk_score"), ("stage_only", "baseline_stage"), ("age_only", "baseline_age"))}
+    cols = {
+        k: scored[c].to_numpy(float)
+        for k, c in (
+            ("model", "risk_score"),
+            ("stage_only", "baseline_stage"),
+            ("age_only", "baseline_age"),
+        )
+    }
     groups = [np.where(strata == c)[0] for c in np.unique(strata)]
     rng = np.random.default_rng(seed)
     diffs = {"vs_stage_only": [], "vs_age_only": []}
@@ -68,7 +74,9 @@ def exploratory_delta_c(scored: pd.DataFrame, n_boot: int = 2000, seed: int = SE
     return out
 
 
-def run_loco_validation(cohort_df: pd.DataFrame, provenance: Dict, protocol_commit: Optional[str] = None):
+def run_loco_validation(
+    cohort_df: pd.DataFrame, provenance: Dict, protocol_commit: Optional[str] = None
+):
     """Returns (results_dict, final_model)."""
     eligible, flow = apply_eligibility(cohort_df)
     parts, folds = [], {}
@@ -91,13 +99,19 @@ def run_loco_validation(cohort_df: pd.DataFrame, provenance: Dict, protocol_comm
         }
 
     scored = add_baselines(pd.concat(parts, ignore_index=True))
-    per_cohort = {n: _analyse(sub, None, categories=V2_CATEGORIES) for n, sub in scored.groupby("cohort", sort=False)}
+    per_cohort = {
+        n: _analyse(sub, None, categories=V2_CATEGORIES)
+        for n, sub in scored.groupby("cohort", sort=False)
+    }
     pooled = _analyse(scored, "cohort", categories=V2_CATEGORIES)
-    naive = sm.concordance_index(scored["time_days"], scored["event"].astype(int), scored["risk_score"])
+    naive = sm.concordance_index(
+        scored["time_days"], scored["event"].astype(int), scored["risk_score"]
+    )
     complete = scored[(scored.t_stage != "") & (scored.n_stage != "") & (scored.m_stage != "")]
     by_histology = {
         h: _analyse(sub, "cohort", boot=False, categories=V2_CATEGORIES)
-        for h, sub in scored.groupby("histology") if h and len(sub) >= 30
+        for h, sub in scored.groupby("histology")
+        if h and len(sub) >= 30
     }
 
     final = CoxPrognosticModel.fit_with_cv(eligible)
@@ -116,18 +130,27 @@ def run_loco_validation(cohort_df: pd.DataFrame, provenance: Dict, protocol_comm
         "pooled_stratified": pooled,
         "sensitivity": {
             "naive_pooled_c_index": naive,
-            "complete_tnm_subset": _analyse(complete, "cohort", categories=V2_CATEGORIES) if len(complete) else None,
+            "complete_tnm_subset": _analyse(complete, "cohort", categories=V2_CATEGORIES)
+            if len(complete)
+            else None,
             "by_histology": by_histology,
         },
         "exploratory_post_hoc": exploratory_delta_c(scored),
-        "final_model": {"lambda": final.lam, "hazard_ratios": hrs, "training_summary": final.training_summary},
+        "final_model": {
+            "lambda": final.lam,
+            "hazard_ratios": hrs,
+            "training_summary": final.training_summary,
+        },
         "verdict": evaluate_criteria(pooled, per_cohort, require_stage_baseline=True),
     }
     return results, final
 
 
 def render_extra_markdown(r: Dict) -> str:
-    L = ["\n## LOCO details\n", "| Held-out cohort | Trained on | n train | Selected λ |\n|---|---|---|---|"]
+    L = [
+        "\n## LOCO details\n",
+        "| Held-out cohort | Trained on | n train | Selected λ |\n|---|---|---|---|",
+    ]
     for h, f in r["loco_folds"].items():
         L.append(f"| {h} | {' + '.join(f['trained_on'])} | {f['n_train']} | {f['lambda']} |")
     L.append("\n## Final model (fit on all three cohorts) — Hazard Ratio with bootstrap 95%\n")

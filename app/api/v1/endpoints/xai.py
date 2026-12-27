@@ -21,6 +21,7 @@ router = APIRouter()
 # Lazy initialization to avoid MongoDB connection on import
 _xai_service = None
 
+
 def get_xai_service():
     """Get XAI service instance (lazy initialization)"""
     global _xai_service
@@ -29,6 +30,7 @@ def get_xai_service():
             _xai_service = ExplainableAIService()
         except Exception as e:
             import logging
+
             logging.warning(f"Failed to initialize XAI service: {e}")
             _xai_service = None
     return _xai_service
@@ -36,9 +38,12 @@ def get_xai_service():
 
 class ExplainImageRequest(BaseModel):
     """Request for image explanation"""
+
     model_id: str = Field(..., description="Model ID")
     method: str = Field("grad_cam", description="Saliency method: grad_cam, lime, shap, etc.")
-    target_class: Optional[int] = Field(None, description="Target class (if None, uses predicted class)")
+    target_class: Optional[int] = Field(
+        None, description="Target class (if None, uses predicted class)"
+    )
     layer_name: Optional[str] = Field(None, description="Layer name for Grad-CAM")
 
 
@@ -49,11 +54,11 @@ async def explain_image_prediction(
     method: str = Query("grad_cam"),
     target_class: Optional[int] = Query(None),
     layer_name: Optional[str] = Query(None),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """
     Explain the prediction for an image
-    
+
     Generate a Saliency Map/Heatmap to show the regions on which the model based its decision
     """
     try:
@@ -61,39 +66,40 @@ async def explain_image_prediction(
         contents = await file.read()
         nparr = np.frombuffer(contents, np.uint8)
         image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-        
+
         if image is None:
             raise HTTPException(status_code=400, detail="Invalid image format")
-        
+
         # Convert method string to enum
         try:
             saliency_method = SaliencyMethod(method.lower())
         except ValueError:
             raise HTTPException(
                 status_code=400,
-                detail=f"Unknown method: {method}. Available: {[m.value for m in SaliencyMethod]}"
+                detail=f"Unknown method: {method}. Available: {[m.value for m in SaliencyMethod]}",
             )
-        
+
         # Generate explanation
         xai_service = get_xai_service()
         if xai_service is None:
-            raise HTTPException(status_code=503, detail="XAI service is not available (MongoDB may not be running)")
+            raise HTTPException(
+                status_code=503, detail="XAI service is not available (MongoDB may not be running)"
+            )
         result = xai_service.explain_image_prediction(
             model_id=model_id,
             image=image,
             method=saliency_method,
             target_class=target_class,
-            layer_name=layer_name
+            layer_name=layer_name,
         )
-        
+
         if not result.get("success", False):
             raise HTTPException(
-                status_code=500,
-                detail=result.get("error", "Failed to generate explanation")
+                status_code=500, detail=result.get("error", "Failed to generate explanation")
             )
-        
+
         return result
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -106,7 +112,7 @@ async def explain_batch_predictions(
     files: List[UploadFile] = File(...),
     model_id: str = Query(...),
     method: str = Query("grad_cam"),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """
     Explain predictions for multiple images
@@ -120,34 +126,28 @@ async def explain_batch_predictions(
             image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
             if image is not None:
                 images.append(image)
-        
+
         if len(images) == 0:
             raise HTTPException(status_code=400, detail="No valid images provided")
-        
+
         # Convert method string to enum
         try:
             saliency_method = SaliencyMethod(method.lower())
         except ValueError:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Unknown method: {method}"
-            )
-        
+            raise HTTPException(status_code=400, detail=f"Unknown method: {method}")
+
         # Generate explanations
         xai_service = get_xai_service()
         if xai_service is None:
-            raise HTTPException(status_code=503, detail="XAI service is not available (MongoDB may not be running)")
+            raise HTTPException(
+                status_code=503, detail="XAI service is not available (MongoDB may not be running)"
+            )
         results = xai_service.explain_batch_predictions(
-            model_id=model_id,
-            images=images,
-            method=saliency_method
+            model_id=model_id, images=images, method=saliency_method
         )
-        
-        return {
-            "results": results,
-            "count": len(results)
-        }
-        
+
+        return {"results": results, "count": len(results)}
+
     except HTTPException:
         raise
     except Exception as e:
@@ -160,7 +160,7 @@ async def compare_explanation_methods(
     file: UploadFile = File(...),
     model_id: str = Query(...),
     methods: str = Query("grad_cam,lime,shap", description="Comma-separated list of methods"),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """
     Compare explanations using different methods
@@ -170,35 +170,35 @@ async def compare_explanation_methods(
         contents = await file.read()
         nparr = np.frombuffer(contents, np.uint8)
         image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-        
+
         if image is None:
             raise HTTPException(status_code=400, detail="Invalid image format")
-        
+
         # Parse methods
         method_list = [m.strip().lower() for m in methods.split(",")]
         saliency_methods = []
-        
+
         for method_str in method_list:
             try:
                 saliency_methods.append(SaliencyMethod(method_str))
             except ValueError:
                 logger.warning(f"Unknown method: {method_str}, skipping")
-        
+
         if len(saliency_methods) == 0:
             raise HTTPException(status_code=400, detail="No valid methods provided")
-        
+
         # Compare explanations
         xai_service = get_xai_service()
         if xai_service is None:
-            raise HTTPException(status_code=503, detail="XAI service is not available (MongoDB may not be running)")
+            raise HTTPException(
+                status_code=503, detail="XAI service is not available (MongoDB may not be running)"
+            )
         result = xai_service.compare_explanations(
-            model_id=model_id,
-            image=image,
-            methods=saliency_methods
+            model_id=model_id, image=image, methods=saliency_methods
         )
-        
+
         return result
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -207,16 +207,11 @@ async def compare_explanation_methods(
 
 
 @router.get("/methods")
-async def get_available_methods(
-    current_user: User = Depends(get_current_user_with_role)
-):
+async def get_available_methods(current_user: User = Depends(get_current_user_with_role)):
     """Get the list of available explainability methods"""
     return {
         "methods": [
-            {
-                "name": method.value,
-                "description": _get_method_description(method)
-            }
+            {"name": method.value, "description": _get_method_description(method)}
             for method in SaliencyMethod
         ]
     }
@@ -231,7 +226,6 @@ def _get_method_description(method: SaliencyMethod) -> str:
         SaliencyMethod.SHAP: "SHapley Additive exPlanations - Game theory-based feature importance",
         SaliencyMethod.INTEGRATED_GRADIENTS: "Integrated Gradients - Attributes predictions to input features",
         SaliencyMethod.OCCLUSION: "Occlusion Sensitivity - Tests importance by occluding regions",
-        SaliencyMethod.GUIDED_BACKPROP: "Guided Backpropagation - Visualizes important pixels"
+        SaliencyMethod.GUIDED_BACKPROP: "Guided Backpropagation - Visualizes important pixels",
     }
     return descriptions.get(method, "No description available")
-

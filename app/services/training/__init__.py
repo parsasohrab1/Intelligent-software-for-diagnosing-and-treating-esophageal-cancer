@@ -8,7 +8,7 @@ from app.services.training.training_system import (
     TrainingEnrollment,
     TrainingQuiz,
     TrainingStatus,
-    TrainingType
+    TrainingType,
 )
 
 __all__ = [
@@ -19,4 +19,3 @@ __all__ = [
     "TrainingStatus",
     "TrainingType",
 ]
-

@@ -9,6 +9,7 @@ from app.core.mongodb import get_mongodb_database
 
 class IssueStatus(str, Enum):
     """Issue status"""
+
     OPEN = "open"
     IN_PROGRESS = "in_progress"
     RESOLVED = "resolved"
@@ -18,6 +19,7 @@ class IssueStatus(str, Enum):
 
 class IssuePriority(str, Enum):
     """Issue priority"""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -26,6 +28,7 @@ class IssuePriority(str, Enum):
 
 class IssueType(str, Enum):
     """Issue type"""
+
     BUG = "bug"
     FEATURE = "feature"
     ENHANCEMENT = "enhancement"
@@ -104,9 +107,7 @@ class IssueTracker:
         )
         return result.modified_count > 0
 
-    def add_comment(
-        self, issue_id: str, comment: str, author: Optional[str] = None
-    ) -> bool:
+    def add_comment(self, issue_id: str, comment: str, author: Optional[str] = None) -> bool:
         """Add comment to issue"""
         comment_obj = {
             "comment": comment,
@@ -143,18 +144,14 @@ class IssueTracker:
         if assignee:
             query["assignee"] = assignee
 
-        issues = (
-            self.issues_collection.find(query).sort("created_at", -1).limit(limit)
-        )
+        issues = self.issues_collection.find(query).sort("created_at", -1).limit(limit)
 
         return [self._format_issue(issue) for issue in issues]
 
     def get_issue_statistics(self) -> Dict:
         """Get issue statistics"""
         total = self.issues_collection.count_documents({})
-        open_count = self.issues_collection.count_documents(
-            {"status": IssueStatus.OPEN.value}
-        )
+        open_count = self.issues_collection.count_documents({"status": IssueStatus.OPEN.value})
         in_progress_count = self.issues_collection.count_documents(
             {"status": IssueStatus.IN_PROGRESS.value}
         )
@@ -167,9 +164,7 @@ class IssueTracker:
             "open": open_count,
             "in_progress": in_progress_count,
             "resolved": resolved_count,
-            "closed": self.issues_collection.count_documents(
-                {"status": IssueStatus.CLOSED.value}
-            ),
+            "closed": self.issues_collection.count_documents({"status": IssueStatus.CLOSED.value}),
         }
 
     def _format_issue(self, issue: Dict) -> Dict:
@@ -177,4 +172,3 @@ class IssueTracker:
         if "_id" in issue:
             issue["_id"] = str(issue["_id"])
         return issue
-

@@ -23,9 +23,7 @@ class ModelMonitoring:
 
     def __init__(self):
         self.db = get_mongodb_database()
-        self.monitoring_collection = (
-            self.db["model_monitoring"] if self.db is not None else None
-        )
+        self.monitoring_collection = self.db["model_monitoring"] if self.db is not None else None
         self.registry = ModelRegistry()
         # In-memory cache for recent predictions
         self.prediction_cache: Dict[str, deque] = {}
@@ -61,11 +59,13 @@ class ModelMonitoring:
             # Update in-memory cache
             if model_id not in self.prediction_cache:
                 self.prediction_cache[model_id] = deque(maxlen=1000)
-            self.prediction_cache[model_id].append({
-                "features": features,
-                "prediction": prediction,
-                "ground_truth": ground_truth,
-            })
+            self.prediction_cache[model_id].append(
+                {
+                    "features": features,
+                    "prediction": prediction,
+                    "ground_truth": ground_truth,
+                }
+            )
 
             # Check for drift periodically
             if len(self.prediction_cache[model_id]) % 100 == 0:
@@ -75,10 +75,12 @@ class ModelMonitoring:
             if ground_truth is not None:
                 if model_id not in self.performance_cache:
                     self.performance_cache[model_id] = deque(maxlen=1000)
-                self.performance_cache[model_id].append({
-                    "prediction": prediction,
-                    "ground_truth": ground_truth,
-                })
+                self.performance_cache[model_id].append(
+                    {
+                        "prediction": prediction,
+                        "ground_truth": ground_truth,
+                    }
+                )
 
                 if len(self.performance_cache[model_id]) % 100 == 0:
                     self._check_model_decay(model_id)
@@ -153,15 +155,15 @@ class ModelMonitoring:
 
             # Store drift detection result
             if drift_detected:
-                self.monitoring_collection.insert_one({
-                    "model_id": model_id,
-                    "type": "data_drift",
-                    "result": result,
-                    "timestamp": datetime.now().isoformat(),
-                })
-                logger.warning(
-                    f"Data drift detected for model {model_id}: {drift_results}"
+                self.monitoring_collection.insert_one(
+                    {
+                        "model_id": model_id,
+                        "type": "data_drift",
+                        "result": result,
+                        "timestamp": datetime.now().isoformat(),
+                    }
                 )
+                logger.warning(f"Data drift detected for model {model_id}: {drift_results}")
 
             return result
 
@@ -217,12 +219,14 @@ class ModelMonitoring:
 
             # Store decay detection result
             if decay_detected:
-                self.monitoring_collection.insert_one({
-                    "model_id": model_id,
-                    "type": "model_decay",
-                    "result": result,
-                    "timestamp": datetime.now().isoformat(),
-                })
+                self.monitoring_collection.insert_one(
+                    {
+                        "model_id": model_id,
+                        "type": "model_decay",
+                        "result": result,
+                        "timestamp": datetime.now().isoformat(),
+                    }
+                )
                 logger.warning(
                     f"Model decay detected for model {model_id}: "
                     f"Accuracy decay: {accuracy_decay:.4f}, F1 decay: {f1_decay:.4f}"
@@ -244,9 +248,9 @@ class ModelMonitoring:
 
             # Get recent drift and decay alerts
             recent_alerts = list(
-                self.monitoring_collection.find(
-                    {"model_id": model_id}
-                ).sort("timestamp", -1).limit(10)
+                self.monitoring_collection.find({"model_id": model_id})
+                .sort("timestamp", -1)
+                .limit(10)
             )
 
             # Get latest drift check
@@ -282,10 +286,7 @@ class ModelMonitoring:
             registry = ModelRegistry()
             active_models = registry.list_models(status="active")
 
-            return [
-                self.get_monitoring_status(model["model_id"])
-                for model in active_models
-            ]
+            return [self.get_monitoring_status(model["model_id"]) for model in active_models]
 
         except Exception as e:
             logger.error(f"Error getting all monitoring status: {str(e)}")
@@ -295,21 +296,21 @@ class ModelMonitoring:
         """Get recent predictions for a model"""
         if self.monitoring_collection is None:
             return []
-        
+
         try:
             predictions = list(
-                self.monitoring_collection.find(
-                    {"model_id": model_id}
-                ).sort("timestamp", -1).limit(limit)
+                self.monitoring_collection.find({"model_id": model_id})
+                .sort("timestamp", -1)
+                .limit(limit)
             )
-            
+
             return [
                 {
                     "features": p.get("features", {}),
                     "prediction": p.get("prediction"),
                     "ground_truth": p.get("ground_truth"),
                     "timestamp": p.get("timestamp"),
-                    "metadata": p.get("metadata", {})
+                    "metadata": p.get("metadata", {}),
                 }
                 for p in predictions
             ]
@@ -321,26 +322,24 @@ class ModelMonitoring:
         """Get recent performance data (with ground truth)"""
         if self.monitoring_collection is None:
             return []
-        
+
         try:
             predictions = list(
                 self.monitoring_collection.find(
-                    {
-                        "model_id": model_id,
-                        "ground_truth": {"$ne": None}
-                    }
-                ).sort("timestamp", -1).limit(limit)
+                    {"model_id": model_id, "ground_truth": {"$ne": None}}
+                )
+                .sort("timestamp", -1)
+                .limit(limit)
             )
-            
+
             return [
                 {
                     "prediction": p.get("prediction"),
                     "ground_truth": p.get("ground_truth"),
-                    "timestamp": p.get("timestamp")
+                    "timestamp": p.get("timestamp"),
                 }
                 for p in predictions
             ]
         except Exception as e:
             logger.error(f"Error getting recent performance: {str(e)}")
             return []
-

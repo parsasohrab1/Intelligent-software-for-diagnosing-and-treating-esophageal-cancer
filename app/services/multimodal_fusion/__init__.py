@@ -6,11 +6,9 @@ from app.services.multimodal_fusion.attention_fusion import (
     MultiModalAttentionFusion,
     CrossModalAttentionLayer,
     ModalitySpecificEncoder,
-    MultiModalInput
+    MultiModalInput,
 )
-from app.services.multimodal_fusion.fusion_service import (
-    MultiModalFusionService
-)
+from app.services.multimodal_fusion.fusion_service import MultiModalFusionService
 
 __all__ = [
     "MultiModalAttentionFusion",
@@ -19,4 +17,3 @@ __all__ = [
     "MultiModalInput",
     "MultiModalFusionService",
 ]
-

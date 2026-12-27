@@ -44,12 +44,13 @@ class MetadataManager:
     ) -> List[Dict]:
         """Search metadata"""
         import logging
+
         logger = logging.getLogger(__name__)
-        
+
         # Limit to prevent timeouts
         max_limit = 1000
         effective_limit = min(limit, max_limit) if limit > max_limit else limit
-        
+
         search_filter = {}
 
         if query:
@@ -67,7 +68,7 @@ class MetadataManager:
 
         if self.collection is None:
             return []
-        
+
         try:
             # Use list() to materialize cursor and prevent timeout issues
             results = list(self.collection.find(search_filter).limit(effective_limit))
@@ -81,9 +82,7 @@ class MetadataManager:
         if self.collection is None:
             return False
         updates["updated_at"] = datetime.now().isoformat()
-        result = self.collection.update_one(
-            {"dataset_id": dataset_id}, {"$set": updates}
-        )
+        result = self.collection.update_one({"dataset_id": dataset_id}, {"$set": updates})
         return result.modified_count > 0
 
     def delete_metadata(self, dataset_id: str) -> bool:
@@ -96,15 +95,16 @@ class MetadataManager:
     def get_all_metadata(self, limit: int = 1000) -> List[Dict]:
         """Get all metadata"""
         import logging
+
         logger = logging.getLogger(__name__)
-        
+
         # Limit to prevent timeouts
         max_limit = 1000
         effective_limit = min(limit, max_limit) if limit > max_limit else limit
-        
+
         if self.collection is None:
             return []
-        
+
         try:
             results = list(self.collection.find().limit(effective_limit))
             return [self._format_result(r) for r in results]
@@ -120,7 +120,7 @@ class MetadataManager:
                 "by_source": {},
                 "by_data_type": {},
             }
-        
+
         total = self.collection.count_documents({})
 
         # Count by source
@@ -133,9 +133,7 @@ class MetadataManager:
         data_types = self.collection.distinct("data_type")
         type_counts = {}
         for data_type in data_types:
-            type_counts[data_type] = self.collection.count_documents(
-                {"data_type": data_type}
-            )
+            type_counts[data_type] = self.collection.count_documents({"data_type": data_type})
 
         return {
             "total_datasets": total,
@@ -148,4 +146,3 @@ class MetadataManager:
         if "_id" in result:
             result["_id"] = str(result["_id"])
         return result
-

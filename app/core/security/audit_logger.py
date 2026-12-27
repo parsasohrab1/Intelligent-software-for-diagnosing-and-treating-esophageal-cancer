@@ -142,7 +142,7 @@ class AuditLogger:
         """Detect potential data misuse"""
         if self.collection is None:
             return
-        
+
         # Get recent accesses (last 24 hours)
         from datetime import timedelta
 
@@ -156,7 +156,9 @@ class AuditLogger:
                         "timestamp": {"$gte": cutoff_time},
                         "event_type": "data_access",
                     }
-                ).max_time_ms(1000)  # Add timeout to prevent hanging
+                ).max_time_ms(
+                    1000
+                )  # Add timeout to prevent hanging
             )
         except Exception:
             # If query fails, return empty list
@@ -197,7 +199,7 @@ class AuditLogger:
         """Get audit logs with filters"""
         if self.collection is None:
             return []
-        
+
         query = {}
 
         if user_id:
@@ -214,7 +216,9 @@ class AuditLogger:
                 query["timestamp"]["$lte"] = end_date
 
         try:
-            logs = self.collection.find(query).sort("timestamp", -1).limit(limit).max_time_ms(1000)  # Add timeout
+            logs = (
+                self.collection.find(query).sort("timestamp", -1).limit(limit).max_time_ms(1000)
+            )  # Add timeout
         except Exception:
             # If query fails, return empty list
             logs = []
@@ -239,7 +243,7 @@ class AuditLogger:
                 "model_usage": 0,
                 "unique_datasets": 0,
             }
-        
+
         from datetime import timedelta
 
         cutoff_time = (datetime.now() - timedelta(days=days)).isoformat()
@@ -248,7 +252,9 @@ class AuditLogger:
             logs = list(
                 self.collection.find(
                     {"user_id": user_id, "timestamp": {"$gte": cutoff_time}}
-                ).max_time_ms(1000)  # Add timeout to prevent hanging
+                ).max_time_ms(
+                    1000
+                )  # Add timeout to prevent hanging
             )
         except Exception:
             # If query fails, return empty list
@@ -263,4 +269,3 @@ class AuditLogger:
             "model_usage": len([l for l in logs if l.get("event_type") == "model_usage"]),
             "unique_datasets": len(set(l.get("dataset_id") for l in logs if l.get("dataset_id"))),
         }
-

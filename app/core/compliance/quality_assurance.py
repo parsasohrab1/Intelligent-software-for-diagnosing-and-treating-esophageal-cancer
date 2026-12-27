@@ -5,7 +5,17 @@ Quality assurance system for compliance with ISO 13485
 from typing import Dict, Optional, List
 from datetime import datetime, date
 from enum import Enum
-from sqlalchemy import Column, String, Text, DateTime, Date, Boolean, Enum as SQLEnum, ForeignKey, Integer
+from sqlalchemy import (
+    Column,
+    String,
+    Text,
+    DateTime,
+    Date,
+    Boolean,
+    Enum as SQLEnum,
+    ForeignKey,
+    Integer,
+)
 from sqlalchemy.orm import Session, relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -13,6 +23,7 @@ from app.core.database import Base
 
 class QADocumentType(str, Enum):
     """QA document types"""
+
     SOP = "sop"  # Standard Operating Procedure
     WORK_INSTRUCTION = "work_instruction"
     QUALITY_PLAN = "quality_plan"
@@ -25,6 +36,7 @@ class QADocumentType(str, Enum):
 
 class AuditType(str, Enum):
     """Audit types"""
+
     INTERNAL_AUDIT = "internal_audit"
     EXTERNAL_AUDIT = "external_audit"
     SUPPLIER_AUDIT = "supplier_audit"
@@ -33,6 +45,7 @@ class AuditType(str, Enum):
 
 class AuditStatus(str, Enum):
     """Audit status"""
+
     PLANNED = "planned"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
@@ -41,6 +54,7 @@ class AuditStatus(str, Enum):
 
 class QADocument(Base):
     """QA documents"""
+
     __tablename__ = "qa_documents"
 
     document_id = Column(String(50), primary_key=True)
@@ -65,6 +79,7 @@ class QADocument(Base):
 
 class QualityAudit(Base):
     """Quality audit"""
+
     __tablename__ = "quality_audits"
 
     audit_id = Column(String(50), primary_key=True)
@@ -92,6 +107,7 @@ class QualityAudit(Base):
 
 class CorrectiveAction(Base):
     """Corrective action (CAPA)"""
+
     __tablename__ = "corrective_actions"
 
     action_id = Column(String(50), primary_key=True)
@@ -118,6 +134,7 @@ class CorrectiveAction(Base):
 
 class NonConformance(Base):
     """Non-conformance"""
+
     __tablename__ = "non_conformances"
 
     nc_id = Column(String(50), primary_key=True)
@@ -131,7 +148,9 @@ class NonConformance(Base):
     impact_assessment = Column(Text, nullable=True)  # impact assessment
     containment_action = Column(Text, nullable=True)  # containment action
     root_cause_analysis = Column(Text, nullable=True)  # root cause analysis
-    corrective_action_id = Column(String(50), ForeignKey("corrective_actions.action_id"), nullable=True)
+    corrective_action_id = Column(
+        String(50), ForeignKey("corrective_actions.action_id"), nullable=True
+    )
     status = Column(String(20), nullable=False, default="open")  # open, in_progress, closed
     closed_date = Column(Date, nullable=True)
     closed_by = Column(String(100), nullable=True)
@@ -151,24 +170,24 @@ class QualityAssurance:
         document_number: str,
         title: str,
         version: str = "1.0",
-        author: Optional[str] = None
+        author: Optional[str] = None,
     ) -> QADocument:
         """Create a QA document"""
         document_id = f"QA_{document_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         document = QADocument(
             document_id=document_id,
             document_type=document_type,
             document_number=document_number,
             title=title,
             version=version,
-            author=author
+            author=author,
         )
-        
+
         self.db.add(document)
         self.db.commit()
         self.db.refresh(document)
-        
+
         return document
 
     def create_audit(
@@ -177,11 +196,11 @@ class QualityAssurance:
         audit_number: str,
         title: str,
         scope: Optional[str] = None,
-        planned_date: Optional[date] = None
+        planned_date: Optional[date] = None,
     ) -> QualityAudit:
         """Create an audit"""
         audit_id = f"AUD_{audit_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         audit = QualityAudit(
             audit_id=audit_id,
             audit_type=audit_type,
@@ -189,13 +208,13 @@ class QualityAssurance:
             title=title,
             scope=scope,
             planned_date=planned_date,
-            status=AuditStatus.PLANNED
+            status=AuditStatus.PLANNED,
         )
-        
+
         self.db.add(audit)
         self.db.commit()
         self.db.refresh(audit)
-        
+
         return audit
 
     def create_corrective_action(
@@ -203,23 +222,23 @@ class QualityAssurance:
         action_number: str,
         title: str,
         description: Optional[str] = None,
-        audit_id: Optional[str] = None
+        audit_id: Optional[str] = None,
     ) -> CorrectiveAction:
         """Create a corrective action"""
         action_id = f"CAPA_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         action = CorrectiveAction(
             action_id=action_id,
             audit_id=audit_id,
             action_number=action_number,
             title=title,
-            description=description
+            description=description,
         )
-        
+
         self.db.add(action)
         self.db.commit()
         self.db.refresh(action)
-        
+
         return action
 
     def create_non_conformance(
@@ -227,11 +246,11 @@ class QualityAssurance:
         nc_number: str,
         title: str,
         description: Optional[str] = None,
-        category: Optional[str] = None
+        category: Optional[str] = None,
     ) -> NonConformance:
         """Create a non-conformance"""
         nc_id = f"NC_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         nc = NonConformance(
             nc_id=nc_id,
             nc_number=nc_number,
@@ -239,53 +258,54 @@ class QualityAssurance:
             description=description,
             category=category,
             detected_date=date.today(),
-            status="open"
+            status="open",
         )
-        
+
         self.db.add(nc)
         self.db.commit()
         self.db.refresh(nc)
-        
+
         return nc
 
     def get_quality_metrics(self) -> Dict:
         """Get quality metrics"""
         total_audits = self.db.query(QualityAudit).count()
-        completed_audits = self.db.query(QualityAudit).filter(
-            QualityAudit.status == AuditStatus.COMPLETED
-        ).count()
-        
-        open_ncs = self.db.query(NonConformance).filter(
-            NonConformance.status == "open"
-        ).count()
-        closed_ncs = self.db.query(NonConformance).filter(
-            NonConformance.status == "closed"
-        ).count()
-        
-        open_capas = self.db.query(CorrectiveAction).filter(
-            CorrectiveAction.is_completed == False
-        ).count()
-        completed_capas = self.db.query(CorrectiveAction).filter(
-            CorrectiveAction.is_completed == True
-        ).count()
-        
+        completed_audits = (
+            self.db.query(QualityAudit).filter(QualityAudit.status == AuditStatus.COMPLETED).count()
+        )
+
+        open_ncs = self.db.query(NonConformance).filter(NonConformance.status == "open").count()
+        closed_ncs = self.db.query(NonConformance).filter(NonConformance.status == "closed").count()
+
+        open_capas = (
+            self.db.query(CorrectiveAction).filter(CorrectiveAction.is_completed == False).count()
+        )
+        completed_capas = (
+            self.db.query(CorrectiveAction).filter(CorrectiveAction.is_completed == True).count()
+        )
+
         return {
             "audits": {
                 "total": total_audits,
                 "completed": completed_audits,
-                "completion_rate": (completed_audits / total_audits * 100) if total_audits > 0 else 0
+                "completion_rate": (completed_audits / total_audits * 100)
+                if total_audits > 0
+                else 0,
             },
             "non_conformances": {
                 "open": open_ncs,
                 "closed": closed_ncs,
                 "total": open_ncs + closed_ncs,
-                "closure_rate": (closed_ncs / (open_ncs + closed_ncs) * 100) if (open_ncs + closed_ncs) > 0 else 0
+                "closure_rate": (closed_ncs / (open_ncs + closed_ncs) * 100)
+                if (open_ncs + closed_ncs) > 0
+                else 0,
             },
             "corrective_actions": {
                 "open": open_capas,
                 "completed": completed_capas,
                 "total": open_capas + completed_capas,
-                "completion_rate": (completed_capas / (open_capas + completed_capas) * 100) if (open_capas + completed_capas) > 0 else 0
-            }
+                "completion_rate": (completed_capas / (open_capas + completed_capas) * 100)
+                if (open_capas + completed_capas) > 0
+                else 0,
+            },
         }
-

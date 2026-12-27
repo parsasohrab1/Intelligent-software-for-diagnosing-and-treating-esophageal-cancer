@@ -23,15 +23,19 @@ router = APIRouter()
 
 class FewShotTrainingRequest(BaseModel):
     """Request for few-shot training"""
+
     subtype: str = Field(..., description="Rare subtype name")
     n_way: int = Field(..., description="Number of classes")
     k_shot: int = Field(..., description="Number of samples per class")
-    method: str = Field("prototypical", description="Few-shot method: prototypical, transfer_learning")
+    method: str = Field(
+        "prototypical", description="Few-shot method: prototypical, transfer_learning"
+    )
     use_transfer_learning: bool = Field(True, description="Use transfer learning")
 
 
 class FewShotPredictionRequest(BaseModel):
     """Request for few-shot prediction"""
+
     subtype: str = Field(..., description="Rare subtype name")
     method: str = Field("prototypical", description="Few-shot method")
 
@@ -43,11 +47,11 @@ async def train_few_shot_model(
     query_files: List[UploadFile] = File(...),
     support_labels: List[int] = Query(...),
     query_labels: List[int] = Query(...),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR, Role.DATA_ENGINEER)),
 ):
     """
     Train a Few-Shot Learning model for a rare subtype
-    
+
     This endpoint is designed for training with little data.
     """
     try:
@@ -62,7 +66,7 @@ async def train_few_shot_model(
                 img = cv2.resize(img, (224, 224))
                 img = img.astype(np.float32) / 255.0
                 support_images.append(img)
-        
+
         query_images = []
         for file in query_files:
             contents = await file.read()
@@ -72,27 +76,24 @@ async def train_few_shot_model(
                 img = cv2.resize(img, (224, 224))
                 img = img.astype(np.float32) / 255.0
                 query_images.append(img)
-        
+
         if len(support_images) == 0 or len(query_images) == 0:
             raise HTTPException(status_code=400, detail="No valid images provided")
-        
+
         support_set = np.array(support_images)
         query_set = np.array(query_images)
         support_labels = np.array(support_labels)
         query_labels = np.array(query_labels)
-        
+
         # Initialize service
         service = FewShotLearningService(
-            method=request.method,
-            use_transfer_learning=request.use_transfer_learning
+            method=request.method, use_transfer_learning=request.use_transfer_learning
         )
-        
+
         service.initialize_for_subtype(
-            subtype=request.subtype,
-            input_shape=(224, 224, 3),
-            num_classes=request.n_way
+            subtype=request.subtype, input_shape=(224, 224, 3), num_classes=request.n_way
         )
-        
+
         # Train
         result = service.train_few_shot(
             support_set=support_set,
@@ -101,9 +102,9 @@ async def train_few_shot_model(
             query_labels=query_labels,
             n_way=request.n_way,
             k_shot=request.k_shot,
-            epochs=50
+            epochs=50,
         )
-        
+
         return {
             "subtype": request.subtype,
             "method": result["method"],
@@ -112,9 +113,9 @@ async def train_few_shot_model(
             "n_way": request.n_way,
             "k_shot": request.k_shot,
             "support_samples": len(support_set),
-            "query_samples": len(query_set)
+            "query_samples": len(query_set),
         }
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -129,7 +130,7 @@ async def predict_rare_subtype(
     query_files: List[UploadFile] = File(...),
     support_files: Optional[List[UploadFile]] = File(None),
     support_labels: Optional[List[int]] = Query(None),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """
     Predict a rare subtype with Few-Shot Learning
@@ -145,28 +146,21 @@ async def predict_rare_subtype(
                 img = cv2.resize(img, (224, 224))
                 img = img.astype(np.float32) / 255.0
                 query_images.append(img)
-        
+
         if len(query_images) == 0:
             raise HTTPException(status_code=400, detail="No valid query images")
-        
+
         query_set = np.array(query_images)
-        
+
         # Initialize service
-        service = FewShotLearningService(
-            method=method,
-            use_transfer_learning=True
-        )
-        
-        service.initialize_for_subtype(
-            subtype=subtype,
-            input_shape=(224, 224, 3),
-            num_classes=2
-        )
-        
+        service = FewShotLearningService(method=method, use_transfer_learning=True)
+
+        service.initialize_for_subtype(subtype=subtype, input_shape=(224, 224, 3), num_classes=2)
+
         # Load support set if provided
         support_set = None
         support_labels_array = None
-        
+
         if support_files and support_labels:
             support_images = []
             for file in support_files:
@@ -177,26 +171,24 @@ async def predict_rare_subtype(
                     img = cv2.resize(img, (224, 224))
                     img = img.astype(np.float32) / 255.0
                     support_images.append(img)
-            
+
             if support_images:
                 support_set = np.array(support_images)
                 support_labels_array = np.array(support_labels)
-        
+
         # Predict
         result = service.predict_rare_subtype(
-            query_samples=query_set,
-            support_set=support_set,
-            support_labels=support_labels_array
+            query_samples=query_set, support_set=support_set, support_labels=support_labels_array
         )
-        
+
         return {
             "subtype": subtype,
             "predictions": result["predictions"],
             "probabilities": result["probabilities"],
             "confidence": result["confidence"],
-            "method": method
+            "method": method,
         }
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -205,24 +197,21 @@ async def predict_rare_subtype(
 
 
 @router.get("/rare-subtypes")
-async def get_rare_subtypes(
-    current_user: User = Depends(get_current_user_with_role)
-):
+async def get_rare_subtypes(current_user: User = Depends(get_current_user_with_role)):
     """Get the list of supported rare subtypes"""
     service = FewShotLearningService()
     subtypes = service.get_rare_subtypes_info()
-    
+
     return {
         "rare_subtypes": subtypes,
         "description": "Rare esophageal cancer subtypes supported for few-shot learning",
-        "methods_available": ["prototypical", "transfer_learning"]
+        "methods_available": ["prototypical", "transfer_learning"],
     }
 
 
 @router.get("/method-info")
 async def get_method_info(
-    method: str = Query("prototypical"),
-    current_user: User = Depends(get_current_user_with_role)
+    method: str = Query("prototypical"), current_user: User = Depends(get_current_user_with_role)
 ):
     """Get information about the Few-Shot Learning method"""
     methods_info = {
@@ -232,13 +221,13 @@ async def get_method_info(
             "advantages": [
                 "Simple and effective",
                 "Works well with very few samples (5-shot)",
-                "Fast inference"
+                "Fast inference",
             ],
             "use_cases": [
                 "Rare subtype classification",
                 "Few-shot diagnosis",
-                "Rapid adaptation to new classes"
-            ]
+                "Rapid adaptation to new classes",
+            ],
         },
         "transfer_learning": {
             "name": "Transfer Learning with Adaptive Unfreezing",
@@ -247,19 +236,18 @@ async def get_method_info(
                 "Leverages pre-trained models",
                 "Adaptive unfreezing strategy",
                 "Differential learning rates",
-                "Patent-pending optimization"
+                "Patent-pending optimization",
             ],
             "use_cases": [
                 "Rare subtype detection",
                 "Precancerous condition classification",
-                "Image-based few-shot learning"
+                "Image-based few-shot learning",
             ],
-            "innovation": "Adaptive unfreezing and differential learning rates for few-shot optimization"
-        }
+            "innovation": "Adaptive unfreezing and differential learning rates for few-shot optimization",
+        },
     }
-    
+
     if method not in methods_info:
         raise HTTPException(status_code=404, detail=f"Method {method} not found")
-    
-    return methods_info[method]
 
+    return methods_info[method]

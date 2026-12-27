@@ -21,9 +21,7 @@ class ABTestManager:
 
     def __init__(self):
         self.db = get_mongodb_database()
-        self.ab_test_collection = (
-            self.db["ab_tests"] if self.db is not None else None
-        )
+        self.ab_test_collection = self.db["ab_tests"] if self.db is not None else None
         self.registry = ModelRegistry()
         self.monitoring = ModelMonitoring()
         self.active_tests: Dict[str, Dict] = {}
@@ -110,9 +108,7 @@ class ABTestManager:
             else:
                 # Random assignment
                 variant = (
-                    "treatment"
-                    if random.random() < test_config["traffic_split"]
-                    else "control"
+                    "treatment" if random.random() < test_config["traffic_split"] else "control"
                 )
 
             model_id = (
@@ -218,10 +214,7 @@ class ABTestManager:
             from scipy import stats
 
             significance = None
-            if (
-                control_results["predictions"] > 30
-                and treatment_results["predictions"] > 30
-            ):
+            if control_results["predictions"] > 30 and treatment_results["predictions"] > 30:
                 # Perform chi-square test for proportions
                 control_correct = control_results["correct"]
                 control_total = control_results["predictions"]
@@ -285,12 +278,8 @@ class ABTestManager:
                 test_config["winner"] = winner
                 # Optionally update model status
                 if winner == "treatment":
-                    self.registry.update_model_status(
-                        test_config["treatment_model_id"], "active"
-                    )
-                    self.registry.update_model_status(
-                        test_config["control_model_id"], "archived"
-                    )
+                    self.registry.update_model_status(test_config["treatment_model_id"], "active")
+                    self.registry.update_model_status(test_config["control_model_id"], "archived")
 
             if self.ab_test_collection:
                 self.ab_test_collection.update_one(
@@ -315,9 +304,7 @@ class ABTestManager:
         try:
             if self.ab_test_collection:
                 tests = list(
-                    self.ab_test_collection.find({"status": "active"}).sort(
-                        "created_at", -1
-                    )
+                    self.ab_test_collection.find({"status": "active"}).sort("created_at", -1)
                 )
                 return [
                     {
@@ -335,4 +322,3 @@ class ABTestManager:
         except Exception as e:
             logger.error(f"Error listing active tests: {str(e)}")
             return []
-

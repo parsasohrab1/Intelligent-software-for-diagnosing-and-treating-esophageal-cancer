@@ -33,13 +33,9 @@ class RiskPredictionRequest(BaseModel):
     """Request model for risk prediction"""
 
     patient_data: Dict[str, Any] = Field(..., description="Patient data")
-    use_ml_model: bool = Field(
-        default=False, description="Use ML model for prediction"
-    )
+    use_ml_model: bool = Field(default=False, description="Use ML model for prediction")
     model_id: Optional[str] = Field(None, description="ML model ID to use")
-    include_explanation: bool = Field(
-        default=True, description="Include SHAP explanation"
-    )
+    include_explanation: bool = Field(default=True, description="Include SHAP explanation")
 
 
 class TreatmentRecommendationRequest(BaseModel):
@@ -105,9 +101,7 @@ async def validate_cds_input(request: CDSValidateRequest):
 async def predict_risk(request: RiskPredictionRequest):
     """Predict risk of esophageal cancer development"""
     try:
-        data_completeness = validate_cds_inputs(
-            request.patient_data, context="risk_prediction"
-        )
+        data_completeness = validate_cds_inputs(request.patient_data, context="risk_prediction")
 
         predictor = RiskPredictor()
 
@@ -138,7 +132,7 @@ async def predict_risk(request: RiskPredictionRequest):
                     model_obj = LightGBMModel()
                 elif model_type == "NeuralNetwork":
                     model_obj = NeuralNetworkModel()
-                
+
                 if model_obj:
                     model_obj.load_model(model_info["model_path"])
                     model = model_obj.model
@@ -151,7 +145,7 @@ async def predict_risk(request: RiskPredictionRequest):
                 explainer = ExplainableAI()
                 features = predictor._extract_features(request.patient_data)
                 feature_df = pd.DataFrame([features])
-                
+
                 # If we have a model, use SHAP
                 if model is not None and model_obj is not None:
                     # Prepare feature dataframe for model
@@ -160,18 +154,20 @@ async def predict_risk(request: RiskPredictionRequest):
                         for col in missing_cols:
                             feature_df[col] = 0
                         feature_df = feature_df[model_obj.feature_names]
-                    
-                    shap_explanation = explainer.explain_prediction(model, feature_df, instance_idx=0)
+
+                    shap_explanation = explainer.explain_prediction(
+                        model, feature_df, instance_idx=0
+                    )
                     result["shap_explanation"] = shap_explanation
                 else:
                     # Use rule-based feature importance
                     feature_importance = {}
                     for factor in result.get("factors", []):
                         feature_importance[factor["factor"]] = factor["contribution"]
-                    
+
                     result["shap_explanation"] = {
                         "feature_importance": feature_importance,
-                        "method": "rule_based"
+                        "method": "rule_based",
                     }
             except Exception as e:
                 # If SHAP fails, still return prediction without explanation
@@ -189,15 +185,13 @@ async def predict_risk(request: RiskPredictionRequest):
     except Exception as e:
         import logging
         import traceback
+
         logger = logging.getLogger(__name__)
         logger.error(f"Error predicting risk: {str(e)}")
         logger.error(traceback.format_exc())
         # Raise HTTPException to maintain API contract - clients should handle errors explicitly
         # Returning default values would mislead clients into treating errors as valid predictions
-        raise HTTPException(
-            status_code=500,
-            detail=f"Error predicting risk: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error predicting risk: {str(e)}")
 
 
 @router.post("/treatment-recommendation")
@@ -211,9 +205,7 @@ async def recommend_treatment(request: TreatmentRecommendationRequest):
         )
 
         recommender = TreatmentRecommender()
-        recommendations = recommender.recommend_treatment(
-            request.patient_data, request.cancer_data
-        )
+        recommendations = recommender.recommend_treatment(request.patient_data, request.cancer_data)
         recommendations["data_completeness"] = data_completeness
         if not data_completeness.get("prediction_reliable", True):
             recommendations["reliability_notice"] = (
@@ -223,9 +215,7 @@ async def recommend_treatment(request: TreatmentRecommendationRequest):
         return recommendations
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error generating recommendations: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error generating recommendations: {str(e)}")
 
 
 @router.post("/prognostic-score")
@@ -233,16 +223,12 @@ async def calculate_prognostic_score(request: PrognosticScoreRequest):
     """Calculate prognostic score for patient"""
     try:
         scorer = PrognosticScorer()
-        score = scorer.calculate_prognostic_score(
-            request.patient_data, request.cancer_data
-        )
+        score = scorer.calculate_prognostic_score(request.patient_data, request.cancer_data)
         score["validation_notice"] = LEGACY_SCORER_VALIDATION_NOTICE
         return score
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error calculating prognostic score: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error calculating prognostic score: {str(e)}")
 
 
 @router.post("/prognostic-score-v2")
@@ -263,9 +249,7 @@ async def calculate_prognostic_score_v2(request: PrognosticScoreRequest):
     except FileNotFoundError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error calculating prognostic score: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error calculating prognostic score: {str(e)}")
 
 
 @router.post("/nanosystem-design")
@@ -273,9 +257,7 @@ async def suggest_nanosystem(request: NanosystemDesignRequest):
     """Suggest personalized nanosystem design"""
     try:
         designer = NanosystemDesigner()
-        suggestions = designer.suggest_nanosystem(
-            request.patient_data, request.cancer_data
-        )
+        suggestions = designer.suggest_nanosystem(request.patient_data, request.cancer_data)
         return suggestions
 
     except Exception as e:
@@ -289,15 +271,11 @@ async def match_clinical_trials(request: ClinicalTrialMatchRequest):
     """Match patient to clinical trials"""
     try:
         matcher = ClinicalTrialMatcher()
-        matches = matcher.match_patient_to_trials(
-            request.patient_data, request.cancer_data
-        )
+        matches = matcher.match_patient_to_trials(request.patient_data, request.cancer_data)
         return matches
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error matching clinical trials: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error matching clinical trials: {str(e)}")
 
 
 @router.post("/monitoring-alerts")
@@ -305,16 +283,12 @@ async def check_monitoring_alerts(request: MonitoringAlertRequest):
     """Check for monitoring alerts"""
     try:
         monitor = MonitoringAlerts()
-        alerts = monitor.check_alerts(
-            request.patient_data, request.previous_data
-        )
+        alerts = monitor.check_alerts(request.patient_data, request.previous_data)
         summary = monitor.generate_alert_summary(alerts)
         return summary
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error checking alerts: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error checking alerts: {str(e)}")
 
 
 # Cache the services list since it's static data
@@ -326,39 +300,40 @@ def _get_cds_services_list():
             "name": "Risk Prediction",
             "id": "risk-prediction",
             "description": "Predict risk of esophageal cancer development",
-            "endpoint": "/cds/risk-prediction"
+            "endpoint": "/cds/risk-prediction",
         },
         {
             "name": "Treatment Recommendation",
             "id": "treatment-recommendation",
             "description": "Recommend treatment based on patient characteristics",
-            "endpoint": "/cds/treatment-recommendation"
+            "endpoint": "/cds/treatment-recommendation",
         },
         {
             "name": "Prognostic Scoring",
             "id": "prognostic-score",
             "description": "Calculate prognostic score for patient",
-            "endpoint": "/cds/prognostic-score"
+            "endpoint": "/cds/prognostic-score",
         },
         {
             "name": "Nanosystem Design",
             "id": "nanosystem-design",
             "description": "Suggest personalized nanosystem design",
-            "endpoint": "/cds/nanosystem-design"
+            "endpoint": "/cds/nanosystem-design",
         },
         {
             "name": "Clinical Trial Matching",
             "id": "clinical-trial-match",
             "description": "Match patient to clinical trials",
-            "endpoint": "/cds/clinical-trial-match"
+            "endpoint": "/cds/clinical-trial-match",
         },
         {
             "name": "Monitoring Alerts",
             "id": "monitoring-alerts",
             "description": "Check for monitoring alerts",
-            "endpoint": "/cds/monitoring-alerts"
-        }
+            "endpoint": "/cds/monitoring-alerts",
+        },
     ]
+
 
 @router.get("/services")
 async def get_cds_services():
@@ -378,12 +353,8 @@ async def search_clinical_trials(
     """Search for clinical trials"""
     try:
         matcher = ClinicalTrialMatcher()
-        trials = matcher.search_trials(
-            condition=condition, status=status, max_results=max_results
-        )
+        trials = matcher.search_trials(condition=condition, status=status, max_results=max_results)
         return {"trials": trials, "count": len(trials)}
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500, detail=f"Error searching trials: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Error searching trials: {str(e)}")

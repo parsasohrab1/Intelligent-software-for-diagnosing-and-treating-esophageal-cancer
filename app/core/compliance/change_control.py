@@ -13,6 +13,7 @@ from app.core.database import Base
 
 class ChangeType(str, Enum):
     """Change types"""
+
     BUG_FIX = "bug_fix"  # bug fix
     FEATURE_ADDITION = "feature_addition"  # feature addition
     ENHANCEMENT = "enhancement"  # enhancement
@@ -24,6 +25,7 @@ class ChangeType(str, Enum):
 
 class ChangePriority(str, Enum):
     """Change priority"""
+
     CRITICAL = "critical"  # critical
     HIGH = "high"  # high
     MEDIUM = "medium"  # medium
@@ -32,6 +34,7 @@ class ChangePriority(str, Enum):
 
 class ChangeStatus(str, Enum):
     """Change status"""
+
     REQUESTED = "requested"  # requested
     APPROVED = "approved"  # approved
     IN_PROGRESS = "in_progress"  # in progress
@@ -43,6 +46,7 @@ class ChangeStatus(str, Enum):
 
 class ChangeRequest(Base):
     """Change request"""
+
     __tablename__ = "change_requests"
 
     change_id = Column(String(50), primary_key=True)
@@ -76,6 +80,7 @@ class ChangeRequest(Base):
 
 class ChangeApproval(Base):
     """Change approval"""
+
     __tablename__ = "change_approvals"
 
     approval_id = Column(String(50), primary_key=True)
@@ -94,6 +99,7 @@ class ChangeApproval(Base):
 
 class ChangeTestResult(Base):
     """Change test result"""
+
     __tablename__ = "change_test_results"
 
     test_result_id = Column(String(50), primary_key=True)
@@ -112,6 +118,7 @@ class ChangeTestResult(Base):
 
 class DeviceHistoryRecord(Base):
     """Device history record (DHR)"""
+
     __tablename__ = "device_history_records"
 
     dhr_id = Column(String(50), primary_key=True)
@@ -143,11 +150,11 @@ class ChangeControl:
         priority: ChangePriority,
         title: str,
         description: Optional[str] = None,
-        requested_by: Optional[str] = None
+        requested_by: Optional[str] = None,
     ) -> ChangeRequest:
         """Create a change request"""
         change_id = f"CHG_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         change = ChangeRequest(
             change_id=change_id,
             change_number=change_number,
@@ -156,13 +163,13 @@ class ChangeControl:
             title=title,
             description=description,
             requested_by=requested_by,
-            status=ChangeStatus.REQUESTED
+            status=ChangeStatus.REQUESTED,
         )
-        
+
         self.db.add(change)
         self.db.commit()
         self.db.refresh(change)
-        
+
         return change
 
     def approve_change(
@@ -171,35 +178,33 @@ class ChangeControl:
         approver_role: str,
         approver_name: str,
         approval_status: str = "approved",
-        comments: Optional[str] = None
+        comments: Optional[str] = None,
     ) -> ChangeApproval:
         """Approve a change"""
         approval_id = f"APR_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         approval = ChangeApproval(
             approval_id=approval_id,
             change_id=change_id,
             approver_role=approver_role,
             approver_name=approver_name,
             approval_status=approval_status,
-            comments=comments
+            comments=comments,
         )
-        
+
         self.db.add(approval)
-        
+
         # Update change request status
-        change = self.db.query(ChangeRequest).filter(
-            ChangeRequest.change_id == change_id
-        ).first()
-        
+        change = self.db.query(ChangeRequest).filter(ChangeRequest.change_id == change_id).first()
+
         if change and approval_status == "approved":
             change.status = ChangeStatus.APPROVED
             change.approved_by = approver_name
             change.approval_date = date.today()
-        
+
         self.db.commit()
         self.db.refresh(approval)
-        
+
         return approval
 
     def record_test_result(
@@ -208,27 +213,25 @@ class ChangeControl:
         test_type: str,
         test_status: str,
         tested_by: Optional[str] = None,
-        test_results: Optional[str] = None
+        test_results: Optional[str] = None,
     ) -> ChangeTestResult:
         """Record a test result"""
         test_result_id = f"TST_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         test_result = ChangeTestResult(
             test_result_id=test_result_id,
             change_id=change_id,
             test_type=test_type,
             test_status=test_status,
             tested_by=tested_by,
-            test_results=test_results
+            test_results=test_results,
         )
-        
+
         self.db.add(test_result)
-        
+
         # Update change request
-        change = self.db.query(ChangeRequest).filter(
-            ChangeRequest.change_id == change_id
-        ).first()
-        
+        change = self.db.query(ChangeRequest).filter(ChangeRequest.change_id == change_id).first()
+
         if change:
             change.testing_date = date.today()
             if test_status.lower() == "pass":
@@ -236,10 +239,10 @@ class ChangeControl:
                 change.completed_date = date.today()
             else:
                 change.status = ChangeStatus.TESTING
-        
+
         self.db.commit()
         self.db.refresh(test_result)
-        
+
         return test_result
 
     def create_device_history_record(
@@ -247,56 +250,55 @@ class ChangeControl:
         device_serial_number: str,
         software_version: str,
         release_date: date,
-        configuration: Optional[str] = None
+        configuration: Optional[str] = None,
     ) -> DeviceHistoryRecord:
         """Create a device history record"""
         dhr_id = f"DHR_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         dhr = DeviceHistoryRecord(
             dhr_id=dhr_id,
             device_serial_number=device_serial_number,
             software_version=software_version,
             release_date=release_date,
-            configuration=configuration
+            configuration=configuration,
         )
-        
+
         self.db.add(dhr)
         self.db.commit()
         self.db.refresh(dhr)
-        
+
         return dhr
 
     def get_change_summary(self) -> Dict:
         """Change summary"""
         all_changes = self.db.query(ChangeRequest).all()
-        
+
         summary = {
             "total_changes": len(all_changes),
             "by_type": {},
             "by_status": {},
             "by_priority": {},
             "pending_approvals": 0,
-            "in_testing": 0
+            "in_testing": 0,
         }
-        
+
         for change in all_changes:
             # By type
             change_type = change.change_type.value
             summary["by_type"][change_type] = summary["by_type"].get(change_type, 0) + 1
-            
+
             # By status
             status = change.status.value
             summary["by_status"][status] = summary["by_status"].get(status, 0) + 1
-            
+
             # By priority
             priority = change.priority.value
             summary["by_priority"][priority] = summary["by_priority"].get(priority, 0) + 1
-            
+
             # Counts
             if change.status == ChangeStatus.REQUESTED:
                 summary["pending_approvals"] += 1
             elif change.status == ChangeStatus.TESTING:
                 summary["in_testing"] += 1
-        
-        return summary
 
+        return summary

@@ -13,6 +13,7 @@ from app.core.database import Base
 
 class SoftwareSafetyClass(str, Enum):
     """Software safety class (IEC 62304)"""
+
     CLASS_A = "class_a"  # no risk to health
     CLASS_B = "class_b"  # non-serious risk
     CLASS_C = "class_c"  # serious or fatal risk
@@ -20,6 +21,7 @@ class SoftwareSafetyClass(str, Enum):
 
 class LifecyclePhase(str, Enum):
     """Lifecycle phases"""
+
     PLANNING = "planning"  # planning
     REQUIREMENTS = "requirements"  # requirements
     DESIGN = "design"  # design
@@ -34,6 +36,7 @@ class LifecyclePhase(str, Enum):
 
 class SoftwareItem(Base):
     """Software item"""
+
     __tablename__ = "software_items"
 
     item_id = Column(String(50), primary_key=True)
@@ -58,6 +61,7 @@ class SoftwareItem(Base):
 
 class SoftwareRequirement(Base):
     """Software requirements"""
+
     __tablename__ = "software_requirements"
 
     requirement_id = Column(String(50), primary_key=True)
@@ -81,6 +85,7 @@ class SoftwareRequirement(Base):
 
 class SoftwareDesignDoc(Base):
     """Design documents"""
+
     __tablename__ = "software_design_docs"
 
     design_doc_id = Column(String(50), primary_key=True)
@@ -102,6 +107,7 @@ class SoftwareDesignDoc(Base):
 
 class SoftwareTestDoc(Base):
     """Test documents"""
+
     __tablename__ = "software_test_docs"
 
     test_doc_id = Column(String(50), primary_key=True)
@@ -135,24 +141,24 @@ class SoftwareLifecycle:
         item_name: str,
         item_version: str,
         safety_class: SoftwareSafetyClass,
-        description: Optional[str] = None
+        description: Optional[str] = None,
     ) -> SoftwareItem:
         """Create a software item"""
         item_id = f"SW_{item_name.replace(' ', '_')}_{item_version}"
-        
+
         item = SoftwareItem(
             item_id=item_id,
             item_name=item_name,
             item_version=item_version,
             safety_class=safety_class,
             description=description,
-            current_phase=LifecyclePhase.PLANNING
+            current_phase=LifecyclePhase.PLANNING,
         )
-        
+
         self.db.add(item)
         self.db.commit()
         self.db.refresh(item)
-        
+
         return item
 
     def add_requirement(
@@ -161,24 +167,24 @@ class SoftwareLifecycle:
         requirement_number: str,
         title: str,
         description: Optional[str] = None,
-        requirement_type: Optional[str] = None
+        requirement_type: Optional[str] = None,
     ) -> SoftwareRequirement:
         """Add a software requirement"""
         requirement_id = f"{item_id}_REQ_{requirement_number}"
-        
+
         requirement = SoftwareRequirement(
             requirement_id=requirement_id,
             item_id=item_id,
             requirement_number=requirement_number,
             title=title,
             description=description,
-            requirement_type=requirement_type
+            requirement_type=requirement_type,
         )
-        
+
         self.db.add(requirement)
         self.db.commit()
         self.db.refresh(requirement)
-        
+
         return requirement
 
     def add_design_doc(
@@ -187,88 +193,76 @@ class SoftwareLifecycle:
         doc_type: str,
         title: str,
         version: str = "1.0",
-        author: Optional[str] = None
+        author: Optional[str] = None,
     ) -> SoftwareDesignDoc:
         """Add a design document"""
         design_doc_id = f"{item_id}_DES_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         doc = SoftwareDesignDoc(
             design_doc_id=design_doc_id,
             item_id=item_id,
             doc_type=doc_type,
             title=title,
             version=version,
-            author=author
+            author=author,
         )
-        
+
         self.db.add(doc)
         self.db.commit()
         self.db.refresh(doc)
-        
+
         return doc
 
     def add_test_doc(
-        self,
-        item_id: str,
-        test_type: str,
-        title: str,
-        version: str = "1.0"
+        self, item_id: str, test_type: str, title: str, version: str = "1.0"
     ) -> SoftwareTestDoc:
         """Add a test document"""
         test_doc_id = f"{item_id}_TST_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         doc = SoftwareTestDoc(
             test_doc_id=test_doc_id,
             item_id=item_id,
             test_type=test_type,
             title=title,
-            version=version
+            version=version,
         )
-        
+
         self.db.add(doc)
         self.db.commit()
         self.db.refresh(doc)
-        
+
         return doc
 
-    def advance_phase(
-        self,
-        item_id: str,
-        new_phase: LifecyclePhase
-    ) -> SoftwareItem:
+    def advance_phase(self, item_id: str, new_phase: LifecyclePhase) -> SoftwareItem:
         """Advance to the next phase"""
-        item = self.db.query(SoftwareItem).filter(
-            SoftwareItem.item_id == item_id
-        ).first()
-        
+        item = self.db.query(SoftwareItem).filter(SoftwareItem.item_id == item_id).first()
+
         if not item:
             raise ValueError(f"Software item {item_id} not found")
-        
+
         item.current_phase = new_phase
-        
+
         if new_phase == LifecyclePhase.RELEASE:
             item.release_date = date.today()
-        
+
         self.db.commit()
         self.db.refresh(item)
-        
+
         return item
 
     def get_lifecycle_summary(self, item_id: str) -> Dict:
         """Lifecycle summary"""
-        item = self.db.query(SoftwareItem).filter(
-            SoftwareItem.item_id == item_id
-        ).first()
-        
+        item = self.db.query(SoftwareItem).filter(SoftwareItem.item_id == item_id).first()
+
         if not item:
             return {}
-        
-        requirements = self.db.query(SoftwareRequirement).filter(
-            SoftwareRequirement.item_id == item_id
-        ).all()
-        
+
+        requirements = (
+            self.db.query(SoftwareRequirement).filter(SoftwareRequirement.item_id == item_id).all()
+        )
+
         verified_requirements = len([r for r in requirements if r.is_verified])
-        
+
         return {
             "item_id": item.item_id,
             "item_name": item.item_name,
@@ -277,8 +271,11 @@ class SoftwareLifecycle:
             "current_phase": item.current_phase.value,
             "total_requirements": len(requirements),
             "verified_requirements": verified_requirements,
-            "verification_rate": (verified_requirements / len(requirements) * 100) if requirements else 0,
-            "development_start_date": item.development_start_date.isoformat() if item.development_start_date else None,
-            "release_date": item.release_date.isoformat() if item.release_date else None
+            "verification_rate": (verified_requirements / len(requirements) * 100)
+            if requirements
+            else 0,
+            "development_start_date": item.development_start_date.isoformat()
+            if item.development_start_date
+            else None,
+            "release_date": item.release_date.isoformat() if item.release_date else None,
         }
-

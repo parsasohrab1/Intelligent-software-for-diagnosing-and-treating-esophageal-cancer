@@ -74,4 +74,3 @@ async def log_security_event(
     )
 
     return {"message": "Security event logged"}
-

@@ -21,12 +21,12 @@ class LogisticRegressionModel(BaseMLModel):
         super().__init__("LogisticRegression", **kwargs)
         # Improved defaults for better accuracy
         default_params = {
-            'max_iter': 2000,
-            'C': 1.0,
-            'penalty': 'l2',
-            'solver': 'lbfgs',
-            'class_weight': 'balanced',
-            'random_state': 42
+            "max_iter": 2000,
+            "C": 1.0,
+            "penalty": "l2",
+            "solver": "lbfgs",
+            "class_weight": "balanced",
+            "random_state": 42,
         }
         default_params.update(kwargs)
         self.model = LogisticRegression(**default_params)
@@ -34,12 +34,12 @@ class LogisticRegressionModel(BaseMLModel):
     def build_model(self, input_shape: Optional[int] = None, **kwargs):
         """Build model"""
         default_params = {
-            'max_iter': 2000,
-            'C': 1.0,
-            'penalty': 'l2',
-            'solver': 'lbfgs',
-            'class_weight': 'balanced',
-            'random_state': 42
+            "max_iter": 2000,
+            "C": 1.0,
+            "penalty": "l2",
+            "solver": "lbfgs",
+            "class_weight": "balanced",
+            "random_state": 42,
         }
         default_params.update(kwargs)
         self.model = LogisticRegression(**default_params)
@@ -50,7 +50,7 @@ class LogisticRegressionModel(BaseMLModel):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train model"""
         self.feature_names = X_train.columns.tolist()
@@ -90,14 +90,14 @@ class RandomForestModel(BaseMLModel):
         super().__init__("RandomForest", **kwargs)
         # Improved defaults for better accuracy
         default_params = {
-            'n_estimators': n_estimators,
-            'max_depth': 15,
-            'min_samples_split': 5,
-            'min_samples_leaf': 2,
-            'max_features': 'sqrt',
-            'class_weight': 'balanced',
-            'random_state': 42,
-            'n_jobs': -1
+            "n_estimators": n_estimators,
+            "max_depth": 15,
+            "min_samples_split": 5,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt",
+            "class_weight": "balanced",
+            "random_state": 42,
+            "n_jobs": -1,
         }
         default_params.update(kwargs)
         self.model = RandomForestClassifier(**default_params)
@@ -105,14 +105,14 @@ class RandomForestModel(BaseMLModel):
     def build_model(self, input_shape: Optional[int] = None, **kwargs):
         """Build model"""
         default_params = {
-            'n_estimators': kwargs.get("n_estimators", 200),
-            'max_depth': 15,
-            'min_samples_split': 5,
-            'min_samples_leaf': 2,
-            'max_features': 'sqrt',
-            'class_weight': 'balanced',
-            'random_state': 42,
-            'n_jobs': -1
+            "n_estimators": kwargs.get("n_estimators", 200),
+            "max_depth": 15,
+            "min_samples_split": 5,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt",
+            "class_weight": "balanced",
+            "random_state": 42,
+            "n_jobs": -1,
         }
         default_params.update({k: v for k, v in kwargs.items() if k != "n_estimators"})
         self.model = RandomForestClassifier(**default_params)
@@ -123,7 +123,7 @@ class RandomForestModel(BaseMLModel):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train model"""
         self.feature_names = X_train.columns.tolist()
@@ -166,18 +166,18 @@ class XGBoostModel(BaseMLModel):
         super().__init__("XGBoost", **kwargs)
         # Improved defaults for better accuracy
         default_params = {
-            'n_estimators': 200,
-            'max_depth': 8,
-            'learning_rate': 0.05,
-            'subsample': 0.8,
-            'colsample_bytree': 0.8,
-            'min_child_weight': 3,
-            'gamma': 0.1,
-            'reg_alpha': 0.1,
-            'reg_lambda': 1.0,
-            'random_state': 42,
-            'eval_metric': 'logloss',
-            'use_label_encoder': False
+            "n_estimators": 200,
+            "max_depth": 8,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "min_child_weight": 3,
+            "gamma": 0.1,
+            "reg_alpha": 0.1,
+            "reg_lambda": 1.0,
+            "random_state": 42,
+            "eval_metric": "logloss",
+            "use_label_encoder": False,
         }
         default_params.update(kwargs)
         self.model = xgb.XGBClassifier(**default_params)
@@ -185,18 +185,18 @@ class XGBoostModel(BaseMLModel):
     def build_model(self, input_shape: Optional[int] = None, **kwargs):
         """Build model"""
         default_params = {
-            'n_estimators': 200,
-            'max_depth': 8,
-            'learning_rate': 0.05,
-            'subsample': 0.8,
-            'colsample_bytree': 0.8,
-            'min_child_weight': 3,
-            'gamma': 0.1,
-            'reg_alpha': 0.1,
-            'reg_lambda': 1.0,
-            'random_state': 42,
-            'eval_metric': 'logloss',
-            'use_label_encoder': False
+            "n_estimators": 200,
+            "max_depth": 8,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "min_child_weight": 3,
+            "gamma": 0.1,
+            "reg_alpha": 0.1,
+            "reg_lambda": 1.0,
+            "random_state": 42,
+            "eval_metric": "logloss",
+            "use_label_encoder": False,
         }
         default_params.update(kwargs)
         self.model = xgb.XGBClassifier(**default_params)
@@ -207,7 +207,7 @@ class XGBoostModel(BaseMLModel):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train model"""
         self.feature_names = X_train.columns.tolist()
@@ -261,17 +261,17 @@ class LightGBMModel(BaseMLModel):
         super().__init__("LightGBM", **kwargs)
         # Improved defaults for better accuracy
         default_params = {
-            'n_estimators': 200,
-            'max_depth': 12,
-            'learning_rate': 0.05,
-            'num_leaves': 31,
-            'subsample': 0.8,
-            'colsample_bytree': 0.8,
-            'min_child_samples': 20,
-            'reg_alpha': 0.1,
-            'reg_lambda': 0.1,
-            'random_state': 42,
-            'verbose': -1
+            "n_estimators": 200,
+            "max_depth": 12,
+            "learning_rate": 0.05,
+            "num_leaves": 31,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "min_child_samples": 20,
+            "reg_alpha": 0.1,
+            "reg_lambda": 0.1,
+            "random_state": 42,
+            "verbose": -1,
         }
         default_params.update(kwargs)
         self.model = lgb.LGBMClassifier(**default_params)
@@ -279,17 +279,17 @@ class LightGBMModel(BaseMLModel):
     def build_model(self, input_shape: Optional[int] = None, **kwargs):
         """Build model"""
         default_params = {
-            'n_estimators': 200,
-            'max_depth': 12,
-            'learning_rate': 0.05,
-            'num_leaves': 31,
-            'subsample': 0.8,
-            'colsample_bytree': 0.8,
-            'min_child_samples': 20,
-            'reg_alpha': 0.1,
-            'reg_lambda': 0.1,
-            'random_state': 42,
-            'verbose': -1
+            "n_estimators": 200,
+            "max_depth": 12,
+            "learning_rate": 0.05,
+            "num_leaves": 31,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "min_child_samples": 20,
+            "reg_alpha": 0.1,
+            "reg_lambda": 0.1,
+            "random_state": 42,
+            "verbose": -1,
         }
         default_params.update(kwargs)
         self.model = lgb.LGBMClassifier(**default_params)
@@ -300,7 +300,7 @@ class LightGBMModel(BaseMLModel):
         y_train: pd.Series,
         X_val: Optional[pd.DataFrame] = None,
         y_val: Optional[pd.Series] = None,
-        **kwargs
+        **kwargs,
     ) -> Dict[str, Any]:
         """Train model"""
         self.feature_names = X_train.columns.tolist()
@@ -313,9 +313,7 @@ class LightGBMModel(BaseMLModel):
             X_train,
             y_train,
             eval_set=eval_set,
-            callbacks=[lgb.early_stopping(stopping_rounds=10, verbose=False)]
-            if eval_set
-            else None,
+            callbacks=[lgb.early_stopping(stopping_rounds=10, verbose=False)] if eval_set else None,
         )
         self.is_trained = True
 
@@ -346,4 +344,3 @@ class LightGBMModel(BaseMLModel):
         if not self.is_trained:
             raise ValueError("Model must be trained")
         return dict(zip(self.feature_names, self.model.feature_importances_))
-

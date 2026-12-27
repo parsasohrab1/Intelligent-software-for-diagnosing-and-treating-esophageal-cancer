@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 class EndoscopySystemType(str, Enum):
     """Endoscopy system types"""
+
     OLYMPUS = "olympus"
     PENTAX = "pentax"
     FUJIFILM = "fujifilm"
@@ -24,6 +25,7 @@ class EndoscopySystemType(str, Enum):
 @dataclass
 class EndoscopyConnection:
     """Endoscopy system connection information"""
+
     system_type: EndoscopySystemType
     host: Optional[str] = None
     port: Optional[int] = None
@@ -42,7 +44,7 @@ class EndoscopyIntegration:
     def get_live_video_stream(self) -> Optional[str]:
         """
         Get a live video stream from the endoscopy system
-        
+
         Returns:
             URL or endpoint for the video stream
         """
@@ -93,10 +95,10 @@ class EndoscopyIntegration:
     def get_procedure_data(self, procedure_id: str) -> Dict:
         """
         Get the data of an endoscopy procedure
-        
+
         Args:
             procedure_id: procedure ID
-            
+
         Returns:
             Procedure data
         """
@@ -117,7 +119,7 @@ class EndoscopyIntegration:
         return {
             "procedure_id": procedure_id,
             "system": "olympus",
-            "timestamp": datetime.now().isoformat()
+            "timestamp": datetime.now().isoformat(),
         }
 
     def _get_pentax_procedure(self, procedure_id: str) -> Dict:
@@ -126,7 +128,7 @@ class EndoscopyIntegration:
         return {
             "procedure_id": procedure_id,
             "system": "pentax",
-            "timestamp": datetime.now().isoformat()
+            "timestamp": datetime.now().isoformat(),
         }
 
     def _get_generic_procedure(self, procedure_id: str) -> Dict:
@@ -134,23 +136,20 @@ class EndoscopyIntegration:
         return {
             "procedure_id": procedure_id,
             "system": "generic",
-            "timestamp": datetime.now().isoformat()
+            "timestamp": datetime.now().isoformat(),
         }
 
     def send_analysis_result(
-        self,
-        procedure_id: str,
-        analysis_result: Dict,
-        annotations: Optional[List[Dict]] = None
+        self, procedure_id: str, analysis_result: Dict, annotations: Optional[List[Dict]] = None
     ) -> bool:
         """
         Send the analysis result to the endoscopy system
-        
+
         Args:
             procedure_id: procedure ID
             analysis_result: analysis result
             annotations: annotations
-            
+
         Returns:
             True if successful
         """
@@ -160,9 +159,9 @@ class EndoscopyIntegration:
                 "procedure_id": procedure_id,
                 "analysis": analysis_result,
                 "annotations": annotations or [],
-                "timestamp": datetime.now().isoformat()
+                "timestamp": datetime.now().isoformat(),
             }
-            
+
             # Send to endoscopy system
             if self.system_type == EndoscopySystemType.OLYMPUS:
                 return self._send_to_olympus(formatted_result)
@@ -170,7 +169,7 @@ class EndoscopyIntegration:
                 return self._send_to_pentax(formatted_result)
             else:
                 return self._send_to_generic(formatted_result)
-                
+
         except Exception as e:
             logger.error(f"Error sending analysis result: {str(e)}")
             return False
@@ -196,10 +195,10 @@ class EndoscopyIntegration:
     def get_patient_procedures(self, patient_id: str) -> List[Dict]:
         """
         Get the list of a patient's procedures
-        
+
         Args:
             patient_id: patient ID
-            
+
         Returns:
             List of procedures
         """
@@ -210,4 +209,3 @@ class EndoscopyIntegration:
         except Exception as e:
             logger.error(f"Error getting patient procedures: {str(e)}")
             return []
-

@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 class IntegrationType(str, Enum):
     """Integration types"""
+
     PACS = "pacs"
     ENDOSCOPY = "endoscopy"
     EHR = "ehr"
@@ -83,11 +84,7 @@ class PACSAdapter(IntegrationAdapter):
         """Get patient data from PACS"""
         try:
             studies = self.integration.find_studies(patient_id=patient_id)
-            return {
-                "patient_id": patient_id,
-                "studies": studies,
-                "source": "pacs"
-            }
+            return {"patient_id": patient_id, "studies": studies, "source": "pacs"}
         except Exception as e:
             logger.error(f"Error getting patient data from PACS: {str(e)}")
             return None
@@ -136,11 +133,7 @@ class EndoscopyAdapter(IntegrationAdapter):
         """Get patient data from the endoscopy system"""
         try:
             procedures = self.integration.get_patient_procedures(patient_id)
-            return {
-                "patient_id": patient_id,
-                "procedures": procedures,
-                "source": "endoscopy"
-            }
+            return {"patient_id": patient_id, "procedures": procedures, "source": "endoscopy"}
         except Exception as e:
             logger.error(f"Error getting patient data from Endoscopy: {str(e)}")
             return None
@@ -153,7 +146,7 @@ class EndoscopyAdapter(IntegrationAdapter):
                 return self.integration.send_analysis_result(
                     procedure_id=procedure_id,
                     analysis_result=results.get("analysis", {}),
-                    annotations=results.get("annotations", [])
+                    annotations=results.get("annotations", []),
                 )
             return False
         except Exception as e:
@@ -194,12 +187,12 @@ class EHRAdapter(IntegrationAdapter):
         try:
             patient = self.integration.get_patient(patient_id)
             observations = self.integration.get_patient_observations(patient_id)
-            
+
             return {
                 "patient_id": patient_id,
                 "patient": patient,
                 "observations": observations,
-                "source": "ehr"
+                "source": "ehr",
             }
         except Exception as e:
             logger.error(f"Error getting patient data from EHR: {str(e)}")
@@ -211,21 +204,19 @@ class EHRAdapter(IntegrationAdapter):
             # Create observation
             if "observation" in results:
                 observation = self.integration.create_observation(
-                    patient_id=patient_id,
-                    observation_data=results["observation"]
+                    patient_id=patient_id, observation_data=results["observation"]
                 )
                 if observation:
                     return True
-            
+
             # Create diagnostic report
             if "diagnostic_report" in results:
                 report = self.integration.create_diagnostic_report(
-                    patient_id=patient_id,
-                    report_data=results["diagnostic_report"]
+                    patient_id=patient_id, report_data=results["diagnostic_report"]
                 )
                 if report:
                     return True
-            
+
             return False
         except Exception as e:
             logger.error(f"Error sending results to EHR: {str(e)}")
@@ -238,11 +229,7 @@ class IntegrationManager:
     def __init__(self):
         self.adapters: Dict[IntegrationType, IntegrationAdapter] = {}
 
-    def register_adapter(
-        self,
-        integration_type: IntegrationType,
-        adapter: IntegrationAdapter
-    ):
+    def register_adapter(self, integration_type: IntegrationType, adapter: IntegrationAdapter):
         """Register an adapter"""
         self.adapters[integration_type] = adapter
         logger.info(f"Registered adapter for {integration_type.value}")
@@ -305,4 +292,3 @@ class IntegrationManager:
             integration_type.value: adapter.is_connected()
             for integration_type, adapter in self.adapters.items()
         }
-

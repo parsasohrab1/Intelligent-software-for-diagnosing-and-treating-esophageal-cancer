@@ -43,7 +43,9 @@ def _generate_patient_id() -> str:
     return f"WF{datetime.now().strftime('%y%m%d%H%M%S')}"
 
 
-def _build_patient_data(info: Dict[str, Any], extras: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def _build_patient_data(
+    info: Dict[str, Any], extras: Optional[Dict[str, Any]] = None
+) -> Dict[str, Any]:
     data = {
         "age": info.get("age", 65),
         "gender": info.get("gender", "Male"),
@@ -146,10 +148,22 @@ async def upload_mri_workflow(
             text_report=None,
         )
 
-        findings = analysis.get("findings") or analysis.get("summary") or "MRI uploaded via clinical workflow"
-        impression = analysis.get("impression") or analysis.get("interpretation") or "Pending radiologist review"
-        tumor_length = analysis.get("tumor_length_cm") or analysis.get("measurements", {}).get("tumor_length_cm")
-        wall_thickness = analysis.get("wall_thickness_cm") or analysis.get("measurements", {}).get("wall_thickness_cm")
+        findings = (
+            analysis.get("findings")
+            or analysis.get("summary")
+            or "MRI uploaded via clinical workflow"
+        )
+        impression = (
+            analysis.get("impression")
+            or analysis.get("interpretation")
+            or "Pending radiologist review"
+        )
+        tumor_length = analysis.get("tumor_length_cm") or analysis.get("measurements", {}).get(
+            "tumor_length_cm"
+        )
+        wall_thickness = analysis.get("wall_thickness_cm") or analysis.get("measurements", {}).get(
+            "wall_thickness_cm"
+        )
 
         enrichment = ImagingDataEnrichment(db)
         imaging_data = enrichment.add_radiology_data(

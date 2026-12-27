@@ -13,33 +13,25 @@ from app.core.security.rbac import Role
 from app.core.compliance.regulatory_tracking import (
     RegulatoryTracker,
     RegulatoryStandard,
-    ComplianceStatus
+    ComplianceStatus,
 )
 from app.core.compliance.validation_documentation import (
     ValidationDocumentation,
     ValidationType,
-    ValidationStatus
+    ValidationStatus,
 )
-from app.core.compliance.quality_assurance import (
-    QualityAssurance,
-    QADocumentType,
-    AuditType
-)
+from app.core.compliance.quality_assurance import QualityAssurance, QADocumentType, AuditType
 from app.core.compliance.risk_management import (
     RiskManagement,
     RiskCategory,
     SeverityLevel,
-    ProbabilityLevel
+    ProbabilityLevel,
 )
-from app.core.compliance.change_control import (
-    ChangeControl,
-    ChangeType,
-    ChangePriority
-)
+from app.core.compliance.change_control import ChangeControl, ChangeType, ChangePriority
 from app.core.compliance.software_lifecycle import (
     SoftwareLifecycle,
     SoftwareSafetyClass,
-    LifecyclePhase
+    LifecyclePhase,
 )
 from app.models.user import User
 
@@ -47,6 +39,7 @@ router = APIRouter()
 
 
 # ========== Regulatory Tracking ==========
+
 
 class RegulatorySubmissionRequest(BaseModel):
     standard: RegulatoryStandard
@@ -58,14 +51,14 @@ class RegulatorySubmissionRequest(BaseModel):
 async def create_regulatory_submission(
     request: RegulatorySubmissionRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """Create a new regulatory submission"""
     tracker = RegulatoryTracker(db)
     submission = tracker.create_submission(
         standard=request.standard,
         submission_number=request.submission_number,
-        regulatory_body=request.regulatory_body
+        regulatory_body=request.regulatory_body,
     )
     return {"submission_id": submission.submission_id, "status": submission.status.value}
 
@@ -74,7 +67,7 @@ async def create_regulatory_submission(
 async def get_submission_status(
     submission_id: str,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """Get the status of a regulatory submission"""
     tracker = RegulatoryTracker(db)
@@ -84,8 +77,7 @@ async def get_submission_status(
 
 @router.get("/regulatory/compliance-summary")
 async def get_compliance_summary(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user_with_role)
 ):
     """Compliance status summary"""
     tracker = RegulatoryTracker(db)
@@ -94,6 +86,7 @@ async def get_compliance_summary(
 
 
 # ========== Validation Documentation ==========
+
 
 class ValidationProtocolRequest(BaseModel):
     validation_type: ValidationType
@@ -107,7 +100,7 @@ class ValidationProtocolRequest(BaseModel):
 async def create_validation_protocol(
     request: ValidationProtocolRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """Create a validation protocol"""
     validation = ValidationDocumentation(db)
@@ -116,7 +109,7 @@ async def create_validation_protocol(
         title=request.title,
         objective=request.objective,
         scope=request.scope,
-        acceptance_criteria=request.acceptance_criteria
+        acceptance_criteria=request.acceptance_criteria,
     )
     return {"protocol_id": protocol.protocol_id, "status": protocol.status.value}
 
@@ -125,7 +118,7 @@ async def create_validation_protocol(
 async def get_protocol_summary(
     protocol_id: str,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """Validation protocol summary"""
     validation = ValidationDocumentation(db)
@@ -135,10 +128,10 @@ async def get_protocol_summary(
 
 # ========== Quality Assurance ==========
 
+
 @router.get("/quality/metrics")
 async def get_quality_metrics(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user_with_role)
 ):
     """Get quality metrics"""
     qa = QualityAssurance(db)
@@ -147,6 +140,7 @@ async def get_quality_metrics(
 
 
 # ========== Risk Management ==========
+
 
 class RiskRequest(BaseModel):
     risk_number: str
@@ -161,7 +155,7 @@ class RiskRequest(BaseModel):
 async def create_risk(
     request: RiskRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """Create a risk"""
     risk_mgmt = RiskManagement(db)
@@ -171,19 +165,18 @@ async def create_risk(
         category=request.category,
         severity=request.severity,
         probability=request.probability,
-        description=request.description
+        description=request.description,
     )
     return {
         "risk_id": risk.risk_id,
         "risk_score": risk.risk_score,
-        "risk_level": risk.initial_risk_level
+        "risk_level": risk.initial_risk_level,
     }
 
 
 @router.get("/risk/summary")
 async def get_risk_summary(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user_with_role)
 ):
     """Risk summary"""
     risk_mgmt = RiskManagement(db)
@@ -192,6 +185,7 @@ async def get_risk_summary(
 
 
 # ========== Change Control ==========
+
 
 class ChangeRequestModel(BaseModel):
     change_number: str
@@ -205,7 +199,7 @@ class ChangeRequestModel(BaseModel):
 async def create_change_request(
     request: ChangeRequestModel,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """Create a change request"""
     change_control = ChangeControl(db)
@@ -215,15 +209,14 @@ async def create_change_request(
         priority=request.priority,
         title=request.title,
         description=request.description,
-        requested_by=current_user.username
+        requested_by=current_user.username,
     )
     return {"change_id": change.change_id, "status": change.status.value}
 
 
 @router.get("/change-control/summary")
 async def get_change_summary(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user_with_role)
 ):
     """Change summary"""
     change_control = ChangeControl(db)
@@ -232,6 +225,7 @@ async def get_change_summary(
 
 
 # ========== Software Lifecycle ==========
+
 
 class SoftwareItemRequest(BaseModel):
     item_name: str
@@ -244,7 +238,7 @@ class SoftwareItemRequest(BaseModel):
 async def create_software_item(
     request: SoftwareItemRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR))
+    current_user: User = Depends(require_role(Role.SYSTEM_ADMINISTRATOR)),
 ):
     """Create a software item"""
     lifecycle = SoftwareLifecycle(db)
@@ -252,7 +246,7 @@ async def create_software_item(
         item_name=request.item_name,
         item_version=request.item_version,
         safety_class=request.safety_class,
-        description=request.description
+        description=request.description,
     )
     return {"item_id": item.item_id, "current_phase": item.current_phase.value}
 
@@ -261,10 +255,9 @@ async def create_software_item(
 async def get_lifecycle_summary(
     item_id: str,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user_with_role)
+    current_user: User = Depends(get_current_user_with_role),
 ):
     """Lifecycle summary"""
     lifecycle = SoftwareLifecycle(db)
     summary = lifecycle.get_lifecycle_summary(item_id)
     return summary
-

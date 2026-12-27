@@ -8,38 +8,38 @@ from app.core.compliance.regulatory_tracking import (
     ComplianceStatus,
     RegulatorySubmission,
     RegulatoryRequirement,
-    RegulatoryDocument
+    RegulatoryDocument,
 )
 from app.core.compliance.validation_documentation import (
     ValidationDocumentation,
     ValidationType,
     ValidationStatus,
     ValidationProtocol,
-    ValidationTestCase
+    ValidationTestCase,
 )
 from app.core.compliance.quality_assurance import (
     QualityAssurance,
     QADocumentType,
     AuditType,
-    AuditStatus
+    AuditStatus,
 )
 from app.core.compliance.risk_management import (
     RiskManagement,
     RiskCategory,
     SeverityLevel,
     ProbabilityLevel,
-    RiskStatus
+    RiskStatus,
 )
 from app.core.compliance.change_control import (
     ChangeControl,
     ChangeType,
     ChangePriority,
-    ChangeStatus
+    ChangeStatus,
 )
 from app.core.compliance.software_lifecycle import (
     SoftwareLifecycle,
     SoftwareSafetyClass,
-    LifecyclePhase
+    LifecyclePhase,
 )
 
 __all__ = [
@@ -77,4 +77,3 @@ __all__ = [
     "SoftwareSafetyClass",
     "LifecyclePhase",
 ]
-

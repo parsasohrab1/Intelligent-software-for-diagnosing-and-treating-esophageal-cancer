@@ -33,7 +33,7 @@ class ModelRegistry:
         """Register a model in the registry"""
         if self.collection is None:
             raise ValueError("MongoDB is not available")
-        
+
         model_id = f"{model_type}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
         model_record = {
@@ -70,7 +70,7 @@ class ModelRegistry:
         """List all models"""
         if self.collection is None:
             return []
-        
+
         query = {"status": status}
         if model_type:
             query["model_type"] = model_type
@@ -82,7 +82,7 @@ class ModelRegistry:
         """Get best model based on metric"""
         if self.collection is None:
             return None
-        
+
         models = list(self.collection.find({"status": "active"}))
 
         if not models:
@@ -100,7 +100,8 @@ class ModelRegistry:
         if self.collection is None:
             return
         self.collection.update_one(
-            {"model_id": model_id}, {"$set": {"status": status, "updated_at": datetime.now().isoformat()}}
+            {"model_id": model_id},
+            {"$set": {"status": status, "updated_at": datetime.now().isoformat()}},
         )
 
     def delete_model(self, model_id: str):
@@ -127,42 +128,37 @@ class ModelRegistry:
         """Get current production model for a model type"""
         if self.collection is None:
             return None
-        model = self.collection.find_one({
-            "model_type": model_type,
-            "status": "production"
-        })
+        model = self.collection.find_one({"model_type": model_type, "status": "production"})
         return self._format_result(model) if model else None
 
     def set_production_model(self, model_id: str):
         """Set a model as production (and archive others of same type)"""
         if self.collection is None:
             return
-        
+
         model = self.get_model(model_id)
         if not model:
             return
-        
+
         model_type = model.get("model_type")
-        
+
         # Archive other production models of same type
         if model_type:
             self.collection.update_many(
-                {
-                    "model_type": model_type,
-                    "status": "production",
-                    "model_id": {"$ne": model_id}
-                },
-                {"$set": {"status": "archived", "archived_at": datetime.now().isoformat()}}
+                {"model_type": model_type, "status": "production", "model_id": {"$ne": model_id}},
+                {"$set": {"status": "archived", "archived_at": datetime.now().isoformat()}},
             )
-        
+
         # Set this model as production
         self.collection.update_one(
             {"model_id": model_id},
-            {"$set": {
-                "status": "production",
-                "deployed_at": datetime.now().isoformat(),
-                "updated_at": datetime.now().isoformat()
-            }}
+            {
+                "$set": {
+                    "status": "production",
+                    "deployed_at": datetime.now().isoformat(),
+                    "updated_at": datetime.now().isoformat(),
+                }
+            },
         )
 
     def _format_result(self, result: Dict) -> Dict:
@@ -170,4 +166,3 @@ class ModelRegistry:
         if "_id" in result:
             result["_id"] = str(result["_id"])
         return result
-

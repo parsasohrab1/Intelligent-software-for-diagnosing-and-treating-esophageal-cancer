@@ -27,6 +27,7 @@ def _handler_report(job_id: str, params: Dict[str, Any]) -> None:
     """Placeholder: heavy report job. Replace with real report generation."""
     from app.services.job_store import set_job_done, set_job_failed
     import time
+
     try:
         # Simulate work; replace with actual report generation
         time.sleep(2)
@@ -39,6 +40,7 @@ def _handler_inference(job_id: str, params: Dict[str, Any]) -> None:
     """Placeholder: ML inference job. Replace with actual model inference."""
     from app.services.job_store import set_job_done, set_job_failed
     import time
+
     try:
         time.sleep(1)
         set_job_done(job_id, {"message": "Inference job completed (placeholder)", "params": params})
@@ -50,23 +52,28 @@ def _handler_mri_processing(job_id: str, params: Dict[str, Any]) -> None:
     """Placeholder: MRI processing job. Replace with actual image processing + optional queue publish."""
     from app.services.job_store import set_job_done, set_job_failed
     import time
+
     try:
         time.sleep(1)
         # Optional: publish to message queue for downstream consumers
         try:
             from app.services.messaging import get_message_queue
+
             mq = get_message_queue()
             if mq:
                 mq.publish("imaging_data", {"job_id": job_id, "type": "mri_processing", **params})
         except Exception:
             pass
-        set_job_done(job_id, {"message": "MRI processing job completed (placeholder)", "params": params})
+        set_job_done(
+            job_id, {"message": "MRI processing job completed (placeholder)", "params": params}
+        )
     except Exception as e:
         set_job_failed(job_id, str(e))
 
 
 # Register default handlers
 from app.services import job_store as _job_store_module  # noqa: E402
+
 _job_store_module.register_handler("report", _handler_report)
 _job_store_module.register_handler("inference", _handler_inference)
 _job_store_module.register_handler("mri_processing", _handler_mri_processing)

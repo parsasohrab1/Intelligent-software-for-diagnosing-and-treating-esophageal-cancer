@@ -5,7 +5,18 @@ For documenting validation and testing processes
 from typing import Dict, Optional, List
 from datetime import datetime, date
 from enum import Enum
-from sqlalchemy import Column, String, Text, DateTime, Date, Boolean, Enum as SQLEnum, ForeignKey, Float, Integer
+from sqlalchemy import (
+    Column,
+    String,
+    Text,
+    DateTime,
+    Date,
+    Boolean,
+    Enum as SQLEnum,
+    ForeignKey,
+    Float,
+    Integer,
+)
 from sqlalchemy.orm import Session, relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -13,6 +24,7 @@ from app.core.database import Base
 
 class ValidationType(str, Enum):
     """Validation types"""
+
     SOFTWARE_VALIDATION = "software_validation"
     CLINICAL_VALIDATION = "clinical_validation"
     PERFORMANCE_VALIDATION = "performance_validation"
@@ -24,6 +36,7 @@ class ValidationType(str, Enum):
 
 class ValidationStatus(str, Enum):
     """Validation status"""
+
     PLANNED = "planned"
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
@@ -33,6 +46,7 @@ class ValidationStatus(str, Enum):
 
 class ValidationProtocol(Base):
     """Validation protocol"""
+
     __tablename__ = "validation_protocols"
 
     protocol_id = Column(String(50), primary_key=True)
@@ -62,6 +76,7 @@ class ValidationProtocol(Base):
 
 class ValidationTestCase(Base):
     """Validation test case"""
+
     __tablename__ = "validation_test_cases"
 
     test_case_id = Column(String(50), primary_key=True)
@@ -84,10 +99,13 @@ class ValidationTestCase(Base):
 
 class ValidationExecution(Base):
     """Validation test execution"""
+
     __tablename__ = "validation_executions"
 
     execution_id = Column(String(50), primary_key=True)
-    test_case_id = Column(String(50), ForeignKey("validation_test_cases.test_case_id"), nullable=False)
+    test_case_id = Column(
+        String(50), ForeignKey("validation_test_cases.test_case_id"), nullable=False
+    )
     protocol_id = Column(String(50), ForeignKey("validation_protocols.protocol_id"), nullable=False)
     execution_date = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     executed_by = Column(String(100), nullable=True)
@@ -104,6 +122,7 @@ class ValidationExecution(Base):
 
 class ValidationResult(Base):
     """Validation result"""
+
     __tablename__ = "validation_results"
 
     result_id = Column(String(50), primary_key=True)
@@ -139,11 +158,11 @@ class ValidationDocumentation:
         title: str,
         objective: Optional[str] = None,
         scope: Optional[str] = None,
-        acceptance_criteria: Optional[str] = None
+        acceptance_criteria: Optional[str] = None,
     ) -> ValidationProtocol:
         """Create a validation protocol"""
         protocol_id = f"VAL_{validation_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         protocol = ValidationProtocol(
             protocol_id=protocol_id,
             validation_type=validation_type,
@@ -151,13 +170,13 @@ class ValidationDocumentation:
             objective=objective,
             scope=scope,
             acceptance_criteria=acceptance_criteria,
-            status=ValidationStatus.PLANNED
+            status=ValidationStatus.PLANNED,
         )
-        
+
         self.db.add(protocol)
         self.db.commit()
         self.db.refresh(protocol)
-        
+
         return protocol
 
     def add_test_case(
@@ -166,24 +185,24 @@ class ValidationDocumentation:
         test_case_number: str,
         title: str,
         description: Optional[str] = None,
-        expected_result: Optional[str] = None
+        expected_result: Optional[str] = None,
     ) -> ValidationTestCase:
         """Add a test case"""
         test_case_id = f"{protocol_id}_TC_{test_case_number}"
-        
+
         test_case = ValidationTestCase(
             test_case_id=test_case_id,
             protocol_id=protocol_id,
             test_case_number=test_case_number,
             title=title,
             description=description,
-            expected_result=expected_result
+            expected_result=expected_result,
         )
-        
+
         self.db.add(test_case)
         self.db.commit()
         self.db.refresh(test_case)
-        
+
         return test_case
 
     def execute_test_case(
@@ -191,55 +210,60 @@ class ValidationDocumentation:
         test_case_id: str,
         status: str,
         actual_result: Optional[str] = None,
-        executed_by: Optional[str] = None
+        executed_by: Optional[str] = None,
     ) -> ValidationExecution:
         """Execute a test case"""
-        test_case = self.db.query(ValidationTestCase).filter(
-            ValidationTestCase.test_case_id == test_case_id
-        ).first()
-        
+        test_case = (
+            self.db.query(ValidationTestCase)
+            .filter(ValidationTestCase.test_case_id == test_case_id)
+            .first()
+        )
+
         if not test_case:
             raise ValueError(f"Test case {test_case_id} not found")
-        
+
         execution_id = f"EXE_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         execution = ValidationExecution(
             execution_id=execution_id,
             test_case_id=test_case_id,
             protocol_id=test_case.protocol_id,
             status=status,
             actual_result=actual_result,
-            executed_by=executed_by
+            executed_by=executed_by,
         )
-        
+
         self.db.add(execution)
         self.db.commit()
         self.db.refresh(execution)
-        
+
         return execution
 
     def generate_validation_result(
-        self,
-        protocol_id: str,
-        approved_by: Optional[str] = None
+        self, protocol_id: str, approved_by: Optional[str] = None
     ) -> ValidationResult:
         """Generate the validation result"""
         # Get all test cases for protocol
-        test_cases = self.db.query(ValidationTestCase).filter(
-            ValidationTestCase.protocol_id == protocol_id
-        ).all()
-        
+        test_cases = (
+            self.db.query(ValidationTestCase)
+            .filter(ValidationTestCase.protocol_id == protocol_id)
+            .all()
+        )
+
         # Get latest execution for each test case
         total = len(test_cases)
         passed = 0
         failed = 0
         blocked = 0
-        
+
         for tc in test_cases:
-            latest_execution = self.db.query(ValidationExecution).filter(
-                ValidationExecution.test_case_id == tc.test_case_id
-            ).order_by(ValidationExecution.execution_date.desc()).first()
-            
+            latest_execution = (
+                self.db.query(ValidationExecution)
+                .filter(ValidationExecution.test_case_id == tc.test_case_id)
+                .order_by(ValidationExecution.execution_date.desc())
+                .first()
+            )
+
             if latest_execution:
                 if latest_execution.status.lower() == "pass":
                     passed += 1
@@ -247,9 +271,9 @@ class ValidationDocumentation:
                     failed += 1
                 elif latest_execution.status.lower() == "blocked":
                     blocked += 1
-        
+
         pass_rate = (passed / total * 100) if total > 0 else 0
-        
+
         # Determine overall status
         if failed > 0:
             overall_status = "Fail"
@@ -257,9 +281,9 @@ class ValidationDocumentation:
             overall_status = "Conditional Pass"
         else:
             overall_status = "Pass"
-        
+
         result_id = f"RES_{protocol_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         result = ValidationResult(
             result_id=result_id,
             protocol_id=protocol_id,
@@ -270,42 +294,51 @@ class ValidationDocumentation:
             blocked_test_cases=blocked,
             pass_rate=pass_rate,
             approved_by=approved_by,
-            approval_date=date.today() if approved_by else None
+            approval_date=date.today() if approved_by else None,
         )
-        
+
         self.db.add(result)
         self.db.commit()
         self.db.refresh(result)
-        
+
         return result
 
     def get_protocol_summary(self, protocol_id: str) -> Dict:
         """Validation protocol summary"""
-        protocol = self.db.query(ValidationProtocol).filter(
-            ValidationProtocol.protocol_id == protocol_id
-        ).first()
-        
+        protocol = (
+            self.db.query(ValidationProtocol)
+            .filter(ValidationProtocol.protocol_id == protocol_id)
+            .first()
+        )
+
         if not protocol:
             return {}
-        
-        test_cases = self.db.query(ValidationTestCase).filter(
-            ValidationTestCase.protocol_id == protocol_id
-        ).all()
-        
+
+        test_cases = (
+            self.db.query(ValidationTestCase)
+            .filter(ValidationTestCase.protocol_id == protocol_id)
+            .all()
+        )
+
         executions = []
         for tc in test_cases:
-            latest = self.db.query(ValidationExecution).filter(
-                ValidationExecution.test_case_id == tc.test_case_id
-            ).order_by(ValidationExecution.execution_date.desc()).first()
-            
-            executions.append({
-                "test_case_id": tc.test_case_id,
-                "test_case_number": tc.test_case_number,
-                "title": tc.title,
-                "status": latest.status if latest else "Not Executed",
-                "execution_date": latest.execution_date.isoformat() if latest else None
-            })
-        
+            latest = (
+                self.db.query(ValidationExecution)
+                .filter(ValidationExecution.test_case_id == tc.test_case_id)
+                .order_by(ValidationExecution.execution_date.desc())
+                .first()
+            )
+
+            executions.append(
+                {
+                    "test_case_id": tc.test_case_id,
+                    "test_case_number": tc.test_case_number,
+                    "title": tc.title,
+                    "status": latest.status if latest else "Not Executed",
+                    "execution_date": latest.execution_date.isoformat() if latest else None,
+                }
+            )
+
         return {
             "protocol_id": protocol.protocol_id,
             "validation_type": protocol.validation_type.value,
@@ -313,6 +346,5 @@ class ValidationDocumentation:
             "version": protocol.version,
             "status": protocol.status.value,
             "total_test_cases": len(test_cases),
-            "test_cases": executions
+            "test_cases": executions,
         }
-

@@ -28,6 +28,7 @@ def _redis():
     """Return Redis client or None."""
     try:
         from app.core.redis_client import get_redis_client
+
         return get_redis_client()
     except Exception:
         return None

@@ -59,6 +59,7 @@ class QueryOptimizer:
         """Use select_related for eager loading"""
         # SQLAlchemy equivalent: joinedload or selectinload
         from sqlalchemy.orm import joinedload
+
         for relation in relations:
             query = query.options(joinedload(relation))
         return query
@@ -73,13 +74,13 @@ class BatchProcessor:
     def process_in_batches(self, items: list, processor: Callable):
         """Process items in batches"""
         for i in range(0, len(items), self.batch_size):
-            batch = items[i:i + self.batch_size]
+            batch = items[i : i + self.batch_size]
             processor(batch)
 
     async def process_in_batches_async(self, items: list, processor: Callable):
         """Process items in batches asynchronously"""
         for i in range(0, len(items), self.batch_size):
-            batch = items[i:i + self.batch_size]
+            batch = items[i : i + self.batch_size]
             await processor(batch)
 
 
@@ -104,4 +105,3 @@ class ConnectionPool:
         """Shutdown pools"""
         self.thread_pool.shutdown(wait=True)
         self.process_pool.shutdown(wait=True)
-

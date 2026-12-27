@@ -8,6 +8,7 @@ from datetime import datetime
 from dataclasses import dataclass
 from enum import Enum
 import pydicom
+
 try:
     from pynetdicom import AE, evt
 except ImportError:
@@ -35,6 +36,7 @@ logger = logging.getLogger(__name__)
 
 class DICOMService(str, Enum):
     """DICOM services"""
+
     C_STORE = "c_store"  # Store images
     C_FIND = "c_find"  # Query/Find
     C_MOVE = "c_move"  # Move images
@@ -44,6 +46,7 @@ class DICOMService(str, Enum):
 @dataclass
 class PACSConnection:
     """PACS connection information"""
+
     host: str
     port: int
     ae_title: str  # Application Entity Title
@@ -66,7 +69,7 @@ class PACSIntegration:
             return
         try:
             self.ae = AE(ae_title=self.connection.ae_title)
-            
+
             # Add supported storage SOP classes
             if CTImageStorage:
                 self.ae.add_supported_context(CTImageStorage)
@@ -76,13 +79,13 @@ class PACSIntegration:
                 self.ae.add_supported_context(UltrasoundImageStorage)
             if SecondaryCaptureImageStorage:
                 self.ae.add_supported_context(SecondaryCaptureImageStorage)
-            
+
             # Add query/retrieve SOP classes
             if PatientRootQueryRetrieveInformationModelFind:
                 self.ae.add_requested_context(PatientRootQueryRetrieveInformationModelFind)
             if PatientRootQueryRetrieveInformationModelMove:
                 self.ae.add_requested_context(PatientRootQueryRetrieveInformationModelMove)
-            
+
             logger.info(f"PACS AE initialized: {self.connection.ae_title}")
         except Exception as e:
             logger.error(f"Error initializing PACS AE: {str(e)}")
@@ -91,33 +94,31 @@ class PACSIntegration:
     def store_image(self, dicom_file_path: str) -> Dict:
         """
         Store DICOM image to PACS (C-STORE)
-        
+
         Args:
             dicom_file_path: DICOM file path
-            
+
         Returns:
             Storage result
         """
         try:
             # Read DICOM file
             ds = pydicom.dcmread(dicom_file_path)
-            
+
             # Associate with PACS
             assoc = self.ae.associate(
-                self.connection.host,
-                self.connection.port,
-                ae_title=self.connection.ae_title
+                self.connection.host, self.connection.port, ae_title=self.connection.ae_title
             )
-            
+
             if not assoc.is_established:
                 raise Exception(f"Failed to associate with PACS: {assoc.release_reason}")
-            
+
             # Send C-STORE request
             status = assoc.send_c_store(ds)
-            
+
             # Release association
             assoc.release()
-            
+
             if status:
                 logger.info(f"Successfully stored DICOM image: {dicom_file_path}")
                 return {
@@ -126,33 +127,29 @@ class PACSIntegration:
                     "study_instance_uid": getattr(ds, "StudyInstanceUID", None),
                     "series_instance_uid": getattr(ds, "SeriesInstanceUID", None),
                     "sop_instance_uid": getattr(ds, "SOPInstanceUID", None),
-                    "timestamp": datetime.now().isoformat()
+                    "timestamp": datetime.now().isoformat(),
                 }
             else:
                 raise Exception("C-STORE failed")
-                
+
         except Exception as e:
             logger.error(f"Error storing DICOM image: {str(e)}")
-            return {
-                "success": False,
-                "error": str(e),
-                "timestamp": datetime.now().isoformat()
-            }
+            return {"success": False, "error": str(e), "timestamp": datetime.now().isoformat()}
 
     def find_studies(
         self,
         patient_id: Optional[str] = None,
         study_date: Optional[str] = None,
-        modality: Optional[str] = None
+        modality: Optional[str] = None,
     ) -> List[Dict]:
         """
         Query PACS for studies (C-FIND)
-        
+
         Args:
             patient_id: patient ID
             study_date: study date
             modality: imaging type
-            
+
         Returns:
             List of studies
         """
@@ -160,29 +157,27 @@ class PACSIntegration:
             # Create query dataset
             query_ds = pydicom.Dataset()
             query_ds.QueryRetrieveLevel = "STUDY"
-            
+
             if patient_id:
                 query_ds.PatientID = patient_id
             if study_date:
                 query_ds.StudyDate = study_date
             if modality:
                 query_ds.Modality = modality
-            
+
             # Associate with PACS
             assoc = self.ae.associate(
-                self.connection.host,
-                self.connection.port,
-                ae_title=self.connection.ae_title
+                self.connection.host, self.connection.port, ae_title=self.connection.ae_title
             )
-            
+
             if not assoc.is_established:
                 raise Exception(f"Failed to associate with PACS: {assoc.release_reason}")
-            
+
             # Send C-FIND request
             responses = assoc.send_c_find(query_ds, PatientRootQueryRetrieveInformationModelFind)
-            
+
             studies = []
-            for (status, identifier) in responses:
+            for status, identifier in responses:
                 if status and identifier:
                     study = {
                         "patient_id": getattr(identifier, "PatientID", None),
@@ -195,29 +190,27 @@ class PACSIntegration:
                         "number_of_series": getattr(identifier, "NumberOfStudyRelatedSeries", None),
                     }
                     studies.append(study)
-            
+
             # Release association
             assoc.release()
-            
+
             logger.info(f"Found {len(studies)} studies")
             return studies
-            
+
         except Exception as e:
             logger.error(f"Error finding studies: {str(e)}")
             return []
 
     def move_study(
-        self,
-        study_instance_uid: str,
-        destination_ae_title: Optional[str] = None
+        self, study_instance_uid: str, destination_ae_title: Optional[str] = None
     ) -> Dict:
         """
         Move study from PACS (C-MOVE)
-        
+
         Args:
             study_instance_uid: Study Instance UID
             destination_ae_title: destination AE title (if None, the system itself)
-            
+
         Returns:
             Transfer result
         """
@@ -226,61 +219,55 @@ class PACSIntegration:
             move_ds = pydicom.Dataset()
             move_ds.QueryRetrieveLevel = "STUDY"
             move_ds.StudyInstanceUID = study_instance_uid
-            
+
             destination = destination_ae_title or self.connection.ae_title
-            
+
             # Associate with PACS
             assoc = self.ae.associate(
-                self.connection.host,
-                self.connection.port,
-                ae_title=self.connection.ae_title
+                self.connection.host, self.connection.port, ae_title=self.connection.ae_title
             )
-            
+
             if not assoc.is_established:
                 raise Exception(f"Failed to associate with PACS: {assoc.release_reason}")
-            
+
             # Send C-MOVE request
             responses = assoc.send_c_move(
-                move_ds,
-                destination,
-                PatientRootQueryRetrieveInformationModelMove
+                move_ds, destination, PatientRootQueryRetrieveInformationModelMove
             )
-            
+
             # Process responses
             statuses = []
-            for (status, identifier) in responses:
+            for status, identifier in responses:
                 if status:
-                    statuses.append({
-                        "status": str(status),
-                        "identifier": str(identifier) if identifier else None
-                    })
-            
+                    statuses.append(
+                        {
+                            "status": str(status),
+                            "identifier": str(identifier) if identifier else None,
+                        }
+                    )
+
             # Release association
             assoc.release()
-            
+
             return {
                 "success": True,
                 "study_instance_uid": study_instance_uid,
                 "destination": destination,
                 "responses": statuses,
-                "timestamp": datetime.now().isoformat()
+                "timestamp": datetime.now().isoformat(),
             }
-            
+
         except Exception as e:
             logger.error(f"Error moving study: {str(e)}")
-            return {
-                "success": False,
-                "error": str(e),
-                "timestamp": datetime.now().isoformat()
-            }
+            return {"success": False, "error": str(e), "timestamp": datetime.now().isoformat()}
 
     def receive_image(self, dicom_file_path: str) -> Dict:
         """
         Receive DICOM image from PACS (as Storage SCP)
-        
+
         Args:
             dicom_file_path: file save path
-            
+
         Returns:
             Information about the received file
         """
@@ -290,12 +277,8 @@ class PACSIntegration:
             return {
                 "success": True,
                 "file_path": dicom_file_path,
-                "timestamp": datetime.now().isoformat()
+                "timestamp": datetime.now().isoformat(),
             }
         except Exception as e:
             logger.error(f"Error receiving image: {str(e)}")
-            return {
-                "success": False,
-                "error": str(e)
-            }
-
+            return {"success": False, "error": str(e)}

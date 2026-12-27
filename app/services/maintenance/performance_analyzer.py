@@ -13,7 +13,9 @@ class PerformanceAnalyzer:
     def __init__(self):
         self.db = get_mongodb_database()
         self.audit_logger = AuditLogger()
-        self.performance_collection = self.db["performance_metrics"] if self.db is not None else None
+        self.performance_collection = (
+            self.db["performance_metrics"] if self.db is not None else None
+        )
 
     def analyze_api_performance(self, hours: int = 24) -> Dict:
         """Analyze API performance"""
@@ -87,9 +89,7 @@ class PerformanceAnalyzer:
         bottlenecks = []
 
         for endpoint, perf in endpoint_performance.items():
-            avg_time = (
-                perf["total_time"] / perf["count"] if perf["count"] > 0 else 0
-            )
+            avg_time = perf["total_time"] / perf["count"] if perf["count"] > 0 else 0
 
             if avg_time > 1.0 or perf["max_time"] > 5.0:  # Thresholds
                 bottlenecks.append(
@@ -149,4 +149,3 @@ class PerformanceAnalyzer:
         """Track performance metrics"""
         metrics["timestamp"] = datetime.now().isoformat()
         self.performance_collection.insert_one(metrics)
-

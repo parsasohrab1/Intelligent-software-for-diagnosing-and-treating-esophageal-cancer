@@ -109,7 +109,9 @@ class DataValidator:
         for (
             cancer_type,
             expected_range,
-        ) in self.validation_criteria["demographic"]["cancer_type_distribution"].items():
+        ) in self.validation_criteria[
+            "demographic"
+        ]["cancer_type_distribution"].items():
             if cancer_type in cancer_dist:
                 actual = cancer_dist[cancer_type]
                 if not (expected_range[0] <= actual <= expected_range[1]):
@@ -130,9 +132,7 @@ class DataValidator:
             tumor_sizes = cancer_clinical["tumor_length_cm"]
             expected_range = self.validation_criteria["clinical"]["tumor_size_range"]
             if tumor_sizes.min() < expected_range[0] or tumor_sizes.max() > expected_range[1]:
-                results["warnings"].append(
-                    f"Tumor size outside expected range {expected_range}"
-                )
+                results["warnings"].append(f"Tumor size outside expected range {expected_range}")
 
         return results
 
@@ -181,4 +181,3 @@ class DataValidator:
             return 0.0
 
         return (passed_checks / total_checks) * 100
-

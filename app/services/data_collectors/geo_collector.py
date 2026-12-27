@@ -127,4 +127,3 @@ class GEOCollector(BaseDataCollector):
             return validation_result
 
         return validation_result
-

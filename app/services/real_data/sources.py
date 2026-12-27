@@ -124,7 +124,9 @@ def parse_gdc_cases(hits: list) -> pd.DataFrame:
     return finalize_cohort(rows)
 
 
-def fetch_tcga_esca(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -> Tuple[pd.DataFrame, Dict]:
+def fetch_tcga_esca(
+    cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False
+) -> Tuple[pd.DataFrame, Dict]:
     url = f"{GDC_BASE}/cases"
     params = {
         "filters": json.dumps(
@@ -194,7 +196,9 @@ def parse_geo_series_matrix_header(text: str) -> pd.DataFrame:
     return finalize_cohort(rows)
 
 
-def fetch_gse53624(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -> Tuple[pd.DataFrame, Dict]:
+def fetch_gse53624(
+    cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False
+) -> Tuple[pd.DataFrame, Dict]:
     cache_file = Path(cache_dir) / "gse53624_series_matrix_header.txt"
 
     def _download_header() -> bytes:
@@ -202,7 +206,9 @@ def fetch_gse53624(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -
         with requests.get(GEO_MATRIX_URL, stream=True, timeout=120) as resp:
             resp.raise_for_status()
             lines = []
-            for line in io.TextIOWrapper(gzip.GzipFile(fileobj=resp.raw), encoding="utf-8", errors="replace"):
+            for line in io.TextIOWrapper(
+                gzip.GzipFile(fileobj=resp.raw), encoding="utf-8", errors="replace"
+            ):
                 if line.startswith("!series_matrix_table_begin"):
                     break
                 lines.append(line)
@@ -210,7 +216,10 @@ def fetch_gse53624(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -
 
     raw = _load_or_fetch(cache_file, _download_header, refresh)
     return parse_geo_series_matrix_header(raw.decode("utf-8")), _provenance(
-        "NCBI GEO GSE53624", GEO_MATRIX_URL, raw, access="open",
+        "NCBI GEO GSE53624",
+        GEO_MATRIX_URL,
+        raw,
+        access="open",
         note="Clinical characteristics block only (expression matrix not downloaded).",
     )
 
@@ -250,7 +259,9 @@ def parse_cbioportal_icgc_escc(patient_rows: list, sample_rows: list) -> pd.Data
     return finalize_cohort(rows)
 
 
-def fetch_icgc_escc(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -> Tuple[pd.DataFrame, Dict]:
+def fetch_icgc_escc(
+    cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False
+) -> Tuple[pd.DataFrame, Dict]:
     study = "escc_icgc"
     cache_file = Path(cache_dir) / "icgc_escc_cbioportal.json"
 
@@ -258,13 +269,18 @@ def fetch_icgc_escc(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) 
         out = {}
         for kind in ("PATIENT", "SAMPLE"):
             url = f"{CBIO_BASE}/studies/{study}/clinical-data"
-            out[kind] = _get(url, params={"clinicalDataType": kind, "projection": "DETAILED"}).json()
+            out[kind] = _get(
+                url, params={"clinicalDataType": kind, "projection": "DETAILED"}
+            ).json()
         return json.dumps(out).encode("utf-8")
 
     raw = _load_or_fetch(cache_file, _download, refresh)
     data = json.loads(raw)
     return parse_cbioportal_icgc_escc(data["PATIENT"], data["SAMPLE"]), _provenance(
-        "cBioPortal escc_icgc (ICGC, Nature 2014)", f"{CBIO_BASE}/studies/{study}", raw, access="open"
+        "cBioPortal escc_icgc (ICGC, Nature 2014)",
+        f"{CBIO_BASE}/studies/{study}",
+        raw,
+        access="open",
     )
 
 
@@ -275,7 +291,9 @@ SOURCES = {
 }
 
 
-def load_all_cohorts(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -> Tuple[pd.DataFrame, Dict]:
+def load_all_cohorts(
+    cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False
+) -> Tuple[pd.DataFrame, Dict]:
     frames, provenance = [], {}
     for name, fetch in SOURCES.items():
         df, prov = fetch(cache_dir=cache_dir, refresh=refresh)
