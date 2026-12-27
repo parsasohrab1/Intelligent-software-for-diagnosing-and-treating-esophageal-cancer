@@ -39,19 +39,19 @@ interface LayoutProps {
 }
 
 const menuItems = [
-  { text: 'Clinical Workflow', icon: <RouteIcon />, path: '/workflow' },
-  { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard' },
-  { text: 'Patients', icon: <PeopleIcon />, path: '/patients' },
-  { text: 'Patient Data', icon: <ScienceIcon />, path: '/patient-data' },
-  { text: 'ML Models', icon: <PsychologyIcon />, path: '/ml-models' },
-  { text: 'Clinical Decision Support', icon: <LocalHospitalIcon />, path: '/cds' },
-  { text: 'Surgical Guidance', icon: <HealingIcon />, path: '/surgical-guidance' },
-  { text: 'Treatment Response', icon: <ScienceOutlinedIcon />, path: '/treatment-response' },
-  { text: 'MRI Report', icon: <ImageIcon />, path: '/mri' },
-  { text: 'Patient Monitoring', icon: <MonitorIcon />, path: '/monitoring' },
-  { text: 'Training', icon: <SchoolIcon />, path: '/training' },
-  { text: 'Compliance', icon: <SecurityIcon />, path: '/compliance' },
-  { text: 'Settings', icon: <SettingsIcon />, path: '/settings' },
+  { text: 'گردش کار بالینی', icon: <RouteIcon />, path: '/workflow' },
+  { text: 'داشبورد', icon: <DashboardIcon />, path: '/dashboard' },
+  { text: 'بیماران', icon: <PeopleIcon />, path: '/patients' },
+  { text: 'داده‌های بیماران', icon: <ScienceIcon />, path: '/patient-data' },
+  { text: 'مدل‌های یادگیری ماشین', icon: <PsychologyIcon />, path: '/ml-models' },
+  { text: 'پشتیبانی تصمیم بالینی', icon: <LocalHospitalIcon />, path: '/cds' },
+  { text: 'راهنمای جراحی', icon: <HealingIcon />, path: '/surgical-guidance' },
+  { text: 'پاسخ به درمان', icon: <ScienceOutlinedIcon />, path: '/treatment-response' },
+  { text: 'گزارش MRI', icon: <ImageIcon />, path: '/mri' },
+  { text: 'پایش بیماران', icon: <MonitorIcon />, path: '/monitoring' },
+  { text: 'آموزش', icon: <SchoolIcon />, path: '/training' },
+  { text: 'انطباق با مقررات', icon: <SecurityIcon />, path: '/compliance' },
+  { text: 'تنظیمات', icon: <SettingsIcon />, path: '/settings' },
 ]
 
 export default function Layout({ children }: LayoutProps) {
@@ -103,7 +103,7 @@ export default function Layout({ children }: LayoutProps) {
         <Toolbar>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
+            aria-label="باز کردن منو"
             edge="start"
             onClick={handleDrawerToggle}
             sx={{ mr: 2, display: { sm: 'none' } }}
@@ -111,11 +111,11 @@ export default function Layout({ children }: LayoutProps) {
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
-            Esophageal Cancer Management Platform
+            سامانه مدیریت سرطان مری
           </Typography>
           <IconButton
             color="inherit"
-            aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={mode === 'dark' ? 'حالت روشن' : 'حالت تاریک'}
             onClick={toggleMode}
           >
             {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}

@@ -10,7 +10,7 @@ interface SHAPVisualizationProps {
 export default function SHAPVisualization({ explanation, prediction, riskCategory }: SHAPVisualizationProps) {
   if (!explanation) {
     return (
-      <Alert severity="info">Explanation not available</Alert>
+      <Alert severity="info">توضیحی موجود نیست</Alert>
     )
   }
 
@@ -69,7 +69,7 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
 
   if (featureData.length === 0) {
     return (
-      <Alert severity="info">No data available for display</Alert>
+      <Alert severity="info">داده‌ای برای نمایش موجود نیست</Alert>
     )
   }
 
@@ -81,17 +81,17 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
   return (
     <Box>
       <Typography variant="h6" gutterBottom>
-        Model Explainability Analysis (SHAP)
+        تحلیل توضیح‌پذیری مدل (SHAP)
       </Typography>
       
       {prediction !== undefined && (
         <Box sx={{ mb: 3 }}>
           <Typography variant="body1" gutterBottom>
-            <strong>Risk Prediction:</strong> {(prediction * 100).toFixed(1)}%
+            <strong>پیش‌بینی خطر:</strong> {(prediction * 100).toFixed(1)}%
           </Typography>
           {riskCategory && (
             <Typography variant="body2" color="textSecondary">
-              Category: {riskCategory}
+              رده: {riskCategory}
             </Typography>
           )}
         </Box>
@@ -100,10 +100,10 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="subtitle1" gutterBottom>
-            Feature Importance
+            اهمیت ویژگی‌ها
           </Typography>
           <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
-            This chart shows which features have the most impact on the prediction
+            این نمودار نشان می‌دهد کدام ویژگی‌ها بیشترین اثر را بر پیش‌بینی دارند
           </Typography>
           <ResponsiveContainer width="100%" height={400}>
             <BarChart data={featureData} layout="vertical">
@@ -128,10 +128,10 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
         <Card>
           <CardContent>
             <Typography variant="subtitle1" gutterBottom>
-              SHAP Values for This Patient
+              مقادیر SHAP برای این بیمار
             </Typography>
             <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
-              Positive values (red) increase risk and negative values (blue) decrease risk
+              مقدار مثبت (قرمز) خطر را افزایش و مقدار منفی (آبی) آن را کاهش می‌دهد
             </Typography>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={featureData.slice(0, 8)}>
@@ -157,8 +157,7 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
 
       <Box sx={{ mt: 2 }}>
         <Typography variant="body2" color="textSecondary">
-          <strong>Explanation:</strong> This analysis shows why the system made this prediction.
-          Features with higher values have more impact on the final result.
+          <strong>توضیح:</strong> این تحلیل نشان می‌دهد سامانه چرا این پیش‌بینی را کرده است. ویژگی‌های با مقدار بالاتر اثر بیشتری بر نتیجه دارند.
         </Typography>
       </Box>
     </Box>

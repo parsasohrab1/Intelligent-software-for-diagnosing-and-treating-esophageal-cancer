@@ -108,7 +108,7 @@ export default function PatientMonitoring() {
         setSelectedPatient(patientsData[0].patient_id)
       }
     } catch (err: any) {
-      setError('Failed to load patients')
+      setError('بارگذاری بیماران ناموفق بود')
       console.error('Error loading patients:', err)
     }
   }
@@ -156,14 +156,14 @@ export default function PatientMonitoring() {
           monitoringData.imaging_results.length > 0
         
         if (!hasAnyData) {
-          setError('No monitoring data available for this patient. The patient exists but has no clinical data, lab results, or imaging data. Please generate or import patient data with monitoring information.')
+          setError('داده پایشی برای این بیمار موجود نیست. پرونده بیمار وجود دارد ولی داده بالینی، آزمایش یا تصویربرداری ندارد. داده بیمار را همراه با اطلاعات پایش تولید یا وارد کنید.')
         }
       } else {
-        setError('No monitoring data available for this patient. Please ensure the patient has clinical data, lab results, or imaging data.')
+        setError('داده پایشی برای این بیمار موجود نیست. مطمئن شوید بیمار داده بالینی، آزمایش یا تصویربرداری دارد.')
       }
     } catch (err: any) {
       console.error('Error loading monitoring data:', err)
-      const errorMessage = err.response?.data?.detail || err.message || 'Failed to load monitoring data. Please check backend connection.'
+      const errorMessage = err.response?.data?.detail || err.message || 'بارگذاری داده پایش ناموفق بود. اتصال به سرور را بررسی کنید.'
       setError(errorMessage)
       setMonitoring(null)
     } finally {
@@ -203,7 +203,7 @@ export default function PatientMonitoring() {
         <Card>
           <CardContent>
             <Typography variant="h6" gutterBottom>{title}</Typography>
-            <Typography color="text.secondary">No data available</Typography>
+            <Typography color="text.secondary">داده‌ای موجود نیست</Typography>
           </CardContent>
         </Card>
       )
@@ -217,11 +217,11 @@ export default function PatientMonitoring() {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell><strong>Parameter</strong></TableCell>
-                  <TableCell><strong>Value</strong></TableCell>
-                  <TableCell><strong>Normal Range</strong></TableCell>
-                  <TableCell><strong>Status</strong></TableCell>
-                  <TableCell><strong>Last Updated</strong></TableCell>
+                  <TableCell><strong>شاخص</strong></TableCell>
+                  <TableCell><strong>مقدار</strong></TableCell>
+                  <TableCell><strong>بازه طبیعی</strong></TableCell>
+                  <TableCell><strong>وضعیت</strong></TableCell>
+                  <TableCell><strong>آخرین به‌روزرسانی</strong></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -252,7 +252,7 @@ export default function PatientMonitoring() {
                         </Typography>
                       ) : (
                         <Typography variant="body2" color="text.secondary">
-                          {param.normal_range.note || 'See reference'}
+                          {param.normal_range.note || 'مرجع را ببینید'}
                         </Typography>
                       )}
                     </TableCell>
@@ -296,21 +296,21 @@ export default function PatientMonitoring() {
       <Box mb={4}>
         <Typography variant="h4" gutterBottom>
           <MonitorIcon sx={{ mr: 1, verticalAlign: 'middle' }} />
-          Patient Monitoring Dashboard
+          داشبورد پایش بیماران
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Monitor vital signs, lab results, clinical parameters, and imaging data with normal ranges
+          پایش علائم حیاتی، نتایج آزمایش، شاخص‌های بالینی و داده‌های تصویربرداری همراه با بازه طبیعی
         </Typography>
       </Box>
 
       {/* Patient Selection */}
       <Box mb={3}>
         <FormControl fullWidth sx={{ maxWidth: 400 }}>
-          <InputLabel>Select Patient</InputLabel>
+          <InputLabel>انتخاب بیمار</InputLabel>
           <Select
             value={selectedPatient}
             onChange={(e) => setSelectedPatient(e.target.value)}
-            label="Select Patient"
+            label="انتخاب بیمار"
           >
             {patients.map((patient) => (
               <MenuItem key={patient.patient_id} value={patient.patient_id}>
@@ -333,8 +333,7 @@ export default function PatientMonitoring() {
           {monitoring.is_sample_data && (
             <Alert severity="info" sx={{ mb: 3 }}>
               <Typography variant="body2">
-                <strong>Note:</strong> This is sample/demo data. The patient has no actual monitoring data in the database. 
-                To view real data, please generate or import patient data with clinical information, lab results, and imaging data.
+                <strong>توجه:</strong> این داده نمونه و نمایشی است. برای این بیمار داده پایش واقعی در پایگاه داده نیست. برای دیدن داده واقعی، اطلاعات بالینی، آزمایش و تصویربرداری را تولید یا وارد کنید.
               </Typography>
             </Alert>
           )}
@@ -346,17 +345,17 @@ export default function PatientMonitoring() {
                 <Grid container spacing={2} alignItems="center">
                   <Grid item xs={12} md={6}>
                     <Typography variant="h6" gutterBottom>
-                      Patient: {monitoring.patient_name || monitoring.patient_id}
+                      بیمار: {monitoring.patient_name || monitoring.patient_id}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      Age: {monitoring.age || 'N/A'} | Gender: {monitoring.gender || 'N/A'} | 
+                      سن: {monitoring.age || 'N/A'} | Gender: {monitoring.gender || 'N/A'} | 
                       Cancer Status: {monitoring.has_cancer ? 'Yes' : 'No'}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <Box display="flex" justifyContent="flex-end" alignItems="center" gap={2}>
                       <Typography variant="body1">
-                        Overall Status:
+                        وضعیت کلی:
                       </Typography>
                       <Chip
                         icon={getStatusIcon(monitoring.overall_status)}
@@ -375,7 +374,7 @@ export default function PatientMonitoring() {
           {monitoring.alerts.length > 0 && (
             <Box mb={3}>
               <Alert severity={monitoring.overall_status === 'critical' ? 'error' : 'warning'}>
-                <Typography variant="h6" gutterBottom>Alerts</Typography>
+                <Typography variant="h6" gutterBottom>هشدارها</Typography>
                 <ul style={{ margin: 0, paddingLeft: 20 }}>
                   {monitoring.alerts.map((alert, index) => (
                     <li key={index}>{alert}</li>
@@ -388,19 +387,19 @@ export default function PatientMonitoring() {
           {/* Tabs for different parameter categories */}
           <Box mb={3}>
             <Tabs value={tabValue} onChange={(e, newValue) => setTabValue(newValue)}>
-              <Tab label="Vital Signs" />
-              <Tab label="Lab Results" />
-              <Tab label="Clinical Parameters" />
-              <Tab label="Imaging Results" />
+              <Tab label="علائم حیاتی" />
+              <Tab label="نتایج آزمایش" />
+              <Tab label="شاخص‌های بالینی" />
+              <Tab label="نتایج تصویربرداری" />
             </Tabs>
           </Box>
 
           {/* Tab Content */}
           <Box>
-            {tabValue === 0 && renderParameterTable(monitoring.vital_signs, 'Vital Signs')}
-            {tabValue === 1 && renderParameterTable(monitoring.lab_results, 'Laboratory Results')}
-            {tabValue === 2 && renderParameterTable(monitoring.clinical_parameters, 'Clinical Parameters')}
-            {tabValue === 3 && renderParameterTable(monitoring.imaging_results, 'Imaging Results')}
+            {tabValue === 0 && renderParameterTable(monitoring.vital_signs, 'علائم حیاتی')}
+            {tabValue === 1 && renderParameterTable(monitoring.lab_results, 'نتایج آزمایشگاهی')}
+            {tabValue === 2 && renderParameterTable(monitoring.clinical_parameters, 'شاخص‌های بالینی')}
+            {tabValue === 3 && renderParameterTable(monitoring.imaging_results, 'نتایج تصویربرداری')}
           </Box>
         </>
       )}
@@ -409,24 +408,24 @@ export default function PatientMonitoring() {
         <Paper sx={{ p: 4, textAlign: 'center' }}>
           <MonitorIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
           <Typography variant="h6" color="text.secondary" gutterBottom>
-            No Monitoring Data Available
+            داده پایشی موجود نیست
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 3 }}>
             {selectedPatient 
-              ? 'This patient has no monitoring data. To view monitoring data, please ensure the patient has:'
-              : 'Select a patient to view monitoring data'}
+              ? 'این بیمار داده پایشی ندارد. برای مشاهده، مطمئن شوید بیمار این موارد را دارد:'
+              : 'برای دیدن داده پایش، یک بیمار انتخاب کنید'}
           </Typography>
           {selectedPatient && (
             <Box sx={{ textAlign: 'left', maxWidth: 600, mx: 'auto' }}>
               <Typography variant="body2" color="text.secondary" component="div">
                 <ul style={{ margin: 0, paddingLeft: 20 }}>
-                  <li>Clinical data (vital signs, blood pressure, heart rate, etc.)</li>
-                  <li>Lab results (blood tests, cholesterol, LDL, HDL, etc.)</li>
-                  <li>Imaging data (MRI, CT scans, etc.)</li>
+                  <li>داده بالینی (علائم حیاتی، فشار خون، ضربان قلب و غیره)</li>
+                  <li>نتایج آزمایش (آزمایش خون، کلسترول، LDL، HDL و غیره)</li>
+                  <li>داده تصویربرداری (MRI، سی‌تی‌اسکن و غیره)</li>
                 </ul>
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-                Go to the "Patient Data" page to generate or import patient data with monitoring information.
+                برای تولید یا وارد کردن داده بیمار همراه با اطلاعات پایش، به صفحه «داده‌های بیماران» بروید.
               </Typography>
             </Box>
           )}

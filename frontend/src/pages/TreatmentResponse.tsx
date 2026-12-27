@@ -79,7 +79,7 @@ export default function TreatmentResponse() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        (err instanceof Error ? err.message : 'Prediction failed')
+        (err instanceof Error ? err.message : 'پیش‌بینی ناموفق بود')
       setError(msg)
     } finally {
       setLoading(false)
@@ -98,9 +98,9 @@ export default function TreatmentResponse() {
       <Box display="flex" alignItems="center" mb={3}>
         <ScienceIcon sx={{ mr: 1, fontSize: 32, color: 'primary.main' }} />
         <Box>
-          <Typography variant="h4">Treatment Response Prediction</Typography>
+          <Typography variant="h4">پیش‌بینی پاسخ به درمان</Typography>
           <Typography variant="body2" color="text.secondary">
-            Predict neoadjuvant chemotherapy or radiotherapy response using biomarkers and radiomics
+            پیش‌بینی پاسخ به شیمی‌درمانی یا پرتودرمانی پیش از جراحی با نشانگرهای زیستی و رادیومیکس
           </Typography>
         </Box>
       </Box>
@@ -116,17 +116,17 @@ export default function TreatmentResponse() {
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Parameters
+                پارامترها
               </Typography>
               {loadingPatients ? (
                 <CircularProgress size={24} />
               ) : (
                 <>
                   <FormControl fullWidth sx={{ mb: 2 }}>
-                    <InputLabel>Patient</InputLabel>
+                    <InputLabel>بیمار</InputLabel>
                     <Select
                       value={patientId}
-                      label="Patient"
+                      label="بیمار"
                       onChange={(e) => setPatientId(e.target.value)}
                     >
                       {patients.map((p) => (
@@ -138,14 +138,14 @@ export default function TreatmentResponse() {
                     </Select>
                   </FormControl>
                   <FormControl fullWidth sx={{ mb: 2 }}>
-                    <InputLabel>Treatment Type</InputLabel>
+                    <InputLabel>نوع درمان</InputLabel>
                     <Select
                       value={treatmentType}
-                      label="Treatment Type"
+                      label="نوع درمان"
                       onChange={(e) => setTreatmentType(e.target.value)}
                     >
-                      <MenuItem value="Chemotherapy">Chemotherapy</MenuItem>
-                      <MenuItem value="Radiotherapy">Radiotherapy</MenuItem>
+                      <MenuItem value="Chemotherapy">شیمی‌درمانی</MenuItem>
+                      <MenuItem value="Radiotherapy">پرتودرمانی</MenuItem>
                     </Select>
                   </FormControl>
                   <Button
@@ -155,7 +155,7 @@ export default function TreatmentResponse() {
                     onClick={runPrediction}
                     disabled={loading || !patientId}
                   >
-                    Predict Response
+                    پیش‌بینی پاسخ
                   </Button>
                 </>
               )}
@@ -167,11 +167,11 @@ export default function TreatmentResponse() {
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Prediction Results
+                نتایج پیش‌بینی
               </Typography>
               {!result ? (
                 <Typography color="text.secondary">
-                  Select a patient and run prediction to see results
+                  برای دیدن نتایج، بیمار را انتخاب و پیش‌بینی را اجرا کنید
                 </Typography>
               ) : (
                 <Box>
@@ -182,7 +182,7 @@ export default function TreatmentResponse() {
                   </Box>
 
                   <Typography variant="subtitle2" gutterBottom>
-                    Response Probability
+                    احتمال پاسخ
                   </Typography>
                   <Box display="flex" alignItems="center" gap={2} mb={3}>
                     <LinearProgress
@@ -201,7 +201,7 @@ export default function TreatmentResponse() {
                   <Grid container spacing={2}>
                     <Grid item xs={12} md={6}>
                       <Typography variant="subtitle2" gutterBottom>
-                        Biomarker Contributions
+                        سهم نشانگرهای زیستی
                       </Typography>
                       {Object.entries(result.biomarkers_contribution || {}).map(([k, v]) => (
                         <Box key={k} mb={1}>
@@ -218,7 +218,7 @@ export default function TreatmentResponse() {
                     </Grid>
                     <Grid item xs={12} md={6}>
                       <Typography variant="subtitle2" gutterBottom>
-                        Radiomics Contributions
+                        سهم ویژگی‌های رادیومیکس
                       </Typography>
                       {Object.entries(result.radiomics_contribution || {}).map(([k, v]) => (
                         <Box key={k} mb={1}>
@@ -240,7 +240,7 @@ export default function TreatmentResponse() {
                     <>
                       <Divider sx={{ my: 2 }} />
                       <Typography variant="subtitle2" gutterBottom>
-                        Key Factors
+                        عوامل کلیدی
                       </Typography>
                       <List dense>
                         {result.key_factors.map((f, i) => (

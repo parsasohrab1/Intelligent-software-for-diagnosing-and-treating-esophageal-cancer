@@ -75,7 +75,7 @@ export function MultimodalFusionPanel() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'Multimodal prediction failed'
+        'پیش‌بینی چندوجهی ناموفق بود'
       setError(msg)
     } finally {
       setLoading(false)
@@ -86,7 +86,7 @@ export function MultimodalFusionPanel() {
     <Box>
       <Box display="flex" alignItems="center" mb={2}>
         <HubIcon sx={{ mr: 1, color: 'primary.main' }} />
-        <Typography variant="h6">Multi-Modal Fusion</Typography>
+        <Typography variant="h6">ادغام چندوجهی</Typography>
       </Box>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -98,8 +98,8 @@ export function MultimodalFusionPanel() {
           <Card>
             <CardContent>
               <FormControl fullWidth sx={{ mb: 2 }}>
-                <InputLabel>Patient</InputLabel>
-                <Select value={patientId} label="Patient" onChange={(e) => setPatientId(e.target.value)}>
+                <InputLabel>بیمار</InputLabel>
+                <Select value={patientId} label="بیمار" onChange={(e) => setPatientId(e.target.value)}>
                   {patients.map((p) => (
                     <MenuItem key={p.patient_id} value={p.patient_id}>
                       {p.patient_id}
@@ -109,19 +109,19 @@ export function MultimodalFusionPanel() {
               </FormControl>
               <FormControlLabel
                 control={<Switch checked={useEndoscopy} onChange={(e) => setUseEndoscopy(e.target.checked)} />}
-                label="Endoscopy"
+                label="آندوسکوپی"
               />
               <FormControlLabel
                 control={<Switch checked={useRadiomics} onChange={(e) => setUseRadiomics(e.target.checked)} />}
-                label="Radiomics"
+                label="رادیومیکس"
               />
               <FormControlLabel
                 control={<Switch checked={useLab} onChange={(e) => setUseLab(e.target.checked)} />}
-                label="Lab Results"
+                label="نتایج آزمایش"
               />
               <FormControlLabel
                 control={<Switch checked={useGenomic} onChange={(e) => setUseGenomic(e.target.checked)} />}
-                label="Genomic Data"
+                label="داده ژنومی"
               />
               <Button
                 fullWidth
@@ -131,7 +131,7 @@ export function MultimodalFusionPanel() {
                 onClick={predict}
                 disabled={loading || !patientId}
               >
-                Run Fusion Prediction
+                اجرای پیش‌بینی ادغامی
               </Button>
             </CardContent>
           </Card>
@@ -140,7 +140,7 @@ export function MultimodalFusionPanel() {
           <Card>
             <CardContent>
               {!result ? (
-                <Typography color="text.secondary">Run prediction to see fusion results</Typography>
+                <Typography color="text.secondary">برای دیدن نتایج ادغام، پیش‌بینی را اجرا کنید</Typography>
               ) : (
                 <Box>
                   <Box display="flex" gap={1} mb={2} flexWrap="wrap">
@@ -153,7 +153,7 @@ export function MultimodalFusionPanel() {
                   {result.attention_weights != null && typeof result.attention_weights === 'object' && (
                     <>
                       <Typography variant="subtitle2" gutterBottom>
-                        Attention Weights
+                        وزن‌های توجه
                       </Typography>
                       <List dense>
                         {Object.entries(result.attention_weights as Record<string, number>).map(([k, v]) => (
@@ -172,7 +172,7 @@ export function MultimodalFusionPanel() {
                   {result.modality_contributions != null && typeof result.modality_contributions === 'object' && (
                     <>
                       <Typography variant="subtitle2" gutterBottom sx={{ mt: 2 }}>
-                        Modality Contributions
+                        سهم هر نوع داده
                       </Typography>
                       <List dense>
                         {Object.entries(result.modality_contributions as Record<string, number>).map(([k, v]) => (
@@ -244,7 +244,7 @@ export function FewShotLearningPanel() {
     <Box>
       <Box display="flex" alignItems="center" mb={2}>
         <BiotechIcon sx={{ mr: 1, color: 'secondary.main' }} />
-        <Typography variant="h6">Few-Shot Learning — Rare Subtypes</Typography>
+        <Typography variant="h6">یادگیری با نمونه کم: زیرنوع‌های نادر</Typography>
       </Box>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -256,8 +256,8 @@ export function FewShotLearningPanel() {
           <Card>
             <CardContent>
               <FormControl fullWidth sx={{ mb: 2 }}>
-                <InputLabel>Rare Subtype</InputLabel>
-                <Select value={subtype} label="Rare Subtype" onChange={(e) => setSubtype(e.target.value)}>
+                <InputLabel>زیرنوع نادر</InputLabel>
+                <Select value={subtype} label="زیرنوع نادر" onChange={(e) => setSubtype(e.target.value)}>
                   {subtypes.map((s, i) => {
                     const name = String(s.name || s.subtype || s)
                     return (
@@ -267,19 +267,19 @@ export function FewShotLearningPanel() {
                     )
                   })}
                   {subtypes.length === 0 && (
-                    <MenuItem value="adenosquamous">Adenosquamous</MenuItem>
+                    <MenuItem value="adenosquamous">آدنواسکواموس</MenuItem>
                   )}
                 </Select>
               </FormControl>
               <FormControl fullWidth sx={{ mb: 2 }}>
-                <InputLabel>Method</InputLabel>
-                <Select value={method} label="Method" onChange={(e) => setMethod(e.target.value)}>
-                  <MenuItem value="prototypical">Prototypical Networks</MenuItem>
-                  <MenuItem value="transfer_learning">Transfer Learning</MenuItem>
+                <InputLabel>روش</InputLabel>
+                <Select value={method} label="روش" onChange={(e) => setMethod(e.target.value)}>
+                  <MenuItem value="prototypical">شبکه‌های نمونه‌محور</MenuItem>
+                  <MenuItem value="transfer_learning">یادگیری انتقالی</MenuItem>
                 </Select>
               </FormControl>
               <Button variant="contained" component="label" fullWidth disabled={loading}>
-                {loading ? <CircularProgress size={20} /> : 'Upload Query Images'}
+                {loading ? <CircularProgress size={20} /> : 'بارگذاری تصاویر مورد بررسی'}
                 <input type="file" hidden multiple accept="image/*" onChange={predictWithImages} />
               </Button>
             </CardContent>
@@ -290,7 +290,7 @@ export function FewShotLearningPanel() {
             <CardContent>
               {!result ? (
                 <Typography color="text.secondary">
-                  Upload query images to classify rare esophageal cancer subtypes
+                  برای طبقه‌بندی زیرنوع‌های نادر سرطان مری، تصویر بارگذاری کنید
                 </Typography>
               ) : (
                 <Box>
@@ -299,7 +299,7 @@ export function FewShotLearningPanel() {
                   <Chip label={`Confidence: ${(Number(result.confidence) * 100).toFixed(0)}%`} color="primary" />
                   {(result.predictions as number[])?.length > 0 && (
                     <Typography variant="body2" sx={{ mt: 2 }}>
-                      Predictions: {(result.predictions as number[]).join(', ')}
+                      پیش‌بینی‌ها: {(result.predictions as number[]).join(', ')}
                     </Typography>
                   )}
                 </Box>
@@ -333,7 +333,7 @@ export function AsyncJobsPanel() {
     <Box>
       <Box display="flex" alignItems="center" mb={2}>
         <WorkIcon sx={{ mr: 1, color: 'warning.main' }} />
-        <Typography variant="h6">Async Inference Jobs</Typography>
+        <Typography variant="h6">کارهای استنتاج ناهمگام</Typography>
       </Box>
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -345,11 +345,11 @@ export function AsyncJobsPanel() {
           <Card>
             <CardContent>
               <FormControl fullWidth sx={{ mb: 2 }}>
-                <InputLabel>Job Type</InputLabel>
-                <Select value={jobType} label="Job Type" onChange={(e) => setJobType(e.target.value)}>
-                  <MenuItem value="inference">ML Inference</MenuItem>
-                  <MenuItem value="mri_processing">MRI Processing</MenuItem>
-                  <MenuItem value="report">Report Generation</MenuItem>
+                <InputLabel>نوع کار</InputLabel>
+                <Select value={jobType} label="نوع کار" onChange={(e) => setJobType(e.target.value)}>
+                  <MenuItem value="inference">استنتاج مدل</MenuItem>
+                  <MenuItem value="mri_processing">پردازش MRI</MenuItem>
+                  <MenuItem value="report">تهیه گزارش</MenuItem>
                 </Select>
               </FormControl>
               <Button
@@ -359,11 +359,11 @@ export function AsyncJobsPanel() {
                 onClick={runJob}
                 disabled={polling}
               >
-                Submit Job
+                ارسال کار
               </Button>
               {job && (
                 <Box mt={2}>
-                  <Typography variant="caption">Current Job: {job.job_id}</Typography>
+                  <Typography variant="caption">کار جاری: {job.job_id}</Typography>
                   <LinearProgress sx={{ mt: 1 }} variant={polling ? 'indeterminate' : 'determinate'} value={job.status === 'done' ? 100 : 50} />
                   <Chip label={job.status} color={statusColor(job.status) as 'success' | 'error' | 'primary' | 'default'} size="small" sx={{ mt: 1 }} />
                 </Box>
@@ -375,18 +375,18 @@ export function AsyncJobsPanel() {
           <Card>
             <CardContent>
               <Typography variant="subtitle1" gutterBottom>
-                Job History
+                تاریخچه کارها
               </Typography>
               {jobHistory.length === 0 ? (
-                <Typography color="text.secondary">No jobs submitted yet</Typography>
+                <Typography color="text.secondary">هنوز کاری ارسال نشده است</Typography>
               ) : (
                 <Table size="small">
                   <TableHead>
                     <TableRow>
-                      <TableCell>Job ID</TableCell>
-                      <TableCell>Type</TableCell>
-                      <TableCell>Status</TableCell>
-                      <TableCell>Result</TableCell>
+                      <TableCell>شناسه کار</TableCell>
+                      <TableCell>نوع</TableCell>
+                      <TableCell>وضعیت</TableCell>
+                      <TableCell>نتیجه</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>

@@ -118,18 +118,18 @@ export default function DataCollection() {
       }, 2000)
     } catch (error: any) {
       console.error('Error collecting data:', error)
-      let errorMessage = 'Failed to collect data. '
+      let errorMessage = 'گردآوری داده ناموفق بود.'
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
-        errorMessage += 'The operation timed out. Please check your connection and try again.'
+        errorMessage += 'زمان عملیات تمام شد. اتصال را بررسی و دوباره تلاش کنید.'
       } else if (error.response?.data?.detail) {
         errorMessage += error.response.data.detail
       } else if (error.message) {
         errorMessage += error.message
       } else {
-        errorMessage += 'Unknown error occurred.'
+        errorMessage += 'خطای ناشناخته رخ داد.'
       }
       setResult({
-        message: 'Collection failed',
+        message: 'گردآوری ناموفق بود',
         error: errorMessage,
         datasets_discovered: 0,
         datasets_processed: 0,
@@ -145,7 +145,7 @@ export default function DataCollection() {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Typography variant="h4">
-          Data Collection
+          گردآوری داده
         </Typography>
         <Button
           variant="outlined"
@@ -153,7 +153,7 @@ export default function DataCollection() {
           onClick={fetchAggregatedStats}
           disabled={loadingStats}
         >
-          Refresh Statistics
+          به‌روزرسانی آمار
         </Button>
       </Box>
 
@@ -170,13 +170,13 @@ export default function DataCollection() {
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <DatasetIcon sx={{ mr: 1, color: 'primary.main' }} />
-                  <Typography variant="h6">Total Datasets</Typography>
+                  <Typography variant="h6">کل مجموعه‌داده‌ها</Typography>
                 </Box>
                 <Typography variant="h4" color="primary">
                   {aggregatedStats.summary.total_datasets}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Metadata entries
+                  رکوردهای فراداده
                 </Typography>
               </CardContent>
             </Card>
@@ -187,13 +187,13 @@ export default function DataCollection() {
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <StorageIcon sx={{ mr: 1, color: 'secondary.main' }} />
-                  <Typography variant="h6">Total Files</Typography>
+                  <Typography variant="h6">کل فایل‌ها</Typography>
                 </Box>
                 <Typography variant="h4" color="secondary">
                   {aggregatedStats.summary.total_files}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Collected files
+                  فایل‌های گردآوری‌شده
                 </Typography>
               </CardContent>
             </Card>
@@ -204,7 +204,7 @@ export default function DataCollection() {
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <StorageIcon sx={{ mr: 1, color: 'success.main' }} />
-                  <Typography variant="h6">Total Size</Typography>
+                  <Typography variant="h6">حجم کل</Typography>
                 </Box>
                 <Typography variant="h4" color="success.main">
                   {aggregatedStats.summary.total_size_gb.toFixed(2)} GB
@@ -221,7 +221,7 @@ export default function DataCollection() {
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <AssessmentIcon sx={{ mr: 1, color: 'warning.main' }} />
-                  <Typography variant="h6">Avg Quality</Typography>
+                  <Typography variant="h6">میانگین کیفیت</Typography>
                 </Box>
                 <Typography variant="h4" color="warning.main">
                   {aggregatedStats.quality_metrics.average_quality_score 
@@ -240,16 +240,16 @@ export default function DataCollection() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Statistics by Source
+                  آمار به تفکیک منبع
                 </Typography>
                 <TableContainer>
                   <Table size="small">
                     <TableHead>
                       <TableRow>
-                        <TableCell>Source</TableCell>
-                        <TableCell align="right">Files</TableCell>
-                        <TableCell align="right">Size (MB)</TableCell>
-                        <TableCell align="right">Metadata</TableCell>
+                        <TableCell>منبع</TableCell>
+                        <TableCell align="right">فایل‌ها</TableCell>
+                        <TableCell align="right">حجم (مگابایت)</TableCell>
+                        <TableCell align="right">فراداده</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -271,7 +271,7 @@ export default function DataCollection() {
                         <TableRow>
                           <TableCell colSpan={4} align="center">
                             <Typography variant="body2" color="text.secondary">
-                              No data collected yet
+                              هنوز داده‌ای گردآوری نشده است
                             </Typography>
                           </TableCell>
                         </TableRow>
@@ -288,12 +288,12 @@ export default function DataCollection() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  File & Data Types
+                  نوع فایل‌ها و داده‌ها
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid item xs={6}>
                     <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                      File Types
+                      نوع فایل
                     </Typography>
                     {Object.entries(aggregatedStats.by_data_type.file_types).map(([type, count]) => (
                       <Box key={type} sx={{ mb: 1 }}>
@@ -311,7 +311,7 @@ export default function DataCollection() {
                   </Grid>
                   <Grid item xs={6}>
                     <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                      Data Types
+                      نوع داده
                     </Typography>
                     {Object.entries(aggregatedStats.by_data_type.metadata_types).map(([type, count]) => (
                       <Box key={type} sx={{ mb: 1 }}>
@@ -324,7 +324,7 @@ export default function DataCollection() {
                     ))}
                     {Object.keys(aggregatedStats.by_data_type.metadata_types).length === 0 && (
                       <Typography variant="body2" color="text.secondary">
-                        No metadata types
+                        نوعی در فراداده ثبت نشده است
                       </Typography>
                     )}
                   </Grid>
@@ -338,7 +338,7 @@ export default function DataCollection() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Additional Indicators
+                  شاخص‌های تکمیلی
                 </Typography>
                 <Grid container spacing={3}>
                   <Grid item xs={12} sm={6} md={3}>
@@ -347,7 +347,7 @@ export default function DataCollection() {
                         {aggregatedStats.summary.average_file_size_mb.toFixed(2)}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        Avg File Size (MB)
+                        میانگین حجم فایل (مگابایت)
                       </Typography>
                     </Paper>
                   </Grid>
@@ -357,7 +357,7 @@ export default function DataCollection() {
                         {aggregatedStats.collection_activity.sources_active}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        Active Sources
+                        منابع فعال
                       </Typography>
                     </Paper>
                   </Grid>
@@ -367,14 +367,14 @@ export default function DataCollection() {
                         {aggregatedStats.collection_activity.files_collected}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        Files Collected
+                        فایل‌های دریافت‌شده
                       </Typography>
                     </Paper>
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Paper sx={{ p: 2, textAlign: 'center' }}>
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        Last Update
+                        آخرین به‌روزرسانی
                       </Typography>
                       <Typography variant="body1">
                         {aggregatedStats.summary.latest_collection_date
@@ -394,11 +394,11 @@ export default function DataCollection() {
       <Card sx={{ mt: 3 }}>
         <CardContent>
           <Typography variant="h6" gutterBottom>
-            Collect New Data
+            گردآوری داده جدید
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <FormControl fullWidth>
-              <InputLabel>Data Source</InputLabel>
+              <InputLabel>منبع داده</InputLabel>
               <Select value={source} onChange={(e) => setSource(e.target.value)}>
                 <MenuItem value="tcga">TCGA</MenuItem>
                 <MenuItem value="geo">GEO</MenuItem>
@@ -406,10 +406,10 @@ export default function DataCollection() {
               </Select>
             </FormControl>
             <TextField
-              label="Search Query"
+              label="عبارت جستجو"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g., esophageal cancer"
+              placeholder="مثلاً esophageal cancer"
               fullWidth
             />
             <Button
@@ -419,7 +419,7 @@ export default function DataCollection() {
               disabled={loading}
               size="large"
             >
-              Collect Data
+              گردآوری داده
             </Button>
 
             {loading && (
@@ -430,17 +430,17 @@ export default function DataCollection() {
 
             {result && (
               <Alert severity={result.error ? "error" : "success"}>
-                <Typography variant="h6">{result.message || (result.error ? 'Collection Failed' : 'Collection Successful')}</Typography>
+                <Typography variant="h6">{result.message || (result.error ? 'گردآوری ناموفق بود' : 'گردآوری موفق بود')}</Typography>
                 {result.error ? (
                   <Typography>{result.error}</Typography>
                 ) : (
                   <>
-                    <Typography>Discovered: {result.datasets_discovered || 0}</Typography>
-                    <Typography>Processed: {result.datasets_processed || 0}</Typography>
-                    <Typography>Failed: {result.datasets_failed || 0}</Typography>
+                    <Typography>یافت‌شده: {result.datasets_discovered || 0}</Typography>
+                    <Typography>پردازش‌شده: {result.datasets_processed || 0}</Typography>
+                    <Typography>ناموفق: {result.datasets_failed || 0}</Typography>
                     {result.output_files && result.output_files.length > 0 && (
                       <Typography variant="body2" sx={{ mt: 1 }}>
-                        Output files: {result.output_files.length}
+                        فایل‌های خروجی: {result.output_files.length}
                       </Typography>
                     )}
                   </>

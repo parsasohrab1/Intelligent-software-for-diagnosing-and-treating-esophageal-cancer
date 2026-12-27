@@ -3,6 +3,7 @@ import { PaletteMode } from '@mui/material'
 
 const sharedTypography = {
   fontFamily: [
+    'Vazirmatn',
     '-apple-system',
     'BlinkMacSystemFont',
     '"Segoe UI"',
@@ -52,6 +53,7 @@ export function getTheme(mode: PaletteMode): Theme {
   const isDark = mode === 'dark'
 
   return createTheme({
+    direction: 'rtl',
     palette: {
       mode,
       primary: {

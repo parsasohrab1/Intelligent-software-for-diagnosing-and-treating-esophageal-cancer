@@ -104,7 +104,7 @@ export default function MLModels() {
       setModels(modelsArray)
     } catch (error: any) {
       console.error('Error fetching models:', error)
-      setError(error.response?.data?.detail || error.message || 'Failed to load ML models')
+      setError(error.response?.data?.detail || error.message || 'بارگذاری مدل‌ها ناموفق بود')
       setModels([])
     } finally {
       setLoading(false)
@@ -172,10 +172,10 @@ export default function MLModels() {
     <Box p={3}>
         <Paper sx={{ mb: 3 }}>
           <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)} variant="scrollable" scrollButtons="auto">
-            <Tab label="Standard Models" />
-            <Tab label="Multimodal Fusion" />
-            <Tab label="Few-Shot Learning" />
-            <Tab label="Async Jobs" />
+            <Tab label="مدل‌های استاندارد" />
+            <Tab label="ادغام چندوجهی" />
+            <Tab label="یادگیری با نمونه کم" />
+            <Tab label="کارهای ناهمگام" />
           </Tabs>
         </Paper>
 
@@ -192,14 +192,14 @@ export default function MLModels() {
                 <Box display="flex" alignItems="center" mb={1}>
                   <ApiIcon sx={{ mr: 1 }} />
                   <Typography variant="subtitle2" fontWeight="bold">
-                    API Endpoint
+                    نشانی API
                   </Typography>
                 </Box>
                 <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.75rem', wordBreak: 'break-all', mb: 1 }}>
                   {apiEndpoint}
                 </Typography>
                 <Chip 
-                  label="Active" 
+                  label="فعال" 
                   size="small" 
                   sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white' }}
                   icon={<CheckCircleIcon sx={{ color: 'white !important' }} />}
@@ -214,14 +214,14 @@ export default function MLModels() {
                 <Box display="flex" alignItems="center" mb={1}>
                   <MemoryIcon sx={{ mr: 1 }} />
                   <Typography variant="subtitle2" fontWeight="bold">
-                    Neural Network
+                    شبکه عصبی
                   </Typography>
                 </Box>
                 <Typography variant="h4" fontWeight="bold" sx={{ mb: 0.5 }}>
                   {modelStats.neuralNetwork}
                 </Typography>
                 <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                  Model{modelStats.neuralNetwork !== 1 ? 's' : ''} Available
+                  مدل{modelStats.neuralNetwork !== 1 ? 's' : ''} Available
                 </Typography>
               </CardContent>
             </Card>
@@ -233,7 +233,7 @@ export default function MLModels() {
                 <Box display="flex" alignItems="center" mb={1}>
                   <SettingsIcon sx={{ mr: 1 }} />
                   <Typography variant="subtitle2" fontWeight="bold">
-                    Data Preprocessing
+                    پیش‌پردازش داده
                   </Typography>
                 </Box>
                 <Box display="flex" alignItems="center" mt={1} mb={1}>
@@ -241,20 +241,20 @@ export default function MLModels() {
                     <>
                       <CheckCircleIcon sx={{ mr: 0.5, fontSize: '1.2rem' }} />
                       <Typography variant="body1" fontWeight="bold">
-                        Enabled
+                        فعال
                       </Typography>
                     </>
                   ) : (
                     <>
                       <CancelIcon sx={{ mr: 0.5, fontSize: '1.2rem' }} />
                       <Typography variant="body1" fontWeight="bold">
-                        Disabled
+                        غیرفعال
                       </Typography>
                     </>
                   )}
                 </Box>
                 <Typography variant="body2" sx={{ opacity: 0.9, fontSize: '0.75rem' }}>
-                  Feature Scaling & Engineering
+                  مقیاس‌بندی و مهندسی ویژگی‌ها
                 </Typography>
               </CardContent>
             </Card>
@@ -273,7 +273,7 @@ export default function MLModels() {
                   {modelStats.lightGBM}
                 </Typography>
                 <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                  Model{modelStats.lightGBM !== 1 ? 's' : ''} Available
+                  مدل{modelStats.lightGBM !== 1 ? 's' : ''} Available
                 </Typography>
               </CardContent>
             </Card>
@@ -285,14 +285,14 @@ export default function MLModels() {
                 <Box display="flex" alignItems="center" mb={1}>
                   <PsychologyIcon sx={{ mr: 1 }} />
                   <Typography variant="subtitle2" fontWeight="bold">
-                    Logistic Regression
+                    رگرسیون لجستیک
                   </Typography>
                 </Box>
                 <Typography variant="h4" fontWeight="bold" sx={{ mb: 0.5 }}>
                   {modelStats.logisticRegression}
                 </Typography>
                 <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                  Model{modelStats.logisticRegression !== 1 ? 's' : ''} Available
+                  مدل{modelStats.logisticRegression !== 1 ? 's' : ''} Available
                 </Typography>
               </CardContent>
             </Card>
@@ -302,11 +302,11 @@ export default function MLModels() {
         <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Box>
           <Typography variant="h4">
-            Machine Learning Models
+            مدل‌های یادگیری ماشین
           </Typography>
           {!loading && models.length > 0 && (
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-              Showing {models.length} model{models.length !== 1 ? 's' : ''} with full details
+              نمایش {models.length} model{models.length !== 1 ? 's' : ''} with full details
             </Typography>
           )}
         </Box>
@@ -318,7 +318,7 @@ export default function MLModels() {
             disabled={loading}
             sx={{ mr: 2 }}
           >
-            Refresh
+            به‌روزرسانی
           </Button>
           <Button 
             variant="contained" 
@@ -330,10 +330,10 @@ export default function MLModels() {
                     '2. Use optimized hyperparameters\n' +
                     '3. Handle class imbalance\n' +
                     '4. Apply early stopping for gradient boosting models\n\n' +
-                    'To train a model, use the API endpoint: POST /api/v1/ml-models/train')
+                    'برای آموزش مدل از این نشانی API استفاده کنید: POST /api/v1/ml-models/train')
             }}
           >
-            Train New Model (Optimized)
+            آموزش مدل جدید (بهینه)
           </Button>
         </Box>
       </Box>
@@ -360,17 +360,17 @@ export default function MLModels() {
             >
               <PsychologyIcon sx={{ fontSize: 80, color: 'text.secondary', mb: 2 }} />
               <Typography variant="h5" gutterBottom>
-                No ML Models Found
+                مدلی یافت نشد
               </Typography>
               <Typography variant="body1" color="text.secondary" align="center" sx={{ mb: 3, maxWidth: 500 }}>
-                No trained machine learning models are available. Train a new model to start making predictions.
+                مدل آموزش‌دیده‌ای موجود نیست. برای پیش‌بینی، یک مدل آموزش دهید.
               </Typography>
               <Button
                 variant="contained"
                 startIcon={<PlayArrowIcon />}
                 size="large"
               >
-                Train Your First Model
+                آموزش اولین مدل
               </Button>
             </Box>
           </CardContent>
@@ -381,17 +381,17 @@ export default function MLModels() {
             <TableHead>
               <TableRow>
                 <TableCell padding="checkbox" />
-                <TableCell><strong>Model ID</strong></TableCell>
-                <TableCell><strong>Model Name</strong></TableCell>
-                <TableCell><strong>Model Type</strong></TableCell>
-                <TableCell align="right"><strong>Accuracy</strong></TableCell>
-                <TableCell align="right"><strong>Precision</strong></TableCell>
-                <TableCell align="right"><strong>Recall</strong></TableCell>
-                <TableCell align="right"><strong>F1 Score</strong></TableCell>
+                <TableCell><strong>شناسه مدل</strong></TableCell>
+                <TableCell><strong>نام مدل</strong></TableCell>
+                <TableCell><strong>نوع مدل</strong></TableCell>
+                <TableCell align="right"><strong>صحت</strong></TableCell>
+                <TableCell align="right"><strong>دقت</strong></TableCell>
+                <TableCell align="right"><strong>بازیابی</strong></TableCell>
+                <TableCell align="right"><strong>امتیاز F1</strong></TableCell>
                 <TableCell align="right"><strong>ROC AUC</strong></TableCell>
-                <TableCell><strong>Status</strong></TableCell>
-                <TableCell><strong>Created</strong></TableCell>
-                <TableCell><strong>Actions</strong></TableCell>
+                <TableCell><strong>وضعیت</strong></TableCell>
+                <TableCell><strong>تاریخ ایجاد</strong></TableCell>
+                <TableCell><strong>عملیات</strong></TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -417,7 +417,7 @@ export default function MLModels() {
                         </Typography>
                       </TableCell>
                       <TableCell>
-                        <strong>{model.model_name || modelId || 'Unnamed Model'}</strong>
+                        <strong>{model.model_name || modelId || 'مدل بی‌نام'}</strong>
                       </TableCell>
                       <TableCell>
                         <Chip
@@ -476,7 +476,7 @@ export default function MLModels() {
                           : 'N/A'}
                       </TableCell>
                       <TableCell>
-                        <Tooltip title="View full details">
+                        <Tooltip title="مشاهده جزئیات کامل">
                           <IconButton
                             size="small"
                             onClick={() => handleViewDetails(model)}
@@ -491,13 +491,13 @@ export default function MLModels() {
                         <Collapse in={isExpanded} timeout="auto" unmountOnExit>
                           <Box sx={{ margin: 2 }}>
                             <Typography variant="h6" gutterBottom>
-                              Additional Information
+                              اطلاعات تکمیلی
                             </Typography>
                             <Grid container spacing={2}>
                               {model.feature_names && model.feature_names.length > 0 && (
                                 <Grid item xs={12} md={6}>
                                   <Typography variant="subtitle2" gutterBottom>
-                                    Features ({model.feature_names.length}):
+                                    ویژگی‌ها ({model.feature_names.length}):
                                   </Typography>
                                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 1 }}>
                                     {model.feature_names.slice(0, 10).map((feature, idx) => (
@@ -518,7 +518,7 @@ export default function MLModels() {
                               {model.model_path && (
                                 <Grid item xs={12} md={6}>
                                   <Typography variant="subtitle2" gutterBottom>
-                                    Model Path:
+                                    مسیر مدل:
                                   </Typography>
                                   <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>
                                     {model.model_path}
@@ -548,7 +548,7 @@ export default function MLModels() {
         <DialogTitle>
           <Box display="flex" alignItems="center">
             <PsychologyIcon sx={{ mr: 1 }} />
-            Model Details: {selectedModel?.model_name || selectedModel?.model_id || 'Unknown'}
+            جزئیات مدل: {selectedModel?.model_name || selectedModel?.model_id || 'Unknown'}
           </Box>
         </DialogTitle>
         <DialogContent>
@@ -558,13 +558,13 @@ export default function MLModels() {
                 {/* Basic Information */}
                 <Grid item xs={12}>
                   <Typography variant="h6" gutterBottom>
-                    Basic Information
+                    اطلاعات پایه
                   </Typography>
                   <Divider sx={{ mb: 2 }} />
                   <Grid container spacing={2}>
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Model ID
+                        شناسه مدل
                       </Typography>
                       <Typography variant="body1" sx={{ fontFamily: 'monospace', mb: 1 }}>
                         {selectedModel.model_id || selectedModel._id || 'N/A'}
@@ -572,7 +572,7 @@ export default function MLModels() {
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Model Type
+                        نوع مدل
                       </Typography>
                       <Chip
                         label={selectedModel.model_type || 'Unknown'}
@@ -581,7 +581,7 @@ export default function MLModels() {
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Status
+                        وضعیت
                       </Typography>
                       <Chip
                         label={selectedModel.status || 'unknown'}
@@ -591,7 +591,7 @@ export default function MLModels() {
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Created At
+                        زمان ایجاد
                       </Typography>
                       <Typography variant="body1" sx={{ mt: 0.5 }}>
                         {selectedModel.created_at
@@ -602,7 +602,7 @@ export default function MLModels() {
                     {selectedModel.model_path && (
                       <Grid item xs={12}>
                         <Typography variant="body2" color="text.secondary">
-                          Model Path
+                          مسیر مدل
                         </Typography>
                         <Typography variant="body2" sx={{ fontFamily: 'monospace', mt: 0.5 }}>
                           {selectedModel.model_path}
@@ -616,7 +616,7 @@ export default function MLModels() {
                 {selectedModel.metrics && (
                   <Grid item xs={12}>
                     <Typography variant="h6" gutterBottom>
-                      Performance Metrics
+                      شاخص‌های عملکرد
                     </Typography>
                     <Divider sx={{ mb: 2 }} />
                     <Grid container spacing={2}>
@@ -625,7 +625,7 @@ export default function MLModels() {
                           <Card variant="outlined">
                             <CardContent>
                               <Typography variant="body2" color="text.secondary" gutterBottom>
-                                Accuracy
+                                صحت
                               </Typography>
                               <Typography variant="h5" fontWeight="bold">
                                 {(selectedModel.metrics.accuracy * 100).toFixed(2)}%
@@ -645,7 +645,7 @@ export default function MLModels() {
                           <Card variant="outlined">
                             <CardContent>
                               <Typography variant="body2" color="text.secondary" gutterBottom>
-                                Precision
+                                دقت
                               </Typography>
                               <Typography variant="h5" fontWeight="bold">
                                 {(selectedModel.metrics.precision * 100).toFixed(2)}%
@@ -665,7 +665,7 @@ export default function MLModels() {
                           <Card variant="outlined">
                             <CardContent>
                               <Typography variant="body2" color="text.secondary" gutterBottom>
-                                Recall
+                                بازیابی
                               </Typography>
                               <Typography variant="h5" fontWeight="bold">
                                 {(selectedModel.metrics.recall * 100).toFixed(2)}%
@@ -685,7 +685,7 @@ export default function MLModels() {
                           <Card variant="outlined">
                             <CardContent>
                               <Typography variant="body2" color="text.secondary" gutterBottom>
-                                F1 Score
+                                امتیاز F1
                               </Typography>
                               <Typography variant="h5" fontWeight="bold">
                                 {(selectedModel.metrics.f1_score * 100).toFixed(2)}%
@@ -728,7 +728,7 @@ export default function MLModels() {
                 {selectedModel.feature_names && selectedModel.feature_names.length > 0 && (
                   <Grid item xs={12}>
                     <Typography variant="h6" gutterBottom>
-                      Features ({selectedModel.feature_names.length})
+                      ویژگی‌ها ({selectedModel.feature_names.length})
                     </Typography>
                     <Divider sx={{ mb: 2 }} />
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -743,7 +743,7 @@ export default function MLModels() {
                 {selectedModel.training_config && Object.keys(selectedModel.training_config).length > 0 && (
                   <Grid item xs={12}>
                     <Typography variant="h6" gutterBottom>
-                      Training Configuration
+                      تنظیمات آموزش
                     </Typography>
                     <Divider sx={{ mb: 2 }} />
                     <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
@@ -758,7 +758,7 @@ export default function MLModels() {
                 {selectedModel.baseline_statistics && Object.keys(selectedModel.baseline_statistics).length > 0 && (
                   <Grid item xs={12}>
                     <Typography variant="h6" gutterBottom>
-                      Baseline Statistics
+                      آمار مبنا
                     </Typography>
                     <Divider sx={{ mb: 2 }} />
                     <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
@@ -773,7 +773,7 @@ export default function MLModels() {
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setDetailDialogOpen(false)}>Close</Button>
+          <Button onClick={() => setDetailDialogOpen(false)}>بستن</Button>
         </DialogActions>
       </Dialog>
         </>)}

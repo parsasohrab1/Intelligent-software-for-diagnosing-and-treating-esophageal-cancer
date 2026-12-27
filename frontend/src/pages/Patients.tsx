@@ -87,7 +87,7 @@ export default function Patients() {
       }, 3000)
     } catch (error: any) {
       console.error('Error generating data:', error)
-      alert('Error generating data. Please try again.')
+      alert('تولید داده ناموفق بود. دوباره تلاش کنید.')
     } finally {
       setGenerating(false)
     }
@@ -128,11 +128,11 @@ export default function Patients() {
     return (
       <Box p={3}>
         <Typography variant="h4" gutterBottom>
-          Patient List
+          فهرست بیماران
         </Typography>
         {generateSuccess && (
           <Alert severity="success" sx={{ mt: 2, mb: 2 }}>
-            Data generated successfully. Loading...
+            داده‌ها تولید شدند. در حال بارگذاری...
           </Alert>
         )}
         <Alert 
@@ -147,7 +147,7 @@ export default function Patients() {
                 disabled={generating}
                 startIcon={generating ? <CircularProgress size={16} /> : <PlayArrowIcon />}
               >
-                {generating ? 'Generating...' : 'Quick Generate (100 patients)'}
+                {generating ? 'در حال تولید...' : 'تولید سریع (۱۰۰ بیمار)'}
               </Button>
               <Button
                 color="inherit"
@@ -155,12 +155,12 @@ export default function Patients() {
                 onClick={() => navigate('/patient-data')}
                 startIcon={<AddIcon />}
               >
-                Generate with Settings
+                تولید با تنظیمات دلخواه
               </Button>
             </Stack>
           }
         >
-          No patients found. Please generate data first.
+          بیماری یافت نشد. ابتدا داده تولید کنید.
         </Alert>
       </Box>
     )
@@ -170,22 +170,22 @@ export default function Patients() {
     <Box p={3}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h4">
-          Patient List
+          فهرست بیماران
         </Typography>
         <Button
           variant="contained"
           startIcon={<AddIcon />}
           onClick={() => navigate('/patient-data')}
         >
-          Generate New Data
+          تولید داده جدید
         </Button>
       </Box>
 
       <Box display="flex" gap={2} mb={3}>
         <TextField
           fullWidth
-          label="Search patients"
-          placeholder="Search by ID, cancer type, subtype, ethnicity, gender, or data source..."
+          label="جستجوی بیماران"
+          placeholder="جستجو بر اساس شناسه، نوع سرطان، زیرنوع، قومیت، جنسیت یا منبع داده..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           InputProps={{
@@ -198,17 +198,17 @@ export default function Patients() {
         />
         <Box display="flex" gap={1} alignItems="center">
           <Chip
-            label={`Total: ${filteredPatients.length}`}
+            label={`کل: ${filteredPatients.length.toLocaleString('fa-IR')}`}
             color="primary"
             variant="outlined"
           />
           <Chip
-            label={`Real: ${filteredPatients.filter(p => !p.patient_id.startsWith('CAN') && !p.patient_id.startsWith('NOR')).length}`}
+            label={`واقعی: ${filteredPatients.filter(p => !p.patient_id.startsWith('CAN') && !p.patient_id.startsWith('NOR')).length}`}
             color="success"
             variant="outlined"
           />
           <Chip
-            label={`Synthetic: ${filteredPatients.filter(p => p.patient_id.startsWith('CAN') || p.patient_id.startsWith('NOR')).length}`}
+            label={`ساختگی: ${filteredPatients.filter(p => p.patient_id.startsWith('CAN') || p.patient_id.startsWith('NOR')).length}`}
             color="info"
             variant="outlined"
           />
@@ -219,15 +219,15 @@ export default function Patients() {
         <Table stickyHeader>
           <TableHead>
             <TableRow>
-              <TableCell><strong>Patient ID</strong></TableCell>
-              <TableCell><strong>Data Source</strong></TableCell>
-              <TableCell><strong>Age</strong></TableCell>
-              <TableCell><strong>Gender</strong></TableCell>
-              <TableCell><strong>Ethnicity</strong></TableCell>
-              <TableCell><strong>Cancer Status</strong></TableCell>
-              <TableCell><strong>Cancer Type</strong></TableCell>
-              <TableCell><strong>Cancer Subtype</strong></TableCell>
-              <TableCell><strong>Created Date</strong></TableCell>
+              <TableCell><strong>شناسه بیمار</strong></TableCell>
+              <TableCell><strong>منبع داده</strong></TableCell>
+              <TableCell><strong>سن</strong></TableCell>
+              <TableCell><strong>جنسیت</strong></TableCell>
+              <TableCell><strong>قومیت</strong></TableCell>
+              <TableCell><strong>وضعیت سرطان</strong></TableCell>
+              <TableCell><strong>نوع سرطان</strong></TableCell>
+              <TableCell><strong>زیرنوع سرطان</strong></TableCell>
+              <TableCell><strong>تاریخ ثبت</strong></TableCell>
             </TableRow>
           </TableHead>
           <TableBody sx={{ position: 'relative' }}>
@@ -235,7 +235,7 @@ export default function Patients() {
               <TableRow>
                 <TableCell colSpan={9} align="center">
                   <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>
-                    No patients found
+                    بیماری یافت نشد
                   </Typography>
                 </TableCell>
               </TableRow>
@@ -245,7 +245,7 @@ export default function Patients() {
                 {virtualRows.map((virtualRow) => {
                   const patient = filteredPatients[virtualRow.index]
                   const isSynthetic = patient.patient_id.startsWith('CAN') || patient.patient_id.startsWith('NOR')
-                  const dataSource = isSynthetic ? 'Synthetic' : 'Real'
+                  const dataSource = isSynthetic ? 'ساختگی' : 'واقعی'
                   return (
                     <TableRow
                       key={patient.patient_id}
@@ -270,11 +270,11 @@ export default function Patients() {
                       <TableCell>{patient.gender || '-'}</TableCell>
                       <TableCell>{patient.ethnicity || '-'}</TableCell>
                       <TableCell>
-                        <Chip label={patient.has_cancer ? 'Cancer' : 'Normal'} color={patient.has_cancer ? 'error' : 'success'} size="small" />
+                        <Chip label={patient.has_cancer ? 'سرطان' : 'سالم'} color={patient.has_cancer ? 'error' : 'success'} size="small" />
                       </TableCell>
                       <TableCell>{patient.cancer_type || '-'}</TableCell>
                       <TableCell>{patient.cancer_subtype || '-'}</TableCell>
-                      <TableCell>{patient.created_at ? new Date(patient.created_at).toLocaleDateString() : '-'}</TableCell>
+                      <TableCell>{patient.created_at ? new Date(patient.created_at).toLocaleDateString('fa-IR') : '-'}</TableCell>
                     </TableRow>
                   )
                 })}
@@ -282,7 +282,7 @@ export default function Patients() {
             ) : (
               filteredPatients.map((patient) => {
                 const isSynthetic = patient.patient_id.startsWith('CAN') || patient.patient_id.startsWith('NOR')
-                const dataSource = isSynthetic ? 'Synthetic' : 'Real'
+                const dataSource = isSynthetic ? 'ساختگی' : 'واقعی'
                 return (
                   <TableRow key={patient.patient_id} sx={{ '&:hover': { backgroundColor: 'action.hover' } }}>
                     <TableCell>
@@ -295,11 +295,11 @@ export default function Patients() {
                     <TableCell>{patient.gender || '-'}</TableCell>
                     <TableCell>{patient.ethnicity || '-'}</TableCell>
                     <TableCell>
-                      <Chip label={patient.has_cancer ? 'Cancer' : 'Normal'} color={patient.has_cancer ? 'error' : 'success'} size="small" />
+                      <Chip label={patient.has_cancer ? 'سرطان' : 'سالم'} color={patient.has_cancer ? 'error' : 'success'} size="small" />
                     </TableCell>
                     <TableCell>{patient.cancer_type || '-'}</TableCell>
                     <TableCell>{patient.cancer_subtype || '-'}</TableCell>
-                    <TableCell>{patient.created_at ? new Date(patient.created_at).toLocaleDateString() : '-'}</TableCell>
+                    <TableCell>{patient.created_at ? new Date(patient.created_at).toLocaleDateString('fa-IR') : '-'}</TableCell>
                   </TableRow>
                 )
               })

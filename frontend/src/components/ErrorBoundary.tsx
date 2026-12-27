@@ -56,10 +56,10 @@ class ErrorBoundary extends Component<Props, State> {
         <Box p={3}>
           <Alert severity="error" sx={{ mb: 2 }}>
             <Typography variant="h6" gutterBottom>
-              Something went wrong
+              مشکلی پیش آمد
             </Typography>
             <Typography variant="body2" sx={{ mb: 2 }}>
-              {this.state.error?.message || 'An unexpected error occurred'}
+              {this.state.error?.message || 'خطای غیرمنتظره‌ای رخ داد'}
             </Typography>
             {this.state.errorInfo && (
               <Box component="pre" sx={{ fontSize: '0.75rem', overflow: 'auto', maxHeight: '200px', mb: 2 }}>
@@ -67,7 +67,7 @@ class ErrorBoundary extends Component<Props, State> {
               </Box>
             )}
             <Button variant="contained" onClick={this.handleReset}>
-              Try Again
+              تلاش دوباره
             </Button>
           </Alert>
         </Box>

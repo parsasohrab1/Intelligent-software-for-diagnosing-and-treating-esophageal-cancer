@@ -242,7 +242,7 @@ export default function PatientData() {
     } catch (error: any) {
       console.error('Error fetching collected datasets:', error)
       setCollectedDatasets([])
-      setDatasetError(error.message || 'Failed to load collected datasets.')
+      setDatasetError(error.message || 'بارگذاری مجموعه‌داده‌ها ناموفق بود.')
     } finally {
       setLoadingDatasets(false)
     }
@@ -265,7 +265,7 @@ export default function PatientData() {
       console.error('Error generating data:', error)
       let errorMessage = 'Failed to generate data. '
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
-        errorMessage += 'The operation timed out. Please try with fewer patients or check your connection.'
+        errorMessage += 'زمان عملیات تمام شد. تعداد بیماران را کم کنید یا اتصال را بررسی کنید.'
       } else if (error.response?.data?.detail) {
         errorMessage += error.response.data.detail
       } else if (error.message) {
@@ -273,7 +273,7 @@ export default function PatientData() {
       }
       alert(errorMessage)
       setResult({
-        message: 'Generation failed',
+        message: 'تولید داده ناموفق بود',
         error: errorMessage,
       })
     } finally {
@@ -303,17 +303,17 @@ export default function PatientData() {
   return (
     <Box p={3}>
       <Typography variant="h4" gutterBottom>
-        Patient Data Management
+        مدیریت داده‌های بیماران
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-        Generate synthetic patient data, collect real data from external sources, and view comprehensive statistics
+        داده ساختگی بیمار تولید کنید، داده واقعی از منابع بیرونی گردآوری کنید و آمار کامل را ببینید
       </Typography>
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={tabValue} onChange={(_, newValue) => setTabValue(newValue)}>
-          <Tab label="Synthetic Data" />
-          <Tab label="Real Data" />
-          <Tab label="Statistics & Indicators" />
+          <Tab label="داده ساختگی" />
+          <Tab label="داده واقعی" />
+          <Tab label="آمار و شاخص‌ها" />
         </Tabs>
       </Box>
 
@@ -324,18 +324,18 @@ export default function PatientData() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Generation Parameters
+                  تنظیمات تولید
                 </Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
                   <TextField
-                    label="Number of Patients"
+                    label="تعداد بیماران"
                     type="number"
                     value={nPatients}
                     onChange={(e) => setNPatients(parseInt(e.target.value))}
                     fullWidth
                   />
                   <TextField
-                    label="Cancer Ratio"
+                    label="نسبت بیماران سرطانی"
                     type="number"
                     inputProps={{ step: 0.1, min: 0, max: 1 }}
                     value={cancerRatio}
@@ -343,7 +343,7 @@ export default function PatientData() {
                     fullWidth
                   />
                   <TextField
-                    label="Random Seed"
+                    label="عدد آغازین تصادفی"
                     type="number"
                     value={seed}
                     onChange={(e) => setSeed(parseInt(e.target.value))}
@@ -357,7 +357,7 @@ export default function PatientData() {
                         color="primary"
                       />
                     }
-                    label="Save to Database"
+                    label="ذخیره در پایگاه داده"
                   />
                   <Button
                     variant="contained"
@@ -367,7 +367,7 @@ export default function PatientData() {
                     size="large"
                     fullWidth
                   >
-                    Generate Data
+                    تولید داده
                   </Button>
                 </Box>
               </CardContent>
@@ -385,7 +385,7 @@ export default function PatientData() {
               <Card>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Generation Results
+                    نتایج تولید
                   </Typography>
                   {result.error ? (
                     <Alert severity="error" sx={{ mb: 2 }}>
@@ -397,14 +397,14 @@ export default function PatientData() {
                         {result.message}
                       </Alert>
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                        <Typography><strong>Total Patients:</strong> {result.n_patients || 0}</Typography>
-                        <Typography><strong>Cancer Patients:</strong> {result.n_cancer || 0}</Typography>
-                        <Typography><strong>Normal Patients:</strong> {result.n_normal || 0}</Typography>
+                        <Typography><strong>کل بیماران:</strong> {result.n_patients || 0}</Typography>
+                        <Typography><strong>بیماران سرطانی:</strong> {result.n_cancer || 0}</Typography>
+                        <Typography><strong>افراد سالم:</strong> {result.n_normal || 0}</Typography>
                         {result.generation_time !== undefined && (
-                          <Typography><strong>Generation Time:</strong> {result.generation_time}s</Typography>
+                          <Typography><strong>زمان تولید:</strong> {result.generation_time}s</Typography>
                         )}
                         {result.quality_score !== undefined && (
-                          <Typography><strong>Quality Score:</strong> {result.quality_score}/100</Typography>
+                          <Typography><strong>امتیاز کیفیت:</strong> {result.quality_score}/100</Typography>
                         )}
                       </Box>
                     </>
@@ -424,7 +424,7 @@ export default function PatientData() {
             <CardContent>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                 <Box>
-                  <Typography variant="h6">All Data Sources - Combined View</Typography>
+                  <Typography variant="h6">نمای یکجای همه منابع داده</Typography>
                   {!loadingDatasets && collectedDatasets.length > 0 && (
                     <Typography variant="body2" color="text.secondary">
                       Showing {collectedDatasets.length} dataset{collectedDatasets.length !== 1 ? 's' : ''} from all sources with complete details
@@ -440,7 +440,7 @@ export default function PatientData() {
                   }}
                   disabled={loadingDatasets}
                 >
-                  Refresh
+                  به‌روزرسانی
                 </Button>
               </Box>
 
@@ -451,14 +451,14 @@ export default function PatientData() {
               ) : collectedDatasets.length === 0 ? (
                 <Alert severity="info">
                   <Typography variant="body1" gutterBottom>
-                    No collected datasets found.
+                    مجموعه‌داده‌ای یافت نشد.
                   </Typography>
                   <Typography variant="body2">
-                    Data from all sources (TCGA, GEO, Kaggle, etc.) will appear here when available.
+                    داده‌های همه منابع (TCGA، GEO، Kaggle و غیره) پس از دریافت اینجا نمایش داده می‌شوند.
                   </Typography>
                   {datasetError && (
                     <Typography variant="body2" color="error" sx={{ mt: 1 }}>
-                      Error: {datasetError}
+                      خطا: {datasetError}
                     </Typography>
                   )}
                 </Alert>
@@ -467,15 +467,15 @@ export default function PatientData() {
                   <Table>
                     <TableHead>
                       <TableRow>
-                        <TableCell><strong>Dataset ID</strong></TableCell>
-                        <TableCell><strong>Source</strong></TableCell>
-                        <TableCell><strong>Title/Description</strong></TableCell>
-                        <TableCell><strong>Data Type</strong></TableCell>
-                        <TableCell><strong>File Size</strong></TableCell>
-                        <TableCell><strong>Modified Date</strong></TableCell>
-                        <TableCell><strong>File Path</strong></TableCell>
-                        <TableCell><strong>Quality Score</strong></TableCell>
-                        <TableCell align="right"><strong>Actions</strong></TableCell>
+                        <TableCell><strong>شناسه مجموعه‌داده</strong></TableCell>
+                        <TableCell><strong>منبع</strong></TableCell>
+                        <TableCell><strong>عنوان و توضیح</strong></TableCell>
+                        <TableCell><strong>نوع داده</strong></TableCell>
+                        <TableCell><strong>حجم فایل</strong></TableCell>
+                        <TableCell><strong>تاریخ تغییر</strong></TableCell>
+                        <TableCell><strong>مسیر فایل</strong></TableCell>
+                        <TableCell><strong>امتیاز کیفیت</strong></TableCell>
+                        <TableCell align="right"><strong>عملیات</strong></TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -495,7 +495,7 @@ export default function PatientData() {
                           </TableCell>
                           <TableCell>
                             <Typography variant="body2">
-                              {dataset.title || dataset.description || 'No title'}
+                              {dataset.title || dataset.description || 'بدون عنوان'}
                             </Typography>
                             {dataset.description && dataset.title && dataset.description !== dataset.title && (
                               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -581,7 +581,7 @@ export default function PatientData() {
                             )}
                           </TableCell>
                           <TableCell align="right">
-                            <Tooltip title="Import to Database">
+                            <Tooltip title="افزودن به پایگاه داده">
                               <IconButton
                                 color="primary"
                                 onClick={() => handleImportDataset(
@@ -613,14 +613,14 @@ export default function PatientData() {
       <TabPanel value={tabValue} index={2}>
         <Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-            <Typography variant="h6">Data Collection Statistics</Typography>
+            <Typography variant="h6">آمار گردآوری داده</Typography>
             <Button
               variant="outlined"
               startIcon={<RefreshIcon />}
               onClick={fetchAggregatedStats}
               disabled={loadingStats}
             >
-              Refresh Statistics
+              به‌روزرسانی آمار
             </Button>
           </Box>
 
@@ -637,7 +637,7 @@ export default function PatientData() {
                     <Card>
                       <CardContent>
                         <Typography variant="h6" gutterBottom>
-                          Patient Database Statistics
+                          آمار پایگاه داده بیماران
                         </Typography>
                         <Grid container spacing={3} sx={{ mt: 1 }}>
                           <Grid item xs={12} sm={4}>
@@ -646,7 +646,7 @@ export default function PatientData() {
                                 {aggregatedStats.patient_statistics.total_patients}
                               </Typography>
                               <Typography variant="body2">
-                                Total Patients
+                                کل بیماران
                               </Typography>
                             </Paper>
                           </Grid>
@@ -656,7 +656,7 @@ export default function PatientData() {
                                 {aggregatedStats.patient_statistics.cancer_patients}
                               </Typography>
                               <Typography variant="body2">
-                                Cancer Patients
+                                بیماران سرطانی
                               </Typography>
                             </Paper>
                           </Grid>
@@ -666,7 +666,7 @@ export default function PatientData() {
                                 {aggregatedStats.patient_statistics.normal_patients}
                               </Typography>
                               <Typography variant="body2">
-                                Normal Patients
+                                افراد سالم
                               </Typography>
                             </Paper>
                           </Grid>
@@ -683,13 +683,13 @@ export default function PatientData() {
                   <CardContent>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                       <DatasetIcon sx={{ mr: 1, color: 'primary.main' }} />
-                      <Typography variant="h6">Total Datasets</Typography>
+                      <Typography variant="h6">کل مجموعه‌داده‌ها</Typography>
                     </Box>
                     <Typography variant="h4" color="primary">
                       {aggregatedStats.summary.total_datasets}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      Metadata entries
+                      رکوردهای فراداده
                     </Typography>
                   </CardContent>
                 </Card>
@@ -700,13 +700,13 @@ export default function PatientData() {
                   <CardContent>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                       <StorageIcon sx={{ mr: 1, color: 'secondary.main' }} />
-                      <Typography variant="h6">Total Files</Typography>
+                      <Typography variant="h6">کل فایل‌ها</Typography>
                     </Box>
                     <Typography variant="h4" color="secondary">
                       {aggregatedStats.summary.total_files}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      Collected files
+                      فایل‌های گردآوری‌شده
                     </Typography>
                   </CardContent>
                 </Card>
@@ -717,7 +717,7 @@ export default function PatientData() {
                   <CardContent>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                       <StorageIcon sx={{ mr: 1, color: 'success.main' }} />
-                      <Typography variant="h6">Total Size</Typography>
+                      <Typography variant="h6">حجم کل</Typography>
                     </Box>
                     <Typography variant="h4" color="success.main">
                       {aggregatedStats.summary.total_size_gb.toFixed(2)} GB
@@ -734,7 +734,7 @@ export default function PatientData() {
                   <CardContent>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                       <AssessmentIcon sx={{ mr: 1, color: 'warning.main' }} />
-                      <Typography variant="h6">Avg Quality</Typography>
+                      <Typography variant="h6">میانگین کیفیت</Typography>
                     </Box>
                     <Typography variant="h4" color="warning.main">
                       {aggregatedStats.quality_metrics.average_quality_score 
@@ -752,16 +752,16 @@ export default function PatientData() {
                 <Card>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      Statistics by Source
+                      آمار به تفکیک منبع
                     </Typography>
                     <TableContainer>
                       <Table size="small">
                         <TableHead>
                           <TableRow>
-                            <TableCell>Source</TableCell>
-                            <TableCell align="right">Files</TableCell>
-                            <TableCell align="right">Size (MB)</TableCell>
-                            <TableCell align="right">Metadata</TableCell>
+                            <TableCell>منبع</TableCell>
+                            <TableCell align="right">فایل‌ها</TableCell>
+                            <TableCell align="right">حجم (مگابایت)</TableCell>
+                            <TableCell align="right">فراداده</TableCell>
                           </TableRow>
                         </TableHead>
                         <TableBody>
@@ -783,7 +783,7 @@ export default function PatientData() {
                             <TableRow>
                               <TableCell colSpan={4} align="center">
                                 <Typography variant="body2" color="text.secondary">
-                                  No data collected yet
+                                  هنوز داده‌ای گردآوری نشده است
                                 </Typography>
                               </TableCell>
                             </TableRow>
@@ -799,12 +799,12 @@ export default function PatientData() {
                 <Card>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      File & Data Types
+                      نوع فایل‌ها و داده‌ها
                     </Typography>
                     <Grid container spacing={2}>
                       <Grid item xs={6}>
                         <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                          File Types
+                          نوع فایل
                         </Typography>
                         {Object.entries(aggregatedStats.by_data_type.file_types).map(([type, count]) => (
                           <Box key={type} sx={{ mb: 1 }}>
@@ -822,7 +822,7 @@ export default function PatientData() {
                       </Grid>
                       <Grid item xs={6}>
                         <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                          Data Types
+                          نوع داده
                         </Typography>
                         {Object.entries(aggregatedStats.by_data_type.metadata_types).map(([type, count]) => (
                           <Box key={type} sx={{ mb: 1 }}>
@@ -835,7 +835,7 @@ export default function PatientData() {
                         ))}
                         {Object.keys(aggregatedStats.by_data_type.metadata_types).length === 0 && (
                           <Typography variant="body2" color="text.secondary">
-                            No metadata types
+                            نوعی در فراداده ثبت نشده است
                           </Typography>
                         )}
                       </Grid>
@@ -848,7 +848,7 @@ export default function PatientData() {
                 <Card>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      Additional Indicators
+                      شاخص‌های تکمیلی
                     </Typography>
                     <Grid container spacing={3}>
                       <Grid item xs={12} sm={6} md={3}>
@@ -857,7 +857,7 @@ export default function PatientData() {
                             {aggregatedStats.summary.average_file_size_mb.toFixed(2)}
                           </Typography>
                           <Typography variant="body2" color="text.secondary">
-                            Avg File Size (MB)
+                            میانگین حجم فایل (مگابایت)
                           </Typography>
                         </Paper>
                       </Grid>
@@ -867,7 +867,7 @@ export default function PatientData() {
                             {aggregatedStats.collection_activity.sources_active}
                           </Typography>
                           <Typography variant="body2" color="text.secondary">
-                            Active Sources
+                            منابع فعال
                           </Typography>
                         </Paper>
                       </Grid>
@@ -877,14 +877,14 @@ export default function PatientData() {
                             {aggregatedStats.collection_activity.files_collected}
                           </Typography>
                           <Typography variant="body2" color="text.secondary">
-                            Files Collected
+                            فایل‌های دریافت‌شده
                           </Typography>
                         </Paper>
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>
                         <Paper sx={{ p: 2, textAlign: 'center' }}>
                           <Typography variant="body2" color="text.secondary" gutterBottom>
-                            Last Update
+                            آخرین به‌روزرسانی
                           </Typography>
                           <Typography variant="body1">
                             {aggregatedStats.summary.latest_collection_date
@@ -901,10 +901,10 @@ export default function PatientData() {
           ) : (
             <Alert severity="info">
               <Typography variant="body1" gutterBottom>
-                No statistics available yet.
+                هنوز آماری موجود نیست.
               </Typography>
               <Typography variant="body2">
-                Statistics will appear here once you collect data or generate patient data.
+                پس از گردآوری یا تولید داده، آمار اینجا نمایش داده می‌شود.
               </Typography>
             </Alert>
           )}
@@ -958,7 +958,7 @@ function _CombinedPatientDataViewComponent_Removed() {
       setCombinedData(response.data)
     } catch (error: any) {
       console.error('Error fetching combined data:', error)
-      setError(error.response?.data?.detail || error.message || 'Failed to load patient data')
+      setError(error.response?.data?.detail || error.message || 'بارگذاری داده بیمار ناموفق بود')
       setCombinedData(null)
     } finally {
       setLoading(false)
@@ -978,7 +978,7 @@ function _CombinedPatientDataViewComponent_Removed() {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Typography variant="h6" gutterBottom>
-            Select Patient to View Combined Data
+            برای دیدن داده‌های یکجا، بیمار را انتخاب کنید
           </Typography>
           <Autocomplete
             options={patients}
@@ -992,8 +992,8 @@ function _CombinedPatientDataViewComponent_Removed() {
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Select Patient"
-                placeholder="Search by patient ID..."
+                label="انتخاب بیمار"
+                placeholder="جستجو با شناسه بیمار..."
                 fullWidth
               />
             )}
@@ -1020,23 +1020,23 @@ function _CombinedPatientDataViewComponent_Removed() {
               <Card>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Patient Information
+                    اطلاعات بیمار
                   </Typography>
                   <Grid container spacing={2} sx={{ mt: 1 }}>
                     <Grid item xs={6} md={3}>
-                      <Typography variant="body2" color="text.secondary">Patient ID</Typography>
+                      <Typography variant="body2" color="text.secondary">شناسه بیمار</Typography>
                       <Typography variant="body1" fontWeight="bold">{combinedData.patient_info.patient_id}</Typography>
                     </Grid>
                     <Grid item xs={6} md={3}>
-                      <Typography variant="body2" color="text.secondary">Age</Typography>
+                      <Typography variant="body2" color="text.secondary">سن</Typography>
                       <Typography variant="body1">{combinedData.patient_info.age} years</Typography>
                     </Grid>
                     <Grid item xs={6} md={3}>
-                      <Typography variant="body2" color="text.secondary">Gender</Typography>
+                      <Typography variant="body2" color="text.secondary">جنسیت</Typography>
                       <Typography variant="body1">{combinedData.patient_info.gender}</Typography>
                     </Grid>
                     <Grid item xs={6} md={3}>
-                      <Typography variant="body2" color="text.secondary">Cancer Status</Typography>
+                      <Typography variant="body2" color="text.secondary">وضعیت سرطان</Typography>
                       <Chip
                         label={combinedData.patient_info.has_cancer ? 'Cancer' : 'Normal'}
                         color={combinedData.patient_info.has_cancer ? 'error' : 'success'}
@@ -1045,7 +1045,7 @@ function _CombinedPatientDataViewComponent_Removed() {
                     </Grid>
                     {combinedData.patient_info.cancer_type && (
                       <Grid item xs={12}>
-                        <Typography variant="body2" color="text.secondary">Cancer Type</Typography>
+                        <Typography variant="body2" color="text.secondary">نوع سرطان</Typography>
                         <Typography variant="body1">{combinedData.patient_info.cancer_type}</Typography>
                       </Grid>
                     )}
@@ -1067,9 +1067,9 @@ function _CombinedPatientDataViewComponent_Removed() {
                     <Table size="small" stickyHeader>
                       <TableHead>
                         <TableRow>
-                          <TableCell>Modality</TableCell>
-                          <TableCell>Date</TableCell>
-                          <TableCell>Findings</TableCell>
+                          <TableCell>روش تصویربرداری</TableCell>
+                          <TableCell>تاریخ</TableCell>
+                          <TableCell>یافته‌ها</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -1108,8 +1108,8 @@ function _CombinedPatientDataViewComponent_Removed() {
                     <Table size="small" stickyHeader>
                       <TableHead>
                         <TableRow>
-                          <TableCell>Date</TableCell>
-                          <TableCell>Hemoglobin</TableCell>
+                          <TableCell>تاریخ</TableCell>
+                          <TableCell>هموگلوبین</TableCell>
                           <TableCell>WBC</TableCell>
                           <TableCell>CEA</TableCell>
                         </TableRow>
@@ -1144,11 +1144,11 @@ function _CombinedPatientDataViewComponent_Removed() {
                   {combinedData.clinical_data.map((clinical: any, idx: number) => (
                     <Box key={idx} sx={{ mb: 2, p: 2, bgcolor: 'grey.50', borderRadius: 1 }}>
                       <Typography variant="subtitle2" color="text.secondary">
-                        {clinical.record_date ? new Date(clinical.record_date).toLocaleDateString() : 'No date'}
+                        {clinical.record_date ? new Date(clinical.record_date).toLocaleDateString() : 'بدون تاریخ'}
                       </Typography>
                       {clinical.diagnosis && (
                         <Typography variant="body2" sx={{ mt: 1, fontWeight: 'bold' }}>
-                          Diagnosis: {clinical.diagnosis}
+                          تشخیص: {clinical.diagnosis}
                         </Typography>
                       )}
                       {clinical.clinical_notes && (
@@ -1178,7 +1178,7 @@ function _CombinedPatientDataViewComponent_Removed() {
                           {treatment.treatment_type || 'Treatment'}
                         </Typography>
                         <Typography variant="body2" color="text.secondary">
-                          {treatment.treatment_date ? new Date(treatment.treatment_date).toLocaleDateString() : 'No date'}
+                          {treatment.treatment_date ? new Date(treatment.treatment_date).toLocaleDateString() : 'بدون تاریخ'}
                         </Typography>
                       </Box>
                       {treatment.treatment_details && (
@@ -1212,7 +1212,7 @@ function _CombinedPatientDataViewComponent_Removed() {
                       <Grid item xs={12} md={4} key={idx}>
                         <Paper sx={{ p: 2 }}>
                           <Typography variant="subtitle2" color="text.secondary">
-                            {genomic.test_date ? new Date(genomic.test_date).toLocaleDateString() : 'No date'}
+                            {genomic.test_date ? new Date(genomic.test_date).toLocaleDateString() : 'بدون تاریخ'}
                           </Typography>
                           {genomic.pdl1_status && (
                             <Typography variant="body2" sx={{ mt: 1 }}>
@@ -1226,7 +1226,7 @@ function _CombinedPatientDataViewComponent_Removed() {
                           )}
                           {genomic.mutations && (
                             <Typography variant="body2" sx={{ mt: 1 }}>
-                              Mutations: {genomic.mutations}
+                              جهش‌ها: {genomic.mutations}
                             </Typography>
                           )}
                         </Paper>
@@ -1243,7 +1243,7 @@ function _CombinedPatientDataViewComponent_Removed() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Data Sources
+                  منابع داده
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
                   {combinedData.sources && combinedData.sources.length > 0 ? (
@@ -1251,11 +1251,11 @@ function _CombinedPatientDataViewComponent_Removed() {
                       <Chip key={source} label={source.replace('_', ' ').toUpperCase()} color="primary" variant="outlined" />
                     ))
                   ) : (
-                    <Typography variant="body2" color="text.secondary">No data sources available</Typography>
+                    <Typography variant="body2" color="text.secondary">منبع داده‌ای موجود نیست</Typography>
                   )}
                 </Box>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-                  Last updated: {combinedData.timestamp ? new Date(combinedData.timestamp).toLocaleString() : 'N/A'}
+                  آخرین به‌روزرسانی: {combinedData.timestamp ? new Date(combinedData.timestamp).toLocaleString() : 'N/A'}
                 </Typography>
               </CardContent>
             </Card>
@@ -1265,14 +1265,14 @@ function _CombinedPatientDataViewComponent_Removed() {
             combinedData.lab_results?.length === 0 && combinedData.clinical_data?.length === 0) && (
             <Grid item xs={12}>
               <Alert severity="info">
-                No data found for this patient. Data may not be available from all sources.
+                داده‌ای برای این بیمار یافت نشد. شاید همه منابع در دسترس نباشند.
               </Alert>
             </Grid>
           )}
         </Grid>
       ) : selectedPatientId ? (
         <Alert severity="info">
-          Select a patient to view combined data from all sources.
+          برای دیدن داده‌های همه منابع، یک بیمار را انتخاب کنید.
         </Alert>
       ) : null}
     </Box>

@@ -99,7 +99,7 @@ export default function Training() {
         setEnrollmentMap(map)
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load training data')
+      setError(err instanceof Error ? err.message : 'دریافت داده‌های آموزش ناموفق بود')
     } finally {
       setLoading(false)
     }
@@ -118,7 +118,7 @@ export default function Training() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'Enrollment failed'
+        'ثبت‌نام ناموفق بود'
       setError(msg)
     } finally {
       setActionLoading(false)
@@ -143,7 +143,7 @@ export default function Training() {
         enrollmentId = res.data.enrollment_id
         setEnrollmentMap((prev) => ({ ...prev, [mod.module_id]: enrollmentId! }))
       } catch (err: unknown) {
-        setError('Could not enroll in module')
+        setError('ثبت‌نام در دوره ممکن نشد')
         setActionLoading(false)
         return
       }
@@ -177,7 +177,7 @@ export default function Training() {
       setCertificateDialog(true)
       await fetchData()
     } catch (err: unknown) {
-      setError('Could not complete training')
+      setError('تکمیل آموزش ممکن نشد')
     } finally {
       setActionLoading(false)
     }
@@ -188,9 +188,9 @@ export default function Training() {
       <Box display="flex" alignItems="center" mb={3}>
         <SchoolIcon sx={{ mr: 1, fontSize: 32, color: 'primary.main' }} />
         <Box>
-          <Typography variant="h4">Training Portal</Typography>
+          <Typography variant="h4">درگاه آموزش</Typography>
           <Typography variant="body2" color="text.secondary">
-            Team education modules with progress tracking and certificates
+            دوره‌های آموزشی تیم با پیگیری پیشرفت و گواهی
           </Typography>
         </Box>
       </Box>
@@ -208,7 +208,7 @@ export default function Training() {
               <Typography variant="h4" color="primary">
                 {progress.completed}
               </Typography>
-              <Typography variant="caption">Completed</Typography>
+              <Typography variant="caption">تکمیل‌شده</Typography>
             </Paper>
           </Grid>
           <Grid item xs={6} sm={3}>
@@ -216,13 +216,13 @@ export default function Training() {
               <Typography variant="h4" color="info.main">
                 {progress.in_progress}
               </Typography>
-              <Typography variant="caption">In Progress</Typography>
+              <Typography variant="caption">در حال انجام</Typography>
             </Paper>
           </Grid>
           <Grid item xs={6} sm={3}>
             <Paper sx={{ p: 2, textAlign: 'center' }}>
               <Typography variant="h4">{progress.total_enrollments}</Typography>
-              <Typography variant="caption">Enrolled</Typography>
+              <Typography variant="caption">ثبت‌نام‌شده</Typography>
             </Paper>
           </Grid>
           <Grid item xs={6} sm={3}>
@@ -230,7 +230,7 @@ export default function Training() {
               <Typography variant="h4" color="success.main">
                 {progress.completion_rate.toFixed(0)}%
               </Typography>
-              <Typography variant="caption">Completion Rate</Typography>
+              <Typography variant="caption">درصد تکمیل</Typography>
             </Paper>
           </Grid>
         </Grid>
@@ -242,7 +242,7 @@ export default function Training() {
         </Box>
       ) : modules.length === 0 ? (
         <Alert severity="info">
-          No training modules found. Run{' '}
+          دوره‌ای یافت نشد. اجرا کنید{' '}
           <code>python scripts/create_initial_training_modules.py</code> to seed modules.
         </Alert>
       ) : (
@@ -261,7 +261,7 @@ export default function Training() {
                       <Chip label={status.replace(/_/g, ' ')} size="small" color={STATUS_COLOR[status] || 'default'} />
                     </Box>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2, minHeight: 40 }}>
-                      {mod.description || 'No description'}
+                      {mod.description || 'بدون توضیح'}
                     </Typography>
                     <Box display="flex" gap={1} mb={2}>
                       {mod.duration_minutes && (
@@ -274,7 +274,7 @@ export default function Training() {
                     {status !== 'not_enrolled' && (
                       <Box mb={2}>
                         <Box display="flex" justifyContent="space-between" mb={0.5}>
-                          <Typography variant="caption">Progress</Typography>
+                          <Typography variant="caption">پیشرفت</Typography>
                           <Typography variant="caption">{pct}%</Typography>
                         </Box>
                         <LinearProgress variant="determinate" value={pct} />
@@ -284,7 +284,7 @@ export default function Training() {
                   <Box px={2} pb={2}>
                     {status === 'completed' ? (
                       <Button fullWidth variant="outlined" startIcon={<EmojiEventsIcon />} disabled>
-                        Certificate Earned
+                        گواهی دریافت شد
                       </Button>
                     ) : status === 'not_enrolled' ? (
                       <Button
@@ -294,7 +294,7 @@ export default function Training() {
                         onClick={() => enroll(mod.module_id)}
                         disabled={actionLoading}
                       >
-                        Enroll
+                        ثبت‌نام
                       </Button>
                     ) : (
                       <Button
@@ -304,7 +304,7 @@ export default function Training() {
                         onClick={() => openModule(mod)}
                         disabled={actionLoading}
                       >
-                        {pct >= 75 ? 'Complete Module' : 'Continue Learning'}
+                        {pct >= 75 ? 'تکمیل دوره' : 'ادامه یادگیری'}
                       </Button>
                     )}
                   </Box>
@@ -323,11 +323,11 @@ export default function Training() {
           </Typography>
           <List dense>
             <ListItem>
-              <ListItemText primary="Type" secondary={activeModule?.training_type} />
+              <ListItemText primary="نوع" secondary={activeModule?.training_type} />
             </ListItem>
             <ListItem>
               <ListItemText
-                primary="Duration"
+                primary="مدت"
                 secondary={`${activeModule?.duration_minutes ?? '—'} minutes`}
               />
             </ListItem>
@@ -339,10 +339,10 @@ export default function Training() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setActiveModule(null)}>Close</Button>
+          <Button onClick={() => setActiveModule(null)}>بستن</Button>
           {(activeModule?.progress ?? 0) >= 75 ? (
             <Button variant="contained" onClick={completeModule} disabled={actionLoading}>
-              Finish & Get Certificate
+              پایان و دریافت گواهی
             </Button>
           ) : (
             <Button
@@ -350,7 +350,7 @@ export default function Training() {
               onClick={() => activeModule && openModule(activeModule)}
               disabled={actionLoading}
             >
-              Mark 25% Progress
+              ثبت ۲۵٪ پیشرفت
             </Button>
           )}
         </DialogActions>
@@ -359,16 +359,16 @@ export default function Training() {
       <Dialog open={certificateDialog} onClose={() => setCertificateDialog(false)}>
         <DialogTitle sx={{ textAlign: 'center' }}>
           <CheckCircleIcon color="success" sx={{ fontSize: 48, display: 'block', mx: 'auto', mb: 1 }} />
-          Training Complete!
+          آموزش تکمیل شد!
         </DialogTitle>
         <DialogContent>
           <Typography align="center">
-            Congratulations! You have earned a certificate for completing this module.
+            تبریک! برای تکمیل این دوره گواهی دریافت کردید.
           </Typography>
         </DialogContent>
         <DialogActions>
           <Button fullWidth variant="contained" onClick={() => setCertificateDialog(false)}>
-            Close
+            بستن
           </Button>
         </DialogActions>
       </Dialog>

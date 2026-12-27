@@ -171,10 +171,10 @@ export default function CDS() {
       prediction_reliable: missingRequired.length === 0,
       clinical_guidance:
         missingRequired.length > 0
-          ? 'Required clinical fields are missing. Complete them before relying on CDS output.'
+          ? 'فیلدهای ضروری بالینی خالی‌اند. پیش از اتکا به خروجی تصمیم‌یار آن‌ها را کامل کنید.'
           : warnings.length > 0
-            ? 'Some recommended fields are missing; review warnings below.'
-            : 'Clinical input is complete.',
+            ? 'برخی فیلدهای توصیه‌شده خالی‌اند؛ هشدارهای زیر را ببینید.'
+            : 'ورودی بالینی کامل است.',
     }
   }, [patientDataCompleteness, cancerDataCompleteness])
 
@@ -218,9 +218,9 @@ export default function CDS() {
       
       // Handle 401 (Unauthorized) differently - show informative message
       if (error.response?.status === 401) {
-        setError('Patient data requires authentication. You can still use CDS features by entering patient information manually below.')
+        setError('دسترسی به داده بیمار نیاز به ورود دارد. همچنان می‌توانید اطلاعات را دستی وارد کنید.')
       } else {
-        setError('Failed to load patients. Please check backend connection.')
+        setError('بارگذاری بیماران ناموفق بود. اتصال به سرور را بررسی کنید.')
       }
       setPatients([])
     } finally {
@@ -257,39 +257,39 @@ export default function CDS() {
         console.warn('CDS: No services from API, using defaults')
         const defaultServices: CDSService[] = [
           {
-            name: 'Risk Prediction',
+            name: 'پیش‌بینی خطر',
             id: 'risk-prediction',
-            description: 'Predict risk of esophageal cancer development',
+            description: 'پیش‌بینی خطر ابتلا به سرطان مری',
             endpoint: '/cds/risk-prediction'
           },
           {
-            name: 'Treatment Recommendation',
+            name: 'توصیه درمان',
             id: 'treatment-recommendation',
-            description: 'Recommend treatment based on patient characteristics',
+            description: 'توصیه درمان بر اساس ویژگی‌های بیمار',
             endpoint: '/cds/treatment-recommendation'
           },
           {
-            name: 'Prognostic Scoring',
+            name: 'امتیازدهی پیش‌آگهی',
             id: 'prognostic-score',
-            description: 'Calculate prognostic score for patient',
+            description: 'محاسبه امتیاز پیش‌آگهی بیمار',
             endpoint: '/cds/prognostic-score'
           },
           {
-            name: 'Nanosystem Design',
+            name: 'طراحی نانوسامانه',
             id: 'nanosystem-design',
-            description: 'Suggest personalized nanosystem design',
+            description: 'پیشنهاد طراحی نانوسامانه شخصی‌سازی‌شده',
             endpoint: '/cds/nanosystem-design'
           },
           {
-            name: 'Clinical Trial Matching',
+            name: 'تطبیق کارآزمایی بالینی',
             id: 'clinical-trial-match',
-            description: 'Match patient to clinical trials',
+            description: 'تطبیق بیمار با کارآزمایی‌های بالینی',
             endpoint: '/cds/clinical-trial-match'
           },
           {
-            name: 'Monitoring Alerts',
+            name: 'هشدارهای پایش',
             id: 'monitoring-alerts',
-            description: 'Check for monitoring alerts',
+            description: 'بررسی هشدارهای پایش',
             endpoint: '/cds/monitoring-alerts'
           }
         ]
@@ -306,39 +306,39 @@ export default function CDS() {
       // Set default services if API fails (offline mode)
       const defaultServices: CDSService[] = [
         {
-          name: 'Risk Prediction',
+          name: 'پیش‌بینی خطر',
           id: 'risk-prediction',
-          description: 'Predict risk of esophageal cancer development',
+          description: 'پیش‌بینی خطر ابتلا به سرطان مری',
           endpoint: '/cds/risk-prediction'
         },
         {
-          name: 'Treatment Recommendation',
+          name: 'توصیه درمان',
           id: 'treatment-recommendation',
-          description: 'Recommend treatment based on patient characteristics',
+          description: 'توصیه درمان بر اساس ویژگی‌های بیمار',
           endpoint: '/cds/treatment-recommendation'
         },
         {
-          name: 'Prognostic Scoring',
+          name: 'امتیازدهی پیش‌آگهی',
           id: 'prognostic-score',
-          description: 'Calculate prognostic score for patient',
+          description: 'محاسبه امتیاز پیش‌آگهی بیمار',
           endpoint: '/cds/prognostic-score'
         },
         {
-          name: 'Nanosystem Design',
+          name: 'طراحی نانوسامانه',
           id: 'nanosystem-design',
-          description: 'Suggest personalized nanosystem design',
+          description: 'پیشنهاد طراحی نانوسامانه شخصی‌سازی‌شده',
           endpoint: '/cds/nanosystem-design'
         },
         {
-          name: 'Clinical Trial Matching',
+          name: 'تطبیق کارآزمایی بالینی',
           id: 'clinical-trial-match',
-          description: 'Match patient to clinical trials',
+          description: 'تطبیق بیمار با کارآزمایی‌های بالینی',
           endpoint: '/cds/clinical-trial-match'
         },
         {
-          name: 'Monitoring Alerts',
+          name: 'هشدارهای پایش',
           id: 'monitoring-alerts',
-          description: 'Check for monitoring alerts',
+          description: 'بررسی هشدارهای پایش',
           endpoint: '/cds/monitoring-alerts'
         }
       ]
@@ -456,20 +456,20 @@ export default function CDS() {
 
   const steps = [
     {
-      label: 'Basic Patient Information',
+      label: 'اطلاعات پایه بیمار',
       description: 'Age, gender, and primary indicators',
     },
     {
-      label: 'Risk Factors',
+      label: 'عوامل خطر',
       description: 'Smoking, alcohol, GERD, and other factors',
     },
     {
-      label: 'Tumor Information',
+      label: 'اطلاعات تومور',
       description: 'Stage, grade, and tumor characteristics',
     },
     {
-      label: 'Prediction and Recommendation',
-      description: 'View results and recommendations',
+      label: 'پیش‌بینی و توصیه',
+      description: 'مشاهده نتایج و توصیه‌ها',
     },
   ]
 
@@ -495,7 +495,7 @@ export default function CDS() {
       setActiveStep(3)
     } catch (error: any) {
       console.error('Error predicting risk:', error)
-      setError(error.response?.data?.detail || 'Failed to predict risk. Please try again.')
+      setError(error.response?.data?.detail || 'پیش‌بینی خطر ناموفق بود. دوباره تلاش کنید.')
     } finally {
       setLoading(false)
     }
@@ -514,7 +514,7 @@ export default function CDS() {
       setTreatmentResult(response.data)
     } catch (error: any) {
       console.error('Error getting recommendations:', error)
-      setError(error.response?.data?.detail || 'Failed to get treatment recommendations. Please try again.')
+      setError(error.response?.data?.detail || 'دریافت توصیه درمانی ناموفق بود. دوباره تلاش کنید.')
     } finally {
       setLoading(false)
     }
@@ -525,7 +525,7 @@ export default function CDS() {
       {/* Show error message if there's a critical error, but don't block rendering */}
       {componentError && (
         <Alert severity="error" sx={{ mb: 2 }} onClose={() => setComponentError(null)}>
-          <Typography variant="h6">Error Loading Clinical Decision Support</Typography>
+          <Typography variant="h6">خطا در بارگذاری پشتیبانی تصمیم بالینی</Typography>
           <Typography>{componentError}</Typography>
           <Button 
             onClick={() => {
@@ -538,16 +538,16 @@ export default function CDS() {
             size="small"
             variant="outlined"
           >
-            Retry
+            تلاش دوباره
           </Button>
         </Alert>
       )}
       
       <Typography variant="h4" gutterBottom>
-        Clinical Decision Support
+        پشتیبانی تصمیم بالینی
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-        This system helps you receive risk assessments and treatment recommendations based on patient information
+        این سامانه بر اساس اطلاعات بیمار، ارزیابی خطر و توصیه درمانی ارائه می‌دهد
       </Typography>
 
       {/* Status Summary */}
@@ -556,7 +556,7 @@ export default function CDS() {
           <Grid container spacing={2}>
             <Grid item xs={12} sm={4}>
               <Typography variant="body2" color="text.secondary">
-                CDS Services
+                سرویس‌های تصمیم‌یار
               </Typography>
               <Typography variant="h6">
                 {loadingServices ? 'Loading...' : `${cdsServices.length} available`}
@@ -564,7 +564,7 @@ export default function CDS() {
             </Grid>
             <Grid item xs={12} sm={4}>
               <Typography variant="body2" color="text.secondary">
-                Patients
+                بیماران
               </Typography>
               <Typography variant="h6">
                 {loadingPatients ? 'Loading...' : `${patients.length} available`}
@@ -572,7 +572,7 @@ export default function CDS() {
             </Grid>
             <Grid item xs={12} sm={4}>
               <Typography variant="body2" color="text.secondary">
-                Selected Patient
+                بیمار انتخاب‌شده
               </Typography>
               <Typography variant="h6">
                 {selectedPatientId || 'None'}
@@ -587,7 +587,7 @@ export default function CDS() {
         <CardContent>
           <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
             <Typography variant="h6">
-              Available CDS Services {cdsServices.length > 0 && `(${cdsServices.length})`}
+              سرویس‌های موجود {cdsServices.length > 0 && `(${cdsServices.length})`}
             </Typography>
             <Button
               size="small"
@@ -602,7 +602,7 @@ export default function CDS() {
             <Box display="flex" justifyContent="center" p={2}>
               <CircularProgress />
               <Typography variant="body2" sx={{ ml: 2 }}>
-                Loading services...
+                در حال بارگذاری سرویس‌ها...
               </Typography>
             </Box>
           ) : cdsServices.length > 0 ? (
@@ -625,7 +625,7 @@ export default function CDS() {
           ) : (
             <Alert severity="warning">
               <Typography variant="body2">
-                No CDS services available. Please check backend connection.
+                سرویسی در دسترس نیست. اتصال به سرور را بررسی کنید.
               </Typography>
               <Button 
                 size="small" 
@@ -633,7 +633,7 @@ export default function CDS() {
                 sx={{ mt: 1 }}
                 variant="outlined"
               >
-                Retry
+                تلاش دوباره
               </Button>
             </Alert>
           )}
@@ -644,7 +644,7 @@ export default function CDS() {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
-            <Typography variant="h6">Select Patient</Typography>
+            <Typography variant="h6">انتخاب بیمار</Typography>
             <Button
               size="small"
               startIcon={<RefreshIcon />}
@@ -658,7 +658,7 @@ export default function CDS() {
             <Box display="flex" justifyContent="center" p={2}>
               <CircularProgress />
               <Typography variant="body2" sx={{ ml: 2 }}>
-                Loading patients...
+                در حال بارگذاری بیماران...
               </Typography>
             </Box>
           ) : patients.length > 0 ? (
@@ -680,8 +680,8 @@ export default function CDS() {
             <Alert severity="info">
               <Typography variant="body2">
                 {error && error.includes('authentication') 
-                  ? 'Patient data requires authentication. You can still use CDS features by entering patient information manually in the Clinical Workflow tab below.'
-                  : 'No patients found. Go to Patient Data page to generate or import patient data, or enter patient information manually below.'}
+                  ? 'دسترسی به داده بیمار نیاز به ورود دارد. همچنان می‌توانید اطلاعات را دستی در زبانه «گردش کار بالینی» وارد کنید.'
+                  : 'بیماری یافت نشد. از صفحه «داده‌های بیماران» داده تولید یا وارد کنید، یا اطلاعات را دستی وارد کنید.'}
               </Typography>
               {!error?.includes('authentication') && (
                 <Button 
@@ -690,7 +690,7 @@ export default function CDS() {
                   sx={{ mt: 1 }}
                   variant="outlined"
                 >
-                  Retry
+                  تلاش دوباره
                 </Button>
               )}
             </Alert>
@@ -709,15 +709,15 @@ export default function CDS() {
             {error}
           </Typography>
           <Typography variant="body2" sx={{ mt: 1 }}>
-            The CDS system can still provide risk predictions and treatment recommendations using manually entered patient data.
+            سامانه تصمیم‌یار با داده‌هایی که دستی وارد می‌کنید نیز پیش‌بینی خطر و توصیه درمانی ارائه می‌دهد.
           </Typography>
         </Alert>
       )}
 
       <Tabs value={tabValue} onChange={(_e, newValue) => setTabValue(newValue)} sx={{ mb: 3 }}>
-        <Tab icon={<AssessmentIcon />} label="Clinical Workflow" />
-        <Tab icon={<VisibilityIcon />} label="Sandbox Mode" />
-        <Tab icon={<DescriptionIcon />} label="Clinical Decision Report" />
+        <Tab icon={<AssessmentIcon />} label="گردش کار بالینی" />
+        <Tab icon={<VisibilityIcon />} label="حالت آزمایشی" />
+        <Tab icon={<DescriptionIcon />} label="گزارش تصمیم بالینی" />
       </Tabs>
 
       <TabPanel value={tabValue} index={0}>
@@ -735,7 +735,7 @@ export default function CDS() {
                   <Grid item xs={12} md={4}>
                     <TextField
                       fullWidth
-                      label="Age"
+                      label="سن"
                       type="number"
                       value={patientData.age}
                       onChange={(e) =>
@@ -746,22 +746,22 @@ export default function CDS() {
                   </Grid>
                   <Grid item xs={12} md={4}>
                     <FormControl fullWidth>
-                      <InputLabel>Gender</InputLabel>
+                      <InputLabel>جنسیت</InputLabel>
                       <Select
                         value={patientData.gender}
                         onChange={(e) =>
                           setPatientData({ ...patientData, gender: e.target.value })
                         }
                       >
-                        <MenuItem value="Male">Male</MenuItem>
-                        <MenuItem value="Female">Female</MenuItem>
+                        <MenuItem value="Male">مرد</MenuItem>
+                        <MenuItem value="Female">زن</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
                   <Grid item xs={12} md={4}>
                     <TextField
                       fullWidth
-                      label="BMI"
+                      label="شاخص توده بدنی"
                       type="number"
                       value={patientData.bmi}
                       onChange={(e) =>
@@ -776,7 +776,7 @@ export default function CDS() {
 
                 {/* Patient Data Graphs */}
                 <Typography variant="h6" gutterBottom sx={{ mb: 2 }}>
-                  Patient Data Visualization (1-4 Patients)
+                  نمودار داده بیماران (۱ تا ۴ بیمار)
                 </Typography>
                 
                 {loadingGraphPatients ? (
@@ -790,7 +790,7 @@ export default function CDS() {
                       <Card>
                         <CardContent>
                           <Typography variant="h6" gutterBottom>
-                            Age Distribution
+                            توزیع سنی
                           </Typography>
                           <ResponsiveContainer width="100%" height={250}>
                             <BarChart data={graphPatients.map((p, idx) => ({
@@ -813,7 +813,7 @@ export default function CDS() {
                       <Card>
                         <CardContent>
                           <Typography variant="h6" gutterBottom>
-                            Gender Distribution
+                            توزیع جنسیتی
                           </Typography>
                           <ResponsiveContainer width="100%" height={250}>
                             <PieChart>
@@ -861,7 +861,7 @@ export default function CDS() {
                       <Card>
                         <CardContent>
                           <Typography variant="h6" gutterBottom>
-                            BMI Comparison
+                            مقایسه شاخص توده بدنی
                           </Typography>
                           <ResponsiveContainer width="100%" height={250}>
                             <BarChart data={graphPatients.map((p, idx) => ({
@@ -884,14 +884,14 @@ export default function CDS() {
                       <Card>
                         <CardContent>
                           <Typography variant="h6" gutterBottom>
-                            Cancer Status Distribution
+                            توزیع وضعیت سرطان
                           </Typography>
                           <ResponsiveContainer width="100%" height={250}>
                             <PieChart>
                               <Pie
                                 data={(() => {
                                   const cancerCount = graphPatients.reduce((acc, p) => {
-                                    const status = p.has_cancer ? 'Has Cancer' : 'No Cancer'
+                                    const status = p.has_cancer ? 'مبتلا' : 'غیرمبتلا'
                                     acc[status] = (acc[status] || 0) + 1
                                     return acc
                                   }, {} as Record<string, number>)
@@ -910,14 +910,14 @@ export default function CDS() {
                               >
                                 {(() => {
                                   const cancerCount = graphPatients.reduce((acc, p) => {
-                                    const status = p.has_cancer ? 'Has Cancer' : 'No Cancer'
+                                    const status = p.has_cancer ? 'مبتلا' : 'غیرمبتلا'
                                     acc[status] = (acc[status] || 0) + 1
                                     return acc
                                   }, {} as Record<string, number>)
                                   return Object.keys(cancerCount).map((name, index) => (
                                     <Cell 
                                       key={`cell-${index}`} 
-                                      fill={name === 'Has Cancer' ? '#dc004e' : '#4caf50'} 
+                                      fill={name === 'مبتلا' ? '#dc004e' : '#4caf50'} 
                                     />
                                   ))
                                 })()}
@@ -932,7 +932,7 @@ export default function CDS() {
                 ) : (
                   <Alert severity="info" sx={{ mb: 3 }}>
                     <Typography variant="body2">
-                      No patient data available for visualization. 
+                      داده‌ای برای رسم نمودار موجود نیست. 
                       {patients.length === 0 && error?.includes('authentication') 
                         ? ' Patient data requires authentication. You can still use the CDS features by entering patient information manually.'
                         : ' Generate or import patient data first, or enter patient information manually below.'}
@@ -942,7 +942,7 @@ export default function CDS() {
 
                 <Box sx={{ mt: 2 }}>
                   <Button variant="contained" onClick={handleNext}>
-                    Next
+                    بعدی
                   </Button>
                 </Box>
               </StepContent>
@@ -964,7 +964,7 @@ export default function CDS() {
                         setPatientData({ ...patientData, smoking: !patientData.smoking })
                       }
                     >
-                      Smoking: {patientData.smoking ? 'Yes' : 'No'}
+                      دخانیات: {patientData.smoking ? 'بله' : 'خیر'}
                     </Button>
                   </Grid>
                   <Grid item xs={12} sm={6} md={4}>
@@ -976,7 +976,7 @@ export default function CDS() {
                         setPatientData({ ...patientData, alcohol: !patientData.alcohol })
                       }
                     >
-                      Alcohol: {patientData.alcohol ? 'Yes' : 'No'}
+                      الکل: {patientData.alcohol ? 'بله' : 'خیر'}
                     </Button>
                   </Grid>
                   <Grid item xs={12} sm={6} md={4}>
@@ -988,7 +988,7 @@ export default function CDS() {
                         setPatientData({ ...patientData, gerd: !patientData.gerd })
                       }
                     >
-                      GERD: {patientData.gerd ? 'Yes' : 'No'}
+                      ریفلاکس معده: {patientData.gerd ? 'بله' : 'خیر'}
                     </Button>
                   </Grid>
                   <Grid item xs={12} sm={6} md={4}>
@@ -1000,7 +1000,7 @@ export default function CDS() {
                         setPatientData({ ...patientData, barretts_esophagus: !patientData.barretts_esophagus })
                       }
                     >
-                      Barrett's Esophagus: {patientData.barretts_esophagus ? 'Yes' : 'No'}
+                      مری بارت: {patientData.barretts_esophagus ? 'بله' : 'خیر'}
                     </Button>
                   </Grid>
                   <Grid item xs={12} sm={6} md={4}>
@@ -1012,16 +1012,16 @@ export default function CDS() {
                         setPatientData({ ...patientData, family_history: !patientData.family_history })
                       }
                     >
-                      Family History: {patientData.family_history ? 'Yes' : 'No'}
+                      سابقه خانوادگی: {patientData.family_history ? 'بله' : 'خیر'}
                     </Button>
                   </Grid>
                 </Grid>
                 <Box sx={{ mt: 2 }}>
                   <Button onClick={handleBack} sx={{ mr: 1 }}>
-                    Back
+                    قبلی
                   </Button>
                   <Button variant="contained" onClick={handleNext}>
-                    Next
+                    بعدی
                   </Button>
                 </Box>
               </StepContent>
@@ -1086,7 +1086,7 @@ export default function CDS() {
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label="Tumor Length (cm)"
+                      label="طول تومور (سانتی‌متر)"
                       type="number"
                       value={cancerData.tumor_length_cm}
                       onChange={(e) =>
@@ -1100,7 +1100,7 @@ export default function CDS() {
                 {/* Tumor Information Visualization */}
                 <Divider sx={{ my: 3 }} />
                 <Typography variant="h6" gutterBottom sx={{ mb: 2 }}>
-                  Tumor Information Visualization
+                  نمودار اطلاعات تومور
                 </Typography>
                 <Grid container spacing={3} sx={{ mb: 3 }}>
                   {/* TNM Staging Bar Chart */}
@@ -1108,7 +1108,7 @@ export default function CDS() {
                     <Card>
                       <CardContent>
                         <Typography variant="h6" gutterBottom>
-                          TNM Staging
+                          مرحله‌بندی TNM
                         </Typography>
                         <ResponsiveContainer width="100%" height={250}>
                           <BarChart
@@ -1147,7 +1147,7 @@ export default function CDS() {
                     <Card>
                       <CardContent>
                         <Typography variant="h6" gutterBottom>
-                          Tumor Size (cm)
+                          اندازه تومور (سانتی‌متر)
                         </Typography>
                         <ResponsiveContainer width="100%" height={250}>
                           <BarChart
@@ -1170,8 +1170,8 @@ export default function CDS() {
                             {cancerData.tumor_length_cm || 0} cm
                           </Typography>
                           <Typography variant="body2" color="text.secondary">
-                            {cancerData.tumor_length_cm > 5 ? 'Large Tumor' : 
-                             cancerData.tumor_length_cm > 3 ? 'Medium Tumor' : 'Small Tumor'}
+                            {cancerData.tumor_length_cm > 5 ? 'تومور بزرگ' : 
+                             cancerData.tumor_length_cm > 3 ? 'تومور متوسط' : 'تومور کوچک'}
                           </Typography>
                         </Box>
                       </CardContent>
@@ -1183,7 +1183,7 @@ export default function CDS() {
                     <Card>
                       <CardContent>
                         <Typography variant="h6" gutterBottom>
-                          Overall Stage Distribution
+                          توزیع مرحله کلی
                         </Typography>
                         <ResponsiveContainer width="100%" height={300}>
                           <PieChart>
@@ -1222,10 +1222,10 @@ export default function CDS() {
 
                 <Box sx={{ mt: 2 }}>
                   <Button onClick={handleBack} sx={{ mr: 1 }}>
-                    Back
+                    قبلی
                   </Button>
                   <Button variant="contained" onClick={handleNext}>
-                    Next
+                    بعدی
                   </Button>
                 </Box>
               </StepContent>
@@ -1247,7 +1247,7 @@ export default function CDS() {
                     onClick={handleRiskPrediction}
                     disabled={loading}
                   >
-                    Predict Risk
+                    پیش‌بینی خطر
                   </Button>
                   <Button
                     variant="contained"
@@ -1255,7 +1255,7 @@ export default function CDS() {
                     onClick={handleTreatmentRecommendation}
                     disabled={loading}
                   >
-                    Get Treatment Recommendations
+                    دریافت توصیه‌های درمانی
                   </Button>
                 </Box>
 
@@ -1286,14 +1286,14 @@ export default function CDS() {
                       sx={{ mb: 3 }}
                     >
                       <Typography variant="h6">
-                        Risk Score: {riskResult.risk_score} ({riskResult.risk_category})
+                        امتیاز خطر: {riskResult.risk_score} ({riskResult.risk_category})
                       </Typography>
                       <Typography>{riskResult.recommendation}</Typography>
                     </Alert>
 
                     {/* Prediction and Recommendation Visualization */}
                     <Typography variant="h6" gutterBottom sx={{ mb: 2 }}>
-                      Prediction and Recommendation Analysis
+                      تحلیل پیش‌بینی و توصیه‌ها
                     </Typography>
                     <Grid container spacing={3} sx={{ mb: 3 }}>
                       {/* Risk Score Gauge */}
@@ -1301,7 +1301,7 @@ export default function CDS() {
                         <Card>
                           <CardContent>
                             <Typography variant="h6" gutterBottom>
-                              Risk Score Visualization
+                              نمودار امتیاز خطر
                             </Typography>
                             <ResponsiveContainer width="100%" height={300}>
                               <BarChart
@@ -1349,7 +1349,7 @@ export default function CDS() {
                         <Card>
                           <CardContent>
                             <Typography variant="h6" gutterBottom>
-                              Risk Factors Contribution
+                              سهم عوامل خطر
                             </Typography>
                             {riskResult.factors && riskResult.factors.length > 0 ? (
                               <ResponsiveContainer width="100%" height={300}>
@@ -1372,7 +1372,7 @@ export default function CDS() {
                               </ResponsiveContainer>
                             ) : (
                               <Box sx={{ height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <Typography color="text.secondary">No factor data available</Typography>
+                                <Typography color="text.secondary">داده‌ای درباره عوامل موجود نیست</Typography>
                               </Box>
                             )}
                           </CardContent>
@@ -1384,7 +1384,7 @@ export default function CDS() {
                         <Card>
                           <CardContent>
                             <Typography variant="h6" gutterBottom>
-                              Risk Progression Timeline
+                              روند زمانی پیشرفت خطر
                             </Typography>
                             <ResponsiveContainer width="100%" height={250}>
                               <AreaChart
@@ -1435,7 +1435,7 @@ export default function CDS() {
                       </Alert>
                     )}
                     <Typography variant="h6" gutterBottom>
-                      Treatment Recommendations
+                      توصیه‌های درمانی
                     </Typography>
                     
                     {/* Treatment Recommendations Visualization */}
@@ -1446,7 +1446,7 @@ export default function CDS() {
                           <Card>
                             <CardContent>
                               <Typography variant="h6" gutterBottom>
-                                Treatment Types Distribution
+                                توزیع انواع درمان
                               </Typography>
                               <ResponsiveContainer width="100%" height={300}>
                                 <PieChart>
@@ -1490,14 +1490,14 @@ export default function CDS() {
                           <Card>
                             <CardContent>
                               <Typography variant="h6" gutterBottom>
-                                Treatment Priority Ranking
+                                اولویت‌بندی درمان‌ها
                               </Typography>
                               <ResponsiveContainer width="100%" height={300}>
                                 <BarChart
                                   data={treatmentResult.recommendations
                                     .slice(0, 5)
                                     .map((rec: any, idx: number) => ({
-                                      name: rec.type || `Treatment ${idx + 1}`,
+                                      name: rec.type || `درمان ${idx + 1}`,
                                       priority: 5 - idx,
                                     }))}
                                   layout="vertical"
@@ -1533,10 +1533,10 @@ export default function CDS() {
 
                 <Box sx={{ mt: 2 }}>
                   <Button onClick={handleBack} sx={{ mr: 1 }}>
-                    Back
+                    قبلی
                   </Button>
                   <Button variant="outlined" onClick={() => setActiveStep(0)}>
-                    Restart
+                    شروع دوباره
                   </Button>
                 </Box>
               </StepContent>
@@ -1611,10 +1611,10 @@ function SandboxMode({
   return (
     <Paper sx={{ p: 3 }}>
       <Typography variant="h6" gutterBottom>
-        Sandbox Mode
+        حالت آزمایشی
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-        In this environment, you can change various patient parameters and observe their impact on risk prediction
+        در این محیط می‌توانید مشخصات بیمار را تغییر دهید و اثر آن را بر پیش‌بینی خطر ببینید
       </Typography>
 
       <Box sx={{ mb: 2 }}>
@@ -1623,11 +1623,11 @@ function SandboxMode({
           onClick={() => setAutoUpdate(!autoUpdate)}
           sx={{ mb: 2 }}
         >
-          {autoUpdate ? 'Disable Auto-Update' : 'Enable Auto-Update'}
+          {autoUpdate ? 'غیرفعال‌کردن به‌روزرسانی خودکار' : 'فعال‌کردن به‌روزرسانی خودکار'}
         </Button>
         {!autoUpdate && (
           <Button variant="contained" onClick={handleRiskPrediction} disabled={loading} sx={{ ml: 2 }}>
-            {loading ? 'Calculating Risk...' : 'Calculate Risk'}
+            {loading ? 'در حال محاسبه خطر...' : 'محاسبه خطر'}
           </Button>
         )}
       </Box>
@@ -1637,13 +1637,13 @@ function SandboxMode({
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Patient Information
+                اطلاعات بیمار
               </Typography>
               <Grid container spacing={2} sx={{ mt: 1 }}>
                 <Grid item xs={12}>
                   <TextField
                     fullWidth
-                    label="Age"
+                    label="سن"
                     type="number"
                     value={patientData.age}
                     onChange={(e) =>
@@ -1654,22 +1654,22 @@ function SandboxMode({
                 </Grid>
                 <Grid item xs={12}>
                   <FormControl fullWidth>
-                    <InputLabel>Gender</InputLabel>
+                    <InputLabel>جنسیت</InputLabel>
                     <Select
                       value={patientData.gender}
                       onChange={(e) =>
                         setPatientData({ ...patientData, gender: e.target.value })
                       }
                     >
-                      <MenuItem value="Male">Male</MenuItem>
-                      <MenuItem value="Female">Female</MenuItem>
+                      <MenuItem value="Male">مرد</MenuItem>
+                      <MenuItem value="Female">زن</MenuItem>
                     </Select>
                   </FormControl>
                 </Grid>
                 <Grid item xs={12}>
                   <TextField
                     fullWidth
-                    label="BMI"
+                    label="شاخص توده بدنی"
                     type="number"
                     value={patientData.bmi}
                     onChange={(e) =>
@@ -1681,28 +1681,28 @@ function SandboxMode({
                 <Grid item xs={12}>
                   <Box display="flex" flexWrap="wrap" gap={1}>
                     <Chip
-                      label={`Smoking: ${patientData.smoking ? 'Yes' : 'No'}`}
+                      label={`دخانیات: ${patientData.smoking ? 'بله' : 'خیر'}`}
                       color={patientData.smoking ? 'error' : 'default'}
                       onClick={() =>
                         setPatientData({ ...patientData, smoking: !patientData.smoking })
                       }
                     />
                     <Chip
-                      label={`Alcohol: ${patientData.alcohol ? 'Yes' : 'No'}`}
+                      label={`الکل: ${patientData.alcohol ? 'بله' : 'خیر'}`}
                       color={patientData.alcohol ? 'error' : 'default'}
                       onClick={() =>
                         setPatientData({ ...patientData, alcohol: !patientData.alcohol })
                       }
                     />
                     <Chip
-                      label={`GERD: ${patientData.gerd ? 'Yes' : 'No'}`}
+                      label={`ریفلاکس معده: ${patientData.gerd ? 'بله' : 'خیر'}`}
                       color={patientData.gerd ? 'warning' : 'default'}
                       onClick={() =>
                         setPatientData({ ...patientData, gerd: !patientData.gerd })
                       }
                     />
                     <Chip
-                      label={`Barrett's: ${patientData.barretts_esophagus ? 'Yes' : 'No'}`}
+                      label={`مری بارت: ${patientData.barretts_esophagus ? 'بله' : 'خیر'}`}
                       color={patientData.barretts_esophagus ? 'error' : 'default'}
                       onClick={() =>
                         setPatientData({ ...patientData, barretts_esophagus: !patientData.barretts_esophagus })
@@ -1719,7 +1719,7 @@ function SandboxMode({
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Tumor Information
+                اطلاعات تومور
               </Typography>
               <Grid container spacing={2} sx={{ mt: 1 }}>
                 <Grid item xs={12} md={4}>
@@ -1772,7 +1772,7 @@ function SandboxMode({
                 <Grid item xs={12}>
                   <TextField
                     fullWidth
-                    label="Tumor Length (cm)"
+                    label="طول تومور (سانتی‌متر)"
                     type="number"
                     value={cancerData.tumor_length_cm}
                     onChange={(e) =>
@@ -1809,7 +1809,7 @@ function SandboxMode({
                   sx={{ mb: 2 }}
                 >
                   <Typography variant="h6">
-                    Risk Score: {riskResult.risk_score} ({riskResult.risk_category})
+                    امتیاز خطر: {riskResult.risk_score} ({riskResult.risk_category})
                   </Typography>
                   <Typography>{riskResult.recommendation}</Typography>
                 </Alert>
@@ -1943,7 +1943,7 @@ function ClinicalDecisionReport({
     <Paper sx={{ p: 3 }}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Typography variant="h5" gutterBottom>
-          Clinical Decision Report
+          گزارش تصمیم بالینی
         </Typography>
         <Button
           variant="contained"
@@ -1951,7 +1951,7 @@ function ClinicalDecisionReport({
           disabled={loading}
           startIcon={<DescriptionIcon />}
         >
-          {loading ? 'Generating Report...' : 'Generate Full Report'}
+          {loading ? 'در حال تهیه گزارش...' : 'تولید گزارش کامل'}
         </Button>
       </Box>
 
@@ -1967,49 +1967,49 @@ function ClinicalDecisionReport({
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Patient Information
+                  اطلاعات بیمار
                 </Typography>
                 <Divider sx={{ mb: 2 }} />
                 <Grid container spacing={2}>
                   <Grid item xs={6}>
-                    <Typography variant="body2" color="text.secondary">Age:</Typography>
+                    <Typography variant="body2" color="text.secondary">سن:</Typography>
                     <Typography variant="body1">{reportData.patientInfo.age} years</Typography>
                   </Grid>
                   <Grid item xs={6}>
-                    <Typography variant="body2" color="text.secondary">Gender:</Typography>
+                    <Typography variant="body2" color="text.secondary">جنسیت:</Typography>
                     <Typography variant="body1">{reportData.patientInfo.gender}</Typography>
                   </Grid>
                   <Grid item xs={6}>
-                    <Typography variant="body2" color="text.secondary">BMI:</Typography>
+                    <Typography variant="body2" color="text.secondary">شاخص توده بدنی:</Typography>
                     <Typography variant="body1">{reportData.patientInfo.bmi}</Typography>
                   </Grid>
                   <Grid item xs={12}>
                     <Typography variant="body2" color="text.secondary" gutterBottom>
-                      Risk Factors:
+                      عوامل خطر:
                     </Typography>
                     <Box display="flex" flexWrap="wrap" gap={1}>
                       <Chip
-                        label={`Smoking: ${reportData.patientInfo.riskFactors.smoking}`}
+                        label={`دخانیات: ${reportData.patientInfo.riskFactors.smoking === 'Yes' ? 'بله' : 'خیر'}`}
                         color={patientData.smoking ? 'error' : 'default'}
                         size="small"
                       />
                       <Chip
-                        label={`Alcohol: ${reportData.patientInfo.riskFactors.alcohol}`}
+                        label={`الکل: ${reportData.patientInfo.riskFactors.alcohol === 'Yes' ? 'بله' : 'خیر'}`}
                         color={patientData.alcohol ? 'error' : 'default'}
                         size="small"
                       />
                       <Chip
-                        label={`GERD: ${reportData.patientInfo.riskFactors.gerd}`}
+                        label={`ریفلاکس معده: ${reportData.patientInfo.riskFactors.gerd === 'Yes' ? 'بله' : 'خیر'}`}
                         color={patientData.gerd ? 'warning' : 'default'}
                         size="small"
                       />
                       <Chip
-                        label={`Barrett's: ${reportData.patientInfo.riskFactors.barretts_esophagus}`}
+                        label={`مری بارت: ${reportData.patientInfo.riskFactors.barretts_esophagus === 'Yes' ? 'بله' : 'خیر'}`}
                         color={patientData.barretts_esophagus ? 'error' : 'default'}
                         size="small"
                       />
                       <Chip
-                        label={`Family History: ${reportData.patientInfo.riskFactors.family_history}`}
+                        label={`سابقه خانوادگی: ${reportData.patientInfo.riskFactors.family_history === 'Yes' ? 'بله' : 'خیر'}`}
                         color={patientData.family_history ? 'warning' : 'default'}
                         size="small"
                       />
@@ -2024,34 +2024,34 @@ function ClinicalDecisionReport({
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Tumor Information
+                  اطلاعات تومور
                 </Typography>
                 <Divider sx={{ mb: 2 }} />
                 
                 {/* Tumor Information Text */}
                 <Grid container spacing={2} sx={{ mb: 3 }}>
                   <Grid item xs={4}>
-                    <Typography variant="body2" color="text.secondary">T Stage:</Typography>
+                    <Typography variant="body2" color="text.secondary">مرحله T:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.t_stage}</Typography>
                   </Grid>
                   <Grid item xs={4}>
-                    <Typography variant="body2" color="text.secondary">N Stage:</Typography>
+                    <Typography variant="body2" color="text.secondary">مرحله N:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.n_stage}</Typography>
                   </Grid>
                   <Grid item xs={4}>
-                    <Typography variant="body2" color="text.secondary">M Stage:</Typography>
+                    <Typography variant="body2" color="text.secondary">مرحله M:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.m_stage}</Typography>
                   </Grid>
                   <Grid item xs={6}>
-                    <Typography variant="body2" color="text.secondary">Tumor Length:</Typography>
+                    <Typography variant="body2" color="text.secondary">طول تومور:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.tumor_length_cm} cm</Typography>
                   </Grid>
                   <Grid item xs={6}>
-                    <Typography variant="body2" color="text.secondary">Grade:</Typography>
+                    <Typography variant="body2" color="text.secondary">درجه تمایز:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.histological_grade}</Typography>
                   </Grid>
                   <Grid item xs={12}>
-                    <Typography variant="body2" color="text.secondary">Location:</Typography>
+                    <Typography variant="body2" color="text.secondary">محل:</Typography>
                     <Typography variant="body1" fontWeight="bold">{reportData.cancerInfo.tumor_location}</Typography>
                   </Grid>
                 </Grid>
@@ -2059,7 +2059,7 @@ function ClinicalDecisionReport({
                 {/* Tumor Information Visualization */}
                 <Divider sx={{ my: 2 }} />
                 <Typography variant="subtitle1" gutterBottom>
-                  Tumor Staging Visualization
+                  نمودار مرحله‌بندی تومور
                 </Typography>
                 <ResponsiveContainer width="100%" height={250}>
                   <BarChart
@@ -2098,7 +2098,7 @@ function ClinicalDecisionReport({
               <Card>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Risk Assessment & Prediction
+                    ارزیابی و پیش‌بینی خطر
                   </Typography>
                   <Divider sx={{ mb: 3 }} />
                   
@@ -2117,10 +2117,10 @@ function ClinicalDecisionReport({
                         sx={{ mb: 2 }}
                       >
                         <Typography variant="h6">
-                          Risk Score: {(reportData.riskAssessment.risk_score || 0) * 100}%
+                          امتیاز خطر: {(reportData.riskAssessment.risk_score || 0) * 100}%
                         </Typography>
                         <Typography variant="subtitle1">
-                          Category: {reportData.riskAssessment.risk_category}
+                          رده: {reportData.riskAssessment.risk_category}
                         </Typography>
                       </Alert>
                       <ResponsiveContainer width="100%" height={250}>
@@ -2152,21 +2152,21 @@ function ClinicalDecisionReport({
                     {/* Risk Factors Chart */}
                     <Grid item xs={12} md={6}>
                       <Typography variant="subtitle1" gutterBottom>
-                        Risk Factors Summary
+                        خلاصه عوامل خطر
                       </Typography>
                       <ResponsiveContainer width="100%" height={250}>
                         <PieChart>
                           <Pie
                             data={(() => {
                               const factors = [
-                                { name: 'Active Risk Factors', value: [
+                                { name: 'عوامل خطر فعال', value: [
                                   reportData.patientInfo.riskFactors.smoking === 'Yes',
                                   reportData.patientInfo.riskFactors.alcohol === 'Yes',
                                   reportData.patientInfo.riskFactors.gerd === 'Yes',
                                   reportData.patientInfo.riskFactors.barretts_esophagus === 'Yes',
                                   reportData.patientInfo.riskFactors.family_history === 'Yes',
                                 ].filter(Boolean).length },
-                                { name: 'No Risk Factors', value: [
+                                { name: 'بدون عامل خطر', value: [
                                   reportData.patientInfo.riskFactors.smoking === 'Yes',
                                   reportData.patientInfo.riskFactors.alcohol === 'Yes',
                                   reportData.patientInfo.riskFactors.gerd === 'Yes',
@@ -2174,7 +2174,7 @@ function ClinicalDecisionReport({
                                   reportData.patientInfo.riskFactors.family_history === 'Yes',
                                 ].filter(Boolean).length === 0 ? 1 : 0 },
                               ].filter(item => item.value > 0)
-                              return factors.length > 0 ? factors : [{ name: 'No Data', value: 1 }]
+                              return factors.length > 0 ? factors : [{ name: 'بدون داده', value: 1 }]
                             })()}
                             cx="50%"
                             cy="50%"
@@ -2215,7 +2215,7 @@ function ClinicalDecisionReport({
               <Card>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Treatment Recommendations
+                    توصیه‌های درمانی
                   </Typography>
                   <Divider sx={{ mb: 3 }} />
                   
@@ -2224,7 +2224,7 @@ function ClinicalDecisionReport({
                     {/* Treatment Types Distribution */}
                     <Grid item xs={12} md={6}>
                       <Typography variant="subtitle1" gutterBottom>
-                        Treatment Types Distribution
+                        توزیع انواع درمان
                       </Typography>
                       <ResponsiveContainer width="100%" height={300}>
                         <PieChart>
@@ -2262,14 +2262,14 @@ function ClinicalDecisionReport({
                     {/* Treatment Priority Chart */}
                     <Grid item xs={12} md={6}>
                       <Typography variant="subtitle1" gutterBottom>
-                        Treatment Priority Ranking
+                        اولویت‌بندی درمان‌ها
                       </Typography>
                       <ResponsiveContainer width="100%" height={300}>
                         <BarChart
                           data={reportData.treatmentRecommendations.recommendations
                             .slice(0, 5)
                             .map((rec: any, idx: number) => ({
-                              name: rec.type || `Treatment ${idx + 1}`,
+                              name: rec.type || `درمان ${idx + 1}`,
                               priority: 5 - idx,
                             }))}
                           layout="vertical"
@@ -2308,10 +2308,10 @@ function ClinicalDecisionReport({
             <Card>
               <CardContent>
                 <Typography variant="body2" color="text.secondary" align="center">
-                  Report Generated At: {reportData.generatedAt}
+                  زمان تهیه گزارش: {reportData.generatedAt}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" align="center" sx={{ mt: 1 }}>
-                  This report is automatically generated and should not be considered as final medical advice.
+                  این گزارش خودکار تهیه شده و نباید نظر پزشکی نهایی تلقی شود.
                 </Typography>
               </CardContent>
             </Card>
@@ -2319,10 +2319,9 @@ function ClinicalDecisionReport({
         </Grid>
       ) : (
         <Alert severity="info" sx={{ mt: 2 }}>
-          <Typography variant="h6">No Report Generated</Typography>
+          <Typography variant="h6">گزارشی تهیه نشده است</Typography>
           <Typography>
-            To generate a clinical decision report, please first enter patient information in the "Clinical Workflow" tab
-            and perform a risk prediction. Then click on the "Generate Full Report" button.
+            برای تهیه گزارش، ابتدا در زبانه «گردش کار بالینی» اطلاعات بیمار را وارد و پیش‌بینی خطر را اجرا کنید. سپس دکمه تولید گزارش کامل را بزنید.
           </Typography>
         </Alert>
       )}

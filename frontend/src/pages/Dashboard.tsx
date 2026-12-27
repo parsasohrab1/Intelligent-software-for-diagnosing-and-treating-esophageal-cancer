@@ -149,7 +149,7 @@ export default function Dashboard() {
       setSelectedPatient(null)
     } catch (err: any) {
       console.error('Error fetching dashboard data:', err)
-      setError('Some data could not be loaded. Please check backend connection.')
+      setError('بخشی از داده‌ها بارگذاری نشد. اتصال به سرور را بررسی کنید.')
       // Still set default stats so UI can render
       setStats({
         total_patients: 0,
@@ -180,7 +180,7 @@ export default function Dashboard() {
       await fetchDashboardData()
     } catch (err: any) {
       console.error('Error generating data:', err)
-      const errorMessage = err.response?.data?.detail || err.message || 'Failed to generate data'
+      const errorMessage = err.response?.data?.detail || err.message || 'تولید داده ناموفق بود'
       setError(errorMessage)
     } finally {
       setLoading(false)
@@ -193,42 +193,42 @@ export default function Dashboard() {
 
   const statCards = [
     {
-      title: 'Total Patients',
+      title: 'کل بیماران',
       value: stats.total_patients,
       icon: <PeopleIcon sx={{ fontSize: 50 }} />,
       color: '#1976d2',
       bgColor: '#e3f2fd',
     },
     {
-      title: 'Cancer Patients',
+      title: 'بیماران مبتلا به سرطان',
       value: stats.cancer_patients,
       icon: <HospitalIcon sx={{ fontSize: 50 }} />,
       color: '#d32f2f',
       bgColor: '#ffebee',
     },
     {
-      title: 'Normal Patients',
+      title: 'افراد سالم',
       value: stats.normal_patients,
       icon: <PeopleIcon sx={{ fontSize: 50 }} />,
       color: '#388e3c',
       bgColor: '#e8f5e9',
     },
     {
-      title: 'Datasets',
+      title: 'مجموعه‌داده‌ها',
       value: stats.total_datasets,
       icon: <ScienceIcon sx={{ fontSize: 50 }} />,
       color: '#7b1fa2',
       bgColor: '#f3e5f5',
     },
     {
-      title: 'ML Models',
+      title: 'مدل‌های یادگیری ماشین',
       value: stats.total_models,
       icon: <PsychologyIcon sx={{ fontSize: 50 }} />,
       color: '#f57c00',
       bgColor: '#fff3e0',
     },
     {
-      title: 'CDS Services',
+      title: 'سرویس‌های تصمیم‌یار بالینی',
       value: stats.total_cds_services,
       icon: <HospitalIcon sx={{ fontSize: 50 }} />,
       color: '#0288d1',
@@ -267,7 +267,7 @@ export default function Dashboard() {
       >
         <CircularProgress size={60} />
         <Typography variant="h6" color="textSecondary">
-          Loading dashboard...
+          در حال بارگذاری داشبورد...
         </Typography>
       </Box>
     )
@@ -283,7 +283,7 @@ export default function Dashboard() {
         mb={4}
       >
         <Typography variant="h4" fontWeight="bold">
-          Esophageal Cancer Management Dashboard
+          داشبورد مدیریت سرطان مری
         </Typography>
         <Button
           variant="contained"
@@ -292,7 +292,7 @@ export default function Dashboard() {
           disabled={loading}
           sx={{ minWidth: 150 }}
         >
-          {loading ? 'Loading...' : 'Refresh'}
+          {loading ? 'در حال بارگذاری...' : 'به‌روزرسانی'}
         </Button>
       </Box>
 
@@ -340,7 +340,7 @@ export default function Dashboard() {
                         mt: 1,
                       }}
                     >
-                      {card.value.toLocaleString()}
+                      {card.value.toLocaleString('fa-IR')}
                     </Typography>
                   </Box>
                   <Box
@@ -365,9 +365,7 @@ export default function Dashboard() {
       </Grid>
 
       <Alert severity="info" sx={{ mb: 3 }}>
-        Patient-specific risk scores, cancer staging, genetic/imaging indicators and progression
-        timelines are not inferred from patient identifiers. They will be displayed only when
-        supplied by validated clinical data services or reviewed patient records.
+        امتیاز خطر، مرحله‌بندی سرطان، شاخص‌های ژنتیکی و تصویربرداری و روند پیشرفت بیماری از روی شناسه بیمار برآورد نمی‌شوند. این موارد فقط زمانی نمایش داده می‌شوند که از سرویس‌های معتبر بالینی یا پرونده‌های بازبینی‌شده بیمار دریافت شوند.
       </Alert>
 
       {/* Cancer Progression Analysis */}
@@ -627,29 +625,29 @@ export default function Dashboard() {
       <Card>
         <CardContent>
           <Typography variant="h6" gutterBottom fontWeight="bold">
-            System Summary
+            خلاصه سامانه
           </Typography>
           <Grid container spacing={2} sx={{ mt: 1 }}>
             <Grid item xs={12} md={4}>
               <Box sx={{ p: 2, bgcolor: '#f5f5f5', borderRadius: 2 }}>
                 <Typography variant="body2" color="textSecondary">
-                  Cancer Detection Rate
+                  درصد بیماران مبتلا به سرطان
                 </Typography>
                 <Typography variant="h5" fontWeight="bold" sx={{ mt: 1 }}>
                   {stats.total_patients > 0
-                    ? ((stats.cancer_patients / stats.total_patients) * 100).toFixed(1)
-                    : 0}%
+                    ? ((stats.cancer_patients / stats.total_patients) * 100).toLocaleString('fa-IR', { maximumFractionDigits: 1 })
+                    : '۰'}٪
                 </Typography>
               </Box>
             </Grid>
             <Grid item xs={12} md={4}>
               <Box sx={{ p: 2, bgcolor: '#f5f5f5', borderRadius: 2 }}>
                 <Typography variant="body2" color="textSecondary">
-                  System Status
+                  وضعیت سامانه
                 </Typography>
                 <Box sx={{ mt: 1 }}>
                   <Chip
-                    label={stats.total_patients > 0 ? 'Active' : 'No Data'}
+                    label={stats.total_patients > 0 ? 'فعال' : 'بدون داده'}
                     color={stats.total_patients > 0 ? 'success' : 'default'}
                     size="small"
                   />
@@ -659,10 +657,10 @@ export default function Dashboard() {
             <Grid item xs={12} md={4}>
               <Box sx={{ p: 2, bgcolor: '#f5f5f5', borderRadius: 2 }}>
                 <Typography variant="body2" color="textSecondary">
-                  Last Updated
+                  آخرین به‌روزرسانی
                 </Typography>
                 <Typography variant="body1" sx={{ mt: 1 }}>
-                  {new Date().toLocaleString()}
+                  {new Date().toLocaleString('fa-IR')}
                 </Typography>
               </Box>
             </Grid>
@@ -683,10 +681,10 @@ export default function Dashboard() {
             >
               <PeopleIcon sx={{ fontSize: 80, color: 'text.secondary', mb: 2 }} />
               <Typography variant="h5" gutterBottom>
-                No Data Available
+                داده‌ای موجود نیست
               </Typography>
               <Typography variant="body1" color="textSecondary" align="center" sx={{ mb: 3 }}>
-                Start by generating patient data to see dashboard statistics.
+                برای دیدن آمار، ابتدا داده بیماران را تولید کنید.
               </Typography>
               <Button
                 variant="contained"
@@ -695,7 +693,7 @@ export default function Dashboard() {
                 disabled={loading}
                 sx={{ mr: 2 }}
               >
-                {loading ? 'Generating...' : 'Generate Dashboard Data'}
+                {loading ? 'در حال تولید...' : 'تولید داده آزمایشی'}
               </Button>
             </Box>
           </CardContent>

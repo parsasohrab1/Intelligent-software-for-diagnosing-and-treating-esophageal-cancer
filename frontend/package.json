@@ -10,8 +10,10 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
+    "@fontsource/vazirmatn": "^5.3.1",
     "@mui/icons-material": "^5.14.20",
     "@mui/material": "^5.14.20",
     "@tanstack/react-virtual": "^3.13.18",
@@ -24,6 +26,8 @@
     "react-query": "^3.39.3",
     "react-router-dom": "^6.20.0",
     "recharts": "^2.10.3",
+    "stylis": "^4.4.0",
+    "stylis-plugin-rtl": "^2.1.1",
     "zustand": "^4.4.7"
   },
   "devDependencies": {

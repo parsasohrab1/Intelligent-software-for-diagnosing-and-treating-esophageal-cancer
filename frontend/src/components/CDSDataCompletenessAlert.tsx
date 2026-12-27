@@ -53,8 +53,8 @@ export function validatePatientDataClient(patientData: Record<string, unknown>):
     warnings.push({
       field: 'age',
       severity: 'error',
-      message: 'Patient age is required.',
-      message_fa: 'Patient age is required.',
+      message: 'سن بیمار الزامی است.',
+      message_fa: 'سن بیمار الزامی است.',
     })
   }
 
@@ -63,19 +63,19 @@ export function validatePatientDataClient(patientData: Record<string, unknown>):
     warnings.push({
       field: 'gender',
       severity: 'error',
-      message: 'Patient gender is required.',
-      message_fa: 'Patient sex is required.',
+      message: 'جنسیت بیمار الزامی است.',
+      message_fa: 'جنس بیمار الزامی است.',
     })
   }
 
   const recommended = ['bmi', 'smoking', 'alcohol', 'gerd', 'barretts_esophagus', 'family_history'] as const
   const labels: Record<string, { en: string; fa: string }> = {
     bmi: { en: 'BMI not documented', fa: 'BMI not documented' },
-    smoking: { en: 'Smoking status not documented', fa: 'Smoking status not documented' },
-    alcohol: { en: 'Alcohol use not documented', fa: 'Alcohol use not documented' },
+    smoking: { en: 'وضعیت مصرف دخانیات ثبت نشده است', fa: 'وضعیت مصرف دخانیات ثبت نشده است' },
+    alcohol: { en: 'مصرف الکل ثبت نشده است', fa: 'مصرف الکل ثبت نشده است' },
     gerd: { en: 'GERD history not documented', fa: 'GERD history not documented' },
     barretts_esophagus: { en: "Barrett's esophagus not documented", fa: "Barrett's esophagus not documented" },
-    family_history: { en: 'Family history not documented', fa: 'Family history not documented' },
+    family_history: { en: 'سابقه خانوادگی ثبت نشده است', fa: 'سابقه خانوادگی ثبت نشده است' },
   }
 
   recommended.forEach((field) => {
@@ -103,10 +103,10 @@ export function validatePatientDataClient(patientData: Record<string, unknown>):
     prediction_reliable: missingRequired.length === 0,
     clinical_guidance:
       missingRequired.length > 0
-        ? 'Complete required fields before running CDS.'
+        ? 'پیش از اجرای تصمیم‌یار، فیلدهای ضروری را کامل کنید.'
         : missingRecommended.length > 0
-          ? 'Some recommended fields are missing; results may be less accurate.'
-          : 'Input data looks complete.',
+          ? 'برخی فیلدهای توصیه‌شده خالی‌اند؛ دقت نتایج ممکن است کمتر باشد.'
+          : 'داده‌های ورودی کامل به نظر می‌رسند.',
   }
 }
 
@@ -121,8 +121,8 @@ export function validateCancerDataClient(cancerData: Record<string, unknown> | n
         {
           field: 'cancer_data',
           severity: 'error',
-          message: 'Tumor staging data is required for treatment recommendations.',
-          message_fa: 'Staging data is required for treatment recommendation.',
+          message: 'برای توصیه درمان، اطلاعات مرحله‌بندی تومور لازم است.',
+          message_fa: 'برای توصیه درمان، داده مرحله‌بندی لازم است.',
         },
       ],
       prediction_reliable: false,
@@ -184,7 +184,7 @@ export default function CDSDataCompletenessAlert({
     if (completeness?.is_complete) {
       return (
         <Alert severity="success" sx={{ mb: 2 }}>
-          Clinical input data is complete. CDS output is suitable for review.
+          داده‌های بالینی کامل است. خروجی تصمیم‌یار آماده بازبینی است.
         </Alert>
       )
     }
@@ -204,7 +204,7 @@ export default function CDSDataCompletenessAlert({
     return (
       <Alert severity={severity} sx={{ mb: 2 }}>
         <Typography variant="body2">
-          Data completeness: {scorePct}% — {completeness.clinical_guidance || 'Review missing fields.'}
+          میزان تکمیل داده: {scorePct}% — {completeness.clinical_guidance || 'فیلدهای خالی را بررسی کنید.'}
         </Typography>
       </Alert>
     )
@@ -213,7 +213,7 @@ export default function CDSDataCompletenessAlert({
   return (
     <Alert severity={severity} sx={{ mb: 2 }}>
       <AlertTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
-        Incomplete Clinical Data
+        داده بالینی ناقص است
         <Chip label={`${scorePct}% complete`} size="small" color={severity === 'error' ? 'error' : 'warning'} />
         {completeness.reliability && (
           <Chip
@@ -271,7 +271,7 @@ export default function CDSDataCompletenessAlert({
 
       {completeness.prediction_reliable === false && (
         <Typography variant="caption" color="error.main" display="block" sx={{ mt: 1 }}>
-          Do not use CDS output for clinical decisions until required fields are completed.
+          تا تکمیل فیلدهای ضروری، از خروجی تصمیم‌یار برای تصمیم بالینی استفاده نکنید.
         </Typography>
       )}
     </Alert>

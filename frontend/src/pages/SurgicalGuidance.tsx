@@ -55,11 +55,11 @@ interface GuidanceResult {
 }
 
 const ANATOMY_REGIONS = [
-  { id: 'cervical', label: 'Cervical', y: 8, color: '#e3f2fd' },
-  { id: 'upper', label: 'Upper Thoracic', y: 28, color: '#bbdefb' },
-  { id: 'middle', label: 'Middle Thoracic', y: 48, color: '#90caf9' },
-  { id: 'lower', label: 'Lower Thoracic', y: 68, color: '#64b5f6' },
-  { id: 'gej', label: 'GE Junction', y: 88, color: '#42a5f5' },
+  { id: 'cervical', label: 'گردنی', y: 8, color: '#e3f2fd' },
+  { id: 'upper', label: 'سینه‌ای فوقانی', y: 28, color: '#bbdefb' },
+  { id: 'middle', label: 'سینه‌ای میانی', y: 48, color: '#90caf9' },
+  { id: 'lower', label: 'سینه‌ای تحتانی', y: 68, color: '#64b5f6' },
+  { id: 'gej', label: 'محل اتصال مری به معده', y: 88, color: '#42a5f5' },
 ]
 
 function EsophagusAnatomyMap({ invasionLevel }: { invasionLevel?: string }) {
@@ -75,7 +75,7 @@ function EsophagusAnatomyMap({ invasionLevel }: { invasionLevel?: string }) {
   return (
     <Paper variant="outlined" sx={{ p: 2, bgcolor: 'grey.50' }}>
       <Typography variant="subtitle2" gutterBottom fontWeight="bold">
-        Esophageal Anatomy Map
+        نقشه آناتومی مری
       </Typography>
       <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
         <svg width="120" height="280" viewBox="0 0 120 280">
@@ -99,11 +99,11 @@ function EsophagusAnatomyMap({ invasionLevel }: { invasionLevel?: string }) {
           ))}
           <ellipse cx="60" cy="6" rx="18" ry="6" fill="#ffcdd2" stroke="#e53935" />
           <text x="60" y="8" textAnchor="middle" fontSize="7" fill="#333">
-            Pharynx
+            حلق
           </text>
           <ellipse cx="60" cy="272" rx="22" ry="8" fill="#c8e6c9" stroke="#388e3c" />
           <text x="60" y="275" textAnchor="middle" fontSize="7" fill="#333">
-            Stomach
+            معده
           </text>
         </svg>
       </Box>
@@ -175,7 +175,7 @@ export default function SurgicalGuidance() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        (err instanceof Error ? err.message : 'Failed to process frame')
+        (err instanceof Error ? err.message : 'پردازش فریم ناموفق بود')
       setError(msg)
     } finally {
       setLoading(false)
@@ -271,9 +271,9 @@ export default function SurgicalGuidance() {
       <Box display="flex" alignItems="center" mb={3}>
         <LocalHospitalIcon sx={{ mr: 1, fontSize: 32, color: 'primary.main' }} />
         <Box>
-          <Typography variant="h4">Surgical Guidance</Typography>
+          <Typography variant="h4">راهنمای جراحی</Typography>
           <Typography variant="body2" color="text.secondary">
-            Real-time tumor boundary detection, depth estimation, and safe resection margins
+            تشخیص لحظه‌ای مرز تومور، برآورد عمق و حاشیه امن برداشت
           </Typography>
         </Box>
       </Box>
@@ -289,28 +289,28 @@ export default function SurgicalGuidance() {
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Configuration
+                تنظیمات
               </Typography>
               <FormControl fullWidth sx={{ mb: 2 }}>
-                <InputLabel>Endoscopy Mode</InputLabel>
+                <InputLabel>حالت آندوسکوپی</InputLabel>
                 <Select
                   value={endoscopyMode}
-                  label="Endoscopy Mode"
+                  label="حالت آندوسکوپی"
                   onChange={(e) => setEndoscopyMode(e.target.value)}
                 >
-                  <MenuItem value="auto">Auto</MenuItem>
+                  <MenuItem value="auto">خودکار</MenuItem>
                   <MenuItem value="nbi">NBI</MenuItem>
                   <MenuItem value="wli">WLI</MenuItem>
                 </Select>
               </FormControl>
               <TextField
                 fullWidth
-                label="Custom Margin (mm)"
+                label="حاشیه دلخواه (میلی‌متر)"
                 type="number"
                 value={customMargin}
                 onChange={(e) => setCustomMargin(e.target.value)}
                 sx={{ mb: 2 }}
-                helperText="Optional override for safe resection margin"
+                helperText="در صورت نیاز، حاشیه امن برداشت را تغییر دهید"
               />
               <input
                 ref={fileInputRef}
@@ -327,7 +327,7 @@ export default function SurgicalGuidance() {
                 disabled={loading}
                 sx={{ mb: 1 }}
               >
-                Upload Endoscopy Frame
+                بارگذاری فریم آندوسکوپی
               </Button>
               <Button
                 fullWidth
@@ -337,12 +337,12 @@ export default function SurgicalGuidance() {
                 disabled={loading}
                 color={streaming ? 'error' : 'primary'}
               >
-                {streaming ? 'Stop Real-Time' : 'Real-Time Guidance'}
+                {streaming ? 'توقف حالت لحظه‌ای' : 'Real-Time Guidance'}
               </Button>
               {streaming && (
                 <Box mt={2}>
                   <Typography variant="caption" color="text.secondary">
-                    Frames processed: {streamFrames}
+                    فریم‌های پردازش‌شده: {streamFrames}
                   </Typography>
                   <LinearProgress sx={{ mt: 0.5 }} />
                 </Box>
@@ -358,7 +358,7 @@ export default function SurgicalGuidance() {
             <Card sx={{ mt: 2 }}>
               <CardContent>
                 <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                  Margin Standards
+                  استانداردهای حاشیه برداشت
                 </Typography>
                 <List dense>
                   {Object.entries(marginStandards).map(([key, std]) => (
@@ -382,7 +382,7 @@ export default function SurgicalGuidance() {
               <Card sx={{ height: '100%' }}>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Segmentation Overlay
+                    نمای ناحیه‌بندی
                   </Typography>
                   {overlayUrl ? (
                     <Box
@@ -402,7 +402,7 @@ export default function SurgicalGuidance() {
                         borderRadius: 1,
                       }}
                     >
-                      <Typography color="text.secondary">Upload a frame to see overlay</Typography>
+                      <Typography color="text.secondary">برای دیدن نمای ناحیه‌بندی، یک فریم بارگذاری کنید</Typography>
                     </Box>
                   )}
                 </CardContent>
@@ -413,10 +413,10 @@ export default function SurgicalGuidance() {
               <Card sx={{ height: '100%' }}>
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
-                    Analysis Results
+                    نتایج تحلیل
                   </Typography>
                   {!result ? (
-                    <Typography color="text.secondary">No analysis yet</Typography>
+                    <Typography color="text.secondary">هنوز تحلیلی انجام نشده است</Typography>
                   ) : (
                     <Box>
                       <Box display="flex" gap={1} flexWrap="wrap" mb={2}>
@@ -433,26 +433,26 @@ export default function SurgicalGuidance() {
                       </Box>
                       <Divider sx={{ my: 1 }} />
                       <Typography variant="subtitle2" gutterBottom>
-                        Depth Estimation
+                        برآورد عمق
                       </Typography>
                       <Typography variant="body2">
-                        Mean: {result.depth_estimation.mean_depth_mm.toFixed(2)} mm | Max:{' '}
+                        میانگین: {result.depth_estimation.mean_depth_mm.toFixed(2)} mm | Max:{' '}
                         {result.depth_estimation.max_depth_mm.toFixed(2)} mm
                       </Typography>
                       <Typography variant="body2" sx={{ mb: 2 }}>
-                        Level: {result.depth_estimation.invasion_level}
+                        سطح: {result.depth_estimation.invasion_level}
                       </Typography>
                       <Typography variant="subtitle2" gutterBottom>
-                        Safe Margin
+                        حاشیه امن
                       </Typography>
                       <Typography variant="body2">
-                        Distance: {result.safe_margin.margin_distance_mm.toFixed(2)} mm
+                        فاصله: {result.safe_margin.margin_distance_mm.toFixed(2)} mm
                       </Typography>
                       <Typography variant="body2">
-                        Resection area: {result.safe_margin.resection_area_mm2.toFixed(1)} mm²
+                        مساحت برداشت: {result.safe_margin.resection_area_mm2.toFixed(1)} mm²
                       </Typography>
                       <Box mt={1} mb={2}>
-                        <Typography variant="caption">Safety Score</Typography>
+                        <Typography variant="caption">امتیاز ایمنی</Typography>
                         <LinearProgress
                           variant="determinate"
                           value={result.safe_margin.safety_score * 100}
@@ -463,7 +463,7 @@ export default function SurgicalGuidance() {
                       {result.safe_margin.recommendations?.length > 0 && (
                         <>
                           <Typography variant="subtitle2" gutterBottom>
-                            Recommendations
+                            توصیه‌ها
                           </Typography>
                           <List dense>
                             {result.safe_margin.recommendations.map((rec, i) => (

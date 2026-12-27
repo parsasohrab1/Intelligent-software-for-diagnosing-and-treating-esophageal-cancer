@@ -135,12 +135,12 @@ export default function MRIDashboard() {
         const reason = reportsResponse[0].reason
         console.warn('Failed to load MRI reports:', reason)
         setMriReports([])
-        const errorMessage = reason?.response?.data?.detail || reason?.message || 'Error loading MRI data. Please check backend connection.'
+        const errorMessage = reason?.response?.data?.detail || reason?.message || 'بارگذاری داده‌های MRI ناموفق بود. اتصال به سرور را بررسی کنید.'
         setError(errorMessage)
       }
     } catch (err: any) {
       console.error('Error loading MRI data:', err)
-      const errorMessage = err.response?.data?.detail || err.message || 'Error loading MRI data'
+      const errorMessage = err.response?.data?.detail || err.message || 'خطا در بارگذاری داده‌های MRI'
       setError(errorMessage)
       setMriReports([])
     } finally {
@@ -201,7 +201,7 @@ export default function MRIDashboard() {
       setError(null)
     } catch (err: any) {
       console.error('Error generating data:', err)
-      const errorMessage = err.response?.data?.detail || err.message || 'Failed to generate data. Please try again.'
+      const errorMessage = err.response?.data?.detail || err.message || 'تولید داده ناموفق بود. دوباره تلاش کنید.'
       setError(errorMessage)
     } finally {
       setGenerating(false)
@@ -218,15 +218,15 @@ export default function MRIDashboard() {
         <Box>
           <Typography variant="h4" gutterBottom>
             <HospitalIcon sx={{ mr: 1, verticalAlign: 'middle' }} />
-            MRI Imaging Reports
+            گزارش‌های تصویربرداری MRI
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            View and manage MRI images and interpretation reports from all sources (real and synthetic data) with complete patient details
+            مشاهده و مدیریت تصاویر MRI و گزارش تفسیر آن‌ها از همه منابع (واقعی و ساختگی) همراه با مشخصات کامل بیمار
           </Typography>
           {!loading && mriReports.length > 0 && (
             <Box display="flex" gap={2} sx={{ mt: 1 }}>
               <Typography variant="body2" color="text.secondary">
-                Showing {mriReports.length} MRI report{mriReports.length !== 1 ? 's' : ''} with full details
+                نمایش {mriReports.length} MRI report{mriReports.length !== 1 ? 's' : ''} with full details
               </Typography>
               <Chip
                 label={`Real: ${mriReports.filter(r => r.data_source === 'Real' || (!r.data_source && !r.patient_id.startsWith('CAN') && !r.patient_id.startsWith('NOR'))).length}`}
@@ -249,7 +249,7 @@ export default function MRIDashboard() {
           onClick={loadMRIData}
           disabled={loading}
         >
-          Refresh
+          به‌روزرسانی
         </Button>
       </Box>
 
@@ -267,12 +267,12 @@ export default function MRIDashboard() {
         <Paper sx={{ p: 4, textAlign: 'center', mt: 3 }}>
           <ImageIcon sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />
           <Typography variant="h6" color="text.secondary" gutterBottom>
-            No MRI Reports Found
+            گزارش MRI یافت نشد
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 3 }}>
-            No MRI images and reports are available in the database.
+            تصویر یا گزارش MRI در پایگاه داده موجود نیست.
             <br />
-            Generate synthetic patient data with MRI imaging to get started.
+            برای شروع، داده ساختگی بیمار همراه با تصویر MRI تولید کنید.
           </Typography>
           <Box display="flex" gap={2} justifyContent="center" flexWrap="wrap">
             <Button
@@ -283,7 +283,7 @@ export default function MRIDashboard() {
               disabled={generating}
               sx={{ mt: 2 }}
             >
-              {generating ? 'Generating Data...' : 'Generate MRI Data'}
+              {generating ? 'در حال تولید داده...' : 'تولید داده MRI'}
             </Button>
             <Button
               variant="outlined"
@@ -292,7 +292,7 @@ export default function MRIDashboard() {
               disabled={generating}
               sx={{ mt: 2 }}
             >
-              Refresh
+              به‌روزرسانی
             </Button>
             <Button
               variant="text"
@@ -300,13 +300,13 @@ export default function MRIDashboard() {
               disabled={generating}
               sx={{ mt: 2 }}
             >
-              Go to Patient Data Page
+              رفتن به صفحه داده‌های بیماران
             </Button>
           </Box>
           {generating && (
             <Box sx={{ mt: 3 }}>
               <Typography variant="body2" color="text.secondary" gutterBottom>
-                Generating synthetic data with MRI imaging. This may take a few minutes...
+                در حال تولید داده ساختگی همراه با MRI. ممکن است چند دقیقه طول بکشد...
               </Typography>
               <LinearProgress sx={{ mt: 1 }} />
             </Box>
@@ -389,10 +389,10 @@ export default function MRIDashboard() {
                 <CardContent sx={{ flexGrow: 1 }}>
                   <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
                     <Typography variant="h6" component="div">
-                      Image #{report.image_id}
+                      تصویر شماره{report.image_id}
                     </Typography>
                     <Chip
-                      label={report.contrast_used ? 'With Contrast' : 'No Contrast'}
+                      label={report.contrast_used ? 'با ماده حاجب' : 'بدون ماده حاجب'}
                       color={report.contrast_used ? 'primary' : 'default'}
                       size="small"
                     />
@@ -433,37 +433,37 @@ export default function MRIDashboard() {
                   <Box mb={2}>
                     <Typography variant="body2" color="text.secondary" gutterBottom>
                       <PersonIcon sx={{ fontSize: 16, mr: 0.5, verticalAlign: 'middle' }} />
-                      <strong>Patient ID:</strong> {report.patient_id}
+                      <strong>شناسه بیمار:</strong> {report.patient_id}
                     </Typography>
                     {report.patient_age !== null && report.patient_age !== undefined && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        <strong>Age:</strong> {report.patient_age} years
+                        <strong>سن:</strong> {report.patient_age} years
                       </Typography>
                     )}
                     {report.patient_gender && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        <strong>Gender:</strong> {report.patient_gender}
+                        <strong>جنسیت:</strong> {report.patient_gender}
                       </Typography>
                     )}
                     {report.patient_ethnicity && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        <strong>Ethnicity:</strong> {report.patient_ethnicity}
+                        <strong>قومیت:</strong> {report.patient_ethnicity}
                       </Typography>
                     )}
                     {report.patient_cancer_type && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        <strong>Cancer Type:</strong> {report.patient_cancer_type}
+                        <strong>نوع سرطان:</strong> {report.patient_cancer_type}
                       </Typography>
                     )}
                     {report.patient_cancer_subtype && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
-                        <strong>Cancer Subtype:</strong> {report.patient_cancer_subtype}
+                        <strong>زیرنوع سرطان:</strong> {report.patient_cancer_subtype}
                       </Typography>
                     )}
                     {report.imaging_date && (
                       <Typography variant="body2" color="text.secondary" gutterBottom>
                         <CalendarIcon sx={{ fontSize: 16, mr: 0.5, verticalAlign: 'middle' }} />
-                        <strong>Imaging Date:</strong> {new Date(report.imaging_date).toLocaleDateString()}
+                        <strong>تاریخ تصویربرداری:</strong> {new Date(report.imaging_date).toLocaleDateString()}
                       </Typography>
                     )}
                   </Box>
@@ -471,7 +471,7 @@ export default function MRIDashboard() {
                   {report.radiologist_id && (
                     <Box mb={1}>
                       <Typography variant="body2" color="text.secondary">
-                        <strong>Radiologist ID:</strong> {report.radiologist_id}
+                        <strong>شناسه رادیولوژیست:</strong> {report.radiologist_id}
                       </Typography>
                     </Box>
                   )}
@@ -479,7 +479,7 @@ export default function MRIDashboard() {
                   {report.findings && (
                     <Box mb={2}>
                       <Typography variant="body2" fontWeight="bold" gutterBottom>
-                        Findings:
+                        یافته‌ها:
                       </Typography>
                       <Typography 
                         variant="body2" 
@@ -499,7 +499,7 @@ export default function MRIDashboard() {
                   {report.impression && (
                     <Box mb={2}>
                       <Typography variant="body2" fontWeight="bold" gutterBottom>
-                        Impression:
+                        برداشت رادیولوژیک:
                       </Typography>
                       <Typography 
                         variant="body2" 
@@ -521,22 +521,22 @@ export default function MRIDashboard() {
                     <Box mb={1.5}>
                       <Divider sx={{ mb: 1 }} />
                       <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
-                        Data Information:
+                        اطلاعات داده:
                       </Typography>
                       <Box display="flex" flexDirection="column" gap={0.5}>
                         {report.collected_at && (
                           <Typography variant="caption" color="text.secondary">
-                            Collected: {new Date(report.collected_at).toLocaleDateString()}
+                            تاریخ گردآوری: {new Date(report.collected_at).toLocaleDateString()}
                           </Typography>
                         )}
                         {report.created_at && (
                           <Typography variant="caption" color="text.secondary">
-                            Created: {new Date(report.created_at).toLocaleDateString()}
+                            تاریخ ایجاد: {new Date(report.created_at).toLocaleDateString()}
                           </Typography>
                         )}
                         {report.generation_method && (
                           <Typography variant="caption" color="text.secondary">
-                            Method: {report.generation_method}
+                            روش: {report.generation_method}
                           </Typography>
                         )}
                       </Box>
@@ -550,7 +550,7 @@ export default function MRIDashboard() {
                       <Grid item xs={6}>
                         <Paper sx={{ p: 1, bgcolor: 'error.light', textAlign: 'center' }}>
                           <Typography variant="caption" color="text.secondary" display="block">
-                            Tumor Length
+                            طول تومور
                           </Typography>
                           <Typography variant="body2" fontWeight="bold">
                             {report.tumor_length_cm} cm
@@ -563,7 +563,7 @@ export default function MRIDashboard() {
                       <Grid item xs={6}>
                         <Paper sx={{ p: 1, bgcolor: 'warning.light', textAlign: 'center' }}>
                           <Typography variant="caption" color="text.secondary" display="block">
-                            Wall Thickness
+                            ضخامت دیواره
                           </Typography>
                           <Typography variant="body2" fontWeight="bold">
                             {report.wall_thickness_cm} cm
@@ -576,7 +576,7 @@ export default function MRIDashboard() {
                       <Grid item xs={6}>
                         <Paper sx={{ p: 1, bgcolor: 'info.light', textAlign: 'center' }}>
                           <Typography variant="caption" color="text.secondary" display="block">
-                            Lymph Nodes
+                            غدد لنفاوی
                           </Typography>
                           <Typography variant="body2" fontWeight="bold">
                             {report.lymph_nodes_positive} positive
@@ -593,7 +593,7 @@ export default function MRIDashboard() {
                     onClick={() => handleViewReport(report.image_id)}
                     sx={{ mt: 2 }}
                   >
-                    View Full Report
+                    مشاهده گزارش کامل
                   </Button>
                 </CardContent>
               </Card>
@@ -617,7 +617,7 @@ export default function MRIDashboard() {
         <DialogTitle>
           <Box display="flex" alignItems="center">
             <DescriptionIcon sx={{ mr: 1 }} />
-            Full MRI Report - Image #{selectedImage?.image_id}
+            گزارش کامل MRI - تصویر شماره{selectedImage?.image_id}
           </Box>
         </DialogTitle>
         <DialogContent sx={{ overflowY: 'auto' }}>
@@ -645,7 +645,7 @@ export default function MRIDashboard() {
                     loading="lazy"
                     role="button"
                     tabIndex={0}
-                    aria-label={imageZoomed ? 'Zoom out of MRI image' : 'Zoom in on MRI image'}
+                    aria-label={imageZoomed ? 'کوچک‌نمایی تصویر MRI' : 'بزرگ‌نمایی تصویر MRI'}
                     sx={{
                       objectFit: 'contain',
                       width: '100%',
@@ -693,12 +693,12 @@ export default function MRIDashboard() {
                       onClick={() => setFullscreenImage(getMRIImageUrl(selectedImage.image_id))}
                       sx={{ bgcolor: 'rgba(0, 0, 0, 0.7)', '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.9)' } }}
                     >
-                      Fullscreen
+                      تمام‌صفحه
                     </Button>
                   </Box>
                 </Box>
                 <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block', textAlign: 'center' }}>
-                  Click image to zoom in/out • Click Fullscreen for maximum clarity
+                  برای بزرگ‌نمایی روی تصویر کلیک کنید • برای وضوح بیشتر دکمه تمام‌صفحه را بزنید
                 </Typography>
               </Box>
 
@@ -724,13 +724,13 @@ export default function MRIDashboard() {
               {/* Data Creation and Collection Information */}
               <Box mb={3}>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                  Data Information
+                  اطلاعات داده
                 </Typography>
                 <Grid container spacing={2}>
                   {selectedImage.collected_at && (
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Collected/Gathered:
+                        گردآوری:
                       </Typography>
                       <Typography variant="body2" fontWeight="medium">
                         {new Date(selectedImage.collected_at).toLocaleString()}
@@ -740,7 +740,7 @@ export default function MRIDashboard() {
                   {selectedImage.created_at && (
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Created/Generated:
+                        ایجاد:
                       </Typography>
                       <Typography variant="body2" fontWeight="medium">
                         {new Date(selectedImage.created_at).toLocaleString()}
@@ -750,7 +750,7 @@ export default function MRIDashboard() {
                   {selectedImage.imaging_date && (
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Imaging Date:
+                        تاریخ تصویربرداری:
                       </Typography>
                       <Typography variant="body2" fontWeight="medium">
                         {new Date(selectedImage.imaging_date).toLocaleDateString()}
@@ -760,7 +760,7 @@ export default function MRIDashboard() {
                   {selectedImage.data_source && (
                     <Grid item xs={12} sm={6}>
                       <Typography variant="body2" color="text.secondary">
-                        Data Source:
+                        منبع داده:
                       </Typography>
                       <Typography variant="body2" fontWeight="medium">
                         {selectedImage.data_source}
@@ -772,12 +772,12 @@ export default function MRIDashboard() {
               </Box>
 
               <Typography variant="h6" gutterBottom sx={{ mt: 2 }}>
-                Patient Information
+                اطلاعات بیمار
               </Typography>
               <Grid container spacing={2} mb={3}>
                 <Grid item xs={6}>
                   <Typography variant="body2" color="text.secondary">
-                    Patient ID
+                    شناسه بیمار
                   </Typography>
                   <Typography variant="body1" fontWeight="bold">
                     {selectedImage.patient_id}
@@ -786,7 +786,7 @@ export default function MRIDashboard() {
                 {selectedImage.patient_age !== null && selectedImage.patient_age !== undefined && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Age
+                      سن
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.patient_age} years
@@ -796,7 +796,7 @@ export default function MRIDashboard() {
                 {selectedImage.patient_gender && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Gender
+                      جنسیت
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.patient_gender}
@@ -806,7 +806,7 @@ export default function MRIDashboard() {
                 {selectedImage.patient_ethnicity && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Ethnicity
+                      قومیت
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.patient_ethnicity}
@@ -816,7 +816,7 @@ export default function MRIDashboard() {
                 {selectedImage.patient_cancer_type && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Cancer Type
+                      نوع سرطان
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.patient_cancer_type}
@@ -826,7 +826,7 @@ export default function MRIDashboard() {
                 {selectedImage.patient_cancer_subtype && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Cancer Subtype
+                      زیرنوع سرطان
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.patient_cancer_subtype}
@@ -836,7 +836,7 @@ export default function MRIDashboard() {
                 {selectedImage.imaging_date && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Imaging Date
+                      تاریخ تصویربرداری
                     </Typography>
                     <Typography variant="body1">
                       {new Date(selectedImage.imaging_date).toLocaleDateString()}
@@ -846,7 +846,7 @@ export default function MRIDashboard() {
                 {selectedImage.radiologist_id && (
                   <Grid item xs={6}>
                     <Typography variant="body2" color="text.secondary">
-                      Radiologist ID
+                      شناسه رادیولوژیست
                     </Typography>
                     <Typography variant="body1">
                       {selectedImage.radiologist_id}
@@ -860,7 +860,7 @@ export default function MRIDashboard() {
               {selectedImage.findings && (
                 <Box mb={3}>
                   <Typography variant="h6" gutterBottom>
-                    Imaging Findings
+                    یافته‌های تصویربرداری
                   </Typography>
                   <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
                     <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
@@ -873,7 +873,7 @@ export default function MRIDashboard() {
               {selectedImage.impression && (
                 <Box mb={3}>
                   <Typography variant="h6" gutterBottom>
-                    Impression and Conclusion
+                    برداشت و نتیجه‌گیری
                   </Typography>
                   <Paper sx={{ p: 2, bgcolor: 'info.light', color: 'info.contrastText' }}>
                     <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
@@ -886,14 +886,14 @@ export default function MRIDashboard() {
               <Divider sx={{ my: 2 }} />
 
               <Typography variant="h6" gutterBottom>
-                Measurements
+                اندازه‌گیری‌ها
               </Typography>
               <Grid container spacing={2}>
                 {selectedImage.tumor_length_cm && (
                   <Grid item xs={4}>
                     <Paper sx={{ p: 2, textAlign: 'center', bgcolor: 'error.light' }}>
                       <Typography variant="body2" color="text.secondary">
-                        Tumor Length
+                        طول تومور
                       </Typography>
                       <Typography variant="h6">
                         {selectedImage.tumor_length_cm} cm
@@ -905,7 +905,7 @@ export default function MRIDashboard() {
                   <Grid item xs={4}>
                     <Paper sx={{ p: 2, textAlign: 'center', bgcolor: 'warning.light' }}>
                       <Typography variant="body2" color="text.secondary">
-                        Wall Thickness
+                        ضخامت دیواره
                       </Typography>
                       <Typography variant="h6">
                         {selectedImage.wall_thickness_cm} cm
@@ -917,7 +917,7 @@ export default function MRIDashboard() {
                   <Grid item xs={4}>
                     <Paper sx={{ p: 2, textAlign: 'center', bgcolor: 'secondary.light' }}>
                       <Typography variant="body2" color="text.secondary">
-                        Lymph Nodes Positive
+                        غدد لنفاوی مثبت
                       </Typography>
                       <Typography variant="h6">
                         {selectedImage.lymph_nodes_positive}
@@ -933,20 +933,20 @@ export default function MRIDashboard() {
               {(selectedImage.data_source || selectedImage.created_at || selectedImage.collected_at || selectedImage.generation_method) && (
                 <Box mt={3} mb={3}>
                   <Typography variant="h6" gutterBottom>
-                    Data Creation & Collection Information
+                    اطلاعات ایجاد و گردآوری داده
                   </Typography>
                   <Grid container spacing={2}>
                     <Grid item xs={12} sm={6}>
                       <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
                         <Typography variant="body2" color="text.secondary" gutterBottom>
-                          Data Source
+                          منبع داده
                         </Typography>
                         <Typography variant="body1" fontWeight="bold">
                           {selectedImage.data_source || 'Real'}
                         </Typography>
                         {selectedImage.generation_method && (
                           <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
-                            Method: {selectedImage.generation_method}
+                            روش: {selectedImage.generation_method}
                           </Typography>
                         )}
                       </Paper>
@@ -955,7 +955,7 @@ export default function MRIDashboard() {
                       <Grid item xs={12} sm={6}>
                         <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
                           <Typography variant="body2" color="text.secondary" gutterBottom>
-                            Collected/Gathered
+                            گردآوری
                           </Typography>
                           <Typography variant="body1" fontWeight="bold">
                             {new Date(selectedImage.collected_at).toLocaleString()}
@@ -967,7 +967,7 @@ export default function MRIDashboard() {
                       <Grid item xs={12} sm={6}>
                         <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
                           <Typography variant="body2" color="text.secondary" gutterBottom>
-                            Created/Generated
+                            ایجاد
                           </Typography>
                           <Typography variant="body1" fontWeight="bold">
                             {new Date(selectedImage.created_at).toLocaleString()}
@@ -979,7 +979,7 @@ export default function MRIDashboard() {
                       <Grid item xs={12} sm={6}>
                         <Paper sx={{ p: 2, bgcolor: 'grey.50' }}>
                           <Typography variant="body2" color="text.secondary" gutterBottom>
-                            Imaging Date
+                            تاریخ تصویربرداری
                           </Typography>
                           <Typography variant="body1" fontWeight="bold">
                             {new Date(selectedImage.imaging_date).toLocaleDateString()}
@@ -993,12 +993,12 @@ export default function MRIDashboard() {
 
               <Box mt={3} display="flex" gap={2} flexWrap="wrap">
                 <Chip
-                  label={selectedImage.contrast_used ? 'With Contrast' : 'No Contrast'}
+                  label={selectedImage.contrast_used ? 'با ماده حاجب' : 'بدون ماده حاجب'}
                   color={selectedImage.contrast_used ? 'primary' : 'default'}
                 />
                 {selectedImage.report_summary && (
                   <Chip
-                    label="Full Report"
+                    label="گزارش کامل"
                     color="info"
                     variant="outlined"
                   />
@@ -1008,7 +1008,7 @@ export default function MRIDashboard() {
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setReportDialogOpen(false)}>Close</Button>
+          <Button onClick={() => setReportDialogOpen(false)}>بستن</Button>
         </DialogActions>
       </Dialog>
 
@@ -1057,7 +1057,7 @@ export default function MRIDashboard() {
                 }}
                 variant="contained"
               >
-                Close
+                بستن
               </Button>
             </Box>
           )}

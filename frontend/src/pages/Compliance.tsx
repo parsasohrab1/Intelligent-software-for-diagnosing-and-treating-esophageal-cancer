@@ -81,17 +81,17 @@ export default function Compliance() {
       }
 
       await Promise.all([
-        fetchSafe('/compliance/regulatory/compliance-summary', (d) => setComplianceSummary(d), 'Compliance summary'),
-        fetchSafe('/compliance/risk/summary', (d) => setRiskSummary(d), 'Risk summary'),
-        fetchSafe('/compliance/quality/metrics', (d) => setQualityMetrics(d), 'Quality metrics'),
-        fetchSafe('/compliance/change-control/summary', (d) => setChangeSummary(d), 'Change control'),
-        fetchSafe('/data-privacy/retention-policy', (d) => setRetentionPolicy(d), 'Retention policy'),
+        fetchSafe('/compliance/regulatory/compliance-summary', (d) => setComplianceSummary(d), 'خلاصه انطباق'),
+        fetchSafe('/compliance/risk/summary', (d) => setRiskSummary(d), 'خلاصه ریسک'),
+        fetchSafe('/compliance/quality/metrics', (d) => setQualityMetrics(d), 'شاخص‌های کیفیت'),
+        fetchSafe('/compliance/change-control/summary', (d) => setChangeSummary(d), 'کنترل تغییرات'),
+        fetchSafe('/data-privacy/retention-policy', (d) => setRetentionPolicy(d), 'سیاست نگهداری داده'),
         (async () => {
           try {
             const res = await api.get('/audit/logs', { params: { limit: 50 } })
             setAuditLogs(res.data.logs || [])
           } catch {
-            errs.push('Audit logs unavailable (admin permission required)')
+            errs.push('گزارش‌های ممیزی در دسترس نیست (نیاز به دسترسی مدیر)')
           }
         })(),
       ])
@@ -103,7 +103,7 @@ export default function Compliance() {
   }, [])
 
   const renderKeyValue = (data: Record<string, unknown> | null, title: string) => {
-    if (!data) return <Typography color="text.secondary">No data available</Typography>
+    if (!data) return <Typography color="text.secondary">داده‌ای موجود نیست</Typography>
     return (
       <Box>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
@@ -133,25 +133,25 @@ export default function Compliance() {
       <Box display="flex" alignItems="center" mb={3}>
         <SecurityIcon sx={{ mr: 1, fontSize: 32, color: 'primary.main' }} />
         <Box>
-          <Typography variant="h4">Compliance & Audit</Typography>
+          <Typography variant="h4">انطباق و ممیزی</Typography>
           <Typography variant="body2" color="text.secondary">
-            HIPAA/GDPR dashboard — regulatory tracking, risk management, and audit logs
+            داشبورد HIPAA/GDPR: پیگیری مقررات، مدیریت ریسک و گزارش‌های ممیزی
           </Typography>
         </Box>
       </Box>
 
       {errors.length > 0 && (
         <Alert severity="info" sx={{ mb: 2 }}>
-          Some sections require admin authentication: {errors.join('; ')}
+          برخی بخش‌ها نیاز به ورود مدیر دارند: {errors.join('; ')}
         </Alert>
       )}
 
       <Paper sx={{ mb: 2 }}>
         <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto">
-          <Tab icon={<GavelIcon />} iconPosition="start" label="Regulatory" />
-          <Tab icon={<AssessmentIcon />} iconPosition="start" label="Risk & Quality" />
-          <Tab icon={<HistoryIcon />} iconPosition="start" label="Audit Logs" />
-          <Tab icon={<SecurityIcon />} iconPosition="start" label="Data Privacy" />
+          <Tab icon={<GavelIcon />} iconPosition="start" label="مقررات" />
+          <Tab icon={<AssessmentIcon />} iconPosition="start" label="ریسک و کیفیت" />
+          <Tab icon={<HistoryIcon />} iconPosition="start" label="گزارش‌های ممیزی" />
+          <Tab icon={<SecurityIcon />} iconPosition="start" label="حریم خصوصی داده" />
         </Tabs>
       </Paper>
 
@@ -166,14 +166,14 @@ export default function Compliance() {
               <Grid item xs={12} md={6}>
                 <Card>
                   <CardContent>
-                    {renderKeyValue(complianceSummary, 'Regulatory Compliance Summary')}
+                    {renderKeyValue(complianceSummary, 'خلاصه انطباق با مقررات')}
                   </CardContent>
                 </Card>
               </Grid>
               <Grid item xs={12} md={6}>
                 <Card>
                   <CardContent>
-                    {renderKeyValue(changeSummary, 'Change Control Summary')}
+                    {renderKeyValue(changeSummary, 'خلاصه کنترل تغییرات')}
                   </CardContent>
                 </Card>
               </Grid>
@@ -184,12 +184,12 @@ export default function Compliance() {
             <Grid container spacing={2}>
               <Grid item xs={12} md={6}>
                 <Card>
-                  <CardContent>{renderKeyValue(riskSummary, 'Risk Management Summary')}</CardContent>
+                  <CardContent>{renderKeyValue(riskSummary, 'خلاصه مدیریت ریسک')}</CardContent>
                 </Card>
               </Grid>
               <Grid item xs={12} md={6}>
                 <Card>
-                  <CardContent>{renderKeyValue(qualityMetrics, 'Quality Assurance Metrics')}</CardContent>
+                  <CardContent>{renderKeyValue(qualityMetrics, 'شاخص‌های تضمین کیفیت')}</CardContent>
                 </Card>
               </Grid>
             </Grid>
@@ -199,23 +199,23 @@ export default function Compliance() {
             <Card>
               <CardContent>
                 <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
-                  <Typography variant="h6">Recent Audit Logs</Typography>
+                  <Typography variant="h6">گزارش‌های ممیزی اخیر</Typography>
                   <Chip label={`${auditLogs.length} entries`} size="small" />
                 </Box>
                 {auditLogs.length === 0 ? (
                   <Typography color="text.secondary">
-                    No audit logs available. Admin role with READ_AUDIT_LOGS permission is required.
+                    گزارش ممیزی موجود نیست. نقش مدیر با مجوز READ_AUDIT_LOGS لازم است.
                   </Typography>
                 ) : (
                   <TableContainer>
                     <Table size="small">
                       <TableHead>
                         <TableRow>
-                          <TableCell>Timestamp</TableCell>
-                          <TableCell>User</TableCell>
-                          <TableCell>Event</TableCell>
-                          <TableCell>Action</TableCell>
-                          <TableCell>Resource</TableCell>
+                          <TableCell>زمان</TableCell>
+                          <TableCell>کاربر</TableCell>
+                          <TableCell>رویداد</TableCell>
+                          <TableCell>اقدام</TableCell>
+                          <TableCell>منبع</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -242,7 +242,7 @@ export default function Compliance() {
                 <Card>
                   <CardContent>
                     <Typography variant="h6" gutterBottom>
-                      HIPAA Data Retention Policy
+                      سیاست نگهداری داده مطابق HIPAA
                     </Typography>
                     {retentionPolicy ? (
                       <List dense>
@@ -258,7 +258,7 @@ export default function Compliance() {
                       </List>
                     ) : (
                       <Typography color="text.secondary">
-                        Retention policy requires admin access
+                        مشاهده سیاست نگهداری داده نیاز به دسترسی مدیر دارد
                       </Typography>
                     )}
                   </CardContent>
@@ -268,14 +268,13 @@ export default function Compliance() {
                 <Card sx={{ bgcolor: 'info.50' }}>
                   <CardContent>
                     <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-                      GDPR Rights
+                      حقوق GDPR
                     </Typography>
                     <Typography variant="body2" paragraph>
-                      Patients have the right to request data deletion (Right to be Forgotten) via the
-                      data-privacy API.
+                      بیماران حق دارند از طریق API حریم خصوصی، حذف داده‌هایشان (حق فراموش شدن) را درخواست کنند.
                     </Typography>
-                    <Chip label="HIPAA 7-year retention" color="primary" size="small" sx={{ mr: 1 }} />
-                    <Chip label="GDPR compliant" color="success" size="small" />
+                    <Chip label="نگهداری ۷ ساله مطابق HIPAA" color="primary" size="small" sx={{ mr: 1 }} />
+                    <Chip label="منطبق با GDPR" color="success" size="small" />
                   </CardContent>
                 </Card>
               </Grid>

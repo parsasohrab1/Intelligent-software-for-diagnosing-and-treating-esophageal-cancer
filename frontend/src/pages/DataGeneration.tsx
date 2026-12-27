@@ -130,7 +130,7 @@ export default function DataGeneration() {
     } catch (error: any) {
       console.error('Error fetching collected datasets:', error)
       setCollectedDatasets([])
-      setDatasetError(error.message || 'Failed to load collected datasets. Please check backend connection.')
+      setDatasetError(error.message || 'بارگذاری مجموعه‌داده‌ها ناموفق بود. اتصال به سرور را بررسی کنید.')
     } finally {
       setLoadingDatasets(false)
     }
@@ -151,19 +151,19 @@ export default function DataGeneration() {
       setResult(response.data)
     } catch (error: any) {
       console.error('Error generating data:', error)
-      let errorMessage = 'Failed to generate data. '
+      let errorMessage = 'تولید داده ناموفق بود.'
       if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
-        errorMessage += 'The operation timed out. Please try with fewer patients or check your connection.'
+        errorMessage += 'زمان عملیات تمام شد. تعداد بیماران را کم کنید یا اتصال را بررسی کنید.'
       } else if (error.response?.data?.detail) {
         errorMessage += error.response.data.detail
       } else if (error.message) {
         errorMessage += error.message
       } else {
-        errorMessage += 'Unknown error occurred.'
+        errorMessage += 'خطای ناشناخته رخ داد.'
       }
       alert(errorMessage)
       setResult({
-        message: 'Generation failed',
+        message: 'تولید ناموفق بود',
         error: errorMessage,
       })
     } finally {
@@ -196,13 +196,13 @@ export default function DataGeneration() {
   return (
     <Box>
       <Typography variant="h4" gutterBottom>
-        Data Generation & Import
+        تولید و ورود داده
       </Typography>
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider', mt: 3 }}>
         <Tabs value={tabValue} onChange={handleTabChange}>
-          <Tab label="Generate Synthetic Data" />
-          <Tab label="Import Real Collected Data" />
+          <Tab label="تولید داده ساختگی" />
+          <Tab label="ورود داده واقعی گردآوری‌شده" />
         </Tabs>
       </Box>
 
@@ -213,24 +213,24 @@ export default function DataGeneration() {
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Generation Parameters
+                تنظیمات تولید
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
                 <TextField
-                  label="Number of Patients"
+                  label="تعداد بیماران"
                   type="number"
                   value={nPatients}
                   onChange={(e) => setNPatients(parseInt(e.target.value))}
                 />
                 <TextField
-                  label="Cancer Ratio"
+                  label="نسبت بیماران سرطانی"
                   type="number"
                   inputProps={{ step: 0.1, min: 0, max: 1 }}
                   value={cancerRatio}
                   onChange={(e) => setCancerRatio(parseFloat(e.target.value))}
                 />
                 <TextField
-                  label="Random Seed"
+                  label="عدد آغازین تصادفی"
                   type="number"
                   value={seed}
                   onChange={(e) => setSeed(parseInt(e.target.value))}
@@ -243,7 +243,7 @@ export default function DataGeneration() {
                       color="primary"
                     />
                   }
-                  label="Save to Database"
+                  label="ذخیره در پایگاه داده"
                 />
                 <Button
                   variant="contained"
@@ -252,7 +252,7 @@ export default function DataGeneration() {
                   disabled={loading}
                   size="large"
                 >
-                  Generate Data
+                  تولید داده
                 </Button>
               </Box>
             </CardContent>
@@ -270,7 +270,7 @@ export default function DataGeneration() {
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom>
-                  Generation Results
+                  نتایج تولید
                 </Typography>
                 {result.error ? (
                   <Alert severity="error" sx={{ mb: 2 }}>
@@ -283,27 +283,27 @@ export default function DataGeneration() {
                     </Alert>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                       <Typography>
-                        <strong>Total Patients:</strong> {result.n_patients || 0}
+                        <strong>کل بیماران:</strong> {result.n_patients || 0}
                       </Typography>
                       <Typography>
-                        <strong>Cancer Patients:</strong> {result.n_cancer || 0}
+                        <strong>بیماران سرطانی:</strong> {result.n_cancer || 0}
                       </Typography>
                       <Typography>
-                        <strong>Normal Patients:</strong> {result.n_normal || 0}
+                        <strong>افراد سالم:</strong> {result.n_normal || 0}
                       </Typography>
                       {result.generation_time !== undefined && (
                         <Typography>
-                          <strong>Generation Time:</strong> {result.generation_time}s
+                          <strong>زمان تولید:</strong> {result.generation_time}s
                         </Typography>
                       )}
                       {result.validation_status && (
                         <Typography>
-                          <strong>Validation Status:</strong> {result.validation_status}
+                          <strong>وضعیت اعتبارسنجی:</strong> {result.validation_status}
                         </Typography>
                       )}
                       {result.quality_score !== undefined && (
                         <Typography>
-                          <strong>Quality Score:</strong> {result.quality_score}/100
+                          <strong>امتیاز کیفیت:</strong> {result.quality_score}/100
                         </Typography>
                       )}
                     </Box>
@@ -320,7 +320,7 @@ export default function DataGeneration() {
         <Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
             <Typography variant="h6">
-              Collected Datasets
+              مجموعه‌داده‌های گردآوری‌شده
             </Typography>
             <Button
               variant="outlined"
@@ -328,7 +328,7 @@ export default function DataGeneration() {
               onClick={fetchCollectedDatasets}
               disabled={loadingDatasets}
             >
-              Refresh
+              به‌روزرسانی
             </Button>
           </Box>
 
@@ -346,19 +346,19 @@ export default function DataGeneration() {
                   startIcon={<CloudDownloadIcon />}
                   onClick={() => navigate('/data-collection')}
                 >
-                  Go to Data Collection
+                  رفتن به گردآوری داده
                 </Button>
               }
             >
               <Typography variant="body1" gutterBottom>
-                No collected datasets found.
+                مجموعه‌داده‌ای یافت نشد.
               </Typography>
               <Typography variant="body2">
-                Go to the Data Collection page to collect data from external sources (TCGA, GEO, Kaggle, etc.).
+                برای گردآوری داده از منابع بیرونی (TCGA، GEO، Kaggle و غیره) به صفحه گردآوری داده بروید.
               </Typography>
               {datasetError && (
                 <Typography variant="body2" color="error" sx={{ mt: 1 }}>
-                  Error: {datasetError}
+                  خطا: {datasetError}
                 </Typography>
               )}
             </Alert>
@@ -367,12 +367,12 @@ export default function DataGeneration() {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>Dataset ID</TableCell>
-                    <TableCell>Source</TableCell>
-                    <TableCell>Title</TableCell>
-                    <TableCell>File Size</TableCell>
-                    <TableCell>File Path</TableCell>
-                    <TableCell align="right">Actions</TableCell>
+                    <TableCell>شناسه مجموعه‌داده</TableCell>
+                    <TableCell>منبع</TableCell>
+                    <TableCell>عنوان</TableCell>
+                    <TableCell>حجم فایل</TableCell>
+                    <TableCell>مسیر فایل</TableCell>
+                    <TableCell align="right">عملیات</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -389,7 +389,7 @@ export default function DataGeneration() {
                         />
                       </TableCell>
                       <TableCell>
-                        {dataset.title || dataset.description || 'No title'}
+                        {dataset.title || dataset.description || 'بدون عنوان'}
                       </TableCell>
                       <TableCell>
                         {dataset.size_mb ? `${dataset.size_mb} MB` : 'N/A'}
@@ -400,7 +400,7 @@ export default function DataGeneration() {
                         </Typography>
                       </TableCell>
                       <TableCell align="right">
-                        <Tooltip title="Import to Database">
+                        <Tooltip title="افزودن به پایگاه داده">
                           <IconButton
                             color="primary"
                             onClick={() => handleImportDataset(

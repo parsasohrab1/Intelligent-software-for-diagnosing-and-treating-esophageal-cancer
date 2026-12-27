@@ -41,12 +41,12 @@ import CDSDataCompletenessAlert, {
 } from '../components/CDSDataCompletenessAlert'
 
 const STEPS = [
-  'Register Patient',
-  'Upload MRI',
-  'Image Analysis',
+  'ثبت بیمار',
+  'بارگذاری MRI',
+  'تحلیل تصویر',
   'CDS + SHAP',
-  'Treatment Plan',
-  'Monitoring',
+  'برنامه درمان',
+  'پایش',
 ]
 
 interface WorkflowState {
@@ -103,7 +103,7 @@ export default function ClinicalWorkflow() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'Registration failed'
+        'ثبت بیمار ناموفق بود'
       setError(msg)
     } finally {
       setLoading(false)
@@ -128,7 +128,7 @@ export default function ClinicalWorkflow() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'MRI upload failed'
+        'بارگذاری MRI ناموفق بود'
       setError(msg)
     } finally {
       setLoading(false)
@@ -155,7 +155,7 @@ export default function ClinicalWorkflow() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'CDS analysis failed'
+        'تحلیل تصمیم‌یار ناموفق بود'
       setError(msg)
     } finally {
       setLoading(false)
@@ -173,7 +173,7 @@ export default function ClinicalWorkflow() {
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-        'Monitoring load failed'
+        'دریافت اطلاعات پایش ناموفق بود'
       setError(msg)
     } finally {
       setLoading(false)
@@ -189,16 +189,16 @@ export default function ClinicalWorkflow() {
       <Box display="flex" alignItems="center" mb={1}>
         <LocalHospitalIcon sx={{ mr: 1, fontSize: 36, color: 'primary.main' }} />
         <Box>
-          <Typography variant="h4">Clinical Workflow</Typography>
+          <Typography variant="h4">گردش کار بالینی</Typography>
           <Typography variant="body2" color="text.secondary">
-            End-to-end journey: Register → MRI → Analysis → CDS + SHAP → Treatment → Monitoring
+            مسیر کامل: ثبت بیمار ← MRI ← تحلیل ← تصمیم‌یار و SHAP ← درمان ← پایش
           </Typography>
         </Box>
       </Box>
 
       {workflow.patientId && (
         <Chip
-          label={`Patient: ${workflow.patientId}`}
+          label={`بیمار: ${workflow.patientId}`}
           color="primary"
           sx={{ mb: 2 }}
           icon={<CheckCircleIcon />}
@@ -219,7 +219,7 @@ export default function ClinicalWorkflow() {
                 <StepLabel
                   optional={
                     index === 5 && completed.has(5) ? (
-                      <Typography variant="caption">Complete</Typography>
+                      <Typography variant="caption">تکمیل شد</Typography>
                     ) : undefined
                   }
                 >
@@ -227,12 +227,12 @@ export default function ClinicalWorkflow() {
                 </StepLabel>
                 <StepContent>
                   <Typography variant="caption" color="text.secondary">
-                    {index === 0 && 'Create patient record'}
-                    {index === 1 && 'Upload MRI scan'}
-                    {index === 2 && 'Review image analysis'}
-                    {index === 3 && 'Risk prediction with SHAP'}
-                    {index === 4 && 'NCCN-based recommendations'}
-                    {index === 5 && 'Post-treatment monitoring'}
+                    {index === 0 && 'ایجاد پرونده بیمار'}
+                    {index === 1 && 'بارگذاری اسکن MRI'}
+                    {index === 2 && 'بازبینی تحلیل تصویر'}
+                    {index === 3 && 'پیش‌بینی خطر با SHAP'}
+                    {index === 4 && 'توصیه‌ها بر اساس NCCN'}
+                    {index === 5 && 'پایش پس از درمان'}
                   </Typography>
                 </StepContent>
               </Step>
@@ -247,13 +247,13 @@ export default function ClinicalWorkflow() {
               <CardContent>
                 <Box display="flex" alignItems="center" mb={2}>
                   <PersonAddIcon sx={{ mr: 1 }} />
-                  <Typography variant="h6">Step 1 — Register Patient</Typography>
+                  <Typography variant="h6">مرحله ۱: ثبت بیمار</Typography>
                 </Box>
                 <Grid container spacing={2}>
                   <Grid item xs={6} sm={4}>
                     <TextField
                       fullWidth
-                      label="Age"
+                      label="سن"
                       type="number"
                       value={form.age}
                       onChange={(e) => setForm({ ...form, age: Number(e.target.value) })}
@@ -261,14 +261,14 @@ export default function ClinicalWorkflow() {
                   </Grid>
                   <Grid item xs={6} sm={4}>
                     <FormControl fullWidth>
-                      <InputLabel>Gender</InputLabel>
+                      <InputLabel>جنسیت</InputLabel>
                       <Select
                         value={form.gender}
-                        label="Gender"
+                        label="جنسیت"
                         onChange={(e) => setForm({ ...form, gender: e.target.value })}
                       >
-                        <MenuItem value="Male">Male</MenuItem>
-                        <MenuItem value="Female">Female</MenuItem>
+                        <MenuItem value="Male">مرد</MenuItem>
+                        <MenuItem value="Female">زن</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
@@ -289,7 +289,7 @@ export default function ClinicalWorkflow() {
                           onChange={(e) => setForm({ ...form, has_cancer: e.target.checked })}
                         />
                       }
-                      label="Has Cancer"
+                      label="مبتلا به سرطان"
                     />
                   </Grid>
                   <Grid item xs={6}>
@@ -300,7 +300,7 @@ export default function ClinicalWorkflow() {
                           onChange={(e) => setForm({ ...form, gerd: e.target.checked })}
                         />
                       }
-                      label="GERD"
+                      label="ریفلاکس معده (GERD)"
                     />
                   </Grid>
                   <Grid item xs={6}>
@@ -311,7 +311,7 @@ export default function ClinicalWorkflow() {
                           onChange={(e) => setForm({ ...form, smoking: e.target.checked })}
                         />
                       }
-                      label="Smoking"
+                      label="مصرف دخانیات"
                     />
                   </Grid>
                   <Grid item xs={6}>
@@ -324,7 +324,7 @@ export default function ClinicalWorkflow() {
                           }
                         />
                       }
-                      label="Barrett's Esophagus"
+                      label="مری بارت"
                     />
                   </Grid>
                 </Grid>
@@ -335,7 +335,7 @@ export default function ClinicalWorkflow() {
                   onClick={registerPatient}
                   disabled={loading}
                 >
-                  Register Patient
+                  ثبت بیمار
                 </Button>
               </CardContent>
             </Card>
@@ -347,13 +347,13 @@ export default function ClinicalWorkflow() {
               <CardContent>
                 <Box display="flex" alignItems="center" mb={2}>
                   <UploadFileIcon sx={{ mr: 1 }} />
-                  <Typography variant="h6">Step 2 — Upload MRI</Typography>
+                  <Typography variant="h6">مرحله ۲: بارگذاری MRI</Typography>
                 </Box>
                 <Typography variant="body2" color="text.secondary" paragraph>
                   Upload an MRI image for patient <strong>{workflow.patientId}</strong>
                 </Typography>
                 <Button variant="contained" component="label" disabled={loading}>
-                  {loading ? <CircularProgress size={20} /> : 'Select MRI File'}
+                  {loading ? <CircularProgress size={20} /> : 'انتخاب فایل MRI'}
                   <input
                     type="file"
                     hidden
@@ -375,24 +375,24 @@ export default function ClinicalWorkflow() {
               <CardContent>
                 <Box display="flex" alignItems="center" mb={2}>
                   <AnalyticsIcon sx={{ mr: 1 }} />
-                  <Typography variant="h6">Step 3 — Image Analysis</Typography>
+                  <Typography variant="h6">مرحله ۳: تحلیل تصویر</Typography>
                 </Box>
                 <Paper variant="outlined" sx={{ p: 2, mb: 2, bgcolor: 'grey.50' }}>
-                  <Typography variant="subtitle2">Findings</Typography>
+                  <Typography variant="subtitle2">یافته‌ها</Typography>
                   <Typography variant="body2" paragraph>
                     {String(workflow.mriResult.findings || '—')}
                   </Typography>
-                  <Typography variant="subtitle2">Impression</Typography>
+                  <Typography variant="subtitle2">برداشت رادیولوژیک</Typography>
                   <Typography variant="body2">
                     {String(workflow.mriResult.impression || '—')}
                   </Typography>
                   <Box mt={2} display="flex" gap={1}>
-                    <Chip label={`Image ID: ${workflow.mriResult.image_id}`} size="small" />
+                    <Chip label={`شناسه تصویر: ${workflow.mriResult.image_id}`} size="small" />
                     <Chip label="MRI" size="small" color="primary" />
                   </Box>
                 </Paper>
                 <Button variant="contained" onClick={confirmAnalysis}>
-                  Continue to CDS
+                  ادامه به تصمیم‌یار
                 </Button>
               </CardContent>
             </Card>
@@ -404,19 +404,18 @@ export default function ClinicalWorkflow() {
               <CardContent>
                 <Box display="flex" alignItems="center" mb={2}>
                   <LocalHospitalIcon sx={{ mr: 1 }} />
-                  <Typography variant="h6">Step 4 & 5 — CDS + SHAP + Treatment</Typography>
+                  <Typography variant="h6">مرحله ۴ و ۵: تصمیم‌یار، SHAP و درمان</Typography>
                 </Box>
                 <Typography variant="body2" color="text.secondary" paragraph>
-                  Run clinical decision support with explainable AI and generate treatment
-                  recommendations based on patient data and MRI findings.
-                </Typography>
+                  تصمیم‌یار بالینی را با هوش مصنوعی توضیح‌پذیر اجرا کنید و توصیه درمان بگیرید.
+                  </Typography>
                 <Button
                   variant="contained"
                   startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <MedicationIcon />}
                   onClick={runCDS}
                   disabled={loading}
                 >
-                  Run CDS & Treatment Recommendation
+                  اجرای تصمیم‌یار و توصیه درمان
                 </Button>
               </CardContent>
             </Card>
@@ -439,14 +438,14 @@ export default function ClinicalWorkflow() {
                       </Alert>
                     )}
                     <Typography variant="h6" gutterBottom>
-                      CDS Risk Prediction + SHAP
+                      پیش‌بینی خطر و SHAP
                     </Typography>
                     <Box display="flex" gap={1} mb={2} flexWrap="wrap">
                       <Chip
-                        label={`Risk: ${((risk?.risk_score as number) * 100 || 0).toFixed(0)}%`}
+                        label={`خطر: ${((risk?.risk_score as number) * 100 || 0).toFixed(0)}%`}
                         color="warning"
                       />
-                      <Chip label={`Category: ${risk?.risk_category || '—'}`} />
+                      <Chip label={`رده: ${risk?.risk_category || '—'}`} />
                     </Box>
                     <SHAPVisualization
                       explanation={risk}
@@ -455,7 +454,7 @@ export default function ClinicalWorkflow() {
                     />
                     <Divider sx={{ my: 2 }} />
                     <Typography variant="h6" gutterBottom>
-                      Treatment Recommendation
+                      توصیه درمان
                     </Typography>
                     {treatment?.primary_recommendation ? (
                       <Alert severity="info" sx={{ mb: 1 }}>
@@ -467,7 +466,7 @@ export default function ClinicalWorkflow() {
                         (rec, i) => (
                           <ListItem key={i}>
                             <ListItemText
-                              primary={String(rec.treatment || rec.name || rec.regimen || `Option ${i + 1}`)}
+                              primary={String(rec.treatment || rec.name || rec.regimen || `گزینه ${i + 1}`)}
                               secondary={String(rec.rationale || rec.description || '')}
                             />
                           </ListItem>
@@ -475,7 +474,7 @@ export default function ClinicalWorkflow() {
                       ) || (
                         <ListItem>
                           <ListItemText
-                            primary={String(treatment?.recommended_regimen || 'See CDS output')}
+                            primary={String(treatment?.recommended_regimen || 'خروجی تصمیم‌یار را ببینید')}
                             secondary={String(treatment?.rationale || '')}
                           />
                         </ListItem>
@@ -489,7 +488,7 @@ export default function ClinicalWorkflow() {
                 <CardContent>
                   <Box display="flex" alignItems="center" mb={2}>
                     <MonitorHeartIcon sx={{ mr: 1 }} />
-                    <Typography variant="h6">Step 6 — Patient Monitoring</Typography>
+                    <Typography variant="h6">مرحله ۶: پایش بیمار</Typography>
                   </Box>
                   {!workflow.monitoringResult ? (
                     <Button
@@ -498,13 +497,13 @@ export default function ClinicalWorkflow() {
                       disabled={loading}
                       startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <MonitorHeartIcon />}
                     >
-                      Load Monitoring Dashboard
+                      نمایش داشبورد پایش
                     </Button>
                   ) : (
                     <Box>
                       <Box display="flex" gap={1} mb={2}>
                         <Chip
-                          label={`Status: ${monitoring?.overall_status || '—'}`}
+                          label={`وضعیت: ${monitoring?.overall_status || '—'}`}
                           color={
                             monitoring?.overall_status === 'stable'
                               ? 'success'
