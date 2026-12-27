@@ -78,13 +78,16 @@ class TreatmentResponsePredictor:
                 if model_info:
                     self.response_model = self._load_model(model_info)
             
-            # If no model, use rule-based prediction
+            # Never emit a clinical-looking probability from heuristic rules.
+            # A response model must be explicitly registered and loaded first.
             if self.response_model is None:
-                response_prob, confidence = self._rule_based_prediction(
-                    biomarkers, radiomics_features
+                raise RuntimeError(
+                    "No trained treatment-response model is loaded. "
+                    "The former rule-based fallback was disabled because it was not "
+                    "validated against real treatment/outcome data. Supply a validated "
+                    "research model through the model registry before prediction."
                 )
-            else:
-                response_prob, confidence = self._ml_prediction(features)
+            response_prob, confidence = self._ml_prediction(features)
             
             # Calculate contributions
             biomarkers_contrib = self._calculate_biomarker_contribution(biomarkers)
