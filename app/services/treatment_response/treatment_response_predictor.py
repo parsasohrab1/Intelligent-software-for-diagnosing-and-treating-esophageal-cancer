@@ -72,14 +72,22 @@ class TreatmentResponsePredictor:
             # Prepare features
             features = self._prepare_features(biomarkers, radiomics_features)
             
-            # Load or use default model
-            if model_id:
-                model_info = self.registry.get_model(model_id)
-                if model_info:
-                    self.response_model = self._load_model(model_info)
-            
+            # Only a model explicitly promoted to production and carrying an
+            # external-validation attestation may be used for response prediction.
+            model_info = (
+                self.registry.get_model(model_id)
+                if model_id
+                else self.registry.get_production_model("treatment_response")
+            )
+            if (
+                model_info
+                and model_info.get("status") == "production"
+                and model_info.get("metrics", {}).get("external_validation_passed") is True
+            ):
+                self.response_model = self._load_model(model_info)
+
             # Never emit a clinical-looking probability from heuristic rules.
-            # A response model must be explicitly registered and loaded first.
+            # An active/draft/research model is not sufficient for clinical inference.
             if self.response_model is None:
                 raise RuntimeError(
                     "No trained treatment-response model is loaded. "
