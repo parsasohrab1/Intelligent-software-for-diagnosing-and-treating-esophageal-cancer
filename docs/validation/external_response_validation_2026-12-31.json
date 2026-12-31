@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:34:13.015316+00:00",
+  "protocol": "EXTERNAL_RESPONSE_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "a21b581747c957c30e3e835fbd4b3460ffbb0a444bdcd08075cd0d85f2c34835",
+  "source_cohort": "GSE45670",
+  "source_n": 28,
+  "source_positive": 11,
+  "target_cohort": "GSE104958",
+  "target_center": "Oita University, Japan",
+  "target_n": 38,
+  "target_positive": 9,
+  "target_exclusions": {
+    "not_author_analytical_set": 2,
+    "normal_tissue": 5,
+    "conflicting_outcome": 1
+  },
+  "target_platform": "GPL21185",
+  "source_platform": "GPL570",
+  "common_genes": 19573,
+  "source_endpoint": "surgical pCR following neoadjuvant CRT",
+  "target_endpoint": "surgical pCR (grade 3) following neoadjuvant DCF chemotherapy",
+  "independent_cohort": true,
+  "matched_regimen": false,
+  "threshold": 0.5,
+  "source_selected_params": {
+    "clf__C": 0.01,
+    "select__k": 25
+  },
+  "transport_metrics": {
+    "source_nested_lr": {
+      "n": 38,
+      "positive": 9,
+      "negative": 29,
+      "confusion": {
+        "tn": 26,
+        "fp": 3,
+        "fn": 6,
+        "tp": 3
+      },
+      "roc_auc": 0.6360153256704981,
+      "average_precision": 0.4718924321865499,
+      "accuracy": 0.7631578947368421,
+      "balanced_accuracy": 0.6149425287356322,
+      "sensitivity": 0.3333333333333333,
+      "sensitivity_ci95": [
+        0.1205838183869109,
+        0.6457978644196036
+      ],
+      "specificity": 0.896551724137931,
+      "specificity_ci95": [
+        0.736149189092262,
+        0.9641851086493229
+      ],
+      "brier": 0.19300354083023943,
+      "auc_ci95": [
+        0.3793103448275862,
+        0.8620689655172413
+      ]
+    },
+    "source_fixed_rf": {
+      "n": 38,
+      "positive": 9,
+      "negative": 29,
+      "confusion": {
+        "tn": 27,
+        "fp": 2,
+        "fn": 6,
+        "tp": 3
+      },
+      "roc_auc": 0.7701149425287356,
+      "average_precision": 0.5502704868763775,
+      "accuracy": 0.7894736842105263,
+      "balanced_accuracy": 0.632183908045977,
+      "sensitivity": 0.3333333333333333,
+      "sensitivity_ci95": [
+        0.1205838183869109,
+        0.6457978644196036
+      ],
+      "specificity": 0.9310344827586207,
+      "specificity_ci95": [
+        0.7803541984972431,
+        0.9808787338305667
+      ],
+      "brier": 0.17645911584918808,
+      "auc_ci95": [
+        0.5632183908045977,
+        0.946360153256705
+      ]
+    },
+    "source_prevalence": {
+      "n": 38,
+      "positive": 9,
+      "negative": 29,
+      "confusion": {
+        "tn": 29,
+        "fp": 0,
+        "fn": 9,
+        "tp": 0
+      },
+      "roc_auc": 0.5,
+      "average_precision": 0.23684210526315788,
+      "accuracy": 0.7631578947368421,
+      "balanced_accuracy": 0.5,
+      "sensitivity": 0.0,
+      "sensitivity_ci95": [
+        0.0,
+        0.2991450484195441
+      ],
+      "specificity": 1.0,
+      "specificity_ci95": [
+        0.8830302015002593,
+        1.0
+      ],
+      "brier": 0.20508861439312573,
+      "auc_ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "transport_checks": {
+    "roc_auc": false,
+    "sensitivity": false,
+    "specificity": true
+  },
+  "transport_all_checks_passed": false,
+  "dcf_internal_cv": {
+    "outer_folds": 5,
+    "metrics": {
+      "dummy": {
+        "n": 38,
+        "positive": 9,
+        "negative": 29,
+        "confusion": {
+          "tn": 29,
+          "fp": 0,
+          "fn": 9,
+          "tp": 0
+        },
+        "roc_auc": 0.4406130268199233,
+        "average_precision": 0.21904222922898645,
+        "accuracy": 0.7631578947368421,
+        "balanced_accuracy": 0.5,
+        "sensitivity": 0.0,
+        "sensitivity_ci95": [
+          0.0,
+          0.2991450484195441
+        ],
+        "specificity": 1.0,
+        "specificity_ci95": [
+          0.8830302015002593,
+          1.0
+        ],
+        "brier": 0.1818529674863538
+      },
+      "nested_lr": {
+        "n": 38,
+        "positive": 9,
+        "negative": 29,
+        "confusion": {
+          "tn": 18,
+          "fp": 11,
+          "fn": 5,
+          "tp": 4
+        },
+        "roc_auc": 0.48659003831417624,
+        "average_precision": 0.33509960951511075,
+        "accuracy": 0.5789473684210527,
+        "balanced_accuracy": 0.5325670498084292,
+        "sensitivity": 0.4444444444444444,
+        "sensitivity_ci95": [
+          0.18877852109766452,
+          0.733348706504507
+        ],
+        "specificity": 0.6206896551724138,
+        "specificity_ci95": [
+          0.4400254420598852,
+          0.7731197789919015
+        ],
+        "brier": 0.24094956642990364
+      },
+      "fixed_rf": {
+        "n": 38,
+        "positive": 9,
+        "negative": 29,
+        "confusion": {
+          "tn": 26,
+          "fp": 3,
+          "fn": 8,
+          "tp": 1
+        },
+        "roc_auc": 0.5287356321839081,
+        "average_precision": 0.35163020163020164,
+        "accuracy": 0.7105263157894737,
+        "balanced_accuracy": 0.5038314176245211,
+        "sensitivity": 0.1111111111111111,
+        "sensitivity_ci95": [
+          0.019890887638544907,
+          0.434999705576656
+        ],
+        "specificity": 0.896551724137931,
+        "specificity_ci95": [
+          0.736149189092262,
+          0.9641851086493229
+        ],
+        "brier": 0.19979461412636745
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 30,
+        "n_test": 8,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 25
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 30,
+        "n_test": 8,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 10
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 30,
+        "n_test": 8,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 5
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 31,
+        "n_test": 7,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 10
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 31,
+        "n_test": 7,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 10
+        }
+      }
+    ],
+    "external_validation": false
+  },
+  "artifact": {
+    "file": "dcf_response_research_model.json",
+    "sha256": "9b30045d115b1a871872d311432e573b15a8db039ecbc840f21b187d1bca6e76"
+  },
+  "source_original_sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab",
+  "source_platform_provenance": {
+    "file": "GPL570.annot.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz",
+    "sha256": "d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394",
+    "bytes": 8471521
+  },
+  "sources": [
+    {
+      "file": "GSE104958_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104958/matrix/GSE104958_series_matrix.txt.gz",
+      "sha256": "49e299640a5dc3e51bf4d091e48e33eacd3b5c494f78ef9d53f4978f6cb573a4",
+      "bytes": 13055304
+    },
+    {
+      "file": "GPL21185_platform.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL21185&targ=self&form=text&view=full",
+      "sha256": "7ef18a7f859f7b4697e1a4e08ddf3aad25dfb0f82f3704a1b832f147d768b65d",
+      "bytes": 33171004
+    }
+  ],
+  "limitations": [
+    "Different treatment regimens; not a matched-regimen confirmation.",
+    "Small target cohort; exclusions due to inconsistent author/sample labels.",
+    "DCF model internal OOF only; no independent DCF validation.",
+    "No clinical release or therapeutic advice."
+  ]
+}

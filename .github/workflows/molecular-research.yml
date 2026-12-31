@@ -8,6 +8,10 @@ on:
       - "scripts/*response*"
       - "scripts/*endoscopy*"
       - "tests/test_additional_research_unittest.py"
+      - "tests/test_external_research_unittest.py"
+      - "docs/validation/external*"
+      - "docs/validation/EXTERNAL*"
+      - "docs/validation/ugiad*"
       - "docs/validation/additional*"
       - "docs/validation/eec*"
       - "tests/test_molecular_research.py"
@@ -48,6 +52,8 @@ jobs:
           python -m scripts.train_additional_response --download
           python -m scripts.evaluate_response_transport --download
           python -m scripts.train_perfect_response --download
+          python -m scripts.train_external_response --download
+          python -m scripts.tune_external_response_threshold --download
       - name: Network-free contracts and real-data replay (when data present)
         run: |
           python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
@@ -57,3 +63,6 @@ jobs:
 
       - name: Additional research evidence contracts
         run: python -m unittest tests.test_additional_research_unittest -v
+
+      - name: External cohort evidence contracts
+        run: python -m unittest tests.test_external_research_unittest -v

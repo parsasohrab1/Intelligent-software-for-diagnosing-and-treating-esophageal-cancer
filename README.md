@@ -338,3 +338,13 @@ We thank everyone who has contributed to the development of this project.
 ### Additional real-data research — 2026-12-31
 
 Four new GEO cohorts, a platform annotation and the author-shared EEC-2022 archive were downloaded and hash-locked; aggregate research models and lesion localization were evaluated. See [additional research report](docs/validation/TRL5_ADDITIONAL_REAL_DATA_2026-12-31.md) and read-only `GET /api/v1/real-data/additional-validation`. No patient-level diagnostic release or treatment recommendation; whole system TRL stays 4.
+
+### Independent source validation and dedicated classifier — 2026-12-31
+
+New Oita pCR, UGIAD and GastroVision sources acquired and hash-locked. The source-only
+pCR RF transport AUC is 0.770 with inadequate sensitivity; threshold optimization
+trades it for poor specificity. UGIAD independent image-level lesion-alert performance
+shows low specificity. Dedicated internal image classifier achieved 96.9% accuracy,
+but cross-source normal stress-test specificity is 1.43%; this does not generalize.
+See [external validation report](docs/validation/TRL5_EXTERNAL_REAL_DATA_2026-12-31.md)
+and read-only `GET /api/v1/real-data/external-validation`. Whole product TRL 4.

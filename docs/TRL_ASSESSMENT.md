@@ -90,3 +90,12 @@ The previous research snapshot was recovered from its private cache, all four GE
 ## 11. Additional real-data validation (2026-12-31)
 
 See [new cohort and endoscopy results](validation/TRL5_ADDITIONAL_REAL_DATA_2026-12-31.md). EEC-2022 expert mask localization was trained and tested (U-Net test mean Dice 0.635; 138 positive test frames); patient-level screening and external site evaluation still missing. Three additional labeled response cohorts were evaluated separately and the transfer test had zero specificity. New response results are insufficient for clinical or relevant-environment validation. EAC GSE207526 expression acquired but response labels missing. Whole product remains TRL 4.
+
+## 12. Independent source evaluation (2026-12-31)
+See [external evidence](validation/TRL5_EXTERNAL_REAL_DATA_2026-12-31.md).
+New independent image labels and pathological response cohort acquired, trained
+and evaluated. External image alert specificity remains below threshold; high
+within-UGIAD image accuracy fails cross-source robustness. Cross-regimen response
+RF AUC 0.770 but sensitivity 33.3%; source-only threshold tuning results in
+specificity 6.9%. These do not meet the relevant-environment evidence gate.
+Whole product remains TRL 4, research only; no clinical deployment.

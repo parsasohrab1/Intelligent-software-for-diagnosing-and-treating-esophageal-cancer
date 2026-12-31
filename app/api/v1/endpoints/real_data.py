@@ -139,3 +139,63 @@ async def get_additional_validation() -> Dict[str, Any]:
         raise HTTPException(status_code=503, detail="Invalid response validation scope")
     return {"clinical_release": False, "whole_product_trl": 4,
             "scope": "Separate retrospective research studies; no diagnostic or treatment recommendations", **result}
+
+
+@router.get("/external-validation")
+async def get_external_validation() -> Dict[str, Any]:
+    """Research-only external cohort evidence; no patient prediction or clinical release."""
+    names = {
+        "response": "external_response_validation_2026-12-31.json",
+        "response_threshold": "external_response_threshold_followup.json",
+        "endoscopy": "external_endoscopy_validation_2026-12-31.json",
+        "ugiad_classifier": "ugiad_classifier_validation_2026-12-31.json",
+        "ugiad_transfer": "ugiad_classifier_transfer_2026-12-31.json",
+    }
+    results: Dict[str, Any] = {}
+    for key, name in names.items():
+        path = VALIDATION_DIR / name
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail=f"Evidence unavailable: {key}")
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+            if report["clinical_release"] is not False or report["whole_product_trl"] != 4:
+                raise ValueError("Invalid clinical release guard")
+            results[key] = report
+        except (OSError, ValueError, TypeError, KeyError):
+            raise HTTPException(status_code=503, detail=f"Invalid external evidence: {key}")
+    try:
+        response = results["response"]
+        threshold = results["response_threshold"]
+        imaging = results["endoscopy"]
+        classifier = results["ugiad_classifier"]
+        transfer = results["ugiad_transfer"]
+        if (
+            response["independent_cohort"] is not True
+            or response["matched_regimen"] is not False
+            or response["dcf_internal_cv"]["external_validation"] is not False
+            or threshold["exploratory_reuse"] is not True
+            or threshold["target_used_to_select_threshold"] is not False
+            or imaging["independent_image_cohort"] is not True
+            or imaging["patient_level_validation"] is not False
+            or imaging["malignancy_histology_confirmed"] is not False
+            or classifier["independent_validation"] is not False
+            or classifier["patient_level_validation"] is not False
+            or transfer["independent_patient_validation"] is not False
+            or transfer["pooled_metrics"] is not False
+        ):
+            raise ValueError("Evidence scope inconsistent")
+        for group in ("esophagus", "squamocolumnar_junction"):
+            for model in ("baseline", "fine_tuned"):
+                score = imaging["external"][group][model]
+                if score["n"] != score["positive"] + score["negative"]:
+                    raise ValueError("Image denominators inconsistent")
+                if any(not 0 <= score[k] <= 1 for k in ("roc_auc", "sensitivity", "specificity")):
+                    raise ValueError("Invalid image metrics")
+    except (KeyError, ValueError, TypeError):
+        raise HTTPException(status_code=503, detail="Invalid external validation scope")
+    return {
+        "clinical_release": False,
+        "whole_product_trl": 4,
+        "scope": "Independent image labels and cross-regimen pCR research, not clinical diagnosis or treatment.",
+        **results,
+    }

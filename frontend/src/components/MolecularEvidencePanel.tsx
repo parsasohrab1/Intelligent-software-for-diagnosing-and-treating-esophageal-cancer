@@ -18,6 +18,14 @@ type Additional = {
   imaging: { test: ImagingResult }
   imaging_cnn: { test: ImagingResult }
 }
+type External = {
+  clinical_release: false
+  response: { transport_metrics: Record<string, Scores>; dcf_internal_cv: { metrics: Record<string, Scores> }; matched_regimen: false }
+  response_threshold: { target: Scores; threshold: number; exploratory_reuse: true }
+  ugiad_classifier: { metrics: Record<string, Scores>; independent_validation: false }
+  ugiad_transfer: { eec_positive: { n: number; sensitivity: number }; gastrovision_normal: { n: number; specificity: number }; pooled_metrics: false }
+  endoscopy: { external: Record<string, { baseline: Scores; fine_tuned: Scores; all_gates_passed: boolean }>; patient_level_validation: false }
+}
 type Evidence = {
   clinical_release: false
   whole_product_trl: number
@@ -35,6 +43,7 @@ export default function MolecularEvidencePanel() {
   const [failed, setFailed] = useState(false)
   const [followup, setFollowup] = useState<Followup | null>(null)
   const [additional, setAdditional] = useState<Additional | null>(null)
+  const [external, setExternal] = useState<External | null>(null)
   useEffect(() => {
     let active = true
     api.get<Evidence>('/real-data/molecular-validation', { timeout: 15000 })
@@ -49,6 +58,13 @@ export default function MolecularEvidencePanel() {
     api.get<Additional>('/real-data/additional-validation', { timeout: 15000 })
       .then(({ data }) => { if (active && data.clinical_release === false) setAdditional(data) })
       .catch(() => { if (active) setAdditional(null) })
+    api.get<External>('/real-data/external-validation', { timeout: 15000 })
+      .then(({ data }) => {
+        if (active && data.clinical_release === false
+          && data.response.matched_regimen === false
+          && data.endoscopy.patient_level_validation === false
+          && data.ugiad_classifier.independent_validation === false) setExternal(data)
+      }).catch(() => { if (active) setExternal(null) })
     return () => { active = false }
   }, [])
 
@@ -63,6 +79,12 @@ export default function MolecularEvidencePanel() {
       { label: 'GSE43519 — pre-CRT blood nested LR', ...additional.response.blood_precrt.metrics.nested_lr },
       { label: 'GSE165252 — EAC CRT + atezolizumab nested LR', ...additional.perfect.metrics.nested_lr },
       { label: 'ESCC pCR → CCRT exploratory transfer', ...additional.transport.metrics },
+    ] : []),
+    ...(external ? [
+      { label: 'External cross-regimen pCR — source LR (GSE104958)', ...external.response.transport_metrics.source_nested_lr },
+      { label: 'External cross-regimen pCR — source RF (GSE104958)', ...external.response.transport_metrics.source_fixed_rf },
+      { label: 'Exploratory source-only threshold (Oita reused)', ...external.response_threshold.target },
+      { label: 'DCF-specific nested LR — internal CV', ...external.response.dcf_internal_cv.metrics.nested_lr },
     ] : []),
     ...(followup ? [{ label: 'CRT response — exploratory nested CV', ...followup.response_nested_cv.metrics }] : []),
   ] : []
@@ -120,6 +142,33 @@ export default function MolecularEvidencePanel() {
             </Box>
             <Alert severity="warning" sx={{ mt: 1 }}>Separate cohorts and endpoints; no external surgical pCR validation. EEC pixel localization is not patient-level diagnosis. GSE207526 expression acquired but response labels unavailable.</Alert>
           </> : <Typography variant="body2" color="text.secondary">Additional cohort evidence unavailable.</Typography>}
+          {external ? <>
+            <Typography variant="subtitle1" sx={{ mt: 3 }}>External UGIAD image-level neoplasm vs normal</Typography>
+            <Box sx={{ overflowX: 'auto' }}>
+              <Table size="small" aria-label="Independent endoscopy image cohort">
+                <TableHead><TableRow><TableCell>Group / model</TableCell><TableCell align="right">N</TableCell>
+                  <TableCell align="right">AUC</TableCell><TableCell align="right">Sensitivity</TableCell>
+                  <TableCell align="right">Specificity</TableCell>
+                </TableRow></TableHead>
+                <TableBody>{Object.entries(external.endoscopy.external).flatMap(([group, value]) => [
+                  { name: group + ' — frozen U-Net', ...value.baseline },
+                  { name: group + ' — fine-tuned U-Net', ...value.fine_tuned },
+                ]).map(row => <TableRow key={row.name}>
+                  <TableCell>{row.name}</TableCell><TableCell align="right">{row.n}</TableCell>
+                  <TableCell align="right">{row.roc_auc.toFixed(3)}</TableCell>
+                  <TableCell align="right">{pct(row.sensitivity)}</TableCell>
+                  <TableCell align="right">{pct(row.specificity)}</TableCell>
+                </TableRow>)}</TableBody>
+              </Table>
+            </Box>
+            <Typography variant="subtitle1" sx={{ mt: 2 }}>Dedicated UGIAD classifier — author test split (exploratory internal)</Typography>
+            <Table size="small" aria-label="UGIAD internal classifier results">
+              <TableHead><TableRow><TableCell>Model</TableCell><TableCell align="right">N</TableCell><TableCell align="right">AUC</TableCell><TableCell align="right">Accuracy</TableCell><TableCell align="right">Sensitivity</TableCell><TableCell align="right">Specificity</TableCell></TableRow></TableHead>
+              <TableBody>{Object.entries(external.ugiad_classifier.metrics).map(([name, m]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell align="right">{m.n}</TableCell><TableCell align="right">{m.roc_auc.toFixed(3)}</TableCell><TableCell align="right">{pct(m.accuracy)}</TableCell><TableCell align="right">{pct(m.sensitivity)}</TableCell><TableCell align="right">{pct(m.specificity)}</TableCell></TableRow>)}</TableBody>
+            </Table>
+            <Typography variant="body2" sx={{ mt: 1 }}>Separate transfer checks (not pooled): EEC positive-frame sensitivity {pct(external.ugiad_transfer.eec_positive.sensitivity)} ({external.ugiad_transfer.eec_positive.n}); GastroVision normal-frame specificity {pct(external.ugiad_transfer.gastrovision_normal.specificity)} ({external.ugiad_transfer.gastrovision_normal.n}).</Typography>
+            <Alert severity="warning" sx={{ mt: 1 }}>UGIAD labels are image-level neoplasm/normal, not histology-confirmed cancer or healthy-patient diagnoses. Oita pCR is a different therapy regimen; the DCF model has internal validation only. No clinical release.</Alert>
+          </> : <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>External cohort evidence unavailable.</Typography>}
           {followup ? <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Paired confirmation: {followup.tissue_paired_uncertainty.both_specimens_correct}/{followup.tissue_paired_uncertainty.n_patient_pairs} pairs both correct.
             Patient-pair bootstrap AUC 95% interval: {followup.tissue_paired_uncertainty.ci95.roc_auc.map(v => v.toFixed(3)).join("–")}.
