@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T18:41:45.524315+00:00",
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "site_independent_validation": false,
+  "surgical_pcr": false,
+  "holdouts_reused": true,
+  "target_used_for_selection": false,
+  "endpoint": "RECIST CR/PR versus SD/PD after radical CCRT",
+  "protocol": "OPTIMIZATION_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "3d86859bee9257d14af23e2a31b9d9093054ded510491831320981e501a6daac",
+  "training_patients": 70,
+  "training_responders": 47,
+  "selection": "nested source OOF AUC; balanced accuracy OOF threshold",
+  "oof_candidate_auc": {
+    "clinical": 0.6003700277520814,
+    "gtv": 0.6096207215541165,
+    "ctv": 0.3654024051803885,
+    "equal_fusion": 0.45605920444033304
+  },
+  "primary": "gtv",
+  "threshold": 0.529872209095808,
+  "source_oof_selected": {
+    "n": 70,
+    "positive": 47,
+    "negative": 23,
+    "confusion": {
+      "tp": 25,
+      "tn": 17,
+      "fp": 6,
+      "fn": 22
+    },
+    "roc_auc": 0.6096207215541165,
+    "average_precision": 0.7449128944122855,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.635522664199815,
+    "sensitivity": 0.5319148936170213,
+    "sensitivity_ci95": [
+      0.39232383220194805,
+      0.6666831292343927
+    ],
+    "specificity": 0.7391304347826086,
+    "specificity_ci95": [
+      0.5352999516257462,
+      0.8745138395501366
+    ],
+    "brier": 0.23929871574485412,
+    "auc_ci95": [
+      0.4689870490286771,
+      0.7438251618871412
+    ]
+  },
+  "final_hyperparameters": {
+    "clinical": {
+      "model__C": 0.1,
+      "select__k": "all"
+    },
+    "gtv": {
+      "model__C": 0.1,
+      "select__k": 3
+    },
+    "ctv": {
+      "model__C": 10.0,
+      "select__k": 10
+    }
+  },
+  "holdouts": {
+    "test": {
+      "n": 24,
+      "positive": 16,
+      "negative": 8,
+      "confusion": {
+        "tp": 15,
+        "tn": 5,
+        "fp": 3,
+        "fn": 1
+      },
+      "roc_auc": 0.7265625,
+      "average_precision": 0.8501979893064452,
+      "accuracy": 0.8333333333333334,
+      "balanced_accuracy": 0.78125,
+      "sensitivity": 0.9375,
+      "sensitivity_ci95": [
+        0.7167126242970107,
+        0.9888806552353576
+      ],
+      "specificity": 0.625,
+      "specificity_ci95": [
+        0.30574239460262737,
+        0.8631557141764026
+      ],
+      "brier": 0.2002702662166258,
+      "auc_ci95": [
+        0.4763671875,
+        0.9375
+      ]
+    },
+    "validation": {
+      "n": 11,
+      "positive": 4,
+      "negative": 7,
+      "confusion": {
+        "tp": 4,
+        "tn": 3,
+        "fp": 4,
+        "fn": 0
+      },
+      "roc_auc": 0.7857142857142857,
+      "average_precision": 0.6083333333333333,
+      "accuracy": 0.6363636363636364,
+      "balanced_accuracy": 0.7142857142857143,
+      "sensitivity": 1.0,
+      "sensitivity_ci95": [
+        0.5101091635454027,
+        1.0
+      ],
+      "specificity": 0.42857142857142855,
+      "specificity_ci95": [
+        0.15821985525146975,
+        0.7495416354723428
+      ],
+      "brier": 0.21634936924761092,
+      "auc_ci95": [
+        0.4642857142857143,
+        1.0
+      ]
+    }
+  },
+  "gates": {
+    "test": {
+      "roc_auc": false,
+      "sensitivity": true,
+      "specificity": false
+    },
+    "validation": {
+      "roc_auc": true,
+      "sensitivity": true,
+      "specificity": false
+    }
+  },
+  "all_gates_passed": false,
+  "artifact": {
+    "file": "ccrt_optimized_research_model.joblib",
+    "sha256": "933499ebe34f0effa90a129a0cbb2a966922e233cebc262e655f5c8aea09dbc6",
+    "private_local_only": true,
+    "replay_verified": true
+  },
+  "sources": [
+    {
+      "file": "clinical.csv",
+      "url": "https://raw.githubusercontent.com/zyx-wu/Predict-CCRT-Response-in-ESCC/5ea6785fdacbc82032b9890d3702ce4581cc9376/features/clinical.csv",
+      "sha256": "fef9a735e2e7b034b6123ea67a613dde0679949d4460570fb6544826eded7cf9",
+      "bytes": 8674
+    },
+    {
+      "file": "ctv_nonResponse.csv",
+      "url": "https://raw.githubusercontent.com/zyx-wu/Predict-CCRT-Response-in-ESCC/5ea6785fdacbc82032b9890d3702ce4581cc9376/features/ctv_nonResponse.csv",
+      "sha256": "ae1544aa1bb6bfcca27be45ee365890bc7ac73b3b28b5301efd0b910dc46233a",
+      "bytes": 854275
+    },
+    {
+      "file": "ctv_response.csv",
+      "url": "https://raw.githubusercontent.com/zyx-wu/Predict-CCRT-Response-in-ESCC/5ea6785fdacbc82032b9890d3702ce4581cc9376/features/ctv_response.csv",
+      "sha256": "bf5cab3aa8de0bd1aa166e1ab95dd9c7c1b2eff67df28751969810d826e50c8a",
+      "bytes": 1454957
+    },
+    {
+      "file": "gtv_nonResponse.csv",
+      "url": "https://raw.githubusercontent.com/zyx-wu/Predict-CCRT-Response-in-ESCC/5ea6785fdacbc82032b9890d3702ce4581cc9376/features/gtv_nonResponse.csv",
+      "sha256": "4dc515c458c870ace4a60241bdce6fae6d01b0cdb1d364eab7d6f348aa57703d",
+      "bytes": 843633
+    },
+    {
+      "file": "gtv_response.csv",
+      "url": "https://raw.githubusercontent.com/zyx-wu/Predict-CCRT-Response-in-ESCC/5ea6785fdacbc82032b9890d3702ce4581cc9376/features/gtv_response.csv",
+      "sha256": "885578ec352ef5fdfd919ced8bd01f1b8ca1a5d40ba315c93d80a24ea04d2472",
+      "bytes": 1437074
+    }
+  ]
+}

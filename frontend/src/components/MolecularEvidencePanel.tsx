@@ -32,6 +32,13 @@ type CcrtRadiomics = {
   holdouts: Record<string, Record<string, Scores & { auc_ci95: [number, number] }>>
   exploratory_threshold: { threshold: number; holdouts_reused: true; holdouts: Record<string, Scores> }
 }
+type Optimization = {
+  clinical_release: false; whole_product_trl: 4
+  response: { primary: string; threshold: number; all_gates_passed: boolean; holdouts_reused: true; holdouts: Record<string, Scores> }
+  image: { selected: string; holdouts_reused: true; patient_level_validation: false; results: Record<string, {
+    eec_positive: { n: number; rate: number }; gastrovision_normal: { n: number; rate: number }; ugiad_author_test: Scores
+  }> }
+}
 type Evidence = {
   clinical_release: false
   whole_product_trl: number
@@ -50,6 +57,7 @@ export default function MolecularEvidencePanel() {
   const [followup, setFollowup] = useState<Followup | null>(null)
   const [additional, setAdditional] = useState<Additional | null>(null)
   const [ccrt, setCcrt] = useState<CcrtRadiomics | null>(null)
+  const [optimization, setOptimization] = useState<Optimization | null>(null)
   const [external, setExternal] = useState<External | null>(null)
   useEffect(() => {
     let active = true
@@ -77,6 +85,11 @@ export default function MolecularEvidencePanel() {
         if (active && data.clinical_release === false && data.site_independent_validation === false
           && data.surgical_pcr === false) setCcrt(data)
       }).catch(() => { if (active) setCcrt(null) })
+    api.get<Optimization>('/real-data/optimization-validation', { timeout: 15000 })
+      .then(({ data }) => {
+        if (active && data.clinical_release === false && data.whole_product_trl === 4
+          && data.response.holdouts_reused === true && data.image.patient_level_validation === false) setOptimization(data)
+      }).catch(() => { if (active) setOptimization(null) })
     return () => { active = false }
   }, [])
 
@@ -195,6 +208,21 @@ export default function MolecularEvidencePanel() {
             <Typography variant="body2" sx={{ mt: 1 }}>Exploratory train-OOF threshold {ccrt.exploratory_threshold.threshold.toFixed(3)}, reused holdouts: {Object.entries(ccrt.exploratory_threshold.holdouts).map(([name, m]) => name + ' sensitivity ' + pct(m.sensitivity) + ', specificity ' + pct(m.specificity)).join(' • ')}. Not a new confirmation.</Typography>
             <Alert severity="warning" sx={{ mt: 1 }}>Research gates: {ccrt.all_gates_passed ? 'pass' : 'fail'}. Same-study test and temporal holdout; no external hospital, raw CT, or surgical pCR validation. Not clinical prediction.</Alert>
           </> : <Typography variant="body2" color="text.secondary">CCRT radiomics evidence unavailable.</Typography>}
+          {optimization ? <>
+            <Typography variant="subtitle1" sx={{ mt: 3 }}>Exploratory optimization — reused holdouts</Typography>
+            <Typography variant="body2">CCRT source-only nested selection: {optimization.response.primary}; threshold {optimization.response.threshold.toFixed(3)}.</Typography>
+            <Box sx={{ overflowX: 'auto' }}>
+              <Table size="small" aria-label="Optimized CCRT holdouts">
+                <TableHead><TableRow><TableCell>Holdout</TableCell><TableCell align="right">N</TableCell><TableCell align="right">AUC</TableCell><TableCell align="right">Accuracy</TableCell><TableCell align="right">Sensitivity</TableCell><TableCell align="right">Specificity</TableCell></TableRow></TableHead>
+                <TableBody>{Object.entries(optimization.response.holdouts).map(([name,m]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell align="right">{m.n}</TableCell><TableCell align="right">{m.roc_auc.toFixed(3)}</TableCell><TableCell align="right">{pct(m.accuracy)}</TableCell><TableCell align="right">{pct(m.sensitivity)}</TableCell><TableCell align="right">{pct(m.specificity)}</TableCell></TableRow>)}</TableBody>
+              </Table>
+              <Table size="small" aria-label="Multi-domain image robustness">
+                <TableHead><TableRow><TableCell>Model</TableCell><TableCell align="right">EEC positive ({optimization.image.results.optimized.eec_positive.n}) sensitivity</TableCell><TableCell align="right">GastroVision normal ({optimization.image.results.optimized.gastrovision_normal.n}) specificity</TableCell><TableCell align="right">UGIAD test AUC</TableCell><TableCell align="right">UGIAD test accuracy</TableCell><TableCell align="right">UGIAD test sensitivity</TableCell><TableCell align="right">UGIAD test specificity</TableCell></TableRow></TableHead>
+                <TableBody>{Object.entries(optimization.image.results).map(([name,m]) => <TableRow key={name}><TableCell>{name}</TableCell><TableCell align="right">{pct(m.eec_positive.rate)}</TableCell><TableCell align="right">{pct(m.gastrovision_normal.rate)}</TableCell><TableCell align="right">{m.ugiad_author_test.roc_auc.toFixed(3)}</TableCell><TableCell align="right">{pct(m.ugiad_author_test.accuracy)}</TableCell><TableCell align="right">{pct(m.ugiad_author_test.sensitivity)}</TableCell><TableCell align="right">{pct(m.ugiad_author_test.specificity)}</TableCell></TableRow>)}</TableBody>
+              </Table>
+            </Box>
+            <Alert severity="warning" sx={{ mt: 1 }}>CCRT gates {optimization.response.all_gates_passed ? 'pass' : 'fail'}. Image source strata are separate; no patient-level external validation. Prior holdouts were reused, not a clinical release.</Alert>
+          </> : <Typography variant="body2" color="text.secondary">Optimization evidence unavailable.</Typography>}
           {followup ? <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Paired confirmation: {followup.tissue_paired_uncertainty.both_specimens_correct}/{followup.tissue_paired_uncertainty.n_patient_pairs} pairs both correct.
             Patient-pair bootstrap AUC 95% interval: {followup.tissue_paired_uncertainty.ci95.roc_auc.map(v => v.toFixed(3)).join("–")}.
