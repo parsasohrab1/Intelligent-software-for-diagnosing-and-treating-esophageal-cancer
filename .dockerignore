@@ -1,0 +1,17 @@
+.git
+.venv
+.venv-research
+venv
+__pycache__
+**/__pycache__
+.pytest_cache
+frontend/node_modules
+frontend/dist
+data/real_world/cache
+data/real_world/imaging
+.env
+.env.local
+.env.staging
+.env.prod
+.env.production
+secrets

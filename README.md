@@ -307,7 +307,13 @@ To contribute to the project:
 - **The prognostic module (`/cds/prognostic-score-v2`)** was validated on 391 real patients (TCGA-ESCA, GSE53624, ICGC-ESCC) with a pre-registered protocol and a leave-one-cohort-out design: pooled C-index **0.616**; all 8 acceptance criteria are met. Details: [`docs/validation/`](docs/validation/REAL_DATA_VALIDATION_REPORT_v2.md).
 - The old rule-based score (`/cds/prognostic-score`) was **rejected** in the same validation (C-index 0.550; AJCC staging alone 0.599) and should no longer be used.
 - Superiority of the new model over AJCC staging is **not proven**; 5-year survival was not validated; the validation is retrospective and is not a substitute for a prospective study or regulatory approval.
-- **TRL:** prognostic module = 5 (adapted definition), **whole product = 4** (disease risk, treatment recommendation, and imaging still have no real data). Full assessment: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). List of real data sources: `GET /api/v1/real-data/catalog`.
+- **TRL:** prognostic module = 5 (adapted definition), **whole product = 4** (population risk, treatment response, imaging diagnosis and relevant-environment validation remain incomplete). Full assessment: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). List of real data sources: `GET /api/v1/real-data/catalog`.
+
+### 2026-12-30 real-data development update
+
+Four real GEO expression matrices and one real TCIA CT series were acquired; independent RF tissue-classification evidence and failed model criteria are displayed under Patient Data > Real Data. Prognosis was revalidated. See [evidence, reproduction commands and remaining TRL gates](docs/validation/TRL5_PROGRESS_2026-12-30.md). New models are research only, not medical screening or treatment tools; whole integrated product remains TRL 4.
+
+Follow-up (2026-12-31): reproduced the locked GEO and Cox runs, evaluated paired uncertainty of the frozen tissue forest and nested response CV. See [follow-up report](docs/validation/TRL5_PROGRESS_2026-12-31.md) and read-only `GET /api/v1/real-data/molecular-followup`.
 
 ## 📝 License
 
@@ -328,3 +334,17 @@ We thank everyone who has contributed to the development of this project.
 **Version:** 1.0.0
 **Status:** Under active development - test coverage and security reviews need to be completed before Production deployment
 **Last updated:** 2024-12-19
+
+### Additional real-data research — 2026-12-31
+
+Four new GEO cohorts, a platform annotation and the author-shared EEC-2022 archive were downloaded and hash-locked; aggregate research models and lesion localization were evaluated. See [additional research report](docs/validation/TRL5_ADDITIONAL_REAL_DATA_2026-12-31.md) and read-only `GET /api/v1/real-data/additional-validation`. No patient-level diagnostic release or treatment recommendation; whole system TRL stays 4.
+
+### Independent source validation and dedicated classifier — 2026-12-31
+
+New Oita pCR, UGIAD and GastroVision sources acquired and hash-locked. The source-only
+pCR RF transport AUC is 0.770 with inadequate sensitivity; threshold optimization
+trades it for poor specificity. UGIAD independent image-level lesion-alert performance
+shows low specificity. Dedicated internal image classifier achieved 96.9% accuracy,
+but cross-source normal stress-test specificity is 1.43%; this does not generalize.
+See [external validation report](docs/validation/TRL5_EXTERNAL_REAL_DATA_2026-12-31.md)
+and read-only `GET /api/v1/real-data/external-validation`. Whole product TRL 4.

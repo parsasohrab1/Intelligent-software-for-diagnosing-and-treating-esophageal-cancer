@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:11:12.091632+00:00",
+  "cohort": "GSE165252",
+  "protocol": "PERFECT_RESPONSE_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "d6087bbdfdfcdbde93083c08ccdc54b4cfebeb75eb3a5052a8998f34f69501ce",
+  "endpoint": "responder vs non-responder to CRT + atezolizumab",
+  "n": 32,
+  "positive": 12,
+  "features": 62300,
+  "participant_flow": {
+    "source_specimens": 77,
+    "baseline": 35,
+    "excluded_nonbaseline": 42,
+    "excluded_unlabeled_baseline": 3,
+    "unlinked_matrix_columns": 0
+  },
+  "sources": [
+    {
+      "file": "GSE165252_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165252/matrix/GSE165252_series_matrix.txt.gz",
+      "sha256": "23a59a542a4e00d33c68b61f741323d610cbcc573a2bd425afb80b3c4b9f8f8f",
+      "bytes": 4890
+    },
+    {
+      "file": "GSE165252_norm.cnt_PERFECT.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165252/suppl/GSE165252_norm.cnt_PERFECT.txt.gz",
+      "sha256": "fea83024431252f6b0b9b17cdef1214dfc7b2e6cb6309fed9b3a012a83d32307",
+      "bytes": 18782446
+    }
+  ],
+  "outer_folds": 5,
+  "metrics": {
+    "dummy": {
+      "n": 32,
+      "positive": 12,
+      "negative": 20,
+      "confusion": {
+        "tn": 20,
+        "fp": 0,
+        "fn": 12,
+        "tp": 0
+      },
+      "roc_auc": 0.45000000000000007,
+      "average_precision": 0.35416666666666663,
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.5,
+      "sensitivity": 0.0,
+      "sensitivity_ci95": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "specificity": 1.0,
+      "specificity_ci95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "brier": 0.23567928994082837
+    },
+    "nested_lr": {
+      "n": 32,
+      "positive": 12,
+      "negative": 20,
+      "confusion": {
+        "tn": 13,
+        "fp": 7,
+        "fn": 8,
+        "tp": 4
+      },
+      "roc_auc": 0.4708333333333334,
+      "average_precision": 0.3741074542594994,
+      "accuracy": 0.53125,
+      "balanced_accuracy": 0.4916666666666667,
+      "sensitivity": 0.3333333333333333,
+      "sensitivity_ci95": [
+        0.13812009109121315,
+        0.6093779111272004
+      ],
+      "specificity": 0.65,
+      "specificity_ci95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "brier": 0.31195681081579496
+    },
+    "fixed_rf": {
+      "n": 32,
+      "positive": 12,
+      "negative": 20,
+      "confusion": {
+        "tn": 16,
+        "fp": 4,
+        "fn": 10,
+        "tp": 2
+      },
+      "roc_auc": 0.45000000000000007,
+      "average_precision": 0.3941440391364326,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48333333333333334,
+      "sensitivity": 0.16666666666666666,
+      "sensitivity_ci95": [
+        0.04696514218385378,
+        0.4480308622529734
+      ],
+      "specificity": 0.8,
+      "specificity_ci95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "brier": 0.28153746903139065
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 25,
+      "n_test": 7,
+      "selected": {
+        "clf__C": 1.0,
+        "select__k": 10
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 25,
+      "n_test": 7,
+      "selected": {
+        "clf__C": 0.1,
+        "select__k": 5
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 26,
+      "n_test": 6,
+      "selected": {
+        "clf__C": 0.01,
+        "select__k": 10
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 26,
+      "n_test": 6,
+      "selected": {
+        "clf__C": 0.1,
+        "select__k": 25
+      }
+    },
+    {
+      "fold": 5,
+      "n_train": 26,
+      "n_test": 6,
+      "selected": {
+        "clf__C": 0.01,
+        "select__k": 5
+      }
+    }
+  ],
+  "external_validation": false,
+  "artifact": {
+    "file": "perfect_response_research_model.json",
+    "sha256": "50ec6b4162f47d4d974f9e5afc1204d5fe20092e5b9f443f3c72090dc388dd57"
+  },
+  "limitations": [
+    "Small internal EAC cohort, not external ESCC pCR validation.",
+    "No treatment selection advice or clinical release."
+  ]
+}

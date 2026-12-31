@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:43:20.786485+00:00",
+  "protocol": "UGIAD_CLASSIFIER_TRANSFER_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "e2a0422b56f267682ede7e2af3d53a1a617d15fa3cc6a6301df8ffbf7362366c",
+  "exploratory_reuse": true,
+  "independent_patient_validation": false,
+  "pooled_metrics": false,
+  "eec_positive": {
+    "n": 138,
+    "detected": 104,
+    "sensitivity": 0.7536231884057971,
+    "ci95": [
+      0.6755098594207268,
+      0.8179988832416637
+    ]
+  },
+  "gastrovision_normal": {
+    "n": 140,
+    "correct_normal": 2,
+    "specificity": 0.014285714285714285,
+    "ci95": [
+      0.003926440723442691,
+      0.05058815392112993
+    ]
+  },
+  "duplicate_exclusions": {
+    "eec": 0,
+    "gastrovision": 0
+  },
+  "classifier_sha256": "cfd7b65eb11ff42f0fac0f9642d1105943360dfa70ac7a5e3c1a6202170c9f8c",
+  "sources": [
+    {
+      "file": "EEC.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1hBHj4dy_dESjmq496TbZpLYXKIpnrSww&export=download&confirm=t",
+      "sha256": "674728f1c81b502b3184f8704c72d888e5f7e94b5058de3414dc250f17bf8627",
+      "bytes": 499371119
+    },
+    {
+      "file": "Gastrovision.zip",
+      "url": "https://osf.io/download/gvx3q/",
+      "sha256": "583bb7c35871c7e1414f2357aaaee74a724c41367860177ef63eeec74e011800",
+      "bytes": 1793518442
+    }
+  ],
+  "limitations": [
+    "Separate sources by class; center confounding precludes pooled metrics.",
+    "EEC test reused at study level and encoder has EEC training history.",
+    "No patient-level diagnosis, clinical release or matched clinical setting."
+  ]
+}

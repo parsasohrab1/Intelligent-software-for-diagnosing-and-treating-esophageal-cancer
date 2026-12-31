@@ -1,0 +1,41 @@
+{
+  "total_bytes": 48409087,
+  "files": [
+    {
+      "path": "data/real_world/cache/GSE161533_series_matrix.txt.gz",
+      "bytes": 16097648,
+      "sha256": "cab6ea8ac4c7d12bcc29614e667782f3358ab16a93454420faff2251f0938314"
+    },
+    {
+      "path": "data/real_world/cache/GSE20347_series_matrix.txt.gz",
+      "bytes": 3875188,
+      "sha256": "a867a91156001ba2e1c210d50902dd0d995696204bfcbde421233f6ae2bd8c42"
+    },
+    {
+      "path": "data/real_world/cache/GSE26886_series_matrix.txt.gz",
+      "bytes": 18281882,
+      "sha256": "ee12ec9632ab4567d6cced8c17b9de39866c3a56319bea800d2ff2e18a530b32"
+    },
+    {
+      "path": "data/real_world/cache/GSE45670_series_matrix.txt.gz",
+      "bytes": 7750557,
+      "sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab"
+    },
+    {
+      "path": "data/real_world/cache/gse53624_series_matrix_header.txt",
+      "bytes": 443371,
+      "sha256": "76d7c22f6109e092cc03db5b602aada29116cb4c80996ffdf4e991337740ce77"
+    },
+    {
+      "path": "data/real_world/cache/icgc_escc_cbioportal.json",
+      "bytes": 683112,
+      "sha256": "1f9fc02014ab7e2770fc9b2416d6d4245962287d5d0aa7066ab264373fb95ef8"
+    },
+    {
+      "path": "data/real_world/cache/tcga_esca_gdc_cases.json",
+      "bytes": 1277329,
+      "sha256": "f24eeaa1b965f55902a10b47207b0c5c5411f263a65b3f4bdc37a889fbf3a9aa"
+    }
+  ],
+  "scope": "private research cache, ignored by git and Docker image; CT quarantine excluded from package"
+}

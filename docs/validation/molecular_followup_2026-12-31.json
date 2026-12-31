@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T16:49:47.636409+00:00",
+  "protocol": "MOLECULAR_EXPLORATORY_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "5b1ad5af29a707293c4e33098aa8fa2094f5cc1bc9fe24e6df1bf8fe436a3d32",
+  "sklearn_version": "1.8.0",
+  "data": [
+    {
+      "accession": "GSE45670",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45670/matrix/GSE45670_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab",
+      "raw_bytes": 7750557,
+      "platform": "GPL570",
+      "samples": 38,
+      "probes": 54675,
+      "processing": [
+        "Genespring 12.0 (Agilent technologies) was used to analyze the microarray data. The microarray data were processed using the MAS5.0 summarization algorithm without baseline transformation."
+      ],
+      "cache_file": "GSE45670_series_matrix.txt.gz"
+    },
+    {
+      "accession": "GSE161533",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE161nnn/GSE161533/matrix/GSE161533_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "cab6ea8ac4c7d12bcc29614e667782f3358ab16a93454420faff2251f0938314",
+      "raw_bytes": 16097648,
+      "platform": "GPL570",
+      "samples": 84,
+      "probes": 54675,
+      "processing": [
+        "The hybridization data were analyzed using Affymetrix GeneChip Command Console Software (AGCC) and normalized using the Robust Multiarray Average (RMA) method."
+      ],
+      "cache_file": "GSE161533_series_matrix.txt.gz"
+    }
+  ],
+  "tissue_paired_uncertainty": {
+    "n_patient_pairs": 28,
+    "n_bootstrap": 2000,
+    "seed": 42,
+    "both_specimens_correct": 22,
+    "ci95": {
+      "roc_auc": [
+        0.9081632653061225,
+        1.0
+      ],
+      "accuracy": [
+        0.8214285714285714,
+        0.9642857142857143
+      ],
+      "sensitivity": [
+        0.8928571428571429,
+        1.0
+      ],
+      "specificity": [
+        0.6785714285714286,
+        0.9642857142857143
+      ]
+    }
+  },
+  "response_nested_cv": {
+    "cohort": "GSE45670",
+    "external_validation": false,
+    "metrics": {
+      "n": 28,
+      "positive": 11,
+      "negative": 17,
+      "confusion": {
+        "tn": 12,
+        "fp": 5,
+        "fn": 7,
+        "tp": 4
+      },
+      "roc_auc": 0.6898395721925134,
+      "average_precision": 0.5101928374655648,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5347593582887701,
+      "sensitivity": 0.36363636363636365,
+      "sensitivity_ci95": [
+        0.15166471095367573,
+        0.6461988254921511
+      ],
+      "specificity": 0.7058823529411765,
+      "specificity_ci95": [
+        0.4686688993346016,
+        0.8672001038970478
+      ],
+      "brier": 0.21942076492952176
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 22,
+        "n_test": 6,
+        "params": {
+          "classifier__C": 0.01,
+          "select__k": 25
+        },
+        "inner_auc": 0.7083333333333334
+      },
+      {
+        "fold": 2,
+        "n_train": 22,
+        "n_test": 6,
+        "params": {
+          "classifier__C": 0.01,
+          "select__k": 50
+        },
+        "inner_auc": 0.5694444444444444
+      },
+      {
+        "fold": 3,
+        "n_train": 22,
+        "n_test": 6,
+        "params": {
+          "classifier__C": 0.01,
+          "select__k": 50
+        },
+        "inner_auc": 0.59375
+      },
+      {
+        "fold": 4,
+        "n_train": 23,
+        "n_test": 5,
+        "params": {
+          "classifier__C": 0.1,
+          "select__k": 5
+        },
+        "inner_auc": 0.6736111111111112
+      },
+      {
+        "fold": 5,
+        "n_train": 23,
+        "n_test": 5,
+        "params": {
+          "classifier__C": 0.01,
+          "select__k": 10
+        },
+        "inner_auc": 0.9097222222222222
+      }
+    ]
+  },
+  "limitations": [
+    "Post-hoc exploratory study, same data as prior work.",
+    "No independent clinical response validation; no candidate release."
+  ]
+}

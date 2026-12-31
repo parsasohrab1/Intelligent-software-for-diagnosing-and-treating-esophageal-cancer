@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:38:42.063402+00:00",
+  "protocol": "EXTERNAL_ENDOSCOPY_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "75d47f47d9ad317dd84c24b2832422710c945dbdc7b25b0f98ede28f0b8c0331",
+  "independent_image_cohort": true,
+  "patient_level_validation": false,
+  "malignancy_histology_confirmed": false,
+  "source_training_frames": 1081,
+  "weak_normal_training_frames": 140,
+  "source_validation_frames": 134,
+  "normal_duplicate_exclusions": 0,
+  "source_duplicates": {
+    "train": 11,
+    "val": 1,
+    "test": 0
+  },
+  "pixel_threshold": 0.35,
+  "area_threshold": 0.05,
+  "model_selection": "EEC validation Dice; UGIAD never used for training or selection",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 1.230585919774097,
+      "val_mean_dice": 0.6880155182192025
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 1.1694651919862498,
+      "val_mean_dice": 0.6739502084590803
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 1.1205404556315879,
+      "val_mean_dice": 0.6945767544931178
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 1.0773426579392475,
+      "val_mean_dice": 0.6926484405635953
+    }
+  ],
+  "selected_epoch": 3,
+  "source_validation_dice": 0.6945767544931178,
+  "original_source_test_reuse": {
+    "baseline": {
+      "images": 138,
+      "mean_dice": 0.635036970089916,
+      "median_dice": 0.7086937487734553,
+      "mean_iou": 0.4961722299345982,
+      "pixel_sensitivity": 0.792392568231836,
+      "pixel_specificity": 0.7193071409973552,
+      "pixel_confusion": {
+        "tp": 158782,
+        "fp": 102415,
+        "fn": 41601,
+        "tn": 262450
+      }
+    },
+    "fine_tuned": {
+      "images": 138,
+      "mean_dice": 0.6495427472905758,
+      "median_dice": 0.7032234327940114,
+      "mean_iou": 0.5141557837798975,
+      "pixel_sensitivity": 0.8166411322317761,
+      "pixel_specificity": 0.7256985460375756,
+      "pixel_confusion": {
+        "tp": 163641,
+        "fp": 100083,
+        "fn": 36742,
+        "tn": 264782
+      }
+    }
+  },
+  "external": {
+    "esophagus": {
+      "original_counts": {
+        "0": 98,
+        "1": 222
+      },
+      "duplicate_exclusions": 0,
+      "baseline": {
+        "n": 320,
+        "positive": 222,
+        "negative": 98,
+        "roc_auc": 0.6132790954219526,
+        "accuracy": 0.69375,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "sensitivity_ci95": [
+          0.9829904622439406,
+          0.9999999999999999
+        ],
+        "specificity_ci95": [
+          3.469446951953614e-18,
+          0.037719990121680605
+        ],
+        "confusion": {
+          "tn": 0,
+          "fp": 98,
+          "fn": 0,
+          "tp": 222
+        }
+      },
+      "fine_tuned": {
+        "n": 320,
+        "positive": 222,
+        "negative": 98,
+        "roc_auc": 0.6170711527854384,
+        "accuracy": 0.703125,
+        "sensitivity": 0.9864864864864865,
+        "specificity": 0.061224489795918366,
+        "sensitivity_ci95": [
+          0.9610294180216449,
+          0.9953937344319189
+        ],
+        "specificity_ci95": [
+          0.02835932368138567,
+          0.12719087173151772
+        ],
+        "confusion": {
+          "tn": 6,
+          "fp": 92,
+          "fn": 3,
+          "tp": 219
+        }
+      },
+      "research_gates": {
+        "roc_auc": false,
+        "sensitivity": true,
+        "specificity": false
+      },
+      "all_gates_passed": false
+    },
+    "squamocolumnar_junction": {
+      "original_counts": {
+        "0": 96,
+        "1": 35
+      },
+      "duplicate_exclusions": 0,
+      "baseline": {
+        "n": 131,
+        "positive": 35,
+        "negative": 96,
+        "roc_auc": 0.6745535714285715,
+        "accuracy": 0.26717557251908397,
+        "sensitivity": 1.0,
+        "specificity": 0.0,
+        "sensitivity_ci95": [
+          0.9010990076755959,
+          0.9999999999999999
+        ],
+        "specificity_ci95": [
+          3.469446951953614e-18,
+          0.038475587857675686
+        ],
+        "confusion": {
+          "tn": 0,
+          "fp": 96,
+          "fn": 0,
+          "tp": 35
+        }
+      },
+      "fine_tuned": {
+        "n": 131,
+        "positive": 35,
+        "negative": 96,
+        "roc_auc": 0.6909226190476191,
+        "accuracy": 0.3053435114503817,
+        "sensitivity": 0.9428571428571428,
+        "specificity": 0.07291666666666667,
+        "sensitivity_ci95": [
+          0.8139294257983507,
+          0.9841868381428913
+        ],
+        "specificity_ci95": [
+          0.03576758131036273,
+          0.14293031665140193
+        ],
+        "confusion": {
+          "tn": 7,
+          "fp": 89,
+          "fn": 2,
+          "tp": 33
+        }
+      },
+      "research_gates": {
+        "roc_auc": false,
+        "sensitivity": true,
+        "specificity": false
+      },
+      "all_gates_passed": false
+    }
+  },
+  "baseline_sha256": "d1e4c287280c54acee56989886931854ee5e203c1b1b6d77941ce3ffe7359633",
+  "artifact": {
+    "file": "eec_external_finetune_research_model.json",
+    "sha256": "0d42e6f1f40d472416c74a9f594be4050bc5b9c463cf57215d662da662e91001",
+    "verified_replay": true,
+    "private_cache": true
+  },
+  "sources": [
+    {
+      "file": "Gastrovision.zip",
+      "url": "https://osf.io/download/gvx3q/",
+      "sha256": "583bb7c35871c7e1414f2357aaaee74a724c41367860177ef63eeec74e011800",
+      "bytes": 1793518442
+    },
+    {
+      "file": "UGIAD.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1mrJiWXsGEDMog2uoM5EmBtjEtYbx8t2F&export=download&confirm=t",
+      "sha256": "b3b88ad2ae5e2ae20612968f47830c6e7eb5e75f63a31defbc31a5fe26de34a7",
+      "bytes": 1518657148
+    },
+    {
+      "file": "EEC.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1hBHj4dy_dESjmq496TbZpLYXKIpnrSww&export=download&confirm=t",
+      "sha256": "674728f1c81b502b3184f8704c72d888e5f7e94b5058de3414dc250f17bf8627",
+      "bytes": 499371119
+    }
+  ],
+  "limitations": [
+    "Independent image source but no patient/site IDs or malignant histology labels.",
+    "Normal vs esophageal neoplasm is not proven cancer vs healthy patients.",
+    "Weak-negative source labels; possible center-related shortcuts.",
+    "No clinical release, no operational clinical validation."
+  ]
+}

@@ -15,7 +15,7 @@ faker==20.1.0
 
 # Code Quality Tools
 flake8==6.1.0
-black==23.12.1
+# black is pinned in requirements.txt
 mypy==1.7.1
 
 # Coverage Tools

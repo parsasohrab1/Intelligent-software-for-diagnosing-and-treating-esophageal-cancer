@@ -1,0 +1,9 @@
+{
+  "test_scope": "focused tests, no full backend stack",
+  "pytest": {"passed": 65, "failed": 0, "skipped": 0, "new_molecular_tests": 18, "existing_relevant_tests": 47},
+  "frontend": {"production_build": "passed", "typescript_errors_in_verified_upstream": 22, "typescript_errors_after_changes": 0},
+  "prognostic_router_replay": {"requests": 391, "http_failures": 0, "model_vs_http_mismatches": 0, "contract_errors": 0, "p50_ms": 29.800061, "p95_ms": 80.187414},
+  "molecular_rerun": "all metrics and exported model hashes identical across repeated runs except generation timestamps",
+  "full_docker_stack": "not tested",
+  "clinical_release": false
+}

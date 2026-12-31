@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T17:05:49.077685+00:00",
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "exploratory_transfer": true,
+  "independent_pcr_validation": false,
+  "protocol": "ADDITIONAL_REAL_DATA_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "8b0836ec0017fd104f9ca5d51826f4076db695b71cc1af4d46534cc3e8355fdf",
+  "source_cohort": "GSE45670",
+  "source_n": 28,
+  "source_endpoint": "surgical pCR vs non-pCR",
+  "target_cohort": "GSE199630",
+  "target_n": 28,
+  "target_endpoint": "good vs poor CCRT response",
+  "common_genes": 17115,
+  "source_selected_params": {
+    "clf__C": 0.01,
+    "select__k": 25
+  },
+  "metrics": {
+    "n": 28,
+    "positive": 16,
+    "negative": 12,
+    "confusion": {
+      "tn": 0,
+      "fp": 12,
+      "fn": 0,
+      "tp": 16
+    },
+    "roc_auc": 0.5364583333333333,
+    "average_precision": 0.6732193221538187,
+    "accuracy": 0.5714285714285714,
+    "balanced_accuracy": 0.5,
+    "sensitivity": 1.0,
+    "sensitivity_ci95": [
+      0.8063923194655637,
+      1.0
+    ],
+    "specificity": 0.0,
+    "specificity_ci95": [
+      2.7755575615628914e-17,
+      0.24249400665524085
+    ],
+    "brier": 0.3128268366705891
+  },
+  "sources": [
+    {
+      "file": "GSE199630_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199630/matrix/GSE199630_series_matrix.txt.gz",
+      "sha256": "cd25c8b39d6ca4efa6bb725c85c6c060075edd4cd9eace7f903dcb9c7b06dea5",
+      "bytes": 3021
+    },
+    {
+      "file": "GSE199630_ESCC28-CPM.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199630/suppl/GSE199630_ESCC28-CPM.txt.gz",
+      "sha256": "bd109b5d78b70756cc617ee174fd21e3e7dc80db17dad2e3a54942297b02db8d",
+      "bytes": 2761334
+    },
+    {
+      "file": "GPL570.annot.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz",
+      "sha256": "d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394",
+      "bytes": 8471521
+    }
+  ],
+  "original_source_sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab",
+  "limitations": [
+    "Endpoint and technology shift, not independent pCR validation.",
+    "Feature universe intersection uses target platform availability only; target labels never used for fit."
+  ]
+}

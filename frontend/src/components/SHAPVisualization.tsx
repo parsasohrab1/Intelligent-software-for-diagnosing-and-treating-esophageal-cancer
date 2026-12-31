@@ -1,5 +1,5 @@
 import { Box, Typography, Card, CardContent, Alert } from '@mui/material'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts'
 
 interface SHAPVisualizationProps {
   explanation: any
@@ -56,11 +56,12 @@ export default function SHAPVisualization({ explanation, prediction, riskCategor
       }))
       .sort((a, b) => b.value - a.value)
       .slice(0, 10)
-  } else if (explanation.factors) {
+  } else if (Array.isArray(explanation.factors)) {
     // Rule-based factors
-    featureData = explanation.factors
-      .map((factor: any) => ({
-        feature: factor.factor.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+    const factors: Array<{ factor: string; contribution?: number; risk?: number }> = explanation.factors
+    featureData = factors
+      .map((factor) => ({
+        feature: String(factor.factor).replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
         value: Math.abs(factor.contribution || factor.risk || 0),
         color: (factor.contribution || factor.risk || 0) > 0 ? '#ef5350' : '#42a5f5'
       }))

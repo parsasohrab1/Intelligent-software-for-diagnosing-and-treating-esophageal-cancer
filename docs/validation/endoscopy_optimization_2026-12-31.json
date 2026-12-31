@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T18:43:20.907702+00:00",
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "holdouts_reused": true,
+  "patient_level_validation": false,
+  "site_independent_validation": false,
+  "target_used_for_selection": false,
+  "pooled_metrics": false,
+  "protocol": "OPTIMIZATION_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "3d86859bee9257d14af23e2a31b9d9093054ded510491831320981e501a6daac",
+  "counts": {
+    "train": {
+      "eec_positive": 1081,
+      "gastro_normal": 98,
+      "ugiad_normal": 62,
+      "ugiad_positive": 141
+    },
+    "val": {
+      "eec_positive": 134,
+      "gastro_normal": 21,
+      "ugiad_normal": 16,
+      "ugiad_positive": 35
+    },
+    "test": {
+      "eec_positive": 138,
+      "gastro_normal": 21,
+      "ugiad_normal": 20,
+      "ugiad_positive": 45
+    }
+  },
+  "selection": "maximize minimum of four development stratum rates",
+  "validation": {
+    "rgb_lr": {
+      "threshold": 0.6334218513299799,
+      "stratum_rates": {
+        "eec_positive": 0.9925373134328358,
+        "gastro_normal": 1.0,
+        "ugiad_positive": 0.9428571428571428,
+        "ugiad_normal": 1.0
+      }
+    },
+    "gray_lr": {
+      "threshold": 0.8163470761065452,
+      "stratum_rates": {
+        "eec_positive": 0.7985074626865671,
+        "gastro_normal": 0.8095238095238095,
+        "ugiad_positive": 0.8857142857142857,
+        "ugiad_normal": 0.9375
+      }
+    },
+    "gray_rf": {
+      "threshold": 0.7548703338690037,
+      "stratum_rates": {
+        "eec_positive": 0.7985074626865671,
+        "gastro_normal": 0.8095238095238095,
+        "ugiad_positive": 0.9714285714285714,
+        "ugiad_normal": 0.9375
+      }
+    }
+  },
+  "selected": "rgb_lr",
+  "threshold": 0.6334218513299799,
+  "results": {
+    "prior": {
+      "eec_positive": {
+        "n": 138,
+        "correct": 104,
+        "rate": 0.7536231884057971,
+        "ci95": [
+          0.6755098594207268,
+          0.8179988832416637
+        ],
+        "reference_label": 1
+      },
+      "gastrovision_normal": {
+        "n": 21,
+        "correct": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.154639018924847
+        ],
+        "reference_label": 0
+      },
+      "ugiad_author_test": {
+        "n": 65,
+        "positive": 45,
+        "negative": 20,
+        "confusion": {
+          "tp": 43,
+          "tn": 20,
+          "fp": 0,
+          "fn": 2
+        },
+        "roc_auc": 0.9955555555555556,
+        "average_precision": 0.9981859410430839,
+        "accuracy": 0.9692307692307692,
+        "balanced_accuracy": 0.9777777777777779,
+        "sensitivity": 0.9555555555555556,
+        "sensitivity_ci95": [
+          0.8517248923056439,
+          0.9877258732932802
+        ],
+        "specificity": 1.0,
+        "specificity_ci95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "brier": 0.02781085224821572,
+        "auc_ci95": [
+          0.9822222222222222,
+          1.0
+        ]
+      }
+    },
+    "optimized": {
+      "eec_positive": {
+        "n": 138,
+        "correct": 135,
+        "rate": 0.9782608695652174,
+        "ci95": [
+          0.9380368800052548,
+          0.9925796061581103
+        ],
+        "reference_label": 1
+      },
+      "gastrovision_normal": {
+        "n": 21,
+        "correct": 21,
+        "rate": 1.0,
+        "ci95": [
+          0.8453609810751531,
+          1.0
+        ],
+        "reference_label": 0
+      },
+      "ugiad_author_test": {
+        "n": 65,
+        "positive": 45,
+        "negative": 20,
+        "confusion": {
+          "tp": 45,
+          "tn": 19,
+          "fp": 1,
+          "fn": 0
+        },
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "accuracy": 0.9846153846153847,
+        "balanced_accuracy": 0.975,
+        "sensitivity": 1.0,
+        "sensitivity_ci95": [
+          0.9213484012671117,
+          1.0
+        ],
+        "specificity": 0.95,
+        "specificity_ci95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "brier": 0.01040308483579678,
+        "auc_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "artifact": {
+    "file": "multidomain_image_optimization.joblib",
+    "sha256": "ed497bf227eaac5bc28ff3c619c42a310124ec17ca0d6e17bfd37a670a33aa15",
+    "private_local_only": true,
+    "replay_verified": true
+  },
+  "sources": [
+    {
+      "file": "EEC.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1hBHj4dy_dESjmq496TbZpLYXKIpnrSww&export=download&confirm=t",
+      "sha256": "674728f1c81b502b3184f8704c72d888e5f7e94b5058de3414dc250f17bf8627",
+      "bytes": 499371119
+    },
+    {
+      "file": "Gastrovision.zip",
+      "url": "https://osf.io/download/gvx3q/",
+      "sha256": "583bb7c35871c7e1414f2357aaaee74a724c41367860177ef63eeec74e011800",
+      "bytes": 1793518442
+    },
+    {
+      "file": "UGIAD.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1mrJiWXsGEDMog2uoM5EmBtjEtYbx8t2F&export=download&confirm=t",
+      "sha256": "b3b88ad2ae5e2ae20612968f47830c6e7eb5e75f63a31defbc31a5fe26de34a7",
+      "bytes": 1518657148
+    }
+  ],
+  "limitations": [
+    "Prior experimental holdouts reused; not independent patient validation.",
+    "EEC and GastroVision classes confounded by center and modality.",
+    "UGIAD normal/neoplasm image labels are not patient-level confirmed malignancy."
+  ]
+}

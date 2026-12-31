@@ -1,0 +1,18 @@
+# Molecular research protocol — v1 (2026-12-30)
+Written before fitting any models or evaluating test performance. Research only; no clinical deployment gate is claimed.
+
+## Questions
+1. Distinguish histologically labelled ESCC tissue from squamous non-tumour tissue in processed expression arrays. This is tissue classification, **not** population incidence, cancer screening, EAC classification, or imaging.
+2. Predict pathological complete response (pCR) in pretreatment biopsy of ESCC after the particular neoadjuvant CRT regimen in GSE45670. Non-pCR is negative; exclude normal specimens. Not a causal treatment-effect comparison or a treatment recommendation.
+
+## Cohorts & split
+- Diagnostic development: GSE20347 (17 matched tumour/adjacent non-tumour pairs), GSE45670 (28 ESCC biopsies and 10 non-tumour specimens, separate treatment cohorts). Both entire cohorts in training, with patient pairs never split. Patient linkage across series is not given; studies are distinct, but cross-study duplicate participants cannot be ruled out.
+- External test locked: GSE26886; 9 ESCC and 19 healthy squamous specimens; exclude the 20 Barrett and 21 EAC specimens from this task. Distinct study and platform; patient-level identifiers beyond sample identifiers not supplied.
+- CRT response development: only 28 pretreatment ESCC samples in GSE45670 (11 pCR, 17 non-pCR). Five-fold stratified OOF using seed 42. Single cohort, independent external response validation **absent**. No normals, age, stage, treatment response label or sample metadata used as inputs.
+- Different tissue acquisition/processing (MAS5, RMA, GC-RMA) and case-control design may confound classification. No cross-cohort normalization. Training-derived common probe IDs define fixed input; on each sample independently rank expression across these probes (average ties, percentile). Probe matching uses exact IDs, not inferred gene names. A deployment sample must have every required probe, finite values and non-constant profile; no imputation.
+
+## Models / evaluation
+Primary: univariate ANOVA top 25 probe features, standard scaling, L2 logistic regression (C=1, class_weight=balanced, max_iter=1000). Alternative: same top 25 features plus 300-tree balanced random forest (min_samples_leaf=2, seed=42, single thread). Dummy: training class prevalence, threshold 0.5. Selection, scaling, fitting are inside each fold. No hyperparameter search, post-test threshold change, or model selection on external data. For response 5-fold cross-validation is exploratory and not independent evaluation.
+- Report n, positives, negatives, confusion matrix, ROC AUC, average precision, balanced accuracy, accuracy, sensitivity/specificity with Wilson 95% CIs, Brier score. Fixed 0.5 threshold. Small test set = wide intervals. OOF scores pooled descriptively.
+- Research screening gate for further molecular study only: external diagnostic sensitivity >= 0.80, specificity >= 0.80, AUC >= 0.80. Regardless of performance: no clinical release, no full-product TRL-5; external response gate blocked by missing cohort. Do not select alternative based on test. No claimed superiority without confidence intervals and appropriate independent test.
+- Save source hash and bytes, versions, split and metrics. Store logistic model parameters in immutable JSON for replay rather than executable pickle. Full-data response fit is exploratory and not deployed. Data are publicly accessible via NCBI GEO; NCBI has no use/distribution restrictions itself, but submitter rights may apply: https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html. Keep raw files in local ignored cache; confirm rights before commercial use or redistribution.

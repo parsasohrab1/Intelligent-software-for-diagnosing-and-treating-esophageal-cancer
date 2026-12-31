@@ -814,14 +814,11 @@ async def explain_prediction(
         if not model_info:
             raise HTTPException(status_code=404, detail="Model not found")
 
-        # Load model and explain
-        # ... (similar to predict endpoint)
+        # Do not fabricate an explanation without a verified model and feature schema.
+        raise HTTPException(status_code=501, detail="Verified model explanation is not configured")
 
-        explainer = ExplainableAI()
-        explanation = explainer.explain_prediction(model.model, feature_df)
-
-        return explanation
-
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Error explaining prediction: {str(e)}"
@@ -838,14 +835,11 @@ async def get_explanation_report(model_id: str):
         if not model_info:
             raise HTTPException(status_code=404, detail="Model not found")
 
-        # Load model and generate report
-        # ... (load model logic)
+        # A report requires a verified model and evaluation samples.
+        raise HTTPException(status_code=501, detail="Verified explanation report is not configured")
 
-        explainer = ExplainableAI()
-        report = explainer.generate_explanation_report(model.model, X_sample)
-
-        return report
-
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Error generating report: {str(e)}"

@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-30T07:11:38.638233+00:00",
+  "collection": "TCGA-ESCA",
+  "citation": "Lucchesi, F. R., and Aredes, N. D. (2016). TCGA-ESCA (Version 3). The Cancer Imaging Archive. https://doi.org/10.7937/K9/TCIA.2016.VPTNRGFY",
+  "source": "https://www.cancerimagingarchive.net/collection/tcga-esca/",
+  "usage": "Real CT ingestion smoke test only, no tumour annotations or classifier training.",
+  "license": "Creative Commons Attribution 3.0 Unported License",
+  "archive_sha256": "3b7d6b5a8f36d11369c33924d3380e8b417a32e8e44ace239b33ecbf7f9d71f6",
+  "archive_bytes": 7041755,
+  "inventory_series": 126,
+  "images_decoded": 21,
+  "burned_in_annotation_not_explicit_no": 21,
+  "qc_summary": {
+    "generated_at": "2026-12-30T07:11:38Z",
+    "files_parsed": 21,
+    "files_unreadable_or_non_dicom": 0,
+    "duplicate_sop_uid_count": 0,
+    "collections": {
+      "TCGA-ESCA": {
+        "files": 21,
+        "subjects": 1,
+        "series": 1,
+        "modalities": {
+          "CT": 21
+        },
+        "bytes": 11196058,
+        "missing_patient_id": 0,
+        "missing_series_uid": 0,
+        "missing_sop_uid": 0,
+        "pixel_data_missing_for_pixel_modalities": 0,
+        "invalid_dimensions_for_pixel_modalities": 0,
+        "patient_name_present": 21,
+        "other_direct_identifier_field_present": 0,
+        "patient_identity_removed_yes": 21,
+        "patient_identity_removed_no": 0,
+        "patient_identity_removed_missing": 0,
+        "deidentification_method_missing": 0
+      }
+    },
+    "identifier_field_counts": {
+      "PatientName": 21
+    },
+    "privacy_note": "No PatientID, PatientName, birth date or raw DICOM UID values are written to this report."
+  },
+  "clinical_release": false,
+  "permissions": "No public redistribution of local raw cache; review de-identification before wider use."
+}

@@ -9,6 +9,8 @@ Each ``fetch_*`` function:
 
 Network access is required only on first use (or ``refresh=True``).
 """
+from __future__ import annotations
+
 import gzip
 import hashlib
 import io
@@ -16,10 +18,12 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, Optional, Tuple
+
+if TYPE_CHECKING:
+    import requests
 
 import pandas as pd
-import requests
 
 from app.services.real_data.cohort import DAYS_PER_MONTH, finalize_cohort
 from app.services.real_data.normalize import (
@@ -46,6 +50,8 @@ def _sha256(data: bytes) -> str:
 
 
 def _get(url: str, retries: int = 4, timeout: int = 90, **kwargs) -> requests.Response:
+    import requests
+
     last: Optional[Exception] = None
     for attempt in range(retries):
         try:
@@ -199,6 +205,8 @@ def fetch_gse53624(cache_dir: Path = DEFAULT_CACHE_DIR, refresh: bool = False) -
 
     def _download_header() -> bytes:
         # Stream the (69 MB) gz and keep only the header up to the data table.
+        import requests
+
         with requests.get(GEO_MATRIX_URL, stream=True, timeout=120) as resp:
             resp.raise_for_status()
             lines = []

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:42:02.399366+00:00",
+  "protocol": "UGIAD_CLASSIFIER_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "fc6723e7d73e0dfea2900281b5dd095738cab4eb9030d3aa317d7dd5095afe5a",
+  "exploratory_reuse": true,
+  "patient_level_validation": false,
+  "independent_validation": false,
+  "training_images": 254,
+  "training_positive": 176,
+  "author_missing_train_member": 1,
+  "unlisted_actual_image_excluded": 1,
+  "test_images": 65,
+  "test_positive": 45,
+  "feature_count": 587,
+  "selected_hyperparameters": {
+    "logisticregression__C": 0.01
+  },
+  "metrics": {
+    "primary_lr": {
+      "n": 65,
+      "positive": 45,
+      "negative": 20,
+      "confusion": {
+        "tn": 20,
+        "fp": 0,
+        "fn": 2,
+        "tp": 43
+      },
+      "roc_auc": 0.9955555555555556,
+      "average_precision": 0.9981859410430839,
+      "accuracy": 0.9692307692307692,
+      "balanced_accuracy": 0.9777777777777779,
+      "sensitivity": 0.9555555555555556,
+      "sensitivity_ci95": [
+        0.8517248923056439,
+        0.9877258732932802
+      ],
+      "specificity": 1.0,
+      "specificity_ci95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "brier": 0.02781085225285193
+    },
+    "fixed_rf": {
+      "n": 65,
+      "positive": 45,
+      "negative": 20,
+      "confusion": {
+        "tn": 19,
+        "fp": 1,
+        "fn": 2,
+        "tp": 43
+      },
+      "roc_auc": 0.9888888888888889,
+      "average_precision": 0.9956795187312005,
+      "accuracy": 0.9538461538461539,
+      "balanced_accuracy": 0.9527777777777777,
+      "sensitivity": 0.9555555555555556,
+      "sensitivity_ci95": [
+        0.8517248923056439,
+        0.9877258732932802
+      ],
+      "specificity": 0.95,
+      "specificity_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "brier": 0.03236667182009796
+    },
+    "dummy": {
+      "n": 65,
+      "positive": 45,
+      "negative": 20,
+      "confusion": {
+        "tn": 0,
+        "fp": 20,
+        "fn": 0,
+        "tp": 45
+      },
+      "roc_auc": 0.5,
+      "average_precision": 0.6923076923076923,
+      "accuracy": 0.6923076923076923,
+      "balanced_accuracy": 0.5,
+      "sensitivity": 1.0,
+      "sensitivity_ci95": [
+        0.9213484012671117,
+        1.0
+      ],
+      "specificity": 0.0,
+      "specificity_ci95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "brier": 0.21301811834392895
+    }
+  },
+  "source": {
+    "file": "UGIAD.zip",
+    "url": "https://drive.usercontent.google.com/download?id=1mrJiWXsGEDMog2uoM5EmBtjEtYbx8t2F&export=download&confirm=t",
+    "sha256": "b3b88ad2ae5e2ae20612968f47830c6e7eb5e75f63a31defbc31a5fe26de34a7",
+    "bytes": 1518657148
+  },
+  "artifact": {
+    "file": "ugiad_classifier_research_model.json",
+    "sha256": "cfd7b65eb11ff42f0fac0f9642d1105943360dfa70ac7a5e3c1a6202170c9f8c",
+    "verified_replay": true,
+    "private_cache": true
+  }
+}

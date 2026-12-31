@@ -90,7 +90,7 @@ const defaultStats: DashboardStats = {
 }
 
 export default function Dashboard() {
-  const { data: statsFromQuery, isLoading: loadingStats } = useQuery(
+  const { data: statsFromQuery } = useQuery(
     ['dashboard', 'stats'],
     () => api.get<DashboardStats>('/patients/dashboard/stats', { timeout: 60000 }).then((r) => r.data),
     { staleTime: 2 * 60 * 1000, retry: 1 }
@@ -126,21 +126,6 @@ export default function Dashboard() {
       }
       setStats(statsData)
       setLoading(!!statsFromQuery ? false : true)
-
-      // Fetch patients data in parallel (for analysis)
-      const patientsRes = await Promise.allSettled([
-        api.get('/patients/dashboard', { params: { limit: 20 }, timeout: 60000 }) // 60s timeout (increased for reliability)
-      ]).then(results => results[0]).catch(() => ({ status: 'rejected', value: { data: [] } }))
-
-      // Process patients data (only for analysis, not for stats)
-      let patientsData: any[] = []
-      if (patientsRes && 'value' in patientsRes && patientsRes.value?.data) {
-        patientsData = Array.isArray(patientsRes.value.data) 
-          ? patientsRes.value.data 
-          : []
-      } else if (patientsRes && 'data' in patientsRes && Array.isArray(patientsRes.data)) {
-        patientsData = patientsRes.data
-      }
 
       // Do not infer or fabricate patient-specific clinical findings from identifiers.
       // Risk scores, staging, genomic/imaging indicators and progression timelines

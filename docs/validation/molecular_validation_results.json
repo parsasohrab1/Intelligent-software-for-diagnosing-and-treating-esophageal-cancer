@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "protocol": "MOLECULAR_RESEARCH_PROTOCOL_2026-12-30.md",
+  "protocol_sha256": "6eee9c82d11e43ecb0f61a92a52cee4fde250e59348649434edfed5b99310a23",
+  "generated_at": "2026-12-31T16:47:25.260901+00:00",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  },
+  "data": [
+    {
+      "accession": "GSE20347",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20347/matrix/GSE20347_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "a867a91156001ba2e1c210d50902dd0d995696204bfcbde421233f6ae2bd8c42",
+      "raw_bytes": 3875188,
+      "platform": "GPL571",
+      "samples": 34,
+      "probes": 22277,
+      "processing": [
+        "RMA expression values were generated using the R Bioconductor package."
+      ],
+      "cache_file": "GSE20347_series_matrix.txt.gz"
+    },
+    {
+      "accession": "GSE45670",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45670/matrix/GSE45670_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab",
+      "raw_bytes": 7750557,
+      "platform": "GPL570",
+      "samples": 38,
+      "probes": 54675,
+      "processing": [
+        "Genespring 12.0 (Agilent technologies) was used to analyze the microarray data. The microarray data were processed using the MAS5.0 summarization algorithm without baseline transformation."
+      ],
+      "cache_file": "GSE45670_series_matrix.txt.gz"
+    },
+    {
+      "accession": "GSE26886",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE26nnn/GSE26886/matrix/GSE26886_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "ee12ec9632ab4567d6cced8c17b9de39866c3a56319bea800d2ff2e18a530b32",
+      "raw_bytes": 18281882,
+      "platform": "GPL570",
+      "samples": 69,
+      "probes": 54675,
+      "processing": [
+        "CEL data files were imported in GeneSpring GX 10.0.2 software (Agilent Technologies, Santa Clara, USA) and pre-processed using the GC-RMA algorithm. Statistical analysis for differentially expressed genes was performed using Welch-test."
+      ],
+      "cache_file": "GSE26886_series_matrix.txt.gz"
+    }
+  ],
+  "models": {
+    "tissue": {
+      "file": "molecular_tissue_research_model.json",
+      "sha256": "4c6ba595b725c00e0b98b9646793ee8dd481c2188ac4c537fd2a21dfe83c613d",
+      "clinical_release": false
+    },
+    "crt_response": {
+      "file": "molecular_crt_response_research_model.json",
+      "sha256": "98ec01754235d9fdfa8eb423e23dedcd9af190ee643934403202b154868a77b0",
+      "clinical_release": false
+    }
+  },
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "diagnosis": {
+    "task": "ESCC tissue vs squamous non-tumour",
+    "training_cohorts": [
+      "GSE20347",
+      "GSE45670"
+    ],
+    "external_cohort": "GSE26886",
+    "training_samples": 72,
+    "training_positive": 45,
+    "external_samples": 28,
+    "excluded_external_barrett_eac": 41,
+    "common_probes": 22277,
+    "models": {
+      "dummy": {
+        "n": 28,
+        "positive": 9,
+        "negative": 19,
+        "confusion": {
+          "tn": 0,
+          "fp": 19,
+          "fn": 0,
+          "tp": 9
+        },
+        "roc_auc": 0.5,
+        "average_precision": 0.32142857142857145,
+        "accuracy": 0.32142857142857145,
+        "balanced_accuracy": 0.5,
+        "sensitivity": 1.0,
+        "sensitivity_ci95": [
+          0.7008549515804559,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_ci95": [
+          0.0,
+          0.16817922405261626
+        ],
+        "brier": 0.31026785714285715
+      },
+      "logistic": {
+        "n": 28,
+        "positive": 9,
+        "negative": 19,
+        "confusion": {
+          "tn": 18,
+          "fp": 1,
+          "fn": 8,
+          "tp": 1
+        },
+        "roc_auc": 0.9532163742690059,
+        "average_precision": 0.8412257495590829,
+        "accuracy": 0.6785714285714286,
+        "balanced_accuracy": 0.5292397660818713,
+        "sensitivity": 0.1111111111111111,
+        "sensitivity_ci95": [
+          0.019890887638544907,
+          0.434999705576656
+        ],
+        "specificity": 0.9473684210526315,
+        "specificity_ci95": [
+          0.753612688331012,
+          0.9906480059376995
+        ],
+        "brier": 0.27677848847133857
+      },
+      "random_forest": {
+        "n": 28,
+        "positive": 9,
+        "negative": 19,
+        "confusion": {
+          "tn": 18,
+          "fp": 1,
+          "fn": 1,
+          "tp": 8
+        },
+        "roc_auc": 0.9649122807017544,
+        "average_precision": 0.9395773979107314,
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9181286549707601,
+        "sensitivity": 0.8888888888888888,
+        "sensitivity_ci95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ],
+        "specificity": 0.9473684210526315,
+        "specificity_ci95": [
+          0.753612688331012,
+          0.9906480059376995
+        ],
+        "brier": 0.0821038572560471
+      }
+    },
+    "research_gate": {
+      "sensitivity": false,
+      "specificity": true,
+      "roc_auc": true
+    },
+    "all_checks_passed": false
+  },
+  "crt_response": {
+    "task": "pCR vs non-pCR",
+    "cohort": "GSE45670",
+    "validation": "5-fold stratified OOF; no independent cohort",
+    "excluded_normal": 10,
+    "probes": 54675,
+    "models": {
+      "dummy": {
+        "n": 28,
+        "positive": 11,
+        "negative": 17,
+        "confusion": {
+          "tn": 17,
+          "fp": 0,
+          "fn": 11,
+          "tp": 0
+        },
+        "roc_auc": 0.43048128342245984,
+        "average_precision": 0.36058638331365606,
+        "accuracy": 0.6071428571428571,
+        "balanced_accuracy": 0.5,
+        "sensitivity": 0.0,
+        "sensitivity_ci95": [
+          0.0,
+          0.2588329669680317
+        ],
+        "specificity": 1.0,
+        "specificity_ci95": [
+          0.8156818649911483,
+          1.0
+        ],
+        "brier": 0.2409951279172795
+      },
+      "logistic": {
+        "n": 28,
+        "positive": 11,
+        "negative": 17,
+        "confusion": {
+          "tn": 13,
+          "fp": 4,
+          "fn": 9,
+          "tp": 2
+        },
+        "roc_auc": 0.679144385026738,
+        "average_precision": 0.5019108416835689,
+        "accuracy": 0.5357142857142857,
+        "balanced_accuracy": 0.4732620320855615,
+        "sensitivity": 0.18181818181818182,
+        "sensitivity_ci95": [
+          0.05136768974608513,
+          0.4769805619608442
+        ],
+        "specificity": 0.7647058823529411,
+        "specificity_ci95": [
+          0.5273820188043501,
+          0.9044495567791988
+        ],
+        "brier": 0.32316556430921267
+      },
+      "random_forest": {
+        "n": 28,
+        "positive": 11,
+        "negative": 17,
+        "confusion": {
+          "tn": 13,
+          "fp": 4,
+          "fn": 9,
+          "tp": 2
+        },
+        "roc_auc": 0.6363636363636364,
+        "average_precision": 0.4776929695378893,
+        "accuracy": 0.5357142857142857,
+        "balanced_accuracy": 0.4732620320855615,
+        "sensitivity": 0.18181818181818182,
+        "sensitivity_ci95": [
+          0.05136768974608513,
+          0.4769805619608442
+        ],
+        "specificity": 0.7647058823529411,
+        "specificity_ci95": [
+          0.5273820188043501,
+          0.9044495567791988
+        ],
+        "brier": 0.24182697608105944
+      }
+    },
+    "external_validation": false
+  },
+  "limitations": [
+    "Research only. No population incidence risk, imaging diagnosis or treatment advice.",
+    "Processed expression differs by platform and cohort; tissue procurement may confound.",
+    "Small external ESCC test; unknown cross-study participant overlap.",
+    "pCR results are small single-cohort CV only; no external treatment response validation.",
+    "No prospective local clinical workflow validation or regulatory approval."
+  ],
+  "split_manifest_sha256": "33e9798ac576d9d87899d0ff5a860d0850318f3a2855441dc4e402095ddc7978"
+}

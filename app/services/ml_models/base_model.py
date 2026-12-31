@@ -56,7 +56,9 @@ class BaseMLModel(ABC):
         )
 
         y_pred = self.predict(X)
-        y_proba = self.predict_proba(X)[:, 1] if len(y_proba.shape) > 1 else y_proba
+        y_proba = np.asarray(self.predict_proba(X))
+        if y_proba.ndim == 2:
+            y_proba = y_proba[:, 1]
 
         metrics = {
             "accuracy": accuracy_score(y, y_pred),

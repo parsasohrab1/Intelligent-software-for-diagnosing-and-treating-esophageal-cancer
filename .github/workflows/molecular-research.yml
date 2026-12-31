@@ -1,0 +1,98 @@
+name: Real-data research checks
+on:
+  pull_request:
+    paths:
+      - "app/services/real_data/**"
+      - "app/api/v1/endpoints/real_data.py"
+      - "scripts/*molecular*"
+      - "scripts/*response*"
+      - "scripts/*optimization*"
+      - "scripts/optimize_*"
+      - "tests/test_optimization_unittest.py"
+      - "tests/test_memori_response_unittest.py"
+      - "docs/validation/*memori*"
+      - "docs/validation/*MEMORI*"
+      - "docs/validation/*optimization*"
+      - "docs/validation/OPTIMIZATION*"
+      - "scripts/*endoscopy*"
+      - "tests/test_additional_research_unittest.py"
+      - "tests/test_external_research_unittest.py"
+      - "tests/test_ccrt_radiomics_unittest.py"
+      - "tests/test_ipcl_manifest_unittest.py"
+      - "scripts/evaluate_ipcl_patient_validation.py"
+      - "docs/validation/IPCL_PATIENT_VALIDATION*"
+      - "docs/validation/ccrt_radiomics*"
+      - "docs/validation/CCRT_RADIOMICS*"
+      - "docs/validation/external*"
+      - "docs/validation/EXTERNAL*"
+      - "docs/validation/ugiad*"
+      - "docs/validation/additional*"
+      - "docs/validation/eec*"
+      - "tests/test_molecular_research.py"
+      - "tests/test_molecular_followup_unittest.py"
+      - "docs/validation/molecular*"
+      - "requirements-research.txt"
+      - ".github/workflows/molecular-research.yml"
+  workflow_dispatch:
+    inputs:
+      real_data:
+        description: "Download locked GEO snapshots and rerun research models"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-research.txt
+      - run: pip install -r requirements-research.txt
+      - name: Optional real-data training and independent confirmation
+        if: github.event_name == 'workflow_dispatch' && inputs.real_data
+        run: |
+          python -m scripts.train_molecular_research --download
+          python -m scripts.confirm_molecular_forest --download
+          python -m scripts.evaluate_molecular_followup --download
+          python -m scripts.qc_tcia_esca_smoke --download
+          python -m scripts.train_additional_response --download
+          python -m scripts.evaluate_response_transport --download
+          python -m scripts.train_perfect_response --download
+          python -m scripts.train_external_response --download
+          python -m scripts.tune_external_response_threshold --download
+          python -m scripts.train_ccrt_radiomics_response --download
+          python -m scripts.tune_ccrt_radiomics_response_threshold
+          python -m scripts.optimize_ccrt_response --download
+          python -m scripts.train_memori_response --download
+      - name: Network-free contracts and real-data replay (when data present)
+        run: |
+          python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
+
+      - name: Follow-up evidence contracts
+        run: python -m unittest tests.test_molecular_followup_unittest -v
+
+      - name: Additional research evidence contracts
+        run: python -m unittest tests.test_additional_research_unittest -v
+
+      - name: External cohort evidence contracts
+        run: python -m unittest tests.test_external_research_unittest -v
+
+      - name: CCRT radiomics research contracts
+        run: python -m unittest tests.test_ccrt_radiomics_unittest -v
+
+      - name: IPCL authorized manifest contracts
+        run: python -m unittest tests.test_ipcl_manifest_unittest -v
+
+      - name: Exploratory optimization contracts
+        run: python -m unittest tests.test_optimization_unittest -v
+
+      - name: MEMORI patient-level research contracts
+        run: python -m unittest tests.test_memori_response_unittest -v

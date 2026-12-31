@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:38:39.828018+00:00",
+  "protocol": "EXTERNAL_RESPONSE_THRESHOLD_FOLLOWUP_2026-12-31.md",
+  "protocol_sha256": "5c7a6dd8378eb6cf02ec03e5afc6a82a9d23f4cff7ae6e2d79412dad83a722aa",
+  "exploratory_reuse": true,
+  "matched_regimen": false,
+  "target_used_to_select_threshold": false,
+  "source_cohort": "GSE45670",
+  "target_cohort": "GSE104958",
+  "threshold": 0.2,
+  "source_oof": {
+    "n": 28,
+    "positive": 11,
+    "negative": 17,
+    "roc_auc": 0.641711229946524,
+    "accuracy": 0.5714285714285714,
+    "sensitivity": 1.0,
+    "specificity": 0.29411764705882354,
+    "balanced_accuracy": 0.6470588235294118,
+    "sensitivity_ci95": [
+      0.7411670330319684,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.1327998961029523,
+      0.5313311006653985
+    ],
+    "confusion": {
+      "tn": 5,
+      "fp": 12,
+      "fn": 0,
+      "tp": 11
+    }
+  },
+  "target": {
+    "n": 38,
+    "positive": 9,
+    "negative": 29,
+    "roc_auc": 0.7701149425287356,
+    "accuracy": 0.2894736842105263,
+    "sensitivity": 1.0,
+    "specificity": 0.06896551724137931,
+    "balanced_accuracy": 0.5344827586206896,
+    "sensitivity_ci95": [
+      0.7008549515804559,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.019121266169433354,
+      0.21964580150275695
+    ],
+    "confusion": {
+      "tn": 2,
+      "fp": 27,
+      "fn": 0,
+      "tp": 9
+    },
+    "auc_ci95": [
+      0.5632183908045977,
+      0.946360153256705
+    ]
+  },
+  "baseline_threshold_0_5": {
+    "n": 38,
+    "positive": 9,
+    "negative": 29,
+    "roc_auc": 0.7701149425287356,
+    "accuracy": 0.7894736842105263,
+    "sensitivity": 0.3333333333333333,
+    "specificity": 0.9310344827586207,
+    "balanced_accuracy": 0.632183908045977,
+    "sensitivity_ci95": [
+      0.1205838183869109,
+      0.6457978644196036
+    ],
+    "specificity_ci95": [
+      0.7803541984972431,
+      0.9808787338305667
+    ],
+    "confusion": {
+      "tn": 27,
+      "fp": 2,
+      "fn": 6,
+      "tp": 3
+    }
+  },
+  "gates": {
+    "roc_auc": true,
+    "sensitivity": true,
+    "specificity": false
+  },
+  "all_gates_passed": false,
+  "sources": [
+    {
+      "file": "GSE104958_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104958/matrix/GSE104958_series_matrix.txt.gz",
+      "sha256": "49e299640a5dc3e51bf4d091e48e33eacd3b5c494f78ef9d53f4978f6cb573a4",
+      "bytes": 13055304
+    },
+    {
+      "file": "GPL21185_platform.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL21185&targ=self&form=text&view=full",
+      "sha256": "7ef18a7f859f7b4697e1a4e08ddf3aad25dfb0f82f3704a1b832f147d768b65d",
+      "bytes": 33171004
+    }
+  ]
+}
