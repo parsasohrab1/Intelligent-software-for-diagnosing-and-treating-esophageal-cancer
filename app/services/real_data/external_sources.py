@@ -42,3 +42,27 @@ CCRT_RADIOMICS = {
         "gtv_response.csv": "885578ec352ef5fdfd919ced8bd01f1b8ca1a5d40ba315c93d80a24ea04d2472",
     }.items()
 }
+
+# Author-published processed MEMORI study tables, pinned to the analysis revision.
+MEMORI_CACHE = EXTERNAL_CACHE / "memori"
+MEMORI_COMMIT = "2020afe83937f7a83cb9afa6eeab88e86e466b20"
+_MEMORI_BASE = (
+    "https://raw.githubusercontent.com/meli3349/MEMORI_multiomics_data_analyses/"
+    + MEMORI_COMMIT
+    + "/"
+)
+MEMORI = {
+    "clinical.txt": (
+        _MEMORI_BASE + "General_files/MEMORI_specific/Clinical_df_RNA_batch_1_2_3.txt",
+        "685f7ab6c573fa0ddbb299a7b3cdc6ddd12e43c28ca6b1bc9abe8d5cce96784b",
+    ),
+    "counts.txt": (
+        _MEMORI_BASE
+        + "RNA_Seq/input_files/GeneExpression_Mastertables/GeneIndex_MasterTable_raw_gene_counts_batch_1_2_3.txt",
+        "d1105aaa83731f6d56264dc97ab394d6568f0281e726a8d59b811249f2e8ed1e",
+    ),
+    "normalization.R": (
+        _MEMORI_BASE + "RNA_Seq/scripts/1_Normalisation_gene_expression.R",
+        "c9d169fdd751d91542fc2e47188d6774d9c585659b169c04a081094f6d7dba38",
+    ),
+}

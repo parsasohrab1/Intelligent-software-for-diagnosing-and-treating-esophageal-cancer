@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T19:13:49.757580+00:00",
+  "source_commit": "2020afe83937f7a83cb9afa6eeab88e86e466b20",
+  "publication_doi": "10.1038/s43018-025-00955-w",
+  "cohort": "MEMORI",
+  "independent_source_cohort": true,
+  "external_model_validation": false,
+  "site_independent_validation": false,
+  "surgical_pcr": false,
+  "patient_level_internal_cv": true,
+  "protocol": "MEMORI_RESPONSE_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "39f221afb932f1eba3a9505214c3ef2e46649439651d1341d8898a9dc9bb03fb",
+  "participant_flow": {
+    "source_samples": 93,
+    "source_patients": 27,
+    "pretreatment_samples": 34,
+    "pretreatment_patients": 27,
+    "eligible_samples": 27,
+    "eligible_patients": 24,
+    "excluded_low_depth_samples": 7,
+    "excluded_patients": 3,
+    "replicate_samples_aggregated": 3
+  },
+  "protein_coding_genes": 19818,
+  "results": {
+    "pet_metabolic_response": {
+      "n": 24,
+      "positive": 16,
+      "primary": "lr",
+      "threshold": 0.5,
+      "metrics": {
+        "lr": {
+          "n": 24,
+          "positive": 16,
+          "negative": 8,
+          "confusion": {
+            "tn": 3,
+            "fp": 5,
+            "fn": 4,
+            "tp": 12
+          },
+          "roc_auc": 0.640625,
+          "average_precision": 0.7965264224939147,
+          "accuracy": 0.625,
+          "balanced_accuracy": 0.5625,
+          "sensitivity": 0.75,
+          "sensitivity_ci95": [
+            0.5050168346449122,
+            0.8981793250878696
+          ],
+          "specificity": 0.375,
+          "specificity_ci95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ],
+          "brier": 0.22460702610087038,
+          "auc_ci95": [
+            0.390625,
+            0.8595703124999989
+          ]
+        },
+        "rf": {
+          "n": 24,
+          "positive": 16,
+          "negative": 8,
+          "confusion": {
+            "tn": 1,
+            "fp": 7,
+            "fn": 2,
+            "tp": 14
+          },
+          "roc_auc": 0.6171875,
+          "average_precision": 0.819395014112191,
+          "accuracy": 0.625,
+          "balanced_accuracy": 0.5,
+          "sensitivity": 0.875,
+          "sensitivity_ci95": [
+            0.639771727342413,
+            0.9650225122567595
+          ],
+          "specificity": 0.125,
+          "specificity_ci95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ],
+          "brier": 0.23571934626846722,
+          "auc_ci95": [
+            0.3828125,
+            0.8359375
+          ]
+        },
+        "prevalence": {
+          "n": 24,
+          "positive": 16,
+          "negative": 8,
+          "confusion": {
+            "tn": 0,
+            "fp": 8,
+            "fn": 0,
+            "tp": 16
+          },
+          "roc_auc": 0.5,
+          "average_precision": 0.6666666666666666,
+          "accuracy": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "sensitivity": 1.0,
+          "sensitivity_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "specificity": 0.0,
+          "specificity_ci95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "brier": 0.22222222222222224,
+          "auc_ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "batch_only": {
+          "n": 24,
+          "positive": 16,
+          "negative": 8,
+          "confusion": {
+            "tn": 8,
+            "fp": 0,
+            "fn": 11,
+            "tp": 5
+          },
+          "roc_auc": 0.59765625,
+          "average_precision": 0.7914371395671452,
+          "accuracy": 0.5416666666666666,
+          "balanced_accuracy": 0.65625,
+          "sensitivity": 0.3125,
+          "sensitivity_ci95": [
+            0.14164643854782039,
+            0.5559564416525933
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.6755924351161198,
+            1.0
+          ],
+          "brier": 0.22847328190756444,
+          "auc_ci95": [
+            0.3513671875,
+            0.8125
+          ]
+        }
+      },
+      "gates": {
+        "roc_auc": false,
+        "sensitivity": true,
+        "specificity": false
+      },
+      "all_gates_passed": false,
+      "final_params": {
+        "lr": {
+          "model__C": 0.01,
+          "select__k": 25
+        },
+        "rf": {
+          "select__k": 25
+        }
+      }
+    },
+    "becker_major_regression": {
+      "n": 24,
+      "positive": 13,
+      "primary": "lr",
+      "threshold": 0.5,
+      "metrics": {
+        "lr": {
+          "n": 24,
+          "positive": 13,
+          "negative": 11,
+          "confusion": {
+            "tn": 1,
+            "fp": 10,
+            "fn": 6,
+            "tp": 7
+          },
+          "roc_auc": 0.32167832167832167,
+          "average_precision": 0.5563578329882678,
+          "accuracy": 0.3333333333333333,
+          "balanced_accuracy": 0.3146853146853147,
+          "sensitivity": 0.5384615384615384,
+          "sensitivity_ci95": [
+            0.29143795714506004,
+            0.7679393219046169
+          ],
+          "specificity": 0.09090909090909091,
+          "specificity_ci95": [
+            0.016232172885884855,
+            0.37735843645159567
+          ],
+          "brier": 0.2650339488313755,
+          "auc_ci95": [
+            0.1118881118881119,
+            0.5524475524475525
+          ]
+        },
+        "rf": {
+          "n": 24,
+          "positive": 13,
+          "negative": 11,
+          "confusion": {
+            "tn": 0,
+            "fp": 11,
+            "fn": 7,
+            "tp": 6
+          },
+          "roc_auc": 0.23776223776223776,
+          "average_precision": 0.4465151172244994,
+          "accuracy": 0.25,
+          "balanced_accuracy": 0.23076923076923078,
+          "sensitivity": 0.46153846153846156,
+          "sensitivity_ci95": [
+            0.23206067809538303,
+            0.7085620428549398
+          ],
+          "specificity": 0.0,
+          "specificity_ci95": [
+            0.0,
+            0.2588329669680317
+          ],
+          "brier": 0.3415137534502491,
+          "auc_ci95": [
+            0.06293706293706294,
+            0.45454545454545453
+          ]
+        },
+        "prevalence": {
+          "n": 24,
+          "positive": 13,
+          "negative": 11,
+          "confusion": {
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "tp": 13
+          },
+          "roc_auc": 0.43706293706293703,
+          "average_precision": 0.5128205128205128,
+          "accuracy": 0.5416666666666666,
+          "balanced_accuracy": 0.5,
+          "sensitivity": 1.0,
+          "sensitivity_ci95": [
+            0.7719046276458016,
+            0.9999999999999999
+          ],
+          "specificity": 0.0,
+          "specificity_ci95": [
+            0.0,
+            0.2588329669680317
+          ],
+          "brier": 0.2523148148148148,
+          "auc_ci95": [
+            0.2692307692307692,
+            0.6118881118881119
+          ]
+        },
+        "batch_only": {
+          "n": 24,
+          "positive": 13,
+          "negative": 11,
+          "confusion": {
+            "tn": 7,
+            "fp": 4,
+            "fn": 4,
+            "tp": 9
+          },
+          "roc_auc": 0.6678321678321678,
+          "average_precision": 0.6459405780375058,
+          "accuracy": 0.6666666666666666,
+          "balanced_accuracy": 0.6643356643356644,
+          "sensitivity": 0.6923076923076923,
+          "sensitivity_ci95": [
+            0.42369343180549035,
+            0.8731929634428948
+          ],
+          "specificity": 0.6363636363636364,
+          "specificity_ci95": [
+            0.35380117450784887,
+            0.8483352890463243
+          ],
+          "brier": 0.2286672646995799,
+          "auc_ci95": [
+            0.43697552447552446,
+            0.8881993006993002
+          ]
+        }
+      },
+      "gates": {
+        "roc_auc": false,
+        "sensitivity": false,
+        "specificity": false
+      },
+      "all_gates_passed": false,
+      "final_params": {
+        "lr": {
+          "model__C": 1.0,
+          "select__k": 25
+        },
+        "rf": {
+          "select__k": 5
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "pet_metabolic_response": {
+      "file": "pet_metabolic_response_research.joblib",
+      "sha256": "66594b4a0646d9d73d7870acd72b8a75d1dad74ed90e7a3ca7db026969771f2d",
+      "private_local_only": true,
+      "replay_verified": true
+    },
+    "becker_major_regression": {
+      "file": "becker_major_regression_research.joblib",
+      "sha256": "7eb3f7eb31da8a1273782caa30ed3ccadfd0b32d59fdf066599603b709797b23",
+      "private_local_only": true,
+      "replay_verified": true
+    }
+  },
+  "sources": [
+    {
+      "file": "clinical.txt",
+      "url": "https://raw.githubusercontent.com/meli3349/MEMORI_multiomics_data_analyses/2020afe83937f7a83cb9afa6eeab88e86e466b20/General_files/MEMORI_specific/Clinical_df_RNA_batch_1_2_3.txt",
+      "sha256": "685f7ab6c573fa0ddbb299a7b3cdc6ddd12e43c28ca6b1bc9abe8d5cce96784b",
+      "bytes": 6103
+    },
+    {
+      "file": "counts.txt",
+      "url": "https://raw.githubusercontent.com/meli3349/MEMORI_multiomics_data_analyses/2020afe83937f7a83cb9afa6eeab88e86e466b20/RNA_Seq/input_files/GeneExpression_Mastertables/GeneIndex_MasterTable_raw_gene_counts_batch_1_2_3.txt",
+      "sha256": "d1105aaa83731f6d56264dc97ab394d6568f0281e726a8d59b811249f2e8ed1e",
+      "bytes": 17896920
+    },
+    {
+      "file": "normalization.R",
+      "url": "https://raw.githubusercontent.com/meli3349/MEMORI_multiomics_data_analyses/2020afe83937f7a83cb9afa6eeab88e86e466b20/RNA_Seq/scripts/1_Normalisation_gene_expression.R",
+      "sha256": "c9d169fdd751d91542fc2e47188d6774d9c585659b169c04a081094f6d7dba38",
+      "bytes": 2369
+    }
+  ],
+  "limitations": [
+    "Small EAC cohort; nested internal CV, no external-site evaluation.",
+    "Metabolic PET response not RECIST or surgical pCR.",
+    "Becker grade I includes major regression; PET-adapted different regimens.",
+    "Acquisition batch may confound RNA expression; batch-only diagnostic reported.",
+    "Research-only; no clinical or commercial release established."
+  ]
+}

@@ -39,6 +39,13 @@ type Optimization = {
     eec_positive: { n: number; rate: number }; gastrovision_normal: { n: number; rate: number }; ugiad_author_test: Scores
   }> }
 }
+type Memori = {
+  clinical_release: false; whole_product_trl: 4; external_model_validation: false
+  site_independent_validation: false; surgical_pcr: false; patient_level_internal_cv: true
+  participant_flow: { source_patients: number; eligible_patients: number }
+  results: Record<string, { n: number; positive: number; primary: string; all_gates_passed: boolean
+    metrics: Record<string, Scores & { auc_ci95: [number, number] }> }>
+}
 type Evidence = {
   clinical_release: false
   whole_product_trl: number
@@ -58,6 +65,7 @@ export default function MolecularEvidencePanel() {
   const [additional, setAdditional] = useState<Additional | null>(null)
   const [ccrt, setCcrt] = useState<CcrtRadiomics | null>(null)
   const [optimization, setOptimization] = useState<Optimization | null>(null)
+  const [memori, setMemori] = useState<Memori | null>(null)
   const [external, setExternal] = useState<External | null>(null)
   useEffect(() => {
     let active = true
@@ -90,6 +98,12 @@ export default function MolecularEvidencePanel() {
         if (active && data.clinical_release === false && data.whole_product_trl === 4
           && data.response.holdouts_reused === true && data.image.patient_level_validation === false) setOptimization(data)
       }).catch(() => { if (active) setOptimization(null) })
+    api.get<Memori>('/real-data/memori-response-validation', { timeout: 15000 })
+      .then(({ data }) => {
+        if (active && data.clinical_release === false && data.whole_product_trl === 4
+          && data.external_model_validation === false && data.site_independent_validation === false
+          && data.surgical_pcr === false && data.patient_level_internal_cv === true) setMemori(data)
+      }).catch(() => { if (active) setMemori(null) })
     return () => { active = false }
   }, [])
 
@@ -223,6 +237,20 @@ export default function MolecularEvidencePanel() {
             </Box>
             <Alert severity="warning" sx={{ mt: 1 }}>CCRT gates {optimization.response.all_gates_passed ? 'pass' : 'fail'}. Image source strata are separate; no patient-level external validation. Prior holdouts were reused, not a clinical release.</Alert>
           </> : <Typography variant="body2" color="text.secondary">Optimization evidence unavailable.</Typography>}
+          {memori ? <>
+            <Typography variant="subtitle1" sx={{ mt: 3 }}>MEMORI — pretreatment EAC RNA response (nested patient CV)</Typography>
+            <Typography variant="body2">{memori.participant_flow.eligible_patients} of {memori.participant_flow.source_patients} patients passed baseline sample QC. PET metabolic response and Becker grade I regression are separate endpoints.</Typography>
+            <Box sx={{ overflowX: 'auto' }}>
+              <Table size="small" aria-label="MEMORI patient-level internal research validation">
+                <TableHead><TableRow><TableCell>Endpoint / model</TableCell><TableCell align="right">N</TableCell><TableCell align="right">AUC (descriptive 95% CI)</TableCell><TableCell align="right">Accuracy</TableCell><TableCell align="right">Sensitivity</TableCell><TableCell align="right">Specificity</TableCell></TableRow></TableHead>
+                <TableBody>{Object.entries(memori.results).flatMap(([endpoint, r]) => Object.entries(r.metrics).map(([name, m]) => <TableRow key={endpoint + name}>
+                  <TableCell>{endpoint === 'pet_metabolic_response' ? 'PET response' : 'Becker grade I'} / {name}{name === r.primary ? ' (primary)' : ''}</TableCell>
+                  <TableCell align="right">{m.n}</TableCell><TableCell align="right">{m.roc_auc.toFixed(3)} ({m.auc_ci95.map(v => v.toFixed(3)).join('–')})</TableCell><TableCell align="right">{pct(m.accuracy)}</TableCell><TableCell align="right">{pct(m.sensitivity)}</TableCell><TableCell align="right">{pct(m.specificity)}</TableCell>
+                </TableRow>))}</TableBody>
+              </Table>
+            </Box>
+            <Alert severity="warning" sx={{ mt: 1 }}>Independent source, not external validation of an existing model. Primary gates: {Object.entries(memori.results).map(([name, r]) => name + ': ' + (r.all_gates_passed ? 'pass' : 'fail')).join(' • ')}. Adaptive therapy; neither outcome is surgical pCR. Research only.</Alert>
+          </> : <Typography variant="body2" color="text.secondary">MEMORI evidence unavailable.</Typography>}
           {followup ? <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Paired confirmation: {followup.tissue_paired_uncertainty.both_specimens_correct}/{followup.tissue_paired_uncertainty.n_patient_pairs} pairs both correct.
             Patient-pair bootstrap AUC 95% interval: {followup.tissue_paired_uncertainty.ci95.roc_auc.map(v => v.toFixed(3)).join("–")}.

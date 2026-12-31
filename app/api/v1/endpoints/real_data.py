@@ -400,3 +400,88 @@ async def get_optimization_validation() -> Dict[str, Any]:
         "scope": "Exploratory reused holdouts; no independent-center/patient clinical validation",
         **reports,
     }
+
+
+@router.get("/memori-response-validation")
+async def get_memori_response_validation() -> Dict[str, Any]:
+    """Read-only aggregate research evidence, never a patient prediction."""
+    path = VALIDATION_DIR / "memori_response_validation_2026-12-31.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="MEMORI evidence unavailable")
+    try:
+        r = json.loads(path.read_text(encoding="utf-8"))
+        if (
+            r["clinical_release"] is not False
+            or r["whole_product_trl"] != 4
+            or r["cohort"] != "MEMORI"
+            or r["independent_source_cohort"] is not True
+            or r["external_model_validation"] is not False
+            or r["site_independent_validation"] is not False
+            or r["surgical_pcr"] is not False
+            or r["patient_level_internal_cv"] is not True
+            or r["participant_flow"]["eligible_patients"] != 24
+            or r["participant_flow"]["eligible_samples"] != 27
+            or r["protein_coding_genes"] != 19818
+        ):
+            raise ValueError("Invalid MEMORI research scope")
+        endpoints = {"pet_metabolic_response": 16, "becker_major_regression": 13}
+        if set(r["results"]) != set(endpoints) or set(r["artifacts"]) != set(endpoints):
+            raise ValueError("Unexpected endpoints")
+        for name, pos in endpoints.items():
+            row = r["results"][name]
+            artifact = r["artifacts"][name]
+            if (
+                row["n"] != 24
+                or row["positive"] != pos
+                or row["primary"] != "lr"
+                or row["threshold"] != 0.5
+                or set(row["metrics"]) != {"lr", "rf", "prevalence", "batch_only"}
+                or artifact["private_local_only"] is not True
+                or artifact["replay_verified"] is not True
+            ):
+                raise ValueError("Invalid endpoint scope")
+            for m in row["metrics"].values():
+                c = m["confusion"]
+                if (
+                    (m["n"], m["positive"], m["negative"]) != (24, pos, 24 - pos)
+                    or set(c) != {"tp", "tn", "fp", "fn"}
+                    or any(type(v) is not int or v < 0 for v in c.values())
+                    or c["tp"] + c["fn"] != pos
+                    or c["tn"] + c["fp"] != 24 - pos
+                    or any(
+                        not 0 <= m[k] <= 1
+                        for k in ("roc_auc", "accuracy", "sensitivity", "specificity", "brier")
+                    )
+                    or abs(m["accuracy"] - (c["tp"] + c["tn"]) / 24) > 1e-9
+                    or abs(m["sensitivity"] - c["tp"] / pos) > 1e-9
+                    or abs(m["specificity"] - c["tn"] / (24 - pos)) > 1e-9
+                    or len(m["auc_ci95"]) != 2
+                    or not 0 <= m["auc_ci95"][0] <= m["auc_ci95"][1] <= 1
+                ):
+                    raise ValueError("Invalid metrics")
+            gates = {
+                k: row["metrics"]["lr"][k] >= limit
+                for k, limit in (("roc_auc", 0.75), ("sensitivity", 0.70), ("specificity", 0.70))
+            }
+            if row["gates"] != gates or row["all_gates_passed"] is not all(gates.values()):
+                raise ValueError("Inconsistent research gate verdict")
+        # Explicit aggregate projection: do not expose arbitrary report fields or private artifacts.
+        return {
+            k: r[k]
+            for k in (
+                "clinical_release",
+                "whole_product_trl",
+                "cohort",
+                "independent_source_cohort",
+                "external_model_validation",
+                "site_independent_validation",
+                "surgical_pcr",
+                "patient_level_internal_cv",
+                "participant_flow",
+                "results",
+                "limitations",
+                "publication_doi",
+            )
+        }
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, ZeroDivisionError):
+        raise HTTPException(status_code=503, detail="Invalid MEMORI research evidence")

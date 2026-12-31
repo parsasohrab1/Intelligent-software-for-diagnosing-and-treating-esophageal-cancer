@@ -9,6 +9,9 @@ on:
       - "scripts/*optimization*"
       - "scripts/optimize_*"
       - "tests/test_optimization_unittest.py"
+      - "tests/test_memori_response_unittest.py"
+      - "docs/validation/*memori*"
+      - "docs/validation/*MEMORI*"
       - "docs/validation/*optimization*"
       - "docs/validation/OPTIMIZATION*"
       - "scripts/*endoscopy*"
@@ -68,6 +71,7 @@ jobs:
           python -m scripts.train_ccrt_radiomics_response --download
           python -m scripts.tune_ccrt_radiomics_response_threshold
           python -m scripts.optimize_ccrt_response --download
+          python -m scripts.train_memori_response --download
       - name: Network-free contracts and real-data replay (when data present)
         run: |
           python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
@@ -89,3 +93,6 @@ jobs:
 
       - name: Exploratory optimization contracts
         run: python -m unittest tests.test_optimization_unittest -v
+
+      - name: MEMORI patient-level research contracts
+        run: python -m unittest tests.test_memori_response_unittest -v
