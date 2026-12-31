@@ -9,6 +9,12 @@ on:
       - "scripts/*endoscopy*"
       - "tests/test_additional_research_unittest.py"
       - "tests/test_external_research_unittest.py"
+      - "tests/test_ccrt_radiomics_unittest.py"
+      - "tests/test_ipcl_manifest_unittest.py"
+      - "scripts/evaluate_ipcl_patient_validation.py"
+      - "docs/validation/IPCL_PATIENT_VALIDATION*"
+      - "docs/validation/ccrt_radiomics*"
+      - "docs/validation/CCRT_RADIOMICS*"
       - "docs/validation/external*"
       - "docs/validation/EXTERNAL*"
       - "docs/validation/ugiad*"
@@ -54,6 +60,8 @@ jobs:
           python -m scripts.train_perfect_response --download
           python -m scripts.train_external_response --download
           python -m scripts.tune_external_response_threshold --download
+          python -m scripts.train_ccrt_radiomics_response --download
+          python -m scripts.tune_ccrt_radiomics_response_threshold
       - name: Network-free contracts and real-data replay (when data present)
         run: |
           python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
@@ -66,3 +74,9 @@ jobs:
 
       - name: External cohort evidence contracts
         run: python -m unittest tests.test_external_research_unittest -v
+
+      - name: CCRT radiomics research contracts
+        run: python -m unittest tests.test_ccrt_radiomics_unittest -v
+
+      - name: IPCL authorized manifest contracts
+        run: python -m unittest tests.test_ipcl_manifest_unittest -v

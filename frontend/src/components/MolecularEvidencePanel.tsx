@@ -26,6 +26,12 @@ type External = {
   ugiad_transfer: { eec_positive: { n: number; sensitivity: number }; gastrovision_normal: { n: number; specificity: number }; pooled_metrics: false }
   endoscopy: { external: Record<string, { baseline: Scores; fine_tuned: Scores; all_gates_passed: boolean }>; patient_level_validation: false }
 }
+type CcrtRadiomics = {
+  clinical_release: false; site_independent_validation: false; surgical_pcr: false
+  primary: string; patients: number; responders: number; all_gates_passed: boolean
+  holdouts: Record<string, Record<string, Scores & { auc_ci95: [number, number] }>>
+  exploratory_threshold: { threshold: number; holdouts_reused: true; holdouts: Record<string, Scores> }
+}
 type Evidence = {
   clinical_release: false
   whole_product_trl: number
@@ -43,6 +49,7 @@ export default function MolecularEvidencePanel() {
   const [failed, setFailed] = useState(false)
   const [followup, setFollowup] = useState<Followup | null>(null)
   const [additional, setAdditional] = useState<Additional | null>(null)
+  const [ccrt, setCcrt] = useState<CcrtRadiomics | null>(null)
   const [external, setExternal] = useState<External | null>(null)
   useEffect(() => {
     let active = true
@@ -65,6 +72,11 @@ export default function MolecularEvidencePanel() {
           && data.endoscopy.patient_level_validation === false
           && data.ugiad_classifier.independent_validation === false) setExternal(data)
       }).catch(() => { if (active) setExternal(null) })
+    api.get<CcrtRadiomics>('/real-data/ccrt-radiomics-validation', { timeout: 15000 })
+      .then(({ data }) => {
+        if (active && data.clinical_release === false && data.site_independent_validation === false
+          && data.surgical_pcr === false) setCcrt(data)
+      }).catch(() => { if (active) setCcrt(null) })
     return () => { active = false }
   }, [])
 
@@ -169,6 +181,20 @@ export default function MolecularEvidencePanel() {
             <Typography variant="body2" sx={{ mt: 1 }}>Separate transfer checks (not pooled): EEC positive-frame sensitivity {pct(external.ugiad_transfer.eec_positive.sensitivity)} ({external.ugiad_transfer.eec_positive.n}); GastroVision normal-frame specificity {pct(external.ugiad_transfer.gastrovision_normal.specificity)} ({external.ugiad_transfer.gastrovision_normal.n}).</Typography>
             <Alert severity="warning" sx={{ mt: 1 }}>UGIAD labels are image-level neoplasm/normal, not histology-confirmed cancer or healthy-patient diagnoses. Oita pCR is a different therapy regimen; the DCF model has internal validation only. No clinical release.</Alert>
           </> : <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>External cohort evidence unavailable.</Typography>}
+          {ccrt ? <>
+            <Typography variant="subtitle1" sx={{ mt: 3 }}>CCRT response — pretreatment CT radiomics (RECIST)</Typography>
+            <Typography variant="body2">{ccrt.patients} patients; {ccrt.responders} responders. Primary selected using training CV: {ccrt.primary}.</Typography>
+            <Box sx={{ overflowX: 'auto' }}>
+              <Table size="small" aria-label="CCRT patient-level research holdouts">
+                <TableHead><TableRow><TableCell>Holdout / model</TableCell><TableCell align="right">N</TableCell><TableCell align="right">AUC (95% CI)</TableCell><TableCell align="right">Accuracy</TableCell><TableCell align="right">Sensitivity</TableCell><TableCell align="right">Specificity</TableCell></TableRow></TableHead>
+                <TableBody>{Object.entries(ccrt.holdouts).flatMap(([split, models]) => Object.entries(models).map(([name, m]) => <TableRow key={split + name}>
+                  <TableCell>{split} / {name}{name === ccrt.primary ? ' (primary)' : ''}</TableCell><TableCell align="right">{m.n}</TableCell><TableCell align="right">{m.roc_auc.toFixed(3)} ({m.auc_ci95.map(v => v.toFixed(3)).join('–')})</TableCell><TableCell align="right">{pct(m.accuracy)}</TableCell><TableCell align="right">{pct(m.sensitivity)}</TableCell><TableCell align="right">{pct(m.specificity)}</TableCell>
+                </TableRow>))}</TableBody>
+              </Table>
+            </Box>
+            <Typography variant="body2" sx={{ mt: 1 }}>Exploratory train-OOF threshold {ccrt.exploratory_threshold.threshold.toFixed(3)}, reused holdouts: {Object.entries(ccrt.exploratory_threshold.holdouts).map(([name, m]) => name + ' sensitivity ' + pct(m.sensitivity) + ', specificity ' + pct(m.specificity)).join(' • ')}. Not a new confirmation.</Typography>
+            <Alert severity="warning" sx={{ mt: 1 }}>Research gates: {ccrt.all_gates_passed ? 'pass' : 'fail'}. Same-study test and temporal holdout; no external hospital, raw CT, or surgical pCR validation. Not clinical prediction.</Alert>
+          </> : <Typography variant="body2" color="text.secondary">CCRT radiomics evidence unavailable.</Typography>}
           {followup ? <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Paired confirmation: {followup.tissue_paired_uncertainty.both_specimens_correct}/{followup.tissue_paired_uncertainty.n_patient_pairs} pairs both correct.
             Patient-pair bootstrap AUC 95% interval: {followup.tissue_paired_uncertainty.ci95.roc_auc.map(v => v.toFixed(3)).join("–")}.

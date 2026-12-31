@@ -199,3 +199,58 @@ async def get_external_validation() -> Dict[str, Any]:
         "scope": "Independent image labels and cross-regimen pCR research, not clinical diagnosis or treatment.",
         **results,
     }
+
+
+@router.get("/ccrt-radiomics-validation")
+async def get_ccrt_radiomics_validation() -> Dict[str, Any]:
+    """Aggregate RECIST research evidence only; not pCR or a clinical prediction."""
+    path = VALIDATION_DIR / "ccrt_radiomics_validation_2026-12-31.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="CCRT radiomics evidence unavailable")
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if (report["clinical_release"] is not False or report["whole_product_trl"] != 4
+                or report["site_independent_validation"] is not False
+                or report["surgical_pcr"] is not False or report["raw_ct_available"] is not False):
+            raise ValueError("Invalid clinical scope")
+        expected = {"train": (70, 47), "test": (24, 16), "validation": (11, 4)}
+        if report["patients"] != 105 or report["responders"] != 67:
+            raise ValueError("Invalid cohort counts")
+        if report["primary"] not in report["training"] or report["threshold"] != .5:
+            raise ValueError("Invalid model selection or threshold")
+        for split, (n, pos) in expected.items():
+            if report["splits"][split] != {"n": n, "positive": pos, "negative": n-pos}:
+                raise ValueError("Invalid split counts")
+            if split != "train":
+                scores = report["holdouts"][split]
+                if set(scores) != set(report["training"]) | {"prevalence"}:
+                    raise ValueError("Missing holdout result")
+                for score in scores.values():
+                    if (score["n"], score["positive"], score["negative"]) != (n, pos, n-pos):
+                        raise ValueError("Invalid holdout counts")
+                    confusion = score["confusion"]
+                    if (confusion["tp"] + confusion["fn"] != pos
+                            or confusion["tn"] + confusion["fp"] != n-pos):
+                        raise ValueError("Invalid confusion totals")
+                    for key in ("roc_auc", "accuracy", "sensitivity", "specificity", "brier"):
+                        if not 0 <= score[key] <= 1:
+                            raise ValueError("Invalid score")
+        followup_path = VALIDATION_DIR / "ccrt_radiomics_threshold_followup_2026-12-31.json"
+        if not followup_path.is_file():
+            raise HTTPException(status_code=404, detail="CCRT exploratory threshold evidence unavailable")
+        followup = json.loads(followup_path.read_text(encoding="utf-8"))
+        if (followup["clinical_release"] is not False or followup["whole_product_trl"] != 4
+                or followup["holdouts_reused"] is not True
+                or followup["target_used_to_select_threshold"] is not False
+                or followup["site_independent_validation"] is not False
+                or followup["surgical_pcr"] is not False
+                or followup["primary"] != report["primary"]
+                or not 0 <= followup["threshold"] <= 1):
+            raise ValueError("Invalid exploratory threshold scope")
+        for split in ("test", "validation"):
+            score = followup["holdouts"][split]
+            if score["n"] != expected[split][0] or score["roc_auc"] != report["holdouts"][split][report["primary"]]["roc_auc"]:
+                raise ValueError("Inconsistent fixed-model follow-up")
+        return {**report, "exploratory_threshold": followup}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        raise HTTPException(status_code=503, detail="Invalid CCRT radiomics research evidence")

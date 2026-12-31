@@ -397,16 +397,30 @@ CATALOG: List[Dict] = [
         "name": "IPCL — histology-correlated patient videos",
         "modality": "magnification NBI endoscopy videos",
         "disease": "Normal vs early squamous neoplasia",
-        "size": "114 patients per publication (45 normal; 69 abnormal)",
+        "size": "114 enrolled (45 normal; 69 abnormal); 102 public train/val patients, 61206 frames; 12 original test patients withheld",
         "access": "Synapse account and download authorization required; anonymous API returned HTTP 403",
         "license_or_terms": "CC BY 4.0 per author; access conditions still apply",
         "url": "https://www.synapse.org/#!Synapse:syn21636566/wiki/601346",
         "verification": "live",
         "verified_on": "2026-12-31",
         "integration": "verified_only",
-        "notes": "Metadata confirmed; raw pixels not acquired. No training/test result claimed.",
+        "notes": "Official project wiki and download file listing confirmed. Sign-in required; raw pixels not acquired. No training/test result claimed.",
     },
 
+    {
+        "id": "cheng-ccrt-radiomics",
+        "name": "Cheng 2023 — pretreatment CT radiomics and CCRT response",
+        "modality": "GTV/CTV CT feature tables and clinical covariates",
+        "disease": "Inoperable/unresectable ESCC; RECIST response after radical CCRT",
+        "size": "105 patients; 67 responders / 38 non-responders; author split 70/24/11",
+        "access": "author-public GitHub feature CSVs, hash-locked private cache",
+        "license_or_terms": "Public research data per publication; commercial and redistribution rights unconfirmed",
+        "url": "https://github.com/zyx-wu/Predict-CCRT-Response-in-ESCC",
+        "verification": "live",
+        "verified_on": "2026-12-31",
+        "integration": "research_evaluated",
+        "notes": "Cheng et al. doi:10.1186/s12880-023-01089-0. Separate CT-derived response model; patient-level same-study holdouts, not external-site or surgical pCR validation.",
+    },
 ]
 
 
