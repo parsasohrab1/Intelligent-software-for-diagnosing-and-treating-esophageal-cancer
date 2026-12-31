@@ -433,7 +433,7 @@ export default function ClinicalWorkflow() {
                         completeness={workflow.cdsResult.data_completeness as CDSDataCompleteness}
                       />
                     )}
-                    {workflow.cdsResult.reliability_notice && (
+                    {Boolean(workflow.cdsResult.reliability_notice) && (
                       <Alert severity="warning" sx={{ mb: 2 }}>
                         {String(workflow.cdsResult.reliability_notice)}
                       </Alert>

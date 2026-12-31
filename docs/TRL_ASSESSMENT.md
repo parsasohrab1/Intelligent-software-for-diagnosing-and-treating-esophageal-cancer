@@ -78,3 +78,11 @@ pytest --noconftest --no-cov tests/test_real_data_validation.py tests/test_cox_p
 ## 8. Imaging intake control added (2026-12-22)
 
 A machine-checkable manifest validator and an empty example template have been added. They enforce source-registry membership, permission verification, intended-use declarations, pseudonymous keys, SHA-256 syntax/optional file verification, duplicate-series checks, patient-level split isolation and source-level external-test isolation. This improves data-governance and reproducibility readiness but does not change the imaging module's TRL: no real image pixels have been acquired into the controlled pipeline and no expert-labeled imaging evaluation has been completed.
+
+## 9. Evidence update — 2026-12-30
+
+See [new retrospective development report](validation/TRL5_PROGRESS_2026-12-30.md). Four complete real expression matrices (225 specimens) are locally cached. A fixed RF tissue classifier reproduced the research gate on an independent 28-patient (56 specimens) cohort (AUC 0.967, sensitivity 96.4%, specificity 82.1%); the original LR primary failed its sensitivity gate. The pCR response models lack adequate internal sensitivity and independent validation. Real CT acquisition and decoding of 21 DICOM slices passed file/pixel QC, but de-identification review and cancer-specific labels remain missing. The existing Cox prognosis model was revalidated on 391 eligible cases with all 8 criteria passing. The frontend build and focused tests passed. **Whole product remains TRL 4 and NOT clinically released.** No population-screening, patient-specific treatment, or nanosystem-formulation validation claim is supported.
+
+## 10. Follow-up (2026-12-31)
+
+The previous research snapshot was recovered from its private cache, all four GEO digests verified, and training independently re-executed. Patient-paired bootstrap and exploratory nested CV are documented in [the follow-up](validation/TRL5_PROGRESS_2026-12-31.md). This does not add an independent response cohort or clinical environment validation; whole product TRL is still 4.

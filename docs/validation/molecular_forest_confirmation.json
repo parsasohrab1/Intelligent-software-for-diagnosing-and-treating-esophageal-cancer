@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "amendment": "MOLECULAR_RESEARCH_AMENDMENT_2026-12-30.md",
+  "amendment_sha256": "94399527cd20b7c9cee6bd7eadcdcdb729e74e0cb880b096e493e7378e62e23f",
+  "generated_at": "2026-12-31T16:47:32.573110+00:00",
+  "training_cohorts": [
+    "GSE20347",
+    "GSE45670"
+  ],
+  "training_samples": 72,
+  "external_cohort": "GSE161533",
+  "external_paired_patients": 28,
+  "excluded_paratumour": 28,
+  "external_samples": 56,
+  "metrics": {
+    "n": 56,
+    "positive": 28,
+    "negative": 28,
+    "confusion": {
+      "tn": 23,
+      "fp": 5,
+      "fn": 1,
+      "tp": 27
+    },
+    "roc_auc": 0.9668367346938775,
+    "average_precision": 0.9754975838088367,
+    "accuracy": 0.8928571428571429,
+    "balanced_accuracy": 0.8928571428571428,
+    "sensitivity": 0.9642857142857143,
+    "sensitivity_ci95": [
+      0.8228780225664668,
+      0.9936674801509623
+    ],
+    "specificity": 0.8214285714285714,
+    "specificity_ci95": [
+      0.6440857521065705,
+      0.9212149805439572
+    ],
+    "brier": 0.07681698367414604
+  },
+  "gate": {
+    "roc_auc": true,
+    "sensitivity": true,
+    "specificity": true
+  },
+  "all_checks_passed": true,
+  "clinical_release": false,
+  "data": [
+    {
+      "accession": "GSE20347",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20347/matrix/GSE20347_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "a867a91156001ba2e1c210d50902dd0d995696204bfcbde421233f6ae2bd8c42",
+      "raw_bytes": 3875188,
+      "platform": "GPL571",
+      "samples": 34,
+      "probes": 22277,
+      "processing": [
+        "RMA expression values were generated using the R Bioconductor package."
+      ],
+      "cache_file": "GSE20347_series_matrix.txt.gz"
+    },
+    {
+      "accession": "GSE45670",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45670/matrix/GSE45670_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "2c18d12865956901ec52aa77adcd4efe456b8df0798db2ba3df37cc723acbbab",
+      "raw_bytes": 7750557,
+      "platform": "GPL570",
+      "samples": 38,
+      "probes": 54675,
+      "processing": [
+        "Genespring 12.0 (Agilent technologies) was used to analyze the microarray data. The microarray data were processed using the MAS5.0 summarization algorithm without baseline transformation."
+      ],
+      "cache_file": "GSE45670_series_matrix.txt.gz"
+    },
+    {
+      "accession": "GSE161533",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE161nnn/GSE161533/matrix/GSE161533_series_matrix.txt.gz",
+      "terms": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+      "sha256": "cab6ea8ac4c7d12bcc29614e667782f3358ab16a93454420faff2251f0938314",
+      "raw_bytes": 16097648,
+      "platform": "GPL570",
+      "samples": 84,
+      "probes": 54675,
+      "processing": [
+        "The hybridization data were analyzed using Affymetrix GeneChip Command Console Software (AGCC) and normalized using the Robust Multiarray Average (RMA) method."
+      ],
+      "cache_file": "GSE161533_series_matrix.txt.gz"
+    }
+  ],
+  "model": {
+    "file": "molecular_tissue_forest_research_model.json",
+    "sha256": "e906ddd200af649ba1b495d949bc463fd0222c98ae2f9fb0d33464b7de99219c",
+    "clinical_release": false
+  }
+}

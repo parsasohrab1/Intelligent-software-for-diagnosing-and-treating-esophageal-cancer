@@ -1,0 +1,48 @@
+name: Real-data research checks
+on:
+  pull_request:
+    paths:
+      - "app/services/real_data/**"
+      - "app/api/v1/endpoints/real_data.py"
+      - "scripts/*molecular*"
+      - "tests/test_molecular_research.py"
+      - "tests/test_molecular_followup_unittest.py"
+      - "docs/validation/molecular*"
+      - "requirements-research.txt"
+      - ".github/workflows/molecular-research.yml"
+  workflow_dispatch:
+    inputs:
+      real_data:
+        description: "Download locked GEO snapshots and rerun research models"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-research.txt
+      - run: pip install -r requirements-research.txt
+      - name: Optional real-data training and independent confirmation
+        if: github.event_name == 'workflow_dispatch' && inputs.real_data
+        run: |
+          python -m scripts.train_molecular_research --download
+          python -m scripts.confirm_molecular_forest --download
+          python -m scripts.evaluate_molecular_followup --download
+          python -m scripts.qc_tcia_esca_smoke --download
+      - name: Network-free contracts and real-data replay (when data present)
+        run: |
+          python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
+
+      - name: Follow-up evidence contracts
+        run: python -m unittest tests.test_molecular_followup_unittest -v

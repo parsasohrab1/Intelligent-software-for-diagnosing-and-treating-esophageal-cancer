@@ -2,7 +2,7 @@
 Catalog of real-world esophageal-cancer data resources.
 
 Each entry states HOW MUCH we actually verified. ``verification``:
-  * ``live``       - the endpoint was queried and the numbers confirmed on 2026-10-07
+  * ``live``       - the endpoint was queried; original entries confirmed 2026-10-07, newer entries state verified_on
   * ``literature`` - taken from papers / documentation found by search; NOT confirmed live
 Facts under ``literature`` must be re-checked before relying on them (counts, licences, hosts).
 
@@ -10,6 +10,7 @@ Facts under ``literature`` must be re-checked before relying on them (counts, li
   * ``validated``       - connector implemented AND used in the pre-registered validation
   * ``verified_only``   - reachable/described, but no connector (and not used in validation)
   * ``not_integrated``  - needs a data-use agreement, a download pipeline, or is non-commercial
+  * ``research_evaluated`` - downloaded and evaluated in separate research protocol; no clinical release
 """
 from typing import Dict, List
 
@@ -217,6 +218,109 @@ CATALOG: List[Dict] = [
         "integration": "not_integrated",
         "notes": "Not obtainable without institutional application.",
     },
+    {
+        "id": "gse20347",
+        "name": "GSE20347 — real expression matrix",
+        "modality": "processed microarray gene expression",
+        "disease": "ESCC tissue research",
+        "size": "34 samples / 17 matched pairs",
+        "access": "open research access",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights before commercialization",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20347",
+        "verification": "live",
+        "verified_on": "2026-12-30",
+        "integration": "research_evaluated",
+        "connector": "app.services.real_data.molecular.acquire / parse_matrix",
+        "notes": "Molecular classification development; adjacent tissue is not a population control. No clinical release.",
+    },
+    {
+        "id": "gse45670",
+        "name": "GSE45670 — real expression matrix",
+        "modality": "processed microarray gene expression",
+        "disease": "ESCC tissue research",
+        "size": "38 samples; 28 ESCC biopsies and 10 non-tumour tissues",
+        "access": "open research access",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights before commercialization",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45670",
+        "verification": "live",
+        "verified_on": "2026-12-30",
+        "integration": "research_evaluated",
+        "connector": "app.services.real_data.molecular.acquire / parse_matrix",
+        "notes": "Molecular development and exploratory pCR response CV; no external response validation. No clinical release.",
+    },
+    {
+        "id": "gse26886",
+        "name": "GSE26886 — real expression matrix",
+        "modality": "processed microarray gene expression",
+        "disease": "ESCC tissue research",
+        "size": "69 specimens; 28 eligible for ESCC vs squamous tissue test",
+        "access": "open research access",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights before commercialization",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26886",
+        "verification": "live",
+        "verified_on": "2026-12-30",
+        "integration": "research_evaluated",
+        "connector": "app.services.real_data.molecular.acquire / parse_matrix",
+        "notes": "First independent tissue cohort; 41 Barrett/EAC excluded. No clinical release.",
+    },
+    {
+        "id": "gse161533",
+        "name": "GSE161533 — real expression matrix",
+        "modality": "processed microarray gene expression",
+        "disease": "ESCC tissue research",
+        "size": "84 specimens / 28 patients; 56 evaluated",
+        "access": "open research access",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights before commercialization",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161533",
+        "verification": "live",
+        "verified_on": "2026-12-30",
+        "integration": "research_evaluated",
+        "connector": "app.services.real_data.molecular.acquire / parse_matrix",
+        "notes": "Independent RF confirmation; 28 paratumour specimens excluded. No clinical release.",
+    },
+    {
+        "id": "gse199630",
+        "name": "GSE199630 — pretreatment CCRT response",
+        "modality": "RNA-seq (pretreatment endoscopic tumour biopsies)",
+        "disease": "ESCC",
+        "size": "28 specimens: 16 good response, 12 poor response",
+        "access": "public GEO processed CPM/count matrices",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199630",
+        "verification": "literature",
+        "verified_on": "2026-12-31",
+        "integration": "not_integrated",
+        "notes": "Candidate external response cohort, NOT downloaded. Different platform and endpoint (good/poor CCRT versus surgical pCR); must harmonize endpoint before independent testing.",
+    },
+    {
+        "id": "gse43519",
+        "name": "GSE43519 — circulating mRNA pathological response",
+        "modality": "paired pre/post-treatment peripheral whole blood expression",
+        "disease": "ESCC",
+        "size": "21 patients / 42 specimens",
+        "access": "public GEO",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43519",
+        "verification": "literature",
+        "verified_on": "2026-12-31",
+        "integration": "not_integrated",
+        "notes": "NOT downloaded. Distinct blood matrix, pre-treatment only for prediction; split by patient. Not a direct validation of the tissue classifier.",
+    },
+    {
+        "id": "gse207526",
+        "name": "GSE207526 — EAC response to neoadjuvant therapy",
+        "modality": "RNA-seq pretreatment endoscopic biopsies",
+        "disease": "EAC",
+        "size": "107 patients described; 120 GEO samples",
+        "access": "public GEO record",
+        "license_or_terms": "NCBI GEO disclaimer; verify submitter rights",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207526",
+        "verification": "literature",
+        "verified_on": "2026-12-31",
+        "integration": "not_integrated",
+        "notes": "NOT downloaded. Separate histology and regimen; review sample linkage and labels before any model.",
+    },
+
 ]
 
 
@@ -226,6 +330,7 @@ def catalog_summary() -> Dict:
         by_integration[entry["integration"]] = by_integration.get(entry["integration"], 0) + 1
     return {
         "verified_on": CATALOG_VERIFIED_ON,
+        "newest_entry_verified_on": max(e.get("verified_on", CATALOG_VERIFIED_ON) for e in CATALOG),
         "total": len(CATALOG),
         "by_integration": by_integration,
         "live_verified": sum(1 for e in CATALOG if e["verification"] == "live"),

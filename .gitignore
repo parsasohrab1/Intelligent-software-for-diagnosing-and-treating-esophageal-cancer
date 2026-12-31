@@ -26,6 +26,7 @@ venv/
 env/
 ENV/
 .venv
+.venv-research/
 
 # IDE
 .vscode/
@@ -84,7 +85,6 @@ raw_data/
 checkpoints/
 
 # Docker
-.dockerignore
 
 # OS
 Thumbs.db

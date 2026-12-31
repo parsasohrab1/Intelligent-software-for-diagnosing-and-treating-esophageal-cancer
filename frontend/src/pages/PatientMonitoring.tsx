@@ -21,16 +21,12 @@ import {
   MenuItem,
   FormControl,
   InputLabel,
-  Button,
 } from '@mui/material'
 import {
   MonitorHeart as MonitorIcon,
-  LocalHospital as HospitalIcon,
   Warning as WarningIcon,
   CheckCircle as CheckCircleIcon,
   Error as ErrorIcon,
-  TrendingUp as TrendingUpIcon,
-  TrendingDown as TrendingDownIcon,
 } from '@mui/icons-material'
 import api from '../services/api'
 
@@ -39,9 +35,10 @@ interface MonitoringParameter {
   value: number | null
   unit: string
   normal_range: {
-    min: number
-    max: number
+    min?: number
+    max?: number
     unit: string
+    note?: string
   }
   status: 'normal' | 'abnormal' | 'critical' | 'missing'
   last_updated: string | null
@@ -258,7 +255,7 @@ export default function PatientMonitoring() {
                     </TableCell>
                     <TableCell>
                       <Chip
-                        icon={getStatusIcon(param.status)}
+                        icon={getStatusIcon(param.status) ?? undefined}
                         label={param.status.toUpperCase()}
                         color={getStatusColor(param.status) as any}
                         size="small"
@@ -359,7 +356,7 @@ export default function PatientMonitoring() {
                         Overall Status:
                       </Typography>
                       <Chip
-                        icon={getStatusIcon(monitoring.overall_status)}
+                        icon={getStatusIcon(monitoring.overall_status) ?? undefined}
                         label={monitoring.overall_status.replace('_', ' ').toUpperCase()}
                         color={getStatusColor(monitoring.overall_status) as any}
                         size="medium"
@@ -387,7 +384,7 @@ export default function PatientMonitoring() {
 
           {/* Tabs for different parameter categories */}
           <Box mb={3}>
-            <Tabs value={tabValue} onChange={(e, newValue) => setTabValue(newValue)}>
+            <Tabs value={tabValue} onChange={(_e, newValue) => setTabValue(newValue)}>
               <Tab label="Vital Signs" />
               <Tab label="Lab Results" />
               <Tab label="Clinical Parameters" />

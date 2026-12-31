@@ -17,7 +17,7 @@ RESULT_FILES = {"v1": "real_data_validation_results.json", "v2": "real_data_vali
 
 @router.get("/catalog")
 async def get_dataset_catalog(
-    integration: Optional[str] = Query(None, description="validated | verified_only | not_integrated"),
+    integration: Optional[str] = Query(None, description="validated | verified_only | not_integrated | research_evaluated"),
     verification: Optional[str] = Query(None, description="live | literature"),
 ) -> Dict[str, Any]:
     """Real public datasets relevant to esophageal cancer, with what was and wasn't verified."""
@@ -58,3 +58,50 @@ async def get_validation_evidence(version: str = Query("v2", description="v1 = r
                             for k, v in r["provenance"].items()},
         "report": f"docs/validation/REAL_DATA_VALIDATION_REPORT{'_v2' if version == 'v2' else ''}.md",
     }
+
+
+@router.get("/molecular-validation")
+async def get_molecular_validation_evidence() -> Dict[str, Any]:
+    """Read-only aggregate evidence; never a patient-specific clinical prediction."""
+    def read_report(filename: str) -> Dict[str, Any]:
+        path = VALIDATION_DIR / filename
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail=f"Research evidence unavailable: {filename}")
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+            if report.get("clinical_release") is not False:
+                raise ValueError("Missing research-only release guard")
+            return report
+        except (ValueError, OSError):
+            raise HTTPException(status_code=503, detail="Invalid research evidence")
+
+    initial = read_report("molecular_validation_results.json")
+    confirmation = read_report("molecular_forest_confirmation.json")
+    imaging = read_report("tcia_ct_smoke_qc_2026-12-30.json")
+    return {
+        "clinical_release": False,
+        "whole_product_trl": 4,
+        "scope": "Retrospective molecular tissue research, not a screening or treatment tool",
+        "data": list({d["accession"]: d for d in initial["data"] + confirmation["data"]}.values()),
+        "diagnosis": initial["diagnosis"],
+        "crt_response": initial["crt_response"],
+        "independent_confirmation": confirmation,
+        "imaging_smoke_test": imaging,
+        "limitations": initial["limitations"],
+    }
+
+@router.get("/molecular-followup")
+async def get_molecular_followup() -> Dict[str, Any]:
+    """Aggregate exploratory study only; never serves patient scores."""
+    path = VALIDATION_DIR / "molecular_followup_2026-12-31.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Follow-up evidence unavailable")
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if (report.get("clinical_release") is not False
+                or report.get("whole_product_trl") != 4
+                or report["response_nested_cv"]["external_validation"] is not False):
+            raise ValueError("Invalid research guard")
+        return report
+    except (OSError, ValueError, KeyError, TypeError):
+        raise HTTPException(status_code=503, detail="Invalid follow-up evidence")

@@ -23,21 +23,17 @@ import {
   Chip,
   IconButton,
   Tooltip,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
   LinearProgress,
   Autocomplete,
 } from '@mui/material'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import CloudUploadIcon from '@mui/icons-material/CloudUpload'
 import RefreshIcon from '@mui/icons-material/Refresh'
-import CloudDownloadIcon from '@mui/icons-material/CloudDownload'
 import StorageIcon from '@mui/icons-material/Storage'
 import DatasetIcon from '@mui/icons-material/Dataset'
 import AssessmentIcon from '@mui/icons-material/Assessment'
 import api from '../services/api'
+import MolecularEvidencePanel from '../components/MolecularEvidencePanel'
 
 interface TabPanelProps {
   children?: React.ReactNode
@@ -419,6 +415,7 @@ export default function PatientData() {
       {/* Tab 2: Real Data - All Data Sources Combined */}
       <TabPanel value={tabValue} index={1}>
         <Box>
+          <MolecularEvidencePanel />
           {/* All Collected Datasets with Full Details */}
           <Card>
             <CardContent>
@@ -915,7 +912,7 @@ export default function PatientData() {
 }
 
 // Removed Combined Patient Data View Component - functionality merged into Real Data tab
-function _CombinedPatientDataViewComponent_Removed() {
+export function _CombinedPatientDataViewComponent_Removed() {
   const [patients, setPatients] = useState<any[]>([])
   const [selectedPatientId, setSelectedPatientId] = useState<string>('')
   const [combinedData, setCombinedData] = useState<any>(null)

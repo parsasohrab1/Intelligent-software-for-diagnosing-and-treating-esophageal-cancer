@@ -307,7 +307,13 @@ To contribute to the project:
 - **The prognostic module (`/cds/prognostic-score-v2`)** was validated on 391 real patients (TCGA-ESCA, GSE53624, ICGC-ESCC) with a pre-registered protocol and a leave-one-cohort-out design: pooled C-index **0.616**; all 8 acceptance criteria are met. Details: [`docs/validation/`](docs/validation/REAL_DATA_VALIDATION_REPORT_v2.md).
 - The old rule-based score (`/cds/prognostic-score`) was **rejected** in the same validation (C-index 0.550; AJCC staging alone 0.599) and should no longer be used.
 - Superiority of the new model over AJCC staging is **not proven**; 5-year survival was not validated; the validation is retrospective and is not a substitute for a prospective study or regulatory approval.
-- **TRL:** prognostic module = 5 (adapted definition), **whole product = 4** (disease risk, treatment recommendation, and imaging still have no real data). Full assessment: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). List of real data sources: `GET /api/v1/real-data/catalog`.
+- **TRL:** prognostic module = 5 (adapted definition), **whole product = 4** (population risk, treatment response, imaging diagnosis and relevant-environment validation remain incomplete). Full assessment: [`docs/TRL_ASSESSMENT.md`](docs/TRL_ASSESSMENT.md). List of real data sources: `GET /api/v1/real-data/catalog`.
+
+### 2026-12-30 real-data development update
+
+Four real GEO expression matrices and one real TCIA CT series were acquired; independent RF tissue-classification evidence and failed model criteria are displayed under Patient Data > Real Data. Prognosis was revalidated. See [evidence, reproduction commands and remaining TRL gates](docs/validation/TRL5_PROGRESS_2026-12-30.md). New models are research only, not medical screening or treatment tools; whole integrated product remains TRL 4.
+
+Follow-up (2026-12-31): reproduced the locked GEO and Cox runs, evaluated paired uncertainty of the frozen tissue forest and nested response CV. See [follow-up report](docs/validation/TRL5_PROGRESS_2026-12-31.md) and read-only `GET /api/v1/real-data/molecular-followup`.
 
 ## 📝 License
 
