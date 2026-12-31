@@ -1,0 +1,3 @@
+# Additional isolated research dependency for the exploratory EEC U-Net.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu

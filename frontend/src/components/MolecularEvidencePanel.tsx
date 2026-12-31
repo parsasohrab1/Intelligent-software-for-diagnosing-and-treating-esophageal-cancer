@@ -9,6 +9,15 @@ type Followup = {
   response_nested_cv: { external_validation: false; metrics: Scores }
   tissue_paired_uncertainty: { n_patient_pairs: number; both_specimens_correct: number; ci95: Record<string, [number, number]> }
 }
+type ImagingResult = { images: number; mean_dice: number; mean_iou: number; pixel_sensitivity: number; pixel_specificity: number }
+type Additional = {
+  clinical_release: false
+  response: { ccrt_rnaseq: { metrics: Record<string, Scores> }; blood_precrt: { metrics: Record<string, Scores> }; eac: { response_labels_available: false } }
+  transport: { metrics: Scores; independent_pcr_validation: false }
+  perfect: { metrics: Record<string, Scores>; external_validation: false }
+  imaging: { test: ImagingResult }
+  imaging_cnn: { test: ImagingResult }
+}
 type Evidence = {
   clinical_release: false
   whole_product_trl: number
@@ -25,6 +34,7 @@ export default function MolecularEvidencePanel() {
   const [evidence, setEvidence] = useState<Evidence | null>(null)
   const [failed, setFailed] = useState(false)
   const [followup, setFollowup] = useState<Followup | null>(null)
+  const [additional, setAdditional] = useState<Additional | null>(null)
   useEffect(() => {
     let active = true
     api.get<Evidence>('/real-data/molecular-validation', { timeout: 15000 })
@@ -36,6 +46,9 @@ export default function MolecularEvidencePanel() {
     api.get<Followup>('/real-data/molecular-followup', { timeout: 15000 })
       .then(({ data }) => { if (active && data.clinical_release === false) setFollowup(data) })
       .catch(() => { if (active) setFollowup(null) })
+    api.get<Additional>('/real-data/additional-validation', { timeout: 15000 })
+      .then(({ data }) => { if (active && data.clinical_release === false) setAdditional(data) })
+      .catch(() => { if (active) setAdditional(null) })
     return () => { active = false }
   }, [])
 
@@ -45,6 +58,12 @@ export default function MolecularEvidencePanel() {
     { label: 'Tissue — RF confirmation (GSE161533)', ...evidence.independent_confirmation.metrics },
     { label: 'CRT response — LR (internal CV)', ...evidence.crt_response.models.logistic },
     { label: 'CRT response — RF (internal CV)', ...evidence.crt_response.models.random_forest },
+    ...(additional ? [
+      { label: 'GSE199630 — ESCC CCRT nested LR', ...additional.response.ccrt_rnaseq.metrics.nested_lr },
+      { label: 'GSE43519 — pre-CRT blood nested LR', ...additional.response.blood_precrt.metrics.nested_lr },
+      { label: 'GSE165252 — EAC CRT + atezolizumab nested LR', ...additional.perfect.metrics.nested_lr },
+      { label: 'ESCC pCR → CCRT exploratory transfer', ...additional.transport.metrics },
+    ] : []),
     ...(followup ? [{ label: 'CRT response — exploratory nested CV', ...followup.response_nested_cv.metrics }] : []),
   ] : []
 
@@ -83,6 +102,24 @@ export default function MolecularEvidencePanel() {
             CRT external validation: {evidence.crt_response.external_validation ? 'available' : 'not available'}.
             CT: {evidence.imaging_smoke_test.images_decoded} real slices decoded (ingestion only).
           </Typography>
+          {additional ? <>
+            <Typography variant="subtitle1" sx={{ mt: 3 }}>EEC-2022 lesion localization (positive frames only)</Typography>
+            <Box sx={{ overflowX: 'auto' }}>
+              <Table size="small" aria-label="Endoscopy lesion localization research">
+                <TableHead><TableRow><TableCell>Model</TableCell><TableCell align="right">Test frames</TableCell>
+                  <TableCell align="right">Dice</TableCell><TableCell align="right">IoU</TableCell>
+                  <TableCell align="right">Pixel sensitivity</TableCell><TableCell align="right">Pixel specificity</TableCell>
+                </TableRow></TableHead>
+                <TableBody>{[{name: 'RF pixel baseline', ...additional.imaging.test},
+                    {name: 'Compact U-Net', ...additional.imaging_cnn.test}].map(row =>
+                  <TableRow key={row.name}><TableCell>{row.name}</TableCell><TableCell align="right">{row.images}</TableCell>
+                    <TableCell align="right">{row.mean_dice.toFixed(3)}</TableCell><TableCell align="right">{row.mean_iou.toFixed(3)}</TableCell>
+                    <TableCell align="right">{pct(row.pixel_sensitivity)}</TableCell><TableCell align="right">{pct(row.pixel_specificity)}</TableCell>
+                  </TableRow>)}</TableBody>
+              </Table>
+            </Box>
+            <Alert severity="warning" sx={{ mt: 1 }}>Separate cohorts and endpoints; no external surgical pCR validation. EEC pixel localization is not patient-level diagnosis. GSE207526 expression acquired but response labels unavailable.</Alert>
+          </> : <Typography variant="body2" color="text.secondary">Additional cohort evidence unavailable.</Typography>}
           {followup ? <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             Paired confirmation: {followup.tissue_paired_uncertainty.both_specimens_correct}/{followup.tissue_paired_uncertainty.n_patient_pairs} pairs both correct.
             Patient-pair bootstrap AUC 95% interval: {followup.tissue_paired_uncertainty.ci95.roc_auc.map(v => v.toFixed(3)).join("–")}.

@@ -334,3 +334,7 @@ We thank everyone who has contributed to the development of this project.
 **Version:** 1.0.0
 **Status:** Under active development - test coverage and security reviews need to be completed before Production deployment
 **Last updated:** 2024-12-19
+
+### Additional real-data research — 2026-12-31
+
+Four new GEO cohorts, a platform annotation and the author-shared EEC-2022 archive were downloaded and hash-locked; aggregate research models and lesion localization were evaluated. See [additional research report](docs/validation/TRL5_ADDITIONAL_REAL_DATA_2026-12-31.md) and read-only `GET /api/v1/real-data/additional-validation`. No patient-level diagnostic release or treatment recommendation; whole system TRL stays 4.

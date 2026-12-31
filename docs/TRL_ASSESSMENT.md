@@ -86,3 +86,7 @@ See [new retrospective development report](validation/TRL5_PROGRESS_2026-12-30.m
 ## 10. Follow-up (2026-12-31)
 
 The previous research snapshot was recovered from its private cache, all four GEO digests verified, and training independently re-executed. Patient-paired bootstrap and exploratory nested CV are documented in [the follow-up](validation/TRL5_PROGRESS_2026-12-31.md). This does not add an independent response cohort or clinical environment validation; whole product TRL is still 4.
+
+## 11. Additional real-data validation (2026-12-31)
+
+See [new cohort and endoscopy results](validation/TRL5_ADDITIONAL_REAL_DATA_2026-12-31.md). EEC-2022 expert mask localization was trained and tested (U-Net test mean Dice 0.635; 138 positive test frames); patient-level screening and external site evaluation still missing. Three additional labeled response cohorts were evaluated separately and the transfer test had zero specificity. New response results are insufficient for clinical or relevant-environment validation. EAC GSE207526 expression acquired but response labels missing. Whole product remains TRL 4.

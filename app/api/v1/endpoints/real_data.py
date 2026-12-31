@@ -105,3 +105,37 @@ async def get_molecular_followup() -> Dict[str, Any]:
         return report
     except (OSError, ValueError, KeyError, TypeError):
         raise HTTPException(status_code=503, detail="Invalid follow-up evidence")
+
+
+@router.get("/additional-validation")
+async def get_additional_validation() -> Dict[str, Any]:
+    """Aggregate results only, with explicit separate endpoints and no clinical release."""
+    names = {
+        "response": "additional_response_validation_2026-12-31.json",
+        "transport": "response_transport_2026-12-31.json",
+        "perfect": "perfect_response_validation_2026-12-31.json",
+        "imaging": "eec_lesion_validation_2026-12-31.json",
+        "imaging_cnn": "eec_cnn_validation_2026-12-31.json",
+    }
+    result = {}
+    for key, filename in names.items():
+        path = VALIDATION_DIR / filename
+        if not path.is_file():
+            raise HTTPException(status_code=404, detail=f"Research evidence unavailable: {key}")
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+            if report.get("clinical_release") is not False or report.get("whole_product_trl") != 4:
+                raise ValueError("Invalid clinical release guard")
+            result[key] = report
+        except (OSError, ValueError, TypeError, AttributeError):
+            raise HTTPException(status_code=503, detail=f"Invalid research evidence: {key}")
+    try:
+        if any(v is not False for v in (result["transport"]["independent_pcr_validation"],
+                result["response"]["ccrt_rnaseq"]["external_validation"],
+                result["response"]["blood_precrt"]["external_validation"],
+                result["perfect"]["external_validation"])):
+            raise ValueError("Unvalidated scope")
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(status_code=503, detail="Invalid response validation scope")
+    return {"clinical_release": False, "whole_product_trl": 4,
+            "scope": "Separate retrospective research studies; no diagnostic or treatment recommendations", **result}

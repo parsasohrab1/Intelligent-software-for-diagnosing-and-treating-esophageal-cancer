@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:12:52.683206+00:00",
+  "protocol": "EEC_CNN_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "0cb637a6503c325eee3e92257cc9be0b46112c6dc839b38b25c1afdb3eab8dfb",
+  "source": {
+    "file": "EEC.zip",
+    "url": "https://drive.usercontent.google.com/download?id=1hBHj4dy_dESjmq496TbZpLYXKIpnrSww&export=download&confirm=t",
+    "sha256": "674728f1c81b502b3184f8704c72d888e5f7e94b5058de3414dc250f17bf8627",
+    "bytes": 499371119
+  },
+  "torch_version": "2.8.0+cpu",
+  "training_images": 1081,
+  "validation_images": 134,
+  "test_images": 138,
+  "duplicate_exclusions": {
+    "train": 11,
+    "val": 1,
+    "test": 0
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 1.2386323494069718,
+      "best_val_threshold": 0.5,
+      "val_mean_dice": 0.5632343961568963
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 1.158809433965122,
+      "best_val_threshold": 0.5,
+      "val_mean_dice": 0.6192173861848257
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 1.1111065675230587,
+      "best_val_threshold": 0.5,
+      "val_mean_dice": 0.6183015032580201
+    },
+    {
+      "epoch": 4,
+      "mean_train_loss": 1.0655455308801987,
+      "best_val_threshold": 0.5,
+      "val_mean_dice": 0.6414556613112967
+    },
+    {
+      "epoch": 5,
+      "mean_train_loss": 1.0388880091554977,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6468011017974334
+    },
+    {
+      "epoch": 6,
+      "mean_train_loss": 1.012152473716175,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6654249623428327
+    },
+    {
+      "epoch": 7,
+      "mean_train_loss": 1.0039998959092533,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6567120774155514
+    },
+    {
+      "epoch": 8,
+      "mean_train_loss": 0.9797563798287335,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6718371228182299
+    },
+    {
+      "epoch": 9,
+      "mean_train_loss": 0.9701092120479134,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.667249840919664
+    },
+    {
+      "epoch": 10,
+      "mean_train_loss": 0.9567650942241445,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6653105822279205
+    },
+    {
+      "epoch": 11,
+      "mean_train_loss": 0.9567855368642246,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6454858789605439
+    },
+    {
+      "epoch": 12,
+      "mean_train_loss": 0.9438797691289116,
+      "best_val_threshold": 0.35,
+      "val_mean_dice": 0.6877108404287766
+    }
+  ],
+  "selected_epoch": 12,
+  "validation_mean_dice": 0.6877108404287766,
+  "selected_threshold": 0.35,
+  "test": {
+    "images": 138,
+    "mean_dice": 0.635036970089916,
+    "median_dice": 0.7086937487734553,
+    "mean_iou": 0.4961722299345982,
+    "pixel_sensitivity": 0.792392568231836,
+    "pixel_specificity": 0.7193071409973552,
+    "pixel_confusion": {
+      "tp": 158782,
+      "fp": 102415,
+      "fn": 41601,
+      "tn": 262450
+    }
+  },
+  "artifact": {
+    "file": "eec_cnn_research_model.json",
+    "sha256": "d1e4c287280c54acee56989886931854ee5e203c1b1b6d77941ce3ffe7359633",
+    "verified_replay": true,
+    "storage": "private_ignored_imaging_cache"
+  },
+  "limitations": [
+    "Exploratory reuse of EEC test study; independent external site needed.",
+    "Positive frames only; pixel localization is not patient-level cancer diagnosis.",
+    "Full archive commercial data rights unconfirmed; research only."
+  ]
+}

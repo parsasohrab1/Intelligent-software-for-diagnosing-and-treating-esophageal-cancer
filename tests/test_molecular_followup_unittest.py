@@ -48,12 +48,13 @@ class FollowupTests(unittest.TestCase):
             (Path(d) / "molecular_followup_2026-12-31.json").write_text('{"clinical_release":true}')
             self.assertEqual(self.client.get(url).status_code, 503)
 
-    def test_new_cohorts_not_claimed_downloaded(self):
+    def test_new_cohort_status_matches_real_research(self):
         rows = self.client.get("/api/v1/real-data/catalog").json()["datasets"]
         selected = {r["id"]:r for r in rows}
-        for key in ("gse199630", "gse43519", "gse207526"):
-            self.assertEqual(selected[key]["integration"], "not_integrated")
-            self.assertIn("NOT downloaded", selected[key]["notes"])
+        for key in ("gse199630", "gse43519", "gse165252", "eec2022-yoho"):
+            self.assertEqual(selected[key]["integration"], "research_evaluated")
+        self.assertEqual(selected["gse207526"]["integration"], "verified_only")
+        self.assertIn("No response training", selected["gse207526"]["notes"])
 
     def test_prior_evidence_endpoint(self):
         d = self.client.get("/api/v1/real-data/molecular-validation").json()

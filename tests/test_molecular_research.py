@@ -94,7 +94,7 @@ def test_corrupt_evidence_fails_closed(client, monkeypatch, tmp_path):
 
 def test_new_catalog_status_preserves_prognostic_filter(client):
     items = client.get("/api/v1/real-data/catalog?integration=research_evaluated").json()["datasets"]
-    assert {d["id"] for d in items} == {"gse20347","gse45670","gse26886","gse161533"}
+    assert {"gse20347","gse45670","gse26886","gse161533"}.issubset({d["id"] for d in items})
     validated = client.get("/api/v1/real-data/catalog?integration=validated").json()["datasets"]
     assert len(validated) == 3
 

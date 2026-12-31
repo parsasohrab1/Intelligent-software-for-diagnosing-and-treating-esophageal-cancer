@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:05:51.352835+00:00",
+  "source": {
+    "file": "EEC.zip",
+    "url": "https://drive.usercontent.google.com/download?id=1hBHj4dy_dESjmq496TbZpLYXKIpnrSww&export=download&confirm=t",
+    "sha256": "674728f1c81b502b3184f8704c72d888e5f7e94b5058de3414dc250f17bf8627",
+    "bytes": 499371119
+  },
+  "source_readme": "https://github.com/lhaippp/YOHO",
+  "protocol": "ADDITIONAL_REAL_DATA_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "8b0836ec0017fd104f9ca5d51826f4076db695b71cc1af4d46534cc3e8355fdf",
+  "training_images": 1081,
+  "validation_images": 134,
+  "test_images": 138,
+  "excluded_non_eec": 1117,
+  "duplicate_exclusions": {
+    "train": 11,
+    "val": 1,
+    "test": 0
+  },
+  "author_reported_patients": {
+    "train": 225,
+    "val": 52,
+    "test": 50
+  },
+  "inferred_filename_prefix_counts": {
+    "train": 336,
+    "val": 40,
+    "test": 45
+  },
+  "prefix_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "verified_patient_identity_linkage": false,
+  "original_author_split": true,
+  "input_size": 64,
+  "training_pixels_sampled": 138309,
+  "validation_results": [
+    {
+      "name": "logistic",
+      "threshold": 0.35,
+      "images": 134,
+      "mean_dice": 0.5816996855687003,
+      "median_dice": 0.5960561747963322,
+      "mean_iou": 0.4590529292367455,
+      "pixel_sensitivity": 0.9012677455161535,
+      "pixel_specificity": 0.2862437181866984,
+      "pixel_confusion": {
+        "tp": 215978,
+        "fp": 220712,
+        "fn": 23660,
+        "tn": 88514
+      }
+    },
+    {
+      "name": "logistic",
+      "threshold": 0.5,
+      "images": 134,
+      "mean_dice": 0.5143143196870678,
+      "median_dice": 0.5239729719867744,
+      "mean_iou": 0.38713673437674123,
+      "pixel_sensitivity": 0.6238701708410186,
+      "pixel_specificity": 0.6168562798729732,
+      "pixel_confusion": {
+        "tp": 149503,
+        "fp": 118478,
+        "fn": 90135,
+        "tn": 190748
+      }
+    },
+    {
+      "name": "logistic",
+      "threshold": 0.65,
+      "images": 134,
+      "mean_dice": 0.2676470939801334,
+      "median_dice": 0.21237040200313836,
+      "mean_iou": 0.1822655680533176,
+      "pixel_sensitivity": 0.2333227618324306,
+      "pixel_specificity": 0.9255916384780064,
+      "pixel_confusion": {
+        "tp": 55913,
+        "fp": 23009,
+        "fn": 183725,
+        "tn": 286217
+      }
+    },
+    {
+      "name": "random_forest",
+      "threshold": 0.35,
+      "images": 134,
+      "mean_dice": 0.6180898245386254,
+      "median_dice": 0.6546102096675045,
+      "mean_iou": 0.4964691348884365,
+      "pixel_sensitivity": 0.9092840033717524,
+      "pixel_specificity": 0.4081836585539379,
+      "pixel_confusion": {
+        "tp": 217899,
+        "fp": 183005,
+        "fn": 21739,
+        "tn": 126221
+      }
+    },
+    {
+      "name": "random_forest",
+      "threshold": 0.5,
+      "images": 134,
+      "mean_dice": 0.6119227077506233,
+      "median_dice": 0.6408342752535692,
+      "mean_iou": 0.47117935266214406,
+      "pixel_sensitivity": 0.7157170398684682,
+      "pixel_specificity": 0.6784293688111608,
+      "pixel_confusion": {
+        "tp": 171513,
+        "fp": 99438,
+        "fn": 68125,
+        "tn": 209788
+      }
+    },
+    {
+      "name": "random_forest",
+      "threshold": 0.65,
+      "images": 134,
+      "mean_dice": 0.49726834097100775,
+      "median_dice": 0.5101637845352573,
+      "mean_iou": 0.3468890956181438,
+      "pixel_sensitivity": 0.416469842011701,
+      "pixel_specificity": 0.877170742434336,
+      "pixel_confusion": {
+        "tp": 99802,
+        "fp": 37982,
+        "fn": 139836,
+        "tn": 271244
+      }
+    }
+  ],
+  "selected_model": {
+    "name": "random_forest",
+    "threshold": 0.35
+  },
+  "test": {
+    "images": 138,
+    "mean_dice": 0.5321619515269951,
+    "median_dice": 0.5388747884940779,
+    "mean_iou": 0.404582932105733,
+    "pixel_sensitivity": 0.9073973341051885,
+    "pixel_specificity": 0.36004001479999453,
+    "pixel_confusion": {
+      "tp": 181827,
+      "fp": 233499,
+      "fn": 18556,
+      "tn": 131366
+    }
+  },
+  "artifact": {
+    "file": "eec_lesion_localization_research_model.json",
+    "sha256": "8ee15d1c974ec2882c66714d430fa7c28d0006ba74f08cc3f912497fac71e751",
+    "verified_replay": true,
+    "storage": "private_ignored_imaging_cache"
+  },
+  "limitations": [
+    "Original author-defined split; independent patient linkage cannot be verified from differing filename conventions.",
+    "Exact-pixel duplicates excluded; near-duplicates and external-site independence not established.",
+    "Positive EEC masks only; non-EEC frames overlap patients, so no patient-level diagnostic sensitivity or specificity.",
+    "64x64 image resolution; pixel metrics not clinical diagnosis; no external clinical environment.",
+    "Full dataset shared by authors for research; test archive MIT statement, commercial rights of full archive not confirmed."
+  ]
+}

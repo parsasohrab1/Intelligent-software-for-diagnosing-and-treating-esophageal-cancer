@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "clinical_release": false,
+  "whole_product_trl": 4,
+  "generated_at": "2026-12-31T17:04:34.728311+00:00",
+  "protocol": "ADDITIONAL_REAL_DATA_PROTOCOL_2026-12-31.md",
+  "protocol_sha256": "8b0836ec0017fd104f9ca5d51826f4076db695b71cc1af4d46534cc3e8355fdf",
+  "sklearn_version": "1.8.0",
+  "sources": [
+    {
+      "file": "GSE199630_ESCC28-CPM.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199630/suppl/GSE199630_ESCC28-CPM.txt.gz",
+      "sha256": "bd109b5d78b70756cc617ee174fd21e3e7dc80db17dad2e3a54942297b02db8d",
+      "bytes": 2761334
+    },
+    {
+      "file": "GSE199630_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199630/matrix/GSE199630_series_matrix.txt.gz",
+      "sha256": "cd25c8b39d6ca4efa6bb725c85c6c060075edd4cd9eace7f903dcb9c7b06dea5",
+      "bytes": 3021
+    },
+    {
+      "file": "GSE43519_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE43nnn/GSE43519/matrix/GSE43519_series_matrix.txt.gz",
+      "sha256": "34ea252a62e0d89136a7c86a51a51f5d04ead0951012b2144fb78dd3665d7d54",
+      "bytes": 2926221
+    },
+    {
+      "file": "GSE207526_series_matrix.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207526/matrix/GSE207526_series_matrix.txt.gz",
+      "sha256": "0c216532095c84e0064a97b4108acde12f6f2fff6d44b1055d9f7393f76dfba3",
+      "bytes": 5160
+    },
+    {
+      "file": "GSE207526_110.EAC.and.10.Normal.for.GSEA.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207526/suppl/GSE207526_110.EAC.and.10.Normal.for.GSEA.txt.gz",
+      "sha256": "024cf307f5301c5382ae653acc3e0e345ec77fb4b9d7942e6c7bba60b2c34fb0",
+      "bytes": 3319962
+    }
+  ],
+  "ccrt_rnaseq": {
+    "cohort": "GSE199630",
+    "n": 28,
+    "positive": 16,
+    "features": 27704,
+    "endpoint": "good vs poor CCRT response",
+    "outer_folds": 5,
+    "metrics": {
+      "dummy": {
+        "n": 28,
+        "positive": 16,
+        "negative": 12,
+        "confusion": {
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "tp": 16
+        },
+        "roc_auc": 0.4270833333333333,
+        "average_precision": 0.5349025974025974,
+        "accuracy": 0.5714285714285714,
+        "balanced_accuracy": 0.5,
+        "sensitivity": 1.0,
+        "sensitivity_ci95": [
+          0.8063923194655637,
+          1.0
+        ],
+        "specificity": 0.0,
+        "specificity_ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "brier": 0.24759855198934072
+      },
+      "nested_lr": {
+        "n": 28,
+        "positive": 16,
+        "negative": 12,
+        "confusion": {
+          "tn": 5,
+          "fp": 7,
+          "fn": 7,
+          "tp": 9
+        },
+        "roc_auc": 0.6510416666666667,
+        "average_precision": 0.7421233558215949,
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.48958333333333337,
+        "sensitivity": 0.5625,
+        "sensitivity_ci95": [
+          0.331785563988119,
+          0.7690134759450765
+        ],
+        "specificity": 0.4166666666666667,
+        "specificity_ci95": [
+          0.19326031365875665,
+          0.6804886874504503
+        ],
+        "brier": 0.221911148600261
+      },
+      "fixed_rf": {
+        "n": 28,
+        "positive": 16,
+        "negative": 12,
+        "confusion": {
+          "tn": 5,
+          "fp": 7,
+          "fn": 4,
+          "tp": 12
+        },
+        "roc_auc": 0.5989583333333334,
+        "average_precision": 0.6302417124785545,
+        "accuracy": 0.6071428571428571,
+        "balanced_accuracy": 0.5833333333333334,
+        "sensitivity": 0.75,
+        "sensitivity_ci95": [
+          0.5050168346449122,
+          0.8981793250878696
+        ],
+        "specificity": 0.4166666666666667,
+        "specificity_ci95": [
+          0.19326031365875665,
+          0.6804886874504503
+        ],
+        "brier": 0.24567553354238303
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 22,
+        "n_test": 6,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 10
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 22,
+        "n_test": 6,
+        "selected": {
+          "clf__C": 1.0,
+          "select__k": 25
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 22,
+        "n_test": 6,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 5
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 23,
+        "n_test": 5,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 25
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 23,
+        "n_test": 5,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 10
+        }
+      }
+    ],
+    "external_validation": false
+  },
+  "blood_precrt": {
+    "cohort": "GSE43519",
+    "n": 21,
+    "positive": 10,
+    "excluded_post_treatment": 21,
+    "features": 17047,
+    "endpoint": "complete vs non-complete response",
+    "outer_folds": 5,
+    "metrics": {
+      "dummy": {
+        "n": 21,
+        "positive": 10,
+        "negative": 11,
+        "confusion": {
+          "tn": 8,
+          "fp": 3,
+          "fn": 8,
+          "tp": 2
+        },
+        "roc_auc": 0.4636363636363636,
+        "average_precision": 0.46095238095238095,
+        "accuracy": 0.47619047619047616,
+        "balanced_accuracy": 0.4636363636363636,
+        "sensitivity": 0.2,
+        "sensitivity_ci95": [
+          0.05668215145437519,
+          0.5098375284633583
+        ],
+        "specificity": 0.7272727272727273,
+        "specificity_ci95": [
+          0.43435469882387084,
+          0.902539407099751
+        ],
+        "brier": 0.2506590871642774
+      },
+      "nested_lr": {
+        "n": 21,
+        "positive": 10,
+        "negative": 11,
+        "confusion": {
+          "tn": 7,
+          "fp": 4,
+          "fn": 8,
+          "tp": 2
+        },
+        "roc_auc": 0.41818181818181815,
+        "average_precision": 0.5236317900365888,
+        "accuracy": 0.42857142857142855,
+        "balanced_accuracy": 0.4181818181818182,
+        "sensitivity": 0.2,
+        "sensitivity_ci95": [
+          0.05668215145437519,
+          0.5098375284633583
+        ],
+        "specificity": 0.6363636363636364,
+        "specificity_ci95": [
+          0.35380117450784887,
+          0.8483352890463243
+        ],
+        "brier": 0.299545018553202
+      },
+      "fixed_rf": {
+        "n": 21,
+        "positive": 10,
+        "negative": 11,
+        "confusion": {
+          "tn": 5,
+          "fp": 6,
+          "fn": 7,
+          "tp": 3
+        },
+        "roc_auc": 0.4,
+        "average_precision": 0.46696803196803194,
+        "accuracy": 0.38095238095238093,
+        "balanced_accuracy": 0.37727272727272726,
+        "sensitivity": 0.3,
+        "sensitivity_ci95": [
+          0.10779126740630099,
+          0.6032218525388546
+        ],
+        "specificity": 0.45454545454545453,
+        "specificity_ci95": [
+          0.21271271622459764,
+          0.719908462590678
+        ],
+        "brier": 0.306361207047508
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 16,
+        "n_test": 5,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 5
+        }
+      },
+      {
+        "fold": 2,
+        "n_train": 17,
+        "n_test": 4,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 5
+        }
+      },
+      {
+        "fold": 3,
+        "n_train": 17,
+        "n_test": 4,
+        "selected": {
+          "clf__C": 1.0,
+          "select__k": 10
+        }
+      },
+      {
+        "fold": 4,
+        "n_train": 17,
+        "n_test": 4,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 25
+        }
+      },
+      {
+        "fold": 5,
+        "n_train": 17,
+        "n_test": 4,
+        "selected": {
+          "clf__C": 0.01,
+          "select__k": 5
+        }
+      }
+    ],
+    "external_validation": false
+  },
+  "eac": {
+    "cohort": "GSE207526",
+    "metadata_samples": 120,
+    "expression_rows": 18845,
+    "expression_columns": 120,
+    "response_labels_available": false,
+    "trained": false
+  },
+  "artifacts": {
+    "ccrt_rnaseq": {
+      "file": "additional_ccrt_rnaseq_research_model.json",
+      "sha256": "359be955729b47df0cb0a03310f0ee2da43026a806cfc78da2eab2b3e64b43c8"
+    },
+    "blood_precrt": {
+      "file": "additional_blood_precrt_research_model.json",
+      "sha256": "52fccb12ed7c6af413de370143774f8ab95677f69c542545fef866d46998deba"
+    }
+  },
+  "limitations": [
+    "Distinct outcomes and assays; no external validation of prior pCR model.",
+    "Internal small cohorts, no clinical deployment. EAC response labels unavailable."
+  ]
+}

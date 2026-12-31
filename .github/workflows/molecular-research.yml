@@ -5,6 +5,11 @@ on:
       - "app/services/real_data/**"
       - "app/api/v1/endpoints/real_data.py"
       - "scripts/*molecular*"
+      - "scripts/*response*"
+      - "scripts/*endoscopy*"
+      - "tests/test_additional_research_unittest.py"
+      - "docs/validation/additional*"
+      - "docs/validation/eec*"
       - "tests/test_molecular_research.py"
       - "tests/test_molecular_followup_unittest.py"
       - "docs/validation/molecular*"
@@ -40,9 +45,15 @@ jobs:
           python -m scripts.confirm_molecular_forest --download
           python -m scripts.evaluate_molecular_followup --download
           python -m scripts.qc_tcia_esca_smoke --download
+          python -m scripts.train_additional_response --download
+          python -m scripts.evaluate_response_transport --download
+          python -m scripts.train_perfect_response --download
       - name: Network-free contracts and real-data replay (when data present)
         run: |
           python -m pytest --noconftest -o addopts="" tests/test_molecular_research.py tests/test_real_data_validation.py tests/test_cox_prognostic_model.py tests/test_dicom_qc.py tests/test_imaging_sources_registry.py tests/test_tcia_acquisition.py tests/test_imaging_manifest.py
 
       - name: Follow-up evidence contracts
         run: python -m unittest tests.test_molecular_followup_unittest -v
+
+      - name: Additional research evidence contracts
+        run: python -m unittest tests.test_additional_research_unittest -v
